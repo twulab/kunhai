@@ -29,7 +29,9 @@ if(new URL(location.href).searchParams.get('resume')==='1'){
 function remember(){
  try{sessionStorage.setItem(resumeKey,JSON.stringify({zone:s.zone,hash:new URL(bookmark(s)).hash,host}))}catch{}
 }
-on('field',remember);on('longTake',remember);on('road',remember);on('sceneDoor',remember);on('priority',remember)
+// A previously cached meeting shell can still request the current module.
+if($('field'))on('field',remember);
+on('longTake',remember);on('road',remember);on('sceneDoor',remember);on('priority',remember)
 $('priority').onclick=()=>{remember();modal('A 區・優先參考','<p>連續圓弧、白色分枝拱架、兩側落地玻璃與無中柱空間為首要意向。中央接合構件截面待技師確認。</p><h3>York University Station</h3><p>雙曲次架、分片編碼與安裝公差</p><h3>Gosford Gate</h3><p>冷成型鋼分片與弧面接縫</p><h3>Angelo Caputo’s Fresh Markets</h3><p>鋼主梁、雙曲次架與接頭</p><h3>The Whale</h3><p>觀景動線與可步行屋頂的構造差異</p><div class="actions"><a class="action" id="sourceCases" href="/review/structures/?lang=zh-Hant#priority">開啟案例與原圖來源</a></div>');return false}
 on('visual',()=>{if(photo()&&s.low&&isA()){toggleLow();changeMode('paired')}else {if(photo()&&isA())s.model=true;changeMode(photo()?'paired':'picture')}})
 on('photo',()=>{s.focus=s.focus?'':'right';sync()})
@@ -65,7 +67,8 @@ function sync(){
  room.dataset.focus=s.focus;room.classList.toggle('hosting',host);room.classList.toggle('registered',reg())
  $('flat').dataset.light=dual()?s.a.light:1; $('space').dataset.light=isModel()&&!reg()?s.a.light:1
  document.title=(k==='S'?'全區':k+' '+title)+'｜鯤海建築師會議'
- $('field').href='/park/?from=meeting&entry='+k+(k==='S'?'#overview=1':'#zone='+k);$('longTake').href='/voyage/?zone='+k;put('key',k==='S'?'◎':k);put('place',title)
+ if($('field'))$('field').href='/park/?from=meeting&entry='+k+(k==='S'?'#overview=1':'#zone='+k);
+ $('longTake').href='/voyage/?zone='+k;put('key',k==='S'?'◎':k);put('place',title)
  put('stamp',r.doc+'　'+r.date+'　PDF '+id)
  put('state',state);put('scope',scope)
  $('pdf').href=r.href;$('pdf').title='開啟 '+r.sheet;$('pdf').setAttribute('aria-label','開啟原始 PDF '+id+' '+r.doc)
