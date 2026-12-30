@@ -40,7 +40,7 @@ export function readState(){
   if(state.zone!=='A'){state.model=false;if(state.mode==='registered')state.mode='paired'}
   if(state.zone==='S'&&state.mode==='picture')state.mode='paired'
   if(state.zone==='A'&&!state.low&&['registered','compare'].includes(state.mode))state.model=true
-  state.pic=state.zone==='A'?Math.round(clamp(state.pic,0,4)):0
+  state.pic=state.zone==='A'?Math.round(clamp(state.pic,0,8)):0
   if(state.low&&state.mode==='registered')state.mode='paired'
   const mask=value.a.mask
   if(Array.isArray(mask)&&mask.length===6&&mask.every(k=>k===1||k===0)&&mask.includes(1))state.a.mask=mask

@@ -1,4 +1,4 @@
-import {catalogue as book,keys,icons,parts,lights,defaults,initialA,clamp,readState,bookmark} from './atlas.js'
+import {catalogue as book,keys,icons,parts,lights,defaults,initialA,clamp,readState,bookmark} from './atlas.js?shore2'
 import {SITE,sheets,meshes,solids,span,center,siteColors,pts} from './site.js'
 import {siteEngine} from './relief.js'
 const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),put=(id,t)=>$(id).textContent=t,
@@ -7,14 +7,19 @@ const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cu
 for(const el of all('[data-i]'))el.innerHTML=svg(el.dataset.i)
 const room=$('room'),dialog=$('panel'),panel=$('body')
 let s=readState(),host=false,task=0,timer,pending=0,selected=false,registered,model,twin,relief,rendering=false,failed='',statusMsg=''
+if(s.zone==='A'&&!location.hash.startsWith('#view1='))s.pic=5
 let draft={},stored=[]
 const NS='kunhai.meeting.v1'
 try{draft=JSON.parse(sessionStorage.getItem(NS)||'{}')||{};stored=JSON.parse(localStorage.getItem(NS+'.views')||'[]').filter(v=>v&&typeof v.url==='string'&&v.url.startsWith(location.origin+'/meeting/?zone=')).slice(0,20)}catch{}
 const agenda=['S','A','B','C','D','E','F','G','H','I','J','K']
 const nd=()=>book[s.zone],sheet=()=>sheets[nd()[1]],isA=()=>s.zone==='A',isModel=()=>isA()&&s.model&&!s.low&&s.mode!=='picture',reg=()=>s.mode==='registered',cmp=()=>s.mode==='compare',dual=()=>cmp()&&isA()&&!s.low,photo=()=>s.mode==='picture'||(isA()&&s.low),dotPoint=k=>SITE.zones[k]?.[1]||null
-const views=['連續圓拱與半透明光電玻璃','入口前庭','餐廳室內','池岸與留空','獨立鯨尾']
+const views=['連續圓拱與半透明光電玻璃','入口前庭','餐廳室內','池岸與留空','獨立鯨尾','入口平視・分枝拱架與採光屋面','水岸日景・步道與入口','同視角夕照・水岸與餐廳','鳥瞰・留空、餐廳與獨立翹尾']
+const sequence=[5,1,2,0,3,6,7,8,4]
+const studies=['entrance','water','sunset','aerial']
+const study=()=>isA()&&s.pic>=5?'/park/'+studies[s.pic-5]:''
+const shiftPhoto=d=>{s.pic=sequence[(sequence.indexOf(s.pic)+sequence.length+d)%sequence.length];sync()}
 const pathFor=k=>'/worlds/'+(k<'E'?'ad':'ek')+'/'
-const pictureURL=()=>pathFor(s.zone)+s.zone+(['','-court','-inside','-shore','-tail'][s.pic]||'')+(s.zone<'E'?'.webp':'.jpg')
+const pictureURL=()=>study()?study()+'.webp':pathFor(s.zone)+s.zone+(['','-court','-inside','-shore','-tail'][s.pic]||'')+(s.zone<'E'?'.webp':'.jpg')
 const labels={A:'先看池岸與留空，再看餐廳及獨立鯨尾。北簷與停車帶局部重疊，東側道路未開闢。道路銜接、餐廳落點與間距為提案，待測量與核圖。白色 LGS 拱架、透光弧面 BIPV 與觀景層仍待審查。',B:'極限冒險場的器材、地面與緩衝範圍供討論。',C:'原圖為探索教育場，團康活動配置待核。',D:'原圖為生態教育屋，養殖與水岸配置待核。',E:'園區管理室的外觀、入口及周邊綠化為概念。',F:'神社意象的紀念品販賣部為提案，排隊、補貨與臨街空間待核。',G:'原圖為牌坊，柱距有差異。鳥居、汀步與軸線仍待確認。',H:'H 原圖是廁所一，新住宿提案的位置與尺寸尚待核對。',I:'廁所二出入口、高差和無障礙路線待核。',J:'圖示團康活動區廁所與草地。第二處 J 男生盥洗室的位置與編號待核。',K:'停車與分流為新增議題。無核定座標、基地界線或車位數。'}
 const resumeKey=NS+'.return'
 if(new URL(location.href).searchParams.get('resume')==='1'){
@@ -35,8 +40,8 @@ on('longTake',remember);on('road',remember);on('sceneDoor',remember);on('priorit
 $('priority').onclick=()=>{remember();modal('A 區・優先參考','<p>連續圓弧、白色分枝拱架、兩側落地玻璃與無中柱空間為首要意向。中央接合構件截面待技師確認。</p><h3>York University Station</h3><p>雙曲次架、分片編碼與安裝公差</p><h3>Gosford Gate</h3><p>冷成型鋼分片與弧面接縫</p><h3>Angelo Caputo’s Fresh Markets</h3><p>鋼主梁、雙曲次架與接頭</p><h3>The Whale</h3><p>觀景動線與可步行屋頂的構造差異</p><div class="actions"><a class="action" id="sourceCases" href="/review/structures/?lang=zh-Hant#priority">開啟案例與原圖來源</a></div>');return false}
 on('visual',()=>{if(photo()&&s.low&&isA()){toggleLow();changeMode('paired')}else {if(photo()&&isA())s.model=true;changeMode(photo()?'paired':'picture')}})
 on('photo',()=>{s.focus=s.focus?'':'right';sync()})
-on('nextPic',()=>{s.pic=(s.pic+1)%5;sync()});on('prevPic',()=>{s.pic=(s.pic+4)%5;sync()})
-on('describe',()=>modal('概念渲染　·　'+s.zone+' '+nd()[0],'<h3>'+(isA()?views[s.pic]:nd()[0])+'</h3><p>'+labels[s.zone]+'</p><p class="hint">3D 場景可切換日夜。餐廳暖光與鯨尾主景、鳥居及步道導引、濕地低光、停車與後勤工作照明均為構想，未做照度或日照計算。</p><p class="hint">圖面參照　'+sheet().doc+'　'+sheet().date+'　PDF '+nd()[1]+'。效果圖用於討論空間與材料，請勿據以量測或施工。</p><div class="actions"><a href="'+pictureURL()+'" target="_blank" rel="noopener">開啟大圖</a><a href="'+sheet().href+'" target="_blank" rel="noopener">原始 PDF</a></div>'))
+on('nextPic',()=>shiftPhoto(1));on('prevPic',()=>shiftPhoto(-1))
+on('describe',()=>modal('概念渲染　·　'+s.zone+' '+nd()[0],'<h3>'+(isA()?views[s.pic]:nd()[0])+'</h3><p>'+ (study()?'此圖取自全園漫遊的同一設計模型。水岸日景與夕照共用視角，鳥瞰僅含局部池面，翹尾裝置的顏色與造型待定。完整範圍請核對原始圖面。</p><p>':'') +labels[s.zone]+'</p><p class="hint">3D 場景可切換日夜。餐廳暖光與鯨尾主景、鳥居及步道導引、濕地低光、停車與後勤工作照明均為構想，未做照度或日照計算。</p><p class="hint">圖面參照　'+sheet().doc+'　'+sheet().date+'　PDF '+nd()[1]+'。效果圖用於討論空間與材料，請勿據以量測或施工。</p><div class="actions"><a href="'+(study()?study()+'-full.webp':pictureURL())+'" target="_blank" rel="noopener">開啟大圖</a><a href="'+sheet().href+'" target="_blank" rel="noopener">原始 PDF</a></div>'))
 const storageLabel='紀錄只留在目前分頁。離開前請匯出檔案。'
 function message(t){clearTimeout(timer);put('toast',t);show('toast',true);timer=setTimeout(()=>show('toast',false),3300)}
 function modal(title,html){
@@ -82,10 +87,11 @@ function sync(){
  $('host').setAttribute('aria-label',$('host').title)
  pressed('host',host);show('advance',host);put('advance',task===agenda.length-1?'總結':'下一題')
  pressed('eco',s.low);pressed('compare',cmp());pressed('align',reg())
- show('sceneDoor',k!=='S');$('sceneDoor').href=pathFor(k)+'?zone='+k+'&lang=zh-Hant&from=meeting'+(a&&photo()?'&view='+[1,2,3,7,8][s.pic]:'')
+ show('sceneDoor',k!=='S');$('sceneDoor').href=pathFor(k)+'?zone='+k+'&lang=zh-Hant&from=meeting'+(a&&photo()?'&view='+[1,2,3,7,8,2,7,7,1][s.pic]:'')
  show('visual',k!=='S');put('visual',photo()?(a?'構件模型':'回圖台'):'效果圖')
  show('describe',photo());show('prevPic',a&&photo());show('nextPic',a&&photo())
- if(photo()){$('photo').src=pictureURL();$('photo').alt=k+' '+title+' 概念渲染 '+(a?views[s.pic]:labels[k])}
+ if(photo()){
+ $('photo').src=study()&&s.focus&&innerWidth*devicePixelRatio>1600?study()+'-full.webp':pictureURL();$('photo').alt=k+' '+title+' 概念渲染 '+(a?views[s.pic]:labels[k])}
  show('align',a&&!s.low&&!cmp());show('basis',a&&!s.low&&!reg()&&!cmp()&&!photo())
  put('align',reg()?'回立體':'疊圖');put('basis',isModel()?'回基地':'A 模型')
  show('layers',a&&!s.low&&!photo())
@@ -93,7 +99,7 @@ function sync(){
  $('planMode').title=reg()?'切換 A2-01 CAD 與原始 PDF':'切換 A1-02 向量與原始 PDF'
  $('layers').title='圖層、剖切、概念光照'
  put('caption1',dual()?'中央管・有':reg()?(s.paper?'原圖 06':'A2-01 線稿'):(cmp()?'原圖用途':'全區平面'))
- put('caption2',dual()?'中央管・無':reg()?'底層 XY 疊圖':photo()?'概念渲染'+(a?' '+(s.pic+1)+'/5':''):isModel()?'圓拱方案':s.low?'平面參照':cmp()?'待核議題':'基地 3D')
+ put('caption2',dual()?'中央管・無':reg()?'底層 XY 疊圖':photo()?'概念渲染'+(a?' '+(sequence.indexOf(s.pic)+1)+'/'+views.length:''):isModel()?'圓拱方案':s.low?'平面參照':cmp()?'待核議題':'基地 3D')
  put('foot1',dual()?'同步旋轉，隱藏外皮以看清中央接合。':reg()?'P1 為局部原點，向右、向下為正，單位 m。':cmp()?old:'A1-02　115/07/15　·　圈心定位，非分區界線')
  put('foot2',dual()?'僅比較中央圓管配置，非結構計算。':reg()?'僅核對 A2 底層平面，未推定基地轉角或高度。':cmp()?idea:photo()?(a?views[s.pic]+'　·　點圖放大，配置與間距待核。':labels[k]):isModel()?lights[s.a.light]+'概念光照　·　'+(s.a.cut?'概念剖視，切面未封口':'選取構件看來源與待核事項'):s.low?'低運算模式，只顯示平面。':k==='K'?'K 無核定位置，全區僅供對照。':'總圖浮雕示意，高程與立體資料待核。')
  show('photo',photo());show('still',s.low&&!a&&!photo());show('volume',!s.low&&!isModel()&&!photo());show('owner',isModel()&&!reg());show('registered',reg());show('twin',dual());show('plan',!dual())
@@ -111,7 +117,7 @@ function sync(){
 function select(k){
  if(!keys.includes(k))return
  const low=s.low,paper=s.paper
- s=defaults(k);s.low=low;s.paper=paper;selected=false;failed=''
+ s=defaults(k);if(k==='A')s.pic=5;s.low=low;s.paper=paper;selected=false;failed=''
  if(host)task=agenda.indexOf(k)
  show('toast',false);history.replaceState(null,'','?zone='+k)
  sync()
