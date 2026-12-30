@@ -51,10 +51,17 @@ section{padding-inline:5px}
 #movie{border-radius:15px}
 @media(max-width:700px){header{gap:6px}.grade{display:none}header b{text-align:center;font-size:12px;margin:auto}header b span{display:block}header a{padding:5px 10px;font-size:14px}footer a{justify-self:stretch;justify-content:center}section>div{min-height:96px}}
 @media(orientation:landscape) and (max-height:560px){header{gap:5px}header b span{display:none}main{padding-block:2px}#movie{border-radius:8px}#note{line-height:1.4}section{padding-right:0}}
-</style>
+ .screen{min-width:0;min-height:0;position:relative;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:#0b1312;border-radius:15px;overflow:hidden}
+ .screen button,.screen div{position:absolute;color:white;backdrop-filter:blur(15px);background:#10272bcf;padding:12px 20px;border:1px solid #dafaf285;border-radius:28px;font-size:16px}
+ .screen button:hover{background:#1d524c}
+ .screen progress{display:block;width:100%;height:6px;margin-top:9px;accent-color:#b2efd7}
+ @media(orientation:portrait){.screen{width:100%;aspect-ratio:16/9}}
+ </style>
 <main>
 <header><a id="return" href="/meeting/">← 會議</a><b>KUNHAI　<span>水岸長鏡頭</span></b><span class="grade">概念示意 · 待測量</span><a id="raw" href="waterfront.mp4">開啟 MP4 ↗</a></header>
-<video id="movie" controls playsinline muted preload="none" poster="cover.jpg" src="waterfront.mp4" aria-label="無聲會議影片"></video>
+<div class="screen"><video id="movie" playsinline muted preload="none" poster="cover.jpg" aria-label="無聲會議影片"></video>
+ <button id="screenPlay" aria-label="播放四分鐘無聲導覽">▶　播放 04:00</button>
+ <div id="fetching" role="status" hidden>準備影片　<span id="percent">0%</span><progress id="buffer" max="24513864" value="0"></progress></div></div>
 <section>
 <div aria-live="polite"><h1 id="title"></h1><p id="note"></p></div>
 <select id="menu" aria-label="導覽章節"></select>
@@ -80,6 +87,7 @@ if(args.get('from')==='directory'){$('return').href='/directory/';$('return').te
 else if(/^[SABCDEFGHIJK]$/.test(zone||''))$('return').href='/meeting/?zone='+zone+'&resume=1'
 const stamp=new URLSearchParams(location.hash.slice(1))
 let request=Math.min(240,Math.max(0,Number(stamp.get('t'))||0))
+let loading=false,playWhenReady=false,clip=null,job=null
 const go3D=t=>'flight/'+location.search+'#t='+t.toFixed(2)
 $('fly').nextElementSibling.href=go3D(81)+'&hall=1'
 function ui(){
@@ -87,29 +95,67 @@ function ui(){
  if($('title').textContent!==row.label){$('title').textContent=row.label;$('note').textContent=row.desc;m.value=row.t}
  $('clock').textContent=fmt(t)+' / 04:00';s.value=t;$('fly').href=go3D(t)
  $('raw').href='waterfront.mp4#t='+t.toFixed(2)
- $('toggle').textContent=v.ended?'重播':v.paused?'播放':'暫停'
+ $('toggle').textContent=loading?(playWhenReady?'取消':'播放'):v.ended?'重播':v.paused?'播放':'暫停'
 }
 function apply(){
  if(v.readyState>=1 && request!==null){const t=request;request=null;if(Math.abs(t-v.currentTime)>.05)v.currentTime=t}
  ui()
 }
+// The static host can return 200 for a partial request. Give native media controls one seekable, local resource.
+function start(){
+ const play=v.play()
+ if(play)play.catch(e=>{if(e.name!=='AbortError')$('missing').hidden=false})
+}
+async function prepare(play){
+ if(play)playWhenReady=true
+ if(loading){ui();return}
+ if(clip&&!v.error){apply();if(play)start();return}
+ if(clip){URL.revokeObjectURL(clip);clip=null}
+ const c=new AbortController();job=c
+ loading=true;$('fetching').hidden=false;$('missing').hidden=true;$('screenPlay').hidden=true;ui()
+ const progress=n=>{$('buffer').value=n;$('percent').textContent=Math.min(100,Math.round(n/24513864*100))+'%'}
+ progress(0)
+ try{
+  const resp=await fetch('./waterfront.mp4',{signal:c.signal})
+  if(!resp.ok)throw Error('未取得影片')
+  let blob
+  if(resp.body?.getReader){
+   const stream=resp.body.getReader(),list=[];let n=0
+   while(true){
+    const part=await stream.read();if(part.done)break
+    list.push(part.value);n+=part.value.byteLength;progress(n)
+   }
+   blob=new Blob(list,{type:'video/mp4'})
+  }else blob=await resp.blob()
+  if(blob.size!==24513864||c.signal.aborted)throw Error('影片不完整')
+  clip=URL.createObjectURL(blob);v.preload='auto';v.controls=true;v.src=clip;v.load()
+  if(playWhenReady)start()
+ }catch(e){
+  if(!c.signal.aborted)$('missing').hidden=false
+  $('screenPlay').hidden=false
+ }finally{
+  if(job===c){loading=false;playWhenReady=false;job=null;$('fetching').hidden=true;ui()}
+ }
+}
 function cue(t){
  request=t;ui()
- if(v.readyState<1){v.preload='auto';if(v.networkState!==2)v.load()}else apply()
+ if(!clip)prepare(false);else apply()
 }
 function act(){
+ if(loading&&playWhenReady){job.abort();playWhenReady=false;return}
  if(!v.paused){v.pause();return}
- v.preload='auto';if(v.error)v.load()
- const start=v.play()
- if(start)start.catch(e=>{if(e.name!=='AbortError')$('missing').hidden=false})
+ if(!clip||v.error){prepare(true);return}
+ if(v.ended)v.currentTime=0
+ start()
 }
+$('screenPlay').onclick=act
 for(const e of ['timeupdate','seeked','play','pause','ended'])v.addEventListener(e,ui)
 v.addEventListener('loadedmetadata',apply)
 v.addEventListener('playing',()=>{$('missing').hidden=true})
 $('toggle').onclick=act
 for(const el of [m,s])el.addEventListener(el===m?'change':'input',()=>cue(Number(el.value)))
 v.onerror=()=>{$('missing').hidden=false}
-window.addEventListener('pagehide',()=>v.pause())
+window.addEventListener('pagehide',e=>{v.pause();job?.abort();if(clip&&!e.persisted)URL.revokeObjectURL(clip)})
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();act()}})
 ui()
 if(request>0)cue(request)
