@@ -1,107 +1,55 @@
-// Each source has a different spine and fluke silhouette. Units are fractions of image width/height.
+// The photograph stays fixed. Only translucent light above it moves.
 (()=>{
- const sea=document.querySelector('.sea'),img=sea.querySelector('picture img'),button=sea.querySelector('#swim')
+ const sea=document.querySelector('.sea'),water=sea.querySelector('.water'),button=sea.querySelector('#swim')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),net=navigator.connection
- let visible=false,paused=false,low=false,phase=0,last=0,handle=0,render,source='',canvas
- const labels=[['暫停游動','繼續游動'],['Pause swimming','Resume swimming'],['遊泳を一時停止','遊泳を再開'],['헤엄 멈추기','헤엄 계속하기']]
+ const labels=[['暫停水波與光影','繼續水波與光影'],['Pause water and light','Resume water and light'],['波と光を一時停止','波と光を再開'],['물결과 빛 일시 정지','물결과 빛 재생']]
+ let visible=false,paused=false,low=false
+ const style=document.createElement('style')
+ style.textContent=`
+ .sea .water{transition:none;transform:scale(1.014)}
+ .sea.quiet .ring{display:none}
+ .sea.quiet .light{--x:73%;--y:22%}
+ .water .surface{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+ .surface i{position:absolute;top:0;left:32%;width:75%;height:16%;mask-image:radial-gradient(ellipse 57% 75% at 58% 27%,black 22%,transparent)}
+ .surface i:first-child{height:34%;background:linear-gradient(118deg,transparent 33%,#b5ffff24 37%,transparent 38%,#caffff61 42%,transparent 49%,#caffff32 55%,transparent 57%,#bdffff55 60%,transparent 70%);mask-image:linear-gradient(black,transparent)}
+ @media(orientation:portrait){.surface i{left:4%;width:103%}.surface i:first-child{height:29%}}
+ @media(prefers-reduced-motion:reduce){.sea .water{transform:none}.surface{display:none}}
+ `
+ document.head.append(style)
+ if(!water.animate||!window.IntersectionObserver)return
+ const surface=document.createElement('div')
+ surface.className='surface';surface.setAttribute('aria-hidden','true')
+ water.append(surface)
+ // Cache the small wave highlights as gradients. Animate only opacity and translation.
+ const lights=[5700,3650,4900].map((duration,j)=>{
+  const layer=document.createElement('i')
+  if(j)layer.style.background=Array.from({length:31},(_,k)=>
+   `radial-gradient(ellipse ${2+k%6}% ${1+k%3}% at ${(k*43+j*13)%99}% ${6+(k*k*11+j*27)%78}%,#daffffa3,transparent)`).join(',')
+  surface.append(layer)
+  const shift=j===1?-5:3
+  const motion=layer.animate([{opacity:.18,transform:'translate(0,0)'},{opacity:j ? .88 : .75,transform:`translate(${shift}%,${j?5:0}%)`}],
+   {duration,direction:'alternate',iterations:Infinity,easing:'ease-in-out'})
+  motion.pause()
+  return motion
+ })
  function label(){
   const lang=['zh-Hant','en','ja','ko'].indexOf(document.documentElement.lang)
   button.title=labels[Math.max(0,lang)][+paused]
   button.setAttribute('aria-label',button.title)
   button.classList.toggle('paused',paused)
  }
+ function sync(){
+  const disabled=reduce.matches||net?.saveData||low
+  const run=!disabled&&visible&&!document.hidden&&!paused
+  button.hidden=surface.hidden=!!disabled
+  sea.classList.toggle('quiet',!run)
+  for(const light of lights)run?light.play():light.pause()
+ }
  document.addEventListener('kunhai-language',label)
  button.onclick=()=>{paused=!paused;label();sync()}
- const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
- function prepare(){
-  const portrait=img.naturalWidth<img.naturalHeight
-  canvas=document.createElement('canvas')
-  canvas.setAttribute('aria-hidden','true')
-  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight
-  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'})
-  if(!gl)throw Error()
-  const program=gl.createProgram()
-  function shader(type,code){
-   const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s)
-   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error()
-   gl.attachShader(program,s);gl.deleteShader(s)
-  }
-  shader(gl.VERTEX_SHADER,`
-   attribute vec2 uv;
-   attribute float weight;
-   varying vec2 tex;
-   
-   uniform float t;
-   void main(){
-    tex=uv;
-    // Rotate only the fluke about its insertion, in source-pixel coordinates.
-    vec2 size=vec2(${portrait?'941.,1672.':'1672.,941.'});
-    vec2 pivot=vec2(${portrait?'.828,.393':'.867,.383'});
-    float a=sin(t)*weight*${portrait?'0.016':'0.014'};
-    vec2 d=(uv-pivot)*size;
-    vec2 q=pivot+(mat2(cos(a),sin(a),-sin(a),cos(a))*d)/size;
-    if(weight==0.)q=uv;
-    gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);
-   }`)
-  shader(gl.FRAGMENT_SHADER,`precision highp float;
-   uniform sampler2D photo;varying vec2 tex;
-   void main(){gl_FragColor=texture2D(photo,tex);}`)
-  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error()
-  gl.useProgram(program)
-  const vertices=[],indices=[],nx=portrait?84:148,ny=portrait?148:84
-  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
-   const x=i/nx,y=j/ny
-   // Fixed coast around each lobe. No wave or drift across the spine.
-   const radius=portrait?Math.hypot((x-.86)/.15,(y-.343)/.070):Math.hypot((x-.89)/.113,(y-.30)/.109)
-   const base=portrait?1-smooth(.367,.395,y):1-smooth(.35,.385,y)
-   const edge=smooth(0,.022,1-x)
-   vertices.push(x,y,(1-smooth(.96,1.25,radius))*base*edge)
-   const k=j*(nx+1)+i
-   if(i<nx&&j<ny)indices.push(k,k+1,k+nx+1,k+1,k+nx+2,k+nx+1)
-  }
-  for(const [target,data] of [[gl.ARRAY_BUFFER,new Float32Array(vertices)],[gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices)]]){
-   gl.bindBuffer(target,gl.createBuffer());gl.bufferData(target,data,gl.STATIC_DRAW)
-  }
-  for(const [name,size,offset] of [['uv',2,0],['weight',1,8]]){
-   const a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,size,gl.FLOAT,false,12,offset)
-  }
-  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
-  for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE)
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
-  if(gl.getError()!==gl.NO_ERROR)throw Error()
-  const t=gl.getUniformLocation(program,'t')
-  canvas.addEventListener('webglcontextlost',fallback)
-  const picture=img.parentElement
-  picture.append(canvas)
-  source=img.currentSrc
-  render=()=>{gl.uniform1f(t,phase);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)}
-  render();picture.classList.add('active');button.hidden=false;label()
- }
- function fallback(){
-  cancelAnimationFrame(handle);handle=0;last=0
-  canvas?.removeEventListener('webglcontextlost',fallback);canvas?.remove()
-  img.parentElement.classList.remove('active');button.hidden=true;render=null
- }
- function tick(now){
-  const dt=now-last
-  if(dt>=49){
-   if(last)phase=(phase+Math.min(dt,100)*Math.PI/3400)%(Math.PI*2)
-   last=now;render()
-  }
-  handle=requestAnimationFrame(tick)
- }
- function sync(){
-  cancelAnimationFrame(handle);handle=0;last=0
-  if(reduce.matches||net?.saveData||low){fallback();return}
-  if(!visible||document.hidden||!img.complete||!img.naturalWidth)return
-  if(source!==img.currentSrc)fallback()
-  if(!render){try{prepare()}catch{fallback();return}}
-  if(!paused)handle=requestAnimationFrame(tick)
- }
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(sea)
+ label();sync()
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(surface.firstElementChild)
  document.addEventListener('visibilitychange',sync)
- img.addEventListener('load',sync)
  reduce.addEventListener('change',sync)
  net?.addEventListener('change',sync)
  navigator.getBattery?.().then(b=>{
