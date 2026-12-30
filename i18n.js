@@ -505,6 +505,7 @@ const rows = [
 ["34_A4-04_J棟團康活動區廁所剖面圖.pdf", "Building J · Group activity area restrooms section", "J棟 団体活動広場トイレ断面図", "J동 단체 활동장 화장실 단면도"]
 ];
 const langs=['zh-Hant','en','ja','ko'];
+rows.push(...[["圖面比對 ↗", "Compare drawings ↗", "図面を比較 ↗", "도면 비교 ↗"], ["鯨魚餐廳圖面比對", "Whale restaurant drawing comparison", "クジラレストランの図面比較", "고래 레스토랑 도면 비교"], ["待建築師確認", "Awaiting architect review", "建築家の確認待ち", "건축가 확인 대기"], ["返回討論", "Back to discussion", "議論に戻る", "논의로 돌아가기"], ["紅框編號對應下方說明。兩張截圖顯示比例不同，請勿直接量測。", "Match the red numbers to the notes below. The crops are shown at different scales. Do not measure from them.", "赤枠の番号は下の解説に対応します。切り抜きの表示倍率が異なるため、画面上で採寸しないでください。", "빨간 상자의 번호는 아래 설명과 연결됩니다. 두 발췌 도면의 표시 배율이 다르므로 화면에서 치수를 재지 마세요."], ["全區平面圖・右側", "Site plan · right side", "全体配置図・右側", "전체 배치도・오른쪽"], ["A 棟親子餐廳壹層平面圖", "Building A · Family restaurant, ground floor", "A棟ファミリーレストラン・1階平面図", "A동 가족 레스토랑 1층 평면도"], ["放大檢視", "Enlarge", "拡大表示", "확대 보기"], ["原圖 PDF", "Source PDF", "原図 PDF", "원본 PDF"], ["顯示紅框", "Show annotations", "赤枠を表示", "빨간 상자 표시"], ["關閉", "Close", "閉じる", "닫기"], ["廚房斜牆", "Kitchen wall", "厨房の斜壁", "주방 사선 벽"], ["第 04 張廚房左牆向右下方傾斜，再轉為水平。第 06 張同側牆線垂直向下。", "On sheet 04 the left kitchen wall slopes down to the right before turning horizontal. On 06 it runs straight down.", "04 の厨房左壁は右下に傾いてから水平に折れます。06 では真下に延びています。", "04의 주방 왼쪽 벽은 오른쪽 아래로 기울다가 수평으로 꺾입니다. 06에서는 수직으로 내려갑니다."], ["弧形服務區", "Curved service area", "曲線状のサービス区画", "곡선형 서비스 구역"], ["沿新娘休息室外緣看弧線。第 04 張的隔牆偏右，第 06 張中央另有小隔間。", "Follow the curve outside the bridal rooms. Sheet 04 shows a partition to the right of centre. Sheet 06 shows a small central enclosure.", "新婦控室の外周の弧に注目してください。04 は中央より右に間仕切りがあり、06 は中央に小区画があります。", "신부 대기실 바깥 곡선을 따라 보세요. 04에는 중심 오른쪽에 칸막이가 있고 06에는 중앙에 작은 구획이 있습니다."], ["尾鰭前方", "In front of the tail fin", "尾びれの手前", "꼬리지느러미 앞부분"], ["第 04 張在尾鰭前畫出圓形外框，第 06 張標有斜向平行線。請確認連接方式及尾鰭定位。", "Sheet 04 shows a circular outline before the fin. Sheet 06 shows parallel diagonal lines. Please confirm the connection and fin position.", "04 では尾びれの手前に円形の外枠があり、06 には斜めの平行線があります。接続方法と尾びれの位置は要確認です。", "04에는 꼬리지느러미 앞에 원형 윤곽이 있고 06에는 비스듬한 평행선이 있습니다. 연결 방식과 꼬리지느러미 위치를 확인해야 합니다."], ["請建築師確認採用版次與定位尺寸。僅供討論，非施工圖。", "The architect should confirm the revision and setting-out dimensions. For discussion only, not for construction.", "採用する版と位置寸法は建築家にご確認ください。検討用であり、施工図ではありません。", "적용할 버전과 위치 치수는 건축가의 확인이 필요합니다. 논의용이며 시공 도면이 아닙니다."]]);
 const dict=new Map(rows.map(r=>[r[0],r]));
 const key='kunhai.lang';
 const credit='Powered by 昭志工業股份有限公司 ｘ US Construction';
@@ -575,7 +576,7 @@ function start(){
   if(root.matches('a[href]:not([download])')&&!root.getAttribute('href').startsWith('#')){
    let u;
    try{u=new URL(root.href,document.baseURI)}catch{return}
-   if(u.origin===location.origin&&/^\/(?:legacy\/|review\/|downloads\/|preview\/)?(?:index\.html)?$/.test(u.pathname)){
+   if(u.origin===location.origin&&/^\/(?:legacy\/|review\/|review\/issues\/v2-001\/|downloads\/|preview\/)?(?:index\.html)?$/.test(u.pathname)){
     u.searchParams.set('lang',lang);
     root.setAttribute('href',u.pathname+u.search+u.hash);
    }
