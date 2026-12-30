@@ -48,7 +48,25 @@ body.ocean .sea #swim{display:grid;place-items:center;cursor:pointer;position:ab
 #swim.paused:before{width:0;height:0;border:8px solid transparent;border-left:13px solid white;margin-left:12px}
 body.ocean .sea #swim[hidden]{display:none}
 @media(orientation:portrait) and (max-width:740px){body.ocean .sea .journey a.dive{margin-right:58px}body.ocean .sea #swim{left:auto;right:0;top:1px;transform:none}}
-</style><link href="/ocean-theme.css" rel="stylesheet"><link href="/folio.css" rel="stylesheet"><script defer src="/whale-motion.js"></script><body class="ocean">
+</style><link href="/ocean-theme.css" rel="stylesheet"><link href="/folio.css" rel="stylesheet"><script defer src="/ocean-14b1.js"></script><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["全區導覽","Park tour","園内ツアー","공원 투어"],["全區導覽・18 站","Park tour · 18 stops","全18地点の園内ツアー","공원 투어 · 18개 지점"],["18 站導覽","18 stops","18地点ツアー","18개 지점"],["即時 3D、全程影片與建築影像","Interactive 3D, route film and architectural views","3D体験、全編映像と建築イメージ","실시간 3D, 전체 영상과 건축 이미지"],["親子餐廳｜Blender Cycles 概念示意，待測量。","Family restaurant · Blender Cycles concept, pending survey.","親子レストラン｜Blender Cycles による構想図。測量前。","가족 레스토랑 · Blender Cycles 구상도, 측량 전."]]);document.addEventListener('kunhai-language',()=>{for(const a of document.querySelectorAll('a[data-tour]')){const u=new URL(a.href);u.searchParams.set('lang',document.documentElement.lang);a.href=u.pathname+u.search}})</script><style>#opening .routes .pair{display:flex;align-items:center;justify-content:space-between;gap:clamp(15px,2.3vw,38px)}
+#opening .routes .tourDoor{border-radius:99px!important;padding:8px 17px!important;min-height:46px;color:#edfffa!important;gap:10px;letter-spacing:.04em;font-size:16px}
+#opening .tourDoor svg{color:#bfffe7;flex:none}
+#opening .routes .reading{min-height:44px}
+html body.contents-page .cover a[href]{position:relative;display:block;padding:0!important;overflow:hidden;border-radius:15px!important;border:0!important}
+html body.contents-page .cover img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+html body.contents-page .cover b{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:10px;background:linear-gradient(transparent,#031f2aed);padding:42px 18px 14px;font-size:16px;color:white}
+html body.contents-page .cover svg{display:block;color:#d2ffea}
+html body.contents-page .cover figcaption{line-height:1.7;font-size:14px}
+@media(max-width:1110px){#opening .routes{gap:12px}#opening .routes .pair{gap:14px}#opening .routes .tourDoor{min-height:44px;font-size:14px;padding:6px 12px!important}#opening .routes .reading{font-size:14px;letter-spacing:0}}
+@media(max-width:930px) and (orientation:landscape){#opening .routes .pair{gap:12px}#opening .routes .reading,#opening .routes .tourDoor{font-size:13px;gap:6px}#opening .routes .reading svg{width:32px;height:32px;padding:6px}#opening .routes .tourDoor{padding:6px 9px!important}#opening .routes .passage a{font-size:13px;min-height:44px;padding:6px 9px!important;gap:4px}}
+@media(max-width:760px) and (orientation:landscape){#opening .routes .pair a svg{display:none}#opening .routes .pair{gap:8px}}
+@media(max-width:390px){#opening .routes .pair{gap:6px}#opening .routes .tourDoor{font-size:14px;gap:5px;padding-inline:12px!important}}
+@media(max-width:350px){#opening .routes .tourDoor svg{display:none}#opening .routes .reading{gap:4px;font-size:13px}#opening .routes .tourDoor{padding:4px 10px!important;font-size:13px}}
+
+body.contents-page .front figure.cover{display:block;margin:1.6rem 0 1.8rem}
+@media(max-width:970px){html body.contents-page .front figure.cover{width:min(100%,560px);margin-block:18px}}
+@media(orientation:landscape) and (max-height:520px){html body.contents-page .front figure.cover{width:280px}}
+</style><body class="ocean">
 <section id="opening" aria-label="鯤海遊憩生態教育園區">
 <picture><source media="(orientation:portrait)" srcset="/ocean-portrait.webp"><img src="/ocean-desktop.webp" fetchpriority="high" alt="鯨魚穿過灑入海中的陽光"></picture>
 <canvas id="sun" aria-hidden="true"></canvas>
@@ -56,8 +74,8 @@ body.ocean .sea #swim[hidden]{display:none}
 <button id="swim" type="button" aria-label="暫停水波與光影" hidden></button>
 <a href="/directory/" class="contents"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 6h18M3 12h13M3 18h18"/></svg><span>網站目錄</span></a><span id="language-slot"></span></header>
 <div class="overture"><h1 translate="no">KUNHAI</h1><div class="prologue"><i></i><span>北冥有魚，其名為鯤</span></div></div>
-<div class="routes"><a class="reading" href="#story"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span>鯤與建築</span></a>
-<div class="passage" role="navigation" aria-label="園區導覽">
+<div class="routes"><div class="pair"><a class="reading" href="#story"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span>鯤與建築</span></a>
+<a class="tourDoor" data-tour href="/tour/"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>18 站導覽</span></a></div><div class="passage" role="navigation" aria-label="園區導覽">
 <a href="/review/earth-zoom/" id="earth-entry"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18M4.8 6.3Q12 10 19.2 6.3M4.8 17.7Q12 14 19.2 17.7"/></svg><span>地球定位</span></a>
 <a href="/review/spatial-review/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/><path opacity=".7" stroke-dasharray="2 2" d="M12 2v10M3 17l9-5 9 5"/></svg><span>六軸漫遊</span></a>
 <a href="/review/" class="primary"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m2.5 6 6.5-3 6 3 6.5-3v15L15 21l-6-3-6.5 3zM9 3v15M15 6v15"/></svg><span>互動圖面</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>

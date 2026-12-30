@@ -98,7 +98,25 @@ html body.desk :is(.bridge a,#kh-language select,#spatial-bar a,#zone-index a:no
 #whale #map.dark #drawing #majorgrid>path{stroke-opacity:.55}
 </style>
 <link rel="stylesheet" href="editorial.css">
-<link href="/folio.css" rel="stylesheet"><body class="desk editorial"><header><a href="/">KUNHAI<small translate="no">INFORMATION SPACE</small></a><strong translate="no">鯤海遊憩生態教育園區</strong><div class="bridge"><a href="/directory/">網站目錄</a><a href="#issues">重點討論</a></div><span id="language-slot"></span></header>
+<link href="/folio.css" rel="stylesheet"><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["全區導覽","Park tour","園内ツアー","공원 투어"],["全區導覽・18 站","Park tour · 18 stops","全18地点の園内ツアー","공원 투어 · 18개 지점"],["18 站導覽","18 stops","18地点ツアー","18개 지점"],["即時 3D、全程影片與建築影像","Interactive 3D, route film and architectural views","3D体験、全編映像と建築イメージ","실시간 3D, 전체 영상과 건축 이미지"],["親子餐廳｜Blender Cycles 概念示意，待測量。","Family restaurant · Blender Cycles concept, pending survey.","親子レストラン｜Blender Cycles による構想図。測量前。","가족 레스토랑 · Blender Cycles 구상도, 측량 전."]]);document.addEventListener('kunhai-language',()=>{for(const a of document.querySelectorAll('a[data-tour]')){const u=new URL(a.href);u.searchParams.set('lang',document.documentElement.lang);a.href=u.pathname+u.search}})</script><style>#opening .routes .pair{display:flex;align-items:center;justify-content:space-between;gap:clamp(15px,2.3vw,38px)}
+#opening .routes .tourDoor{border-radius:99px!important;padding:8px 17px!important;min-height:46px;color:#edfffa!important;gap:10px;letter-spacing:.04em;font-size:16px}
+#opening .tourDoor svg{color:#bfffe7;flex:none}
+#opening .routes .reading{min-height:44px}
+html body.contents-page .cover a[href]{position:relative;display:block;padding:0!important;overflow:hidden;border-radius:15px!important;border:0!important}
+html body.contents-page .cover img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+html body.contents-page .cover b{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:10px;background:linear-gradient(transparent,#031f2aed);padding:42px 18px 14px;font-size:16px;color:white}
+html body.contents-page .cover svg{display:block;color:#d2ffea}
+html body.contents-page .cover figcaption{line-height:1.7;font-size:14px}
+@media(max-width:1110px){#opening .routes{gap:12px}#opening .routes .pair{gap:14px}#opening .routes .tourDoor{min-height:44px;font-size:14px;padding:6px 12px!important}#opening .routes .reading{font-size:14px;letter-spacing:0}}
+@media(max-width:930px) and (orientation:landscape){#opening .routes .pair{gap:12px}#opening .routes .reading,#opening .routes .tourDoor{font-size:13px;gap:6px}#opening .routes .reading svg{width:32px;height:32px;padding:6px}#opening .routes .tourDoor{padding:6px 9px!important}#opening .routes .passage a{font-size:13px;min-height:44px;padding:6px 9px!important;gap:4px}}
+@media(max-width:760px) and (orientation:landscape){#opening .routes .pair a svg{display:none}#opening .routes .pair{gap:8px}}
+@media(max-width:390px){#opening .routes .pair{gap:6px}#opening .routes .tourDoor{font-size:14px;gap:5px;padding-inline:12px!important}}
+@media(max-width:350px){#opening .routes .tourDoor svg{display:none}#opening .routes .reading{gap:4px;font-size:13px}#opening .routes .tourDoor{padding:4px 10px!important;font-size:13px}}
+
+body.contents-page .front figure.cover{display:block;margin:1.6rem 0 1.8rem}
+@media(max-width:970px){html body.contents-page .front figure.cover{width:min(100%,560px);margin-block:18px}}
+@media(orientation:landscape) and (max-height:520px){html body.contents-page .front figure.cover{width:280px}}
+</style><body class="desk editorial"><header><a href="/">KUNHAI<small translate="no">INFORMATION SPACE</small></a><strong translate="no">鯤海遊憩生態教育園區</strong><div class="bridge"><a href="/directory/">網站目錄</a><a href="#issues">重點討論</a></div><span id="language-slot"></span></header>
 <main>
 <div class="review-layout">
 <section class="context">
@@ -107,7 +125,7 @@ html body.desk :is(.bridge a,#kh-language select,#spatial-bar a,#zone-index a:no
 <a href="#site" aria-label="全區總覽" aria-describedby="concept-limit"><img width="640" height="360" loading="lazy" src="/review/basin-tail.png" alt="滯洪池、A 餐廳及右側翹起的金色鯨尾裝置構想。"></a>
 <figcaption id="concept-limit">概念示意。A 餐廳位置未核定，鯨尾裝置另案待定。</figcaption>
 </figure>
-<div id="spatial-bar"><a href="/review/spatial-review/" aria-describedby="spatial-note"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7.5V17L12 22 2 17V7.5Z M2 7.5l10 5 10-5M12 12.5V22"/><path d="M12 2v10.5" stroke-dasharray="2 2"/></svg><span>全區空間審查｜6DoF</span></a><a id="earth-entry" href="/review/earth-zoom/">從地球進入園區</a><a class="goto-control" href="/control/?z=3&amp;zone=A"><b translate="no">Z0–Z4</b><span>專業控制中心</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><div class="guide-text"><span>平面與向量圖、六軸漫遊、構件解析、方案比對。</span> <a href="/control/" download="KUNHAI-Z0-Z4.html">下載離線版</a></div><small id="spatial-note">CAD 簡化模型，僅供空間討論。高程、水位、地理定位與 K 區界線未核定。不支援 WebXR。<br><span>B–J 缺完整立體資料。H 住宿與新增 K 停車場均待核圖。</span></small></div>
+<div id="spatial-bar"><a href="/review/spatial-review/" aria-describedby="spatial-note"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7.5V17L12 22 2 17V7.5Z M2 7.5l10 5 10-5M12 12.5V22"/><path d="M12 2v10.5" stroke-dasharray="2 2"/></svg><span>全區空間審查｜6DoF</span></a><a id="earth-entry" href="/review/earth-zoom/">從地球進入園區</a><a class="tourLink" href="/tour/?from=review" data-tour><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>全區導覽・18 站</span></a><a class="goto-control" href="/control/?z=3&amp;zone=A"><b translate="no">Z0–Z4</b><span>專業控制中心</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><div class="guide-text"><span>平面與向量圖、六軸漫遊、構件解析、方案比對。</span> <a href="/control/" download="KUNHAI-Z0-Z4.html">下載離線版</a></div><small id="spatial-note">CAD 簡化模型，僅供空間討論。高程、水位、地理定位與 K 區界線未核定。不支援 WebXR。<br><span>B–J 缺完整立體資料。H 住宿與新增 K 停車場均待核圖。</span></small></div>
 <script>document.addEventListener('kunhai-language',()=>{document.querySelector('#spatial-bar a').href='/review/spatial-review/?lang='+encodeURIComponent(document.documentElement.lang)})</script>
 </section>
 <div class="sheets">
@@ -116,7 +134,7 @@ html body.desk :is(.bridge a,#kh-language select,#spatial-bar a,#zone-index a:no
 <div class="sta-nav" aria-label="圖面索引"></div>
 </div></div>
 <section class="station" hidden>
-<div class="station-route"><a class="goto-control" id="zone-control" href="/control/"><b translate="no">Z0–Z4</b><span>專業控制中心</span><em></em><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><div class="rail"><h1></h1><small id="stamp" translate="no"></small><a id="pdf" target="_blank" rel="noopener">原始 PDF</a></div>
+<div class="station-route"><a class="tourLink" href="/tour/?from=review" data-tour><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>全區導覽・18 站</span></a><a class="goto-control" id="zone-control" href="/control/"><b translate="no">Z0–Z4</b><span>專業控制中心</span><em></em><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><div class="rail"><h1></h1><small id="stamp" translate="no"></small><a id="pdf" target="_blank" rel="noopener">原始 PDF</a></div>
 <section id="zone-story" hidden>
 <figure>
 <div id="tail-tabs"><button type="button" aria-pressed="true">翹尾鳥瞰</button><button type="button" aria-pressed="false">側面草圖</button></div>
