@@ -1,10 +1,45 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>KUNHAI</title>
 <style>
-*{box-sizing:border-box}body{background:#f7f7f5;color:#111;margin:0 auto;padding:5vw;max-width:1080px;font:16px Helvetica,Arial,sans-serif}h1{margin:0 0 5vw -.05em;font-size:min(19vw,190px);line-height:1;letter-spacing:-.075em}h1:after{content:'';display:inline-block;background:#e32b1c;width:.18em;height:.18em;margin-left:.08em}h2{font-size:14px;color:#ac2014;letter-spacing:.12em;margin:2em 0 .65em}a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1em 0;border-top:1px solid #111;color:inherit;text-decoration:none;font-size:clamp(16px,3vw,26px);font-weight:700}a:hover,a:focus{color:#b62212}small{font:normal clamp(12px,2vw,17px) Helvetica,Arial,sans-serif;white-space:nowrap}b{color:#c22;margin-left:.5em}</style>
-<main><h1>KUNHAI</h1><h2>01　CAD 圖面</h2><a href="https://raw.githubusercontent.com/twulab/kunhai/4d44bca9bfeebf7864cd403994206cbb73160089/refs/28EEA52BF11DD41E2FD12369FB21B93A21646F70_%E7%94%B3%E8%AB%8B%E5%9C%961151230.dwg">申請圖原檔<small>DWG · 91.9 MB<b>↓</b></small></a>
+*{box-sizing:border-box}body{background:#f7f7f5;color:#111;margin:0 auto;padding:5vw;max-width:1080px;font:16px Helvetica,Arial,sans-serif}h1{margin:0 0 5vw -.05em;font-size:min(19vw,190px);line-height:1;letter-spacing:-.075em}h1:after{content:'';display:inline-block;background:#e32b1c;width:.18em;height:.18em;margin-left:.08em}h2{font-size:14px;color:#ac2014;letter-spacing:.12em;margin:2em 0 .65em}a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1em 0;border-top:1px solid #111;color:inherit;text-decoration:none;font-size:clamp(16px,3vw,26px);font-weight:700}a:hover,a:focus{color:#b62212}small{font:normal clamp(12px,2vw,17px) Helvetica,Arial,sans-serif;white-space:nowrap}b{color:#c22;margin-left:.5em}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px}
+nav>*{border-top:2px solid;padding:14px 0;font-size:18px;font-weight:700;display:block}
+nav div{color:#666}nav small{display:block;margin-top:8px}
+section{margin-top:3rem;scroll-margin-top:20px}
+section>h2{font-size:clamp(24px,3vw,34px);color:#111;margin:0 0 16px}
+details{border-block:1px solid;background:white}
+summary{cursor:pointer;list-style:none;position:relative;padding:20px 48px 20px 20px;font-size:clamp(19px,3vw,26px);font-weight:bold}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';position:absolute;right:16px;top:18px;color:#ac2014}
+details[open] summary:after{content:'−'}
+summary span{display:block;font-size:16px;color:#ad2215;margin-bottom:10px}
+article{padding:0 20px;line-height:1.75;font-size:18px;max-width:810px}
+article span{display:inline-block;background:#eee;padding:4px 10px;margin:0 4px 6px 0;font-size:16px}
+article a{font-size:18px;color:#ac2014}ol{padding-left:1.5em}
+@media(max-width:780px){nav{grid-template-columns:1fr 1fr}section{margin-top:2rem}article{padding:0 14px}summary{padding-left:14px}article a{flex-wrap:wrap}article a small{font-size:14px}}
+</style>
+<main><h1>KUNHAI</h1>
+<nav aria-label="網站目錄">
+<a href="/legacy/">V1 舊版參考<small>LEGACY ↗</small></a>
+<div>V2 新版 3D<small>建置中</small></div>
+<a href="#downloads">圖面下載<small>06 份 ↓</small></a>
+<a href="#issues">討論項目<small>01 件待確認 ↓</small></a>
+</nav>
+<section id="issues"><h2>討論項目</h2>
+<details open><summary><span>V2-001 ｜ 待建築師確認 ｜ 1151230</span>A 棟餐廳的廚房與尾鰭輪廓以哪張圖為準？</summary>
+<article><span>A1-02 · 第 04 張 · 1:600 右側全區</span><span>A2-01 · 第 06 張 · 1:200 壹層餐廳</span>
+<p>兩圖的圖框設計日期不同。第 04 張為 115/02/26，第 06 張為 115/07/01。僅憑設計日期無法判定哪一版有效。</p>
+<p>第 04 張顯示 A 棟位於池體東北側，尾鰭朝東。廚房斜牆與弧形服務區的輪廓，和第 06 張有差異。</p>
+<p>第 06 張僅確認平面軸線為 84.60 × 31.20 m，外殼尺寸與高度仍待確認。</p>
+<p>北排六跨的平均柱距，從全區圖預覽估算約為 8.67 m，詳圖標示為 8.00 m。第 03、04 張預覽圖以四個共點套合，均方根誤差（RMS）為 0.309 m。預覽估算不可作為施工尺寸。</p>
+<strong>請建築師確認</strong>
+<ol><li>兩張圖的發行日期與修訂版次。</li><li>廚房、尾鰭及服務區的正確輪廓。</li><li>定位控制點，以及最新立面圖與剖面圖標示的高度。</li><li>請提供與 115/07/01 第 06 張一致、標明 A 棟軸號及定位尺寸的修正版全區圖。</li></ol>
+<p>確認前，模型暫不強行套合兩圖。本頁供討論，非施工核定圖。</p>
+<a href="https://github.com/twulab/kunhai/issues/1">參與討論 ↗<small>本站免登入閱讀 · 登入 GitHub 留言</small></a></article></details></section>
+<section id="downloads"><h2>圖面下載</h2>
+<h2>01　CAD 圖面</h2><a href="https://raw.githubusercontent.com/twulab/kunhai/4d44bca9bfeebf7864cd403994206cbb73160089/refs/28EEA52BF11DD41E2FD12369FB21B93A21646F70_%E7%94%B3%E8%AB%8B%E5%9C%961151230.dwg">申請圖原檔<small>DWG · 91.9 MB<b>↓</b></small></a>
 <a href="https://raw.githubusercontent.com/twulab/kunhai/4d44bca9bfeebf7864cd403994206cbb73160089/refs/%E7%94%B3%E8%AB%8B%E5%9C%961151230_DWG_%E5%9F%BA%E5%9C%B0%E5%B9%B3%E9%9D%A2%E8%88%87%E5%89%96%E9%9D%A2.zip">基地平面與剖面<small>ZIP · 24.7 MB<b>↓</b></small></a>
 <a href="https://raw.githubusercontent.com/twulab/kunhai/4d44bca9bfeebf7864cd403994206cbb73160089/refs/%E7%94%B3%E8%AB%8B%E5%9C%961151230_DWG_%E5%90%84%E6%A3%9F%E7%AB%8B%E9%9D%A2.zip">各棟立面<small>ZIP · 20.7 MB<b>↓</b></small></a>
 <h2>02　PDF 圖冊</h2><a href="https://raw.githubusercontent.com/twulab/kunhai/4d44bca9bfeebf7864cd403994206cbb73160089/refs/%E7%94%B3%E8%AB%8B%E5%9C%961151230_34%E5%BC%B5%E5%9C%96%E6%A1%86%E5%90%88%E8%A8%82%E6%9C%AC.pdf">34 張圖框合訂本<small>PDF · 23.1 MB<b>↓</b></small></a>
 <a href="https://raw.githubusercontent.com/twulab/kunhai/4d44bca9bfeebf7864cd403994206cbb73160089/refs/%E7%94%B3%E8%AB%8B%E5%9C%961151230_34%E4%BB%BD%E7%8D%A8%E7%AB%8BPDF.zip">34 份獨立圖面<small>ZIP · 21.4 MB<b>↓</b></small></a>
 <h2>03　計畫書</h2><a href="https://raw.githubusercontent.com/twulab/kunhai/4d44bca9bfeebf7864cd403994206cbb73160089/refs/%E6%98%AD%E5%BF%97%E8%88%88%E8%BE%A6%E4%BA%8B%E6%A5%AD%E8%A8%88%E7%95%AB%E6%9B%B81150701_%E5%A3%93%E7%B8%AE%E7%89%88%281%29.pdf">興辦事業計畫書<small>PDF · 24.6 MB<b>↓</b></small></a>
-<a style="font-size:14px;color:#ac2014" href="/legacy/">舊版設計 / LEGACY ↗</a></main></html>
+</section></main></html>
