@@ -1,7 +1,8 @@
 // The source photograph remains a static, independently composited image.
 // This transparent light pass has no access to its texture or its coordinates.
 (()=>{
- const root=document.querySelector('#opening'),canvas=root.querySelector('canvas'),button=root.querySelector('#swim')
+ const root=document.querySelector('#opening'),canvas=root?.querySelector('canvas'),button=root?.querySelector('#swim')
+ if(!canvas||!button)return
  const reduce=matchMedia('(prefers-reduced-motion:reduce)'), data=navigator.connection
  const labels=[['暫停水波與光影','繼續水波與光影'],['Pause water and light','Resume water and light'],['波と光を一時停止','波と光を再開'],['물결과 빛 일시 정지','물결과 빛 재생']]
  const shader=`precision highp float;
@@ -100,7 +101,7 @@
  if(!window.IntersectionObserver||!window.ResizeObserver)return
  button.onclick=()=>{paused=!paused;root.classList.add('settled');label();sync()}
  canvas.addEventListener('webglcontextlost',()=>{failed=true;sync()})
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(root)
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.001;sync()},{threshold:.001}).observe(root)
  new ResizeObserver(resize).observe(root)
  document.addEventListener('kunhai-language',label)
  document.addEventListener('visibilitychange',sync)
