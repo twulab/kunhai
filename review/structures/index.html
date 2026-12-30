@@ -56,6 +56,15 @@
 #canopy .cp-top select{font-size:clamp(16px,1.2vw,20px)}
 #canopy .cp-card .cp-flow{font-size:1em}
 #canopy .cp-card svg text{font-weight:700}
+#canopy svg.detail{background:#fbfcfb;border:1px solid #d1dcdf;border-radius:3px;max-height:none}
+#canopy[data-mode="3"] svg.detail :is(.primary,.secondary){opacity:.87}
+#canopy[data-mode="1"] svg.detail .skin{opacity:.18}
+#canopy #cp-stage svg.detail{max-height:345px}
+#canopy .cp-card:has(.detail) .cp-flow{color:#87462f;font-weight:500}
+#canopy .detail text{font-weight:400!important}
+#canopy .detail .forces text{font-weight:600!important}
+@media(max-width:760px){#canopy svg.detail text{font-size:19px}#canopy svg.detail .forces text{font-size:20px}#canopy .detail .forces path{stroke-width:1.7}}
+#canopy .detail .primary{color:#2e4857}
 </style>
 <header><a href="/">KUNHAI</a><a href="/directory/">網站目錄</a><a href="/review/">V2</a></header><p class="scope">案例與評估詳文以繁中為主，技術詞條中英並列。</p>
 <section><div><b>01　/　STRUCTURE ATLAS</b><h1>曲面結構圖庫</h1>鯨魚形親子餐廳　／　方案研究<p id=stats></p></div><figure><svg viewBox="0 0 640 210" role=img aria-label="鯨形屋頂分層概念示意"><path d="M10 190H630M10 196H120M450 196H630" stroke="#171816"/><g fill="none" stroke="#171816" stroke-width="6"><path d="M45 190V176C45 43 216 32 355 88S528 128 614 69M116 190V79M248 190V61M389 190V101M503 190V122"/><path stroke-width="2" d="M116 190L193 58L248 190L320 76L389 190L450 120L503 190M45 176L116 79M503 190L555 102"/></g><g fill="none" stroke="#ba2917" stroke-width="4" transform="translate(0 -12)"><path stroke-dasharray="5 13" d="M45 176C45 43 216 32 355 88S528 128 614 69"/></g><g fill="none" stroke="#14706b" stroke-width="5" transform="translate(0 -22)"><path  d="M45 176C45 43 216 32 355 88S528 128 614 69"/></g><g fill="none" stroke="#ba2917" stroke-width="11" transform="translate(0 -34)"><path stroke-dasharray="40 7" d="M143 66Q223 42 340 82"/></g><g fill="none" stroke="#171816" stroke-width="2" transform="translate(0 13)"><path stroke-dasharray="6 6" stroke-width="3" d="M45 176C45 43 216 32 355 88S528 128 614 69"/></g></svg><div id=layers></div><small id=hint>概念剖面 · 分層可切換 · 無比例，非工程詳圖</small></figure></section>
@@ -355,7 +364,74 @@ Accessible roof deck · use layer
 11`.split('\n'),R=Array.from({length:lines.length/10},(_,i)=>lines.slice(i*10,i*10+10)),urls=["https://www.radiustrack.com/case-studies/curved-metal-framing-system-sets-the-roof-geometry-at-york-university-station","https://www.cfsei.org/2024-design-excellence-winner---honorable-mention---mcclure---angelo-caputo-s---norridge","https://www.metsec.com/gosford-gate-coventry/","https://norconsult.no/prosjekter/the-whale/","https://steelconstruction.info/case-studies/recycling-and-reuse/reuse-and-extending-a-steel-framed-building","https://steelconstruction.info/topics/design/trusses/","https://www.edenproject.com/about-us/architecture","https://www.birdair.com/birdair-portfolio/denver-international-airport/","https://ipm.cahnr.uconn.edu/engineering-high-tunnels-for-better-performance/","https://www.sbp.de/en/project/parking-lot-pv-system-for-the-german-pension-insurance-braunschweig-hannover/","https://www.sbp.de/en/project/moses-mabhida-stadium/","https://www.snohetta.com/projects/norwegian-national-opera-and-ballet","https://www.mero.com.sg/fa%C3%A7ade-system/spaceframe-system/","https://www.sbp.de/en/news/progress-on-the-expansion-of-the-stade-gabriel-montpied/","https://www.radiustrack.com/case-studies/preplanning-turns-complex-geometry-into-coordinated-build-ready-solutions","https://www.radiustrack.com/case-studies/design-intent-to-a-fabrication-ready-panelized-solution","https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2022.1055635/full"],refs=["Radius Track · York University Station","CFSEI · Angelo Caputo’s, Norridge","Metsec · Gosford Gate, Coventry","Norconsult · The Whale, Andenes","SCI · Blue Steel, Leeds","SCI · Trusses","Eden Project · Biomes","Birdair · Denver International Airport","UConn · Engineering High Tunnels","sbp · Braunschweig-Hannover PV","sbp · Moses Mabhida Stadium","Snøhetta · Oslo Opera House","MERO · Spaceframe System","sbp · Stade Gabriel Montpied","Radius Track · 10 World Trade, Boston","Radius Track · Boston Logan Terminal E","Frontiers · Beam string structures, Fig. 1"];
 let picks=[2,1],mode=3,lang=0;
 const el=document.getElementById('canopy'),tab=document.getElementById('cp-tab'),tr=s=>s.split('|')[lang]||s.split('|')[0],w=i=>tr(words[i]),src=i=>'<a href="'+urls[i]+'" rel="noreferrer" target="_blank">'+refs[i]+'</a>';
+const steel='#2e4857',rib='#337268',light='#79909a',loadTone='#a34b30';
+const linework=(d,c=steel,w=1,fill='none',dash='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-dasharray="'+(dash||'none')+'"/>',
+ repeat=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join(''),
+ note=(x,y,t,sz=15,c=steel,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="Menlo,monospace" font-size="'+sz+'" fill="'+c+'">'+t+'</text>',
+ point=(x,y,c=steel,r=2.2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+ group=(cls,body)=>'<g class="'+cls+'">'+body+'</g>',
+ sheet=(id,name,body)=>'<svg class="detail" viewBox="0 0 560 320" aria-label="'+name+'" role="img"><defs><pattern id="h'+id+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" stroke="#8ba0a5" stroke-width="1.2"/></pattern></defs>'+linework('M12 35H548M12 290H548','#b4c4c9',.8)+note(14,25,id,15)+note(546,25,'NTS',14,light,'end')+body+'</svg>',
+ sectionH=(x,y)=>linework('M'+(x-16)+' '+y+'h32v3h-14.5v25H'+(x+16)+'v3h-32v-3h14.5v-25H'+(x-16)+'Z',steel,1.1,'#53707e');
+function plate(i,name){
+ const hybrid=i===1,id=hybrid?'S–02':'S–01',xs=hybrid?[62,280,498]:[62,498],y=hybrid?145:201,span=hybrid?218:436,rise=hybrid?48:76,base=hybrid?145:173;
+ let a='',b='',skin='',datum=linework('M15 271H545','#637985',1.2);
+ for(let x of xs){
+ datum+=linework('M'+x+' 47V285','#9caeb3',.75,'none','10 4 2 4');
+ a+=linework('M'+(x-8)+' '+(y+31)+'h16V267h-16Z',steel,1.4,'#edf1f2')+linework('M'+(x-5)+' '+(y+31)+'V267M'+(x+5)+' '+(y+31)+'V267',steel,.85)+(hybrid?sectionH(x,y):'')+linework('M'+(x-16)+' 267h32v4h-32Z',steel,1,steel)+linework('M'+(x-30)+' 287v-16h60v16',light,1,'url(#h'+id+')')
+ }
+ if(!hybrid){
+ a+=linework('M46 201H514V224H46Z',steel,1.55,'#e1e9eb')+linework('M46 204H514M46 221H514',steel,1.5);
+ for(let x of xs)a+=linework('M'+(x-8)+' 224h16v10h-16',steel,1.3,'#edf1f2');
+ }
+ for(let k=0;k<(hybrid?2:1);k++){
+ let left=62+k*span,mid=left+span/2,right=left+span,curve=h=>'M'+left+' '+(base-h)+'Q'+mid+' '+(base-h-rise*2)+' '+right+' '+(base-h),
+ band=(top,bot)=>curve(top)+'v'+(top-bot)+'Q'+mid+' '+(base-bot-rise*2)+' '+left+' '+(base-bot)+'Z',
+ ordinate=t=>base-4*rise*t*(1-t),color=hybrid?steel:rib;
+ let frame=linework(band(13,0),color,1.65,hybrid?'#d4e1e6':'#dcebe6')+linework(curve(3)+curve(10),color,.85);
+ for(let j=0;j<=8;j++){
+ let t=j/8,x=left+span*t,z=ordinate(t);
+ b+=linework('M'+x+' '+(z-13)+'v-11',rib,1.5)+linework('M'+(x-4)+' '+(z-14)+'h8m-8 -8h8',rib,1);
+ if(!hybrid&&j%2===0)b+=linework('M'+(x-3)+' '+z+'V200h6V'+z+'M'+(x-9)+' 199h18',rib,1.45);
+ }
+ if(hybrid)a+=frame;else b+=frame;
+ skin+=linework(band(29,24),'#586d77',1.3,'url(#h'+id+')')+linework(curve(30),steel,1.4);
+ }
+ let path=hybrid?'M171 67V91Q116.5 91 62 139V269':'M280 67V91V211H62V269';
+ let marks=hybrid?[[171,67,132,51],[118,102,164,151],[62,161,25,194],[62,265,121,250]]:[[280,67,239,50],[280,91,336,141],[280,189,342,172],[62,265,118,247]];
+ let flow=linework(path,loadTone,2.2,'none','8 3')+marks.map(([x,z,u,v],j)=>linework('M'+x+' '+z+'L'+u+' '+v,loadTone,1)+point(x,z,loadTone,3)+'<circle cx="'+u+'" cy="'+v+'" r="13" fill="#fffefa" stroke="'+loadTone+'" stroke-width="1.2"/>'+note(u,v+6,j+1,17,loadTone,'middle')).join('');
+ let labels=hybrid?note(391,163,'CFS',17,rib)+linework('M385 157H360L344 101',rib,1)+point(344,101,rib)+note(350,221,'H',17)+linework('M343 216H324L280 161')+point(280,161):note(418,172,'CFS',17,rib)+linework('M414 166H401L385 109',rib)+point(385,109,rib);
+ return sheet(id,name,datum+group('primary',a)+group('secondary',b)+group('skin',skin)+labels+group('forces',flow)+note(14,311,hybrid?'H  /  CFS':'CFS  /  PANEL',14)+note(546,311,'KUNHAI    ·    SEC',14,light,'end'))
+}
+function liftPlate(step){
+ let y=[200,192,233][step],cx=233,left=56,right=410,dx=75,dy=-42;
+ const rail=(u,v,h)=>'M'+(left+u)+' '+(y+v-h)+'q177 -111 354 0',
+ z=t=>y-222*t*(1-t),edge=(u,v)=>linework(rail(u,v,12)+'v12q-177 -111 -354 0Z',rib,1.7,'#e2eeeb')+linework(rail(u,v,3)+rail(u,v,9),rib,.85);
+ let under='',panel='',rig='';
+ for(let t of [1,0]){
+ let u=dx*t,v=dy*t,h=step===0?247:244;
+ under+=linework('M'+(left-20+u)+' '+(h+v)+'h394v18h-394Z',steel,1.3,'#dee7eb')+linework('M'+(left-20+u)+' '+(h+v+3)+'h394m-394 12h394',steel,1);
+ for(let j of [0,.5,1]){
+ let x=left+354*j+u,top=(step===0?200:233)-222*j*(1-j)+v;
+ under+=linework('M'+(x-4)+' '+(h+v)+'V'+top+'h8V'+(h+v)+'m-14 0h20',steel,1.4,'#f2f6f6');
+ if(step===1)rig+=linework('M'+x+' '+(z(j)+v)+'V'+top,loadTone,1,'none','4 4')
+ }
+ }
+ for(let x of [36,430])under+=linework('M'+x+' '+(step===0?247:244)+'l75 -42v18l-75 42Z',steel,1.1,'#c1d2d9');
+ for(let j=3;j>=0;j--)panel+=edge(dx*j/3,dy*j/3);
+ for(let j=0;j<=10;j++){
+ let x=left+35.4*j,h=z(j/10)-12;
+ panel+=linework('M'+x+' '+h+'l75 -42v-4l-75 42Z',rib,1.15,'#ebf4f1')
+ }
+ if(step===1){
+ rig+=linework('M270 39V50M129 50H412V55H129Z',steel,1.5,'#dae3e6');
+ for(let x of [129,412])rig+=linework('M'+x+' 55l-37.5 104M'+x+' 55l37.5 62',loadTone,1.35)
+ }
+ if(step===2)for(let j of [0,.5,1])rig+=linework('M'+(left+354*j-10)+' '+(z(j)+6)+'v-6h20v6',loadTone,2);
+ return sheet('AX–0'+(step+1),w(25+step),under+panel+rig+note(14,311,'P–03    /    CFS',15)+note(546,311,'KUNHAI    ·    AXO',14,light,'end'))
+}
+
 function drawing(i,name){
+ if(i===1||i===2)return plate(i,name);
  const ink='#0d425d',sea='#00846f',rust='#b14421';
  const p=(d,w=5,c='currentColor')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
  dot=(x,y,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#f9fdff" stroke="currentColor" stroke-width="2.5"/>',
@@ -428,14 +504,7 @@ function assembly(){
 }
 function stage(){
  let box=el.querySelector('#cp-stage');if(!box)return;
- let y=[146,107,161][phase];
- box.innerHTML='<svg viewBox="0 0 480 240" role="img" aria-label="'+w(phase+25)+' · '+w(35)+'"><g fill="none" stroke-linejoin="round">'+
- (phase===0?'<path d="M53 191H427M85 191V146M172 191V101M308 191V101M395 191V146M85 191H395M85 191V220M395 191V220" stroke="#517b89" stroke-width="5"/>':'<path d="M85 229V165H395V229" stroke="#104b66" stroke-width="12"/><path d="M58 228h54m256 0h54" stroke="#104b66" stroke-width="6"/><path d="M240 160V104h18M85 162v-18h22m288 18v-18h-22" stroke="#ae3e1c" stroke-width="5"/>')+
- (phase===1?'<path d="M240 1V17H115V73M240 17H365V73M85 108V145M395 108V145" stroke="#ad3b1d" stroke-width="3" stroke-dasharray="6 4"/>':'')+
- '<g transform="translate(0 '+y+')" stroke="#007563"><path d="M85 0Q240 -114 395 0V-14Q240 -128 85 -14Z" fill="#bcecdf" stroke-width="4"/>'+
- Array.from({length:11},(_,j)=>'<path d="M'+(85+31*j)+' '+(-228*j/10*(1-j/10))+'v-14" stroke-width="2.5"/>').join('')+
- '</g></g><text x="14" y="25" text-anchor="start" font-size="20" font-weight="700" fill="#005b49">P–03</text>'+
- (phase===2?[85,240,395].map(x=>'<circle cx="'+x+'" cy="'+(x===240?104:154)+'" r="14" fill="none" stroke="#b14421" stroke-width="3"/>').join(''):'')+'</svg><div class="note">'+w(35)+'</div>';
+ box.innerHTML=liftPlate(phase)+'<div class="note">'+w(35)+'</div>';
 }
 function paint(){
  lang=['zh-Hant','en','ja','ko'].indexOf(document.documentElement.lang);
