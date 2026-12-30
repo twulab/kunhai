@@ -277,3 +277,57 @@ body:has(#terms) header a:active {translate:0 1px;box-shadow:inset 0 2px 5px #03
 @media(forced-colors:active) {
   .case h2 .case-title,.case-sources .case-source {color:LinkText;text-decoration-color:currentColor}
 }
+
+/* Light glass on both the ocean hero and drawing station. */
+html body :is(button,summary,select,nav a,.btn,.atlas,.cta,.dir,.journey a,.case-source,.home,.chip,.bar a,article>a:not(.compare),.station a,.bridge a),html body:has(#terms) header a,html body #kh-language select {
+ color:#062f47!important;text-shadow:none!important;
+ background:linear-gradient(173deg,#ffffffa6,transparent 46%,#c6f2ff31 49%,#fff6),linear-gradient(100deg,#e7faffad,#c4f1fc85 66%,#dcfff8a6)!important;
+ border:1px solid #fffD!important;
+ box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px #4e96ab30,0 0 0 1px #27608030,0 5px 14px -6px #07476863!important;
+ backdrop-filter:blur(7px) saturate(145%);-webkit-backdrop-filter:blur(7px) saturate(145%);
+ min-height:44px;cursor:pointer;white-space:normal;
+}
+html body :is(button,nav a,.btn,.cta,summary,.chip,.journey a):is([aria-pressed=true],[aria-current=page],:active),html body :is(.sta-nav,.station) a[aria-current=page]{
+ background:linear-gradient(165deg,#ffffffaa,#84dee8a8 55%,#7fdfcea6)!important;
+ box-shadow:inset 0 2px 1px #fffe,inset 0 -3px 0 #057176,0 0 0 1px #08778d85,0 5px 12px -4px #05516d4f!important;color:#002c40!important
+}
+html body :is(nav a,button,.journey a,.cta) :is(span,small,b,em){color:#0c455d!important;text-shadow:none}
+html body :is(a,button,summary,select):focus-visible{outline:3px solid #e85729!important;outline-offset:3px}
+@media(hover:hover){html body :is(button,nav a,summary,.btn,.chip,.journey a,.case-source,.station a):hover{border-color:#007791!important;filter:brightness(1.05)}}
+html body :is(#list,.case) :is(button,.case-source){backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.ocean .art{background:#082237}
+html body.ocean .art .pin{left:90%;top:49%;width:44px;height:44px;background-color:#f4ffffbf!important}
+html body.ocean .art .pin.service{left:68.5%;top:56%}
+html body .priority{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,2.2vw,35px);align-items:center;padding:clamp(14px,2.8vw,36px);background:linear-gradient(132deg,#ffffffd9,#d3f4f6b3);border-radius:24px;box-shadow:inset 0 1px white,0 9px 27px #17507116;margin:20px 0 26px;color:#102e43}
+html body .priority img{width:100%;height:auto;border-radius:13px;display:block;margin:0 0 6px}
+html body .priority a{display:block;line-height:1.6;text-decoration:underline;color:#00536a}
+html body .priority h3{font-size:clamp(20px,2vw,30px);line-height:1.35;margin:10px 0}
+html body .priority b{font:700 14px/1.5 system-ui;color:#a73819}
+html body .priority p{font-size:16px;line-height:1.6;margin:9px 0}
+html body .priority>*{min-width:0}
+@media(max-width:780px){html body .priority{grid-template-columns:1fr}html body .priority>div:first-child{order:2}}
+@media(prefers-reduced-transparency:reduce){html body :is(button,summary,select,nav a,.btn,.cta,.journey a,.station a){background:#effafe!important;backdrop-filter:none!important}}
+html body.ocean .sea header a.dir[href],html body.ocean .sea .journey a.fast,html body.ocean .sea .journey #swim,html body.ocean .sea header #kh-language {
+ background:linear-gradient(166deg,#ffffffce,#e9fbff94 45%,#a4eef0a8 80%,#e6ffffc2)!important;
+ color:#032d40!important;text-shadow:0 1px 2px #fffb!important;
+ border:1px solid #ffffffcf!important;box-shadow:inset 0 2px 2px #fffe,inset 0 -2px 4px #11567938,0 6px 20px #001d3c44!important
+}
+html body.ocean .sea header #kh-language select{border-radius:24px!important}
+html body.ocean .art .pin,html body.ocean .art .pin.service{top:auto;bottom:3%;transform:translateX(-50%);font-size:23px}
+html body.ocean .art .pin.service{left:70%}
+html body.ocean .art .pin:not(.service){left:89%}
+body.desk .sta-nav summary{translate:none!important;scroll-margin-top:8px}
+@media(orientation:landscape) and (max-height:520px){html body.desk #map{height:clamp(145px,48svh,250px)}html body.desk .station .rail{margin:4px 0}html body.desk .station{padding:5px 9px}}
+
+html body.ocean .sea header a.dir[href]{color:#002838!important;text-shadow:none!important}
+html body.desk .sta-nav details:not([open]) summary{border-radius:13px!important;box-shadow:inset 0 1px #fff,0 0 0 1px #3d7d9829,0 4px 12px #08456812!important}
+html body.desk .station :is(a,button),html body.desk .bridge a{border-radius:12px!important}
+body.desk .sta-nav>details>summary em{font:500 12px/1.3 ui-monospace,monospace;letter-spacing:.055em;color:#38606c}
+@media(max-width:800px){body.desk .sta-nav>details>summary em{display:none}}
+body.desk .briefing h3{font-size:17px;color:#00685d;margin:20px 0 12px}
+body.desk #quality{position:sticky;top:76px}
+body.desk #quality+ a{position:relative}
+body.desk .briefing>div+div{align-self:start}
+body.desk #quality{position:static}
+@media(max-width:780px){body.desk .priority>div:first-child,html body .priority>div:first-child{order:0}}
+
