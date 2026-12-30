@@ -23,21 +23,44 @@ nav button{min-width:44px}nav button:last-child{width:auto;padding:0 12px}.tip{m
 @media(max-width:1050px){.tip{display:none}.bar{gap:6px}.bar button{padding:0 9px}.bar button:first-child{min-width:75px}}
 @media(max-width:850px){.item div{display:block}.item{padding:6px 0;min-height:45px}.item b{font-size:15px}.item span{display:block}.viewer{min-height:clamp(266px,35svh,450px)}header{padding:10px 0}#back{margin-top:9px;font-size:14px}section{padding:10px 0}header label{flex-direction:column;gap:2px;font-size:12px}h1{font-size:18px}select{max-width:120px}.bar{display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:7px}.bar input{grid-row:1;grid-column:1/4;width:100%}.bar output{grid-row:1;grid-column:4}.bar button{padding:0 4px;font-size:15px}.bar #openBtn{grid-column:3/5}.bar button:first-child{min-width:0}main{padding:0 12px}.status{top:8px}nav{bottom:5px}.row{gap:6px}#all{font-size:14px}#credit{font-size:11px}}
 @media(max-width:370px){h1{max-width:158px;font-size:17px}.bar button{font-size:14px}header label{gap:1px}select{padding:0 6px}}
-.presets{display:flex;gap:8px;margin-top:13px}.presets>*{flex:1;min-height:44px;border-radius:18px;border:1px solid #ffffff42;background:#ffffff0e;color:#eee;display:flex;align-items:center;justify-content:center;font-size:14px!important;text-align:center;text-decoration:none;padding:5px!important;height:auto;white-space:normal}#entry[aria-pressed=true]{background:#167573}#plan{margin-top:8px}.item{padding:9px 0}.viewer{background:radial-gradient(ellipse at 40% 36%,#31717a,#175060 53%,#0c3444)}.item span{font-size:12px}.tip{font-size:12px}.bar{align-self:end}@media(max-width:850px){.item{padding:6px 0}.viewer{min-height:clamp(300px,40svh,520px)}.item div{display:flex;flex-wrap:wrap;gap:2px 11px}.row{margin:0}}@media(max-width:380px){.item div{display:block}}.joint{margin-top:8px}.joint>div{display:flex;gap:8px}.joint button{border-radius:14px;min-height:38px;padding:0 10px;font-size:14px}.joint button:first-child{flex:1}.joint button:first-child:before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid #ffc578}.joint button[aria-pressed=true]:first-child:before{background:#ffc578}.joint button[aria-pressed=true]:first-child{color:#ffd497;border-color:#e3ab64}.joint p{font-size:12px;line-height:1.45;color:#aecdd0;margin:6px 0}.item{padding:6px 0}.presets{margin-top:6px}.row{margin-bottom:5px}@media(min-width:851px){header{padding:10px 0}#back{margin-top:8px}section{padding:10px 0}}@media(max-width:850px){.joint button{min-height:44px}}</style>
+.presets{display:flex;gap:8px;margin-top:13px}.presets>*{flex:1;min-height:44px;border-radius:18px;border:1px solid #ffffff42;background:#ffffff0e;color:#eee;display:flex;align-items:center;justify-content:center;font-size:14px!important;text-align:center;text-decoration:none;padding:5px!important;height:auto;white-space:normal}#entry[aria-pressed=true]{background:#167573}#plan{margin-top:8px}.item{padding:9px 0}.viewer{background:radial-gradient(ellipse at 40% 36%,#31717a,#175060 53%,#0c3444)}.item span{font-size:12px}.tip{font-size:12px}.bar{align-self:end}@media(max-width:850px){.item{padding:6px 0}.viewer{min-height:clamp(300px,40svh,520px)}.item div{display:flex;flex-wrap:wrap;gap:2px 11px}.row{margin:0}}@media(max-width:380px){.item div{display:block}}.joint{margin-top:8px}.joint>div{display:flex;gap:8px}.joint button{border-radius:14px;min-height:38px;padding:0 10px;font-size:14px}.joint button:first-child{flex:1}.joint button:first-child:before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid #ffc578}.joint button[aria-pressed=true]:first-child:before{background:#ffc578}.joint button[aria-pressed=true]:first-child{color:#ffd497;border-color:#e3ab64}.joint p{font-size:12px;line-height:1.45;color:#aecdd0;margin:6px 0}.item{padding:6px 0}.presets{margin-top:6px}.row{margin-bottom:5px}@media(min-width:851px){header{padding:10px 0}#back{margin-top:8px}section{padding:10px 0}}@media(max-width:850px){.joint button{min-height:44px}}.spacebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}.spacebar #back{margin:0}#infoSwitch{font-size:14px;gap:10px;letter-spacing:.025em;color:#bce2e1}#infoSwitch:before{content:"";width:10px;height:10px;border:1px solid #9ce0d6;transform:rotate(45deg)}#infoSwitch[aria-pressed=true]{background:#123f4b;border-color:#74b6bc}#infoSwitch[aria-pressed=true]:before{background:#a4e4dd}
+.info article{grid-template-rows:minmax(370px,1fr) auto auto;gap:10px}
+.info .viewer{background:linear-gradient(#8ad7de0a 1px,transparent 1px),linear-gradient(90deg,#8ad7de0a 1px,transparent 1px),radial-gradient(ellipse at 46% 38%,#164153 0%,#0a2b3c 61%,#041c2a);background-size:40px 40px,40px 40px,auto;border-color:#73aabb55}
+.info .viewer:after{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid #b4e0e917;border-radius:10px}.info .status{font:12px/1.5 ui-monospace,monospace;letter-spacing:.03em}.info .tip{display:none}
+#pin{position:absolute;pointer-events:none;width:100%;height:100%;inset:0;overflow:hidden;z-index:1}#pin line,#pin circle{stroke:#b7f8ee;stroke-width:1.25}#pin circle{fill:#0a4156}#pin text{font:600 12px ui-monospace,monospace;fill:#cefff6}
+#console{background:linear-gradient(135deg,#143b49b8,#0a2d3b99);border:1px solid #82b2c342;border-radius:14px;padding:12px 15px}
+#console .tools,#readout{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#console button,#console select{font-size:14px;height:38px;min-height:38px;border-radius:11px}
+#console input{cursor:pointer;accent-color:#9aead8}
+#buildRange{flex:1;min-width:66px;width:22%;margin:0}
+#ecoLabel{display:flex;gap:4px;align-items:center;font-size:13px;color:#d4e5e5;cursor:pointer}
+#readout{margin:10px 0 5px;border-top:1px solid #ffffff24;padding-top:10px}
+#code,#phase{font:12px ui-monospace,monospace;letter-spacing:.01em;color:#93d8d1;overflow-wrap:anywhere}
+#state{color:#ffd59e;font-size:13px}
+#discussion{font-size:14px;line-height:1.55;margin:4px 0;color:#f2f6ef}
+#limit{font-size:12px;color:#aecad1}
+#prompt{position:absolute;bottom:19px;left:19px;pointer-events:none;font-size:13px;color:#b3dbdf;max-width:calc(100% - 235px)}
+.info .item.chosen{background:linear-gradient(90deg,#70d4cd1e,transparent);border-bottom-color:#84c5b9}
+.info .item.chosen b{color:#9ee8dc}
+@media(max-width:850px){.info article{grid-template-rows:clamp(286px,37svh,510px) auto auto}.info .viewer{min-height:0}.spacebar{margin-top:8px}#infoSwitch,#back{font-size:13px;padding:6px 9px}.spacebar>*{flex:auto;justify-content:center}#prompt{display:none}#console{padding:10px}#console .tools,#readout{gap:7px}#console button,#console select{font-size:13px;padding:0 9px}#console select{max-width:100%}#phase{font-size:11px}#limit{font-size:12px}#buildRange{width:30%}#ecoLabel{font-size:12px}.info .status{font-size:11px}}
+</style>
 <main>
 <header><div class="meta"><svg width="52" height="43" viewBox="0 0 52 43" fill="none" stroke="#92e9d7" stroke-width="1.75"><path d="M3 10Q20 9 26 22Q32 9 49 10Q46 22 34 24L29 32H23L18 24Q6 22 3 10ZM7 36Q14 32 21 36T35 36T49 36"/></svg><div><div class="eyebrow">KUNHAI　/　A2</div><h1>親子餐廳</h1></div></div><label>Language <select id="lang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></header>
-<a id="back" href="/review/#whale">返回 A 親子餐廳討論</a>
+<div class="spacebar"><a id="back" href="/review/#whale">返回 A 親子餐廳討論</a><button id="infoSwitch" disabled aria-pressed="false">Information Space</button></div>
 <div id="fallback" hidden><p id="notice"></p><img id="still" alt=""></div>
 <section>
 <article>
 <div class="viewer">
-<canvas tabindex="0" aria-label="親子餐廳互動模型，方向鍵旋轉，加減鍵縮放"></canvas>
+<canvas tabindex="0" aria-label="親子餐廳互動模型，方向鍵旋轉，加減鍵縮放"></canvas><svg id="pin" style="display:none" aria-hidden="true"><line/><circle r="4"/><rect width="40" height="22" rx="4" fill="#092e40" stroke="#9ed5ce"/><text text-anchor="middle"></text></svg><div id="prompt" hidden></div>
 <div class="status" id="status">載入模型</div><div id="error" role="alert"></div>
 <div class="tip">拖曳旋轉 · 雙指或滾輪縮放</div>
 <nav aria-label="視角"><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">回正</button></nav>
 <button id="empty" hidden>顯示全部圖層</button></div>
 <div class="bar"><button id="play">▶ 播放</button><button id="closeBtn">組合</button><input id="range" type="range" min="0" max="1000" value="1000" aria-label="分解進度"><button id="openBtn">展開</button><output id="percent">100%</output></div>
-</article>
+<div id="console" hidden>
+<div class="tools"><button id="buildPlay"></button><input type="range" id="buildRange" min="0" max="1000" value="0"><span id="phase"></span><label id="ecoLabel"><input type="checkbox" id="eco"><span id="ecoText"></span></label></div>
+<div id="readout"><select id="partPick"></select><span id="code"></span><span id="state"></span></div>
+<p id="discussion" aria-live="polite"></p><p id="limit"></p></div></article>
 <aside><div class="row"><h2>模型圖層</h2><button id="all">全部顯示</button></div><div id="layers"></div><div class="joint"><div><button id="tube" aria-pressed="true"></button><button id="joint"></button></div><p id="note"></p></div><div class="presets"><button id="entry"></button><a id="render" href="A2-owner.png" target="_blank" rel="noopener"></a></div><button id="plan">俯視校核平面</button></aside>
 </section>
 <footer><p><strong class="gold">概念示意・未核定</strong><span id="warning"></span></p><small>A2-01　/　115.07.01</small></footer><div id="credit" translate="no">Powered by 昭志工業股份有限公司</div>
@@ -45,6 +68,12 @@ nav button{min-width:44px}nav button:last-child{width:auto;padding:0 12px}.tip{m
 <script type="module">
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas');
 const titles=['#e3d6bd','#d4a06f','#ffcd8a','#74dedb','#f5f4e8','#81b9ed'].map(c=>['','',c]);
+const infoText={
+'zh-Hant':['全息資訊','描繪','暫停','重播','省電減動','線框','透視','實體','點選構件，或從下方選擇圖層','選擇構件或圖層','平面 XY 已校核','概念提案・未核定','BIM 式資訊展示，非核定 BIM。位置標記沿用模型幾何，分層距離僅供辨識。','來源','核對主體與分離尾鰭的平面定位。基座及浮雕厚度不代表建築高度。','餐桌、座椅及照明供討論。請確認親子通行、服務動線與疏散空間。','觀景平台採獨立支承構想。上下動線、無障礙、防墜與荷重路徑待核。','落地玻璃與入口維持視線通透。分格、固定、防風與防撞安全待核。','白色分枝拱架承接雙坡造型。主次架接合、風震與支承條件待技師核算。','光電模組與採光帶交錯配置。遮蔭、屋面排水、抗風固定與維修方式待核。','中央圓管為比較選項。H 型鋼可另評估，集力需求及接頭尚未核定。','中央圓管','顯示圖層後選取','生成進度'],
+en:['Information Space','Draw','Pause','Replay','Low power','Lines','Shell','Solid','Pick a part or select a layer below','Select part or layer','XY plan checked','Concept · Unapproved','BIM-style visualization only. This is not an approved BIM model. Exploded distances are illustrative.','Source','Check the body and detached fin positions. Display relief does not indicate building height.','Review seating, lighting, family circulation, service routes and egress.','Review independent supports, access, accessibility, fall protection and the load path.','Review full-height glazing, panel joints, fixing, wind and impact safety.','Review the branching arches, secondary framing, connections, supports, wind and seismic actions.','Review PV coverage, daylight strips, drainage, wind restraint and maintenance.','A ridge tube is shown for comparison with an H-section. Collector requirements and connections remain open.','Ridge tube','Show a layer to inspect it','Build progress'],
+ja:['立体情報','描画','一時停止','再生','省電力','線画','透過','実体','部材をタップするか下の層を選択','部材・レイヤー選択','平面 XY 照合済み','構想・未承認','BIM 形式の情報表示です。承認済みの BIM ではありません。分解の間隔は模式的です。','出典','本体と尾びれの平面位置を照合。模型の厚さは建物の高さを示しません。','座席や照明、親子の通路、サービス動線と避難経路を確認します。','展望台の独立支持、上下動線、バリアフリー、転落防止、荷重伝達を検討します。','全面ガラスと入口の割付、固定、耐風性と衝突防止を検討します。','分岐アーチと二次部材の接合、支持、風と地震の影響を構造技術者が検討します。','発電パネルと採光帯の配置、排水、耐風固定と保守を検討します。','棟の丸鋼管は比較案。H形鋼との比較や集力材の要否と接合は未確定です。','棟の丸鋼管','レイヤーを表示して選択','描画の進行度'],
+ko:['입체 정보','그리기','일시 정지','다시 재생','절전','윤곽','투시','실체','부재를 누르거나 아래에서 레이어 선택','부재 또는 레이어 선택','평면 XY 확인','개념안 · 미승인','BIM 형식의 정보 표시이며 승인된 BIM이 아닙니다. 분해 간격은 설명용입니다.','출처','본체와 분리된 꼬리지느러미의 평면 위치를 확인합니다. 모형 두께는 건물 높이가 아닙니다.','좌석, 조명, 가족 통행로, 서비스 및 대피 동선을 검토합니다.','전망대의 독립 지지, 상하 동선, 접근성, 추락 방지 및 하중 경로를 검토합니다.','전면 유리와 출입구의 분할, 고정, 내풍성 및 충돌 안전을 확인합니다.','분기형 아치와 보조 골조의 접합, 지지 및 풍하중과 지진 영향을 검토합니다.','태양광 모듈과 채광부 배치, 배수, 내풍 고정 및 유지 관리를 검토합니다.','중앙 강관은 비교안입니다. H형강 대안, 집력 부재 필요성과 접합 방식은 미확정입니다.','중앙 강관','레이어를 표시해 선택하세요','생성 진행률']};
+let T;
 const copy={
 'zh-Hant':'親子餐廳|返回 A 親子餐廳討論|拖曳旋轉 · 雙指或滾輪縮放|回正|播放|暫停|組合|展開|模型圖層|全部顯示|俯視校核平面|返回 3D 視角|概念示意・未核定|僅底層 XY 已校核。拱架、光電、玻璃與二樓均未核定，分層間距不代表設計尺寸或承載能力。|平面俯視 · XY|組合視圖|分解軸測|逐層組合|逐層展開|載入模型|3D 無法使用，以下為 A2 外觀提案。|縮小|放大|分解進度|視角|方向鍵旋轉，加減鍵縮放|校核平面輪廓|XY 1:200 · 基座示意|餐飲空間|桌椅與吊燈示意|二樓觀景平台|獨立支承與退縮護欄|玻璃圍護|落地玻璃與入口|白色分枝拱架|主拱與次架示意|雙坡光電屋面|光電模組與採光帶|入口視角|業主方向效果圖|返回模型|3D 無法使用，以下為 A2 外觀提案。',
 en:'Family restaurant|Back to A · Family restaurant discussion|Drag to rotate · Pinch or scroll to zoom|Reset|Play|Pause|Assemble|Explode|Model layers|Show all|View verified plan|Back to 3D|Concept only · Not approved|Only the base XY outline is verified. Arches, PV, glazing and the upper deck are unapproved. Layer spacing does not indicate dimensions or load capacity.|Plan · XY|Assembled|Exploded view|Assembling|Exploding|Loading model|3D unavailable. A2 concept rendering below.|Zoom out|Zoom in|Exploded view progress|View|Arrow keys rotate, plus and minus zoom|Verified plan outline|XY 1:200 · Display base|Dining hall|Furniture and lighting|Level 2 lookout|Separate supports and rails|Glass envelope|Full-height glazing and entry|Branching arches|Primary and secondary frames|Solar roof|PV modules and daylight strips|Entry view|Exterior rendering|Back to model|3D unavailable. A2 concept rendering below.',
@@ -54,6 +83,7 @@ ko:'가족 식당|A 가족 식당 논의로 돌아가기|드래그로 회전 · 
 let L,refresh=()=>{},playing=false,failed=false,stored;
 try{stored=localStorage.getItem('kunhai.lang')}catch{}
 function language(code){
+ T=infoText[code];$('infoSwitch').textContent=code==='en'?'Information Space · BIM':'Information Space ｜ '+T[0];
  L=copy[code].split('|');L.push(...[["中央圓管示意","看交會處","返回全景","H 型鋼列作比較。是否需要集力構件、傳力路徑與接頭形式待技師核算。"],["Ridge tube option","Junction","Full view","H-section alternative. The engineer must verify the need for a collector, load path and connections."],["棟の丸鋼管案","接合部","全体表示","H形鋼は比較案です。集力材の要否、荷重伝達と接合方法は構造技術者の検討が必要です。"],["중앙 강관 예시","접합부","전체 보기","H형강은 비교안입니다. 집력 부재의 필요성, 하중 전달 및 접합 방식은 구조기술자의 검토가 필요합니다."]][['zh-Hant','en','ja','ko'].indexOf(code)]);$('tube').textContent=L[42];$('joint').textContent=L[43];$('note').textContent=L[45];document.documentElement.lang=code;$('lang').value=code;
  document.title=L[0]+' | KUNHAI 03';
  for(const [s,k] of Object.entries({'h1':0,'#back':1,'.tip':2,'#reset':3,'#closeBtn':6,'#openBtn':7,'h2':8,'#all':9,'#empty':9,'#plan':10,'.gold':12,'#warning':13,'#status':19,'#notice':20}))document.querySelector(s).textContent=L[k];
@@ -70,7 +100,7 @@ function playLabel(p){playing=p;$('play').textContent=p?'Ⅱ '+L[5]:'▶ '+L[4]}
 language([new URLSearchParams(location.search).get('lang'),stored,'zh-Hant'].find(c=>Object.hasOwnProperty.call(copy,c)));
 $('lang').onchange=()=>{const v=$('lang').value;language(v);try{localStorage.setItem('kunhai.lang',v)}catch{}try{const u=new URL(location.href);u.searchParams.set('lang',v);history.replaceState(null,'',u)}catch{}};
 function fallback(){
- failed=true;document.querySelector('section').hidden=true;$('fallback').hidden=false;$('still').src='A2-owner.png';
+ $('infoSwitch').hidden=true;failed=true;document.querySelector('section').hidden=true;$('fallback').hidden=false;$('still').src='A2-owner.png';
 }
 
 async function init(){
@@ -99,12 +129,12 @@ uniform mat3 rot,sun;
 uniform vec3 center,scale;
 uniform float dy,persp; uniform vec2 raise;
 uniform bool depth;
-out vec3 normal,local,lightPos;
+out vec3 normal,local,lightPos;out float scanX;
 void main(){
  vec3 world=p+vec3(0.,dy,0.);
  vec3 r=rot*(world-center);
  float w=1.-r.z*persp;
- normal=n; local=r;
+ normal=n;local=r;scanX=p.x;
  lightPos=(sun*(world-vec3(0.,.17,0.)))*vec3(2.5,2.1,-1.85);
  gl_Position=depth?vec4(lightPos,1.):vec4(r.xy*scale.xy+raise*w,r.z*scale.z,w);
 }`;
@@ -112,7 +142,7 @@ shader(gl.VERTEX_SHADER,vert);
 shader(gl.FRAGMENT_SHADER,`#version 300 es
 precision highp float;
 precision highp sampler2DShadow;
-in vec3 normal,local,lightPos;
+in vec3 normal,local,lightPos;in float scanX;uniform vec4 build;
 uniform vec4 tint;
 uniform float rough,metal,persp;
 uniform vec3 emit;
@@ -122,6 +152,17 @@ uniform sampler2DShadow map;
 out vec4 pixel;
 void main(){
  if(depth){pixel=vec4(1.);return;}
+ float t=build.x,l=build.y,sel=build.z;
+ float sweep=clamp((scanX+.303)/.61,0.,1.);
+ float stage=t*1.43-l*.057-sweep*.145;
+ float shell=smoothstep(.135,.32,stage);
+ float solid=smoothstep(.67,.94,stage);
+ float trace=smoothstep(-.014,.06,stage);
+ if(build.w>1.5){
+   vec3 line=mix(vec3(.47,.81,.89),vec3(.82,1.,.97),sel);
+   float strength=(.049+.48*trace+.29*trace*sel)*(1.-solid)*(l>4.5?.62:1.);
+   pixel=vec4(line,strength);return;
+ }
  vec3 V=normalize(vec3(0.,0.,1.)-local*persp);
  vec3 N=normalize(rot*normal);
  if(dot(V,N)<0.)N=-N;
@@ -144,11 +185,18 @@ void main(){
    alpha=min(.73,alpha*(1.04+edge*1.6));
  }
  col=mix(col,1.-exp(-col*1.6),smoothstep(.55,1.4,col));
- pixel=vec4(pow(max(col,vec3(.0)),vec3(.454545)),alpha);
+ vec3 lit=pow(max(col,vec3(.0)),vec3(.454545));
+ if(build.w>.5){
+  vec3 ghost=mix(vec3(.18,.45,.54),vec3(.48,.84,.84),sel)*(.57+.41*ndl+.18*edge+.12*vis);
+  float frost=(.043+shell*(.42+.28*sel))*(alpha<.99?.55:1.);
+  lit=mix(ghost,mix(lit,vec3(.48,.94,.92),.14*sel),solid);
+  alpha=mix(frost,alpha,solid);
+ }
+ pixel=vec4(lit,alpha);
 }`);
 gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
 gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-const loc=Object.fromEntries('rot scale dy center persp raise depth sun map tint rough metal emit'.split(' ').map(k=>[k,gl.getUniformLocation(pr,k)]));
+const loc=Object.fromEntries('rot scale dy center persp raise depth sun map tint rough metal emit build'.split(' ').map(k=>[k,gl.getUniformLocation(pr,k)]));
 const anim=g.animations[0],times=read(anim.samplers[0].input);
 function partData(part){
  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
@@ -158,7 +206,7 @@ function partData(part){
  gl.vertexAttribPointer(k,3,gl.FLOAT,false,0,0)}
  upload(part.indices,gl.ELEMENT_ARRAY_BUFFER);
  const m=g.materials[part.material],v=g.accessors[part.indices];
- return {vao,mat:m,alpha:m.alphaMode==='BLEND',count:v.count,type:v.componentType}
+ return {vao,faces:gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING),xyz:read(part.attributes.POSITION),ix:read(part.indices),mat:m,alpha:m.alphaMode==='BLEND',count:v.count,type:v.componentType}
 }
 const nodes=g.nodes.slice(0,6).map((node,i)=>{
  const channel=anim.channels.find(c=>c.target.node===i);
@@ -176,13 +224,23 @@ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Err
 gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 gl.uniformMatrix3fv(loc.sun,false,[.7526,.465,-.466,0,.707,.707,.6585,-.532,.532]);
 let last='';
-function pass(depth,alpha){
+function pass(depth,alpha,lines=false){
  for(const [i,n] of nodes.entries()){
  if(!n.show)continue;
  gl.uniform1f(loc.dy,n.dy);
  for(const p of (i===0&&planMode?[...n.parts,...extra]:n.parts)){
  if((p===ridge&&!tube)||p.alpha!==alpha)continue;
  if(!depth){
+ if(info){
+  const k=p===ridge?6:i;
+  gl.uniform4f(loc.build,progress,i,k===selected?1:0,lines?2:1);
+ }else gl.uniform4f(loc.build,0,0,0,0);
+ if(lines){
+   if(progress>.99)continue;
+   edges(p);
+   gl.bindVertexArray(p.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.wire);
+   gl.drawElements(gl.LINES,p.wireCount,p.type,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.faces);continue;
+ }
  let m=p.mat.pbrMetallicRoughness;gl.uniform4fv(loc.tint,m.baseColorFactor);gl.uniform3fv(loc.emit,p.mat.emissiveFactor);gl.uniform1f(loc.rough,m.roughnessFactor);gl.uniform1f(loc.metal,m.metallicFactor)
  }
  gl.bindVertexArray(p.vao);gl.drawElements(gl.TRIANGLES,p.count,p.type,0)
@@ -194,10 +252,166 @@ function shift(track,t){
  let k=Math.min(times.length-2,Math.floor(t*6)),w=(t-times[k])/(times[k+1]-times[k]);
  return track[k*3+1]*(1-w)+track[k*3+4]*w;
 }
+
+// Build crease/boundary edges from original indexed faces. Retain original positions.
+let info=false,progress=0,animating=false,selected=4,mark=null,old=null,cam=null,raf=0,seenText='';
+const slow=window.matchMedia('(prefers-reduced-motion: reduce)');
+$('eco').checked=slow.matches||navigator.connection?.saveData===true;
+const layerOf=i=>i===6?4:i;
+const shown=i=>nodes[layerOf(i)].show&&(i!==6||tube);
+const partsAt=i=>i===6?[ridge]:i===0&&planMode?[...nodes[0].parts,...extra]:nodes[i].parts.filter(p=>p!==ridge);
+function edges(p){
+ if(p.wire)return;
+ const xyz=p.xyz,ix=p.ix,count=xyz.length/3,seen=new Map(),lines=[];
+ for(let k=0;k<ix.length;k+=3){
+  let a=ix[k],b=ix[k+1],c=ix[k+2];
+  const x=xyz[3*b]-xyz[3*a],y=xyz[3*b+1]-xyz[3*a+1],z=xyz[3*b+2]-xyz[3*a+2],
+  u=xyz[3*c]-xyz[3*a],v=xyz[3*c+1]-xyz[3*a+1],w=xyz[3*c+2]-xyz[3*a+2];
+  let X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u,h=Math.hypot(X,Y,Z)||1;
+  X/=h;Y/=h;Z/=h;
+  for(let e=0;e<3;e++){
+   let i=ix[k+e],j=ix[k+(e+1)%3];if(i>j)[i,j]=[j,i];
+   const key=i*count+j,prev=seen.get(key);
+   if(!prev)seen.set(key,[X,Y,Z]);
+   else{if(Math.abs(prev[0]*X+prev[1]*Y+prev[2]*Z)<.974)lines.push(i,j);seen.delete(key)}
+  }
+ }
+ for(const k of seen.keys())lines.push(Math.floor(k/count),k%count);
+ p.wire=gl.createBuffer();p.wireCount=lines.length;gl.bindVertexArray(p.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.wire);
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new p.ix.constructor(lines),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.faces)
+}
+function anchor(i){
+ if(!shown(i))return null;
+ const goal=[[-.21,.011,.034],[-.19,.014,-.022],[-.16,.04,.053],[-.24,.043,.012],[-.226,.034,.073],[-.06,.074,.024],[-.14,.086,-.025]][i];
+ let d=Infinity,pt;
+ for(const p of partsAt(i)){
+ const x=p.xyz;
+ for(let j=0;j<x.length;j+=3){
+ const r=(x[j]-goal[0])**2+(x[j+1]-goal[1])**2+(x[j+2]-goal[2])**2;
+ if(r<d){d=r;pt=[x[j],x[j+1],x[j+2]]}
+ }}
+ return pt;
+}
+function inspect(i,hit=null){
+ if(i<0||!shown(i))return;
+ selected=i;mark=hit||anchor(i);seenText='';draw();
+}
+function projectMark(){
+ if(!mark||!shown(selected))return null;
+ const {a,b,s,c,f,w,h,size,cx,cy,cz,rx,ry}=cam;
+ let x=mark[0]-cx,y=mark[1]+nodes[layerOf(selected)].dy-cy,z=mark[2]-cz;
+ const R=a*x+b*z,D=1-f*(R*c+y*s);
+ return [(1+rx)*w/2+(b*x-a*z)*size/D,(1-ry)*h/2-(c*y-s*R)*size/D]
+}
+// Intersect the unprojected tap ray against visible GLB triangles, not bounding boxes.
+function pick(clientX,clientY){
+ const {a,b,s,c,f,w,h,size,cx,cy,cz,rx,ry}=cam;
+ const rect=canvas.getBoundingClientRect();
+ const X=(clientX-rect.left-(1+rx)*w/2)/size,Y=((1-ry)*h/2-clientY+rect.top)/size;
+ const dx=f*(b*X-a*s*Y)-a*c,dy=f*c*Y-s,dz=f*(-a*X-b*s*Y)-b*c;
+ const ox=cx+b*X-a*s*Y,oy=cy+c*Y,oz=cz-a*X-b*s*Y;
+ let best=Infinity,which=-1,point;
+ for(let i=0;i<7;i++){
+ if(!shown(i))continue;
+ const y0=oy-nodes[layerOf(i)].dy;
+ for(const p of partsAt(i)){
+  const v=p.xyz,q=p.ix;
+  for(let k=0;k<q.length;k+=3){
+   const A=q[k]*3,B=q[k+1]*3,C=q[k+2]*3,
+   ux=v[B]-v[A],uy=v[B+1]-v[A+1],uz=v[B+2]-v[A+2],
+   vx=v[C]-v[A],vy=v[C+1]-v[A+1],vz=v[C+2]-v[A+2],
+   hx=dy*vz-dz*vy,hy=dz*vx-dx*vz,hz=dx*vy-dy*vx,det=ux*hx+uy*hy+uz*hz;
+   if(Math.abs(det)<1e-14)continue;
+   const x=ox-v[A],y=y0-v[A+1],z=oz-v[A+2],u=(x*hx+y*hy+z*hz)/det;
+   if(u<0||u>1)continue;
+   const qx=y*uz-z*uy,qy=z*ux-x*uz,qz=x*uy-y*ux,vv=(dx*qx+dy*qy+dz*qz)/det;
+   if(vv<0||vv+u>1)continue;
+   const t=(vx*qx+vy*qy+vz*qz)/det;
+   if(t<best&&1+f*t>.001){best=t;which=i;point=[ox+t*dx,y0+t*dy,oz+t*dz]}
+  }
+ }}
+ if(which>=0)inspect(which,point)
+}
+function labelInfo(){
+ const id=selected===6?'05a':'0'+(selected+1);
+ const ok=shown(selected);
+ const key=[document.documentElement.lang,selected,tube,planMode,...nodes.map(n=>n.show)].join('/');
+ if(key!==seenText){
+  seenText=key;
+  $('partPick').replaceChildren();
+  for(let i=0;i<7;i++)if(shown(i))$('partPick').add(new Option((i===6?'05a':'0'+(i+1))+'  '+(i===6?L[42]:L[26+i*2]),String(i)));
+  $('partPick').value=String(selected);
+  $('code').textContent=ok?g.nodes[selected===6?7:selected].name:'';
+  $('state').textContent=ok?T[13]+' · '+(selected===0?'A2-01 / '+T[10]:'A2 / V2-002 · '+T[11]):'';
+  $('discussion').textContent=ok?T[14+selected]:T[22];
+  buttons.forEach((btn,j)=>btn.classList.toggle('chosen',ok&&j===layerOf(selected)));
+  $('prompt').textContent=T[8];$('limit').textContent=T[12];$('ecoText').textContent=T[4];
+  $('partPick').setAttribute('aria-label',T[9]);$('buildRange').setAttribute('aria-label',T[23]);
+ }
+ $('buildPlay').textContent=animating?'Ⅱ  '+T[2]:progress>=.999?'↻  '+T[3]:'▷  '+T[1];
+ $('buildRange').value=Math.round(progress*1000);
+ $('phase').textContent=(progress<.31?T[5]:progress<.76?T[6]:T[7])+'  '+Math.round(progress*100)+'%';
+ let xy=projectMark(),svg=$('pin');
+ 
+ if(!xy){delete canvas.dataset.anchor;svg.style.display='none';return}
+ let [x,y]=xy;
+ const {w,h}=cam;
+ svg.style.display=x<0||x>w||y<0||y>h?'none':'block';
+ const tagText=svg.querySelector('text'),name=id+'  '+(selected===6?L[42]:L[26+selected*2]);
+ if(tagText.textContent!==name)tagText.textContent=name;
+ const half=Math.ceil(tagText.getComputedTextLength()/2)+10;
+ const tx=clamp(x+(x<w*.5?1:-1)*(w>580?Math.max(104,w*.24):54),half+14,w-half-14),ty=clamp(y+(y>h*.52?65:-76),46,h-66);
+ for(const [tag,attrs] of Object.entries({line:{x1:x,y1:y,x2:tx,y2:ty},circle:{cx:x,cy:y},rect:{x:tx-half,width:half*2,y:ty-11},text:{x:tx,y:ty+4}})){
+ let el=svg.querySelector(tag);for(let [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+ }
+ 
+ canvas.dataset.anchor=JSON.stringify({id,x,y,local:mark});
+}
+function pauseBuild(){animating=false;cancelAnimationFrame(raf)}
+function generate(){
+ if(animating){pauseBuild();draw();return}
+ stop();
+ if(progress>.999)progress=0;
+ let prev=performance.now();animating=true;
+ function tick(t){
+ if(!info||!animating)return;
+ if(t-prev>=($('eco').checked?120:innerWidth<850?50:32)){
+ progress=Math.min(1,progress+(t-prev)/7400);prev=t;
+ if(progress>=1)animating=false;
+ draw();
+ }
+ if(animating)raf=requestAnimationFrame(tick)
+ }
+ raf=requestAnimationFrame(tick);draw()
+}
+$('buildPlay').onclick=generate;
+$('buildRange').oninput=e=>{pauseBuild();progress=e.target.value/1000;draw()};
+$('partPick').onchange=e=>inspect(+e.target.value);
+$('eco').onchange=()=>{pauseBuild();draw()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&info){pauseBuild();stop();labelInfo()}});
+$('infoSwitch').onclick=()=>{
+ stop();pauseBuild();info=!info;
+ $('infoSwitch').setAttribute('aria-pressed',String(info));
+ document.body.classList.toggle('info',info);
+ $('console').hidden=$('prompt').hidden=!info;
+ $('pin').style.display='none';
+ if(info){
+ old={yaw,pitch,zoom,entry,time,tube,planMode,saved,focusSaved,visible:nodes.map(n=>n.show)};
+ selected=shown(4)?4:Math.max(0,nodes.findIndex(n=>n.show));mark=anchor(selected);
+ progress=$('eco').checked?.52:.035;seenText='';
+ if(!$('eco').checked)generate();else draw();
+ }else{
+ ({yaw,pitch,zoom,entry,time,tube,planMode,saved,focusSaved}=old);
+ nodes.forEach((n,i)=>n.show=old.visible[i]);
+ buttons.forEach(b=>b.classList.remove('chosen'));delete canvas.dataset.anchor;
+ sync()
+ }
+};
+
 let yaw=-.68,pitch=.265,zoom=1,time=0,job=null,planMode=false,saved=null,entry=false;
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
 function draw(){
- let w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,Math.max(1.45,devicePixelRatio));
+ let w=canvas.clientWidth,h=canvas.clientHeight,d=info&&$('eco').checked?1:Math.min(2,Math.max(1.45,devicePixelRatio));
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
  const a=Math.sin(yaw),b=Math.cos(yaw),s=Math.sin(pitch),c=Math.cos(pitch);
  gl.uniformMatrix3fv(loc.rot,false,[b,-a*s,a*c,0,c,s,-a,-b*s,b*c]);
@@ -220,6 +434,12 @@ function draw(){
  gl.uniform3f(loc.center,entry?-.426+.466*Math.cos(.438):0,entry?.022:mid,entry?.084-.466*Math.sin(.438):0);
  gl.uniform1f(loc.persp,f);gl.uniform2f(loc.raise,entry||planMode?0:-(xmin+xmax)*size*zoom/w,entry?-lift*(size*.466*36/26.4)/h:planMode?0:-(ymin+ymax)*size*zoom/h);
  gl.uniform3f(loc.scale,2*size*zoom/w,2*size*zoom/h,entry?-.35:-1.22);
+ if(info){
+ const cx=entry?-.426+.466*Math.cos(.438):0,cy=entry?.022:mid,cz=entry?.084-.466*Math.sin(.438):0;
+ cam={a,b,c,s,f,w,h,cx,cy,cz,size:size*zoom,rx:entry||planMode?0:-(xmin+xmax)*size*zoom/w,ry:entry?-lift*(size*.466*36/26.4)/h:planMode?0:-(ymin+ymax)*size*zoom/h};
+ if(!shown(selected)&&nodes.some(n=>n.show)){selected=nodes.findIndex(n=>n.show);mark=anchor(selected)}
+ if(!mark&&shown(selected))mark=anchor(selected);
+ }
  const key=[tube,time,planMode,...nodes.map(n=>n.show)].join('/');
  if(key!==last){
  gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,S,S);
@@ -227,7 +447,8 @@ function draw(){
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,shadow);last=key;
  }
  gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1i(loc.depth,0);
- pass(false,false);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);pass(false,true);gl.depthMask(true);gl.disable(gl.BLEND);
+ if(info){gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1)}
+ pass(false,false);gl.disable(gl.POLYGON_OFFSET_FILL);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);pass(false,true);if(info&&progress<.99){pass(false,false,true);pass(false,true,true)}gl.depthMask(true);gl.disable(gl.BLEND);
  $('entry').setAttribute('aria-pressed',String(entry));
  const p=Math.round(100*(1-Math.abs(time-4)/4));
  $('range').value=Math.round(1000*(1-Math.abs(time-4)/4));$('percent').value=p+'%';
@@ -235,7 +456,8 @@ function draw(){
  $('empty').hidden=nodes.some(n=>n.show);
  $('tube').setAttribute('aria-pressed',String(tube&&nodes[4].show));
  $('joint').textContent=focusSaved?L[44]:L[43];
- canvas.dataset.view=JSON.stringify({tube,ridgeVisible:tube&&nodes[4].show,entry,time,yaw,pitch,zoom,planMode,offsets:nodes.map(n=>n.dy),visible:nodes.map(n=>n.show)});
+ if(info)labelInfo();
+ canvas.dataset.view=JSON.stringify({info,selected,progress,animating,tube,ridgeVisible:tube&&nodes[4].show,entry,time,yaw,pitch,zoom,planMode,offsets:nodes.map(n=>n.dy),visible:nodes.map(n=>n.show)});
 }
 const buttons=nodes.map((n,i)=>{
  let btn=document.createElement('button'),[title,desc,col]=titles[i];
@@ -260,8 +482,8 @@ function leavePlan(){
 function unFocus(){if(!focusSaved)return;({yaw,pitch,zoom,time,entry}=focusSaved);nodes.forEach((n,i)=>n.show=focusSaved.visible[i]);focusSaved=null;sync()}
 $('joint').onclick=()=>{stop();leavePlan();if(focusSaved)return unFocus();
  focusSaved={yaw,pitch,zoom,time,entry,visible:nodes.map(n=>n.show)};
- home();yaw=-.56;pitch=.53;zoom=1;time=0;tube=true;nodes.forEach((n,i)=>n.show=i===4);sync()};
-$('tube').onclick=()=>{if(planMode)leavePlan();if(!nodes[4].show){nodes[4].show=true;tube=true}else tube=!tube;sync()};
+ home();yaw=-.56;pitch=.53;zoom=1;time=0;tube=true;nodes.forEach((n,i)=>n.show=i===4);if(info){selected=6;mark=anchor(6)}sync()};
+$('tube').onclick=()=>{if(planMode)leavePlan();if(!nodes[4].show){nodes[4].show=true;tube=true}else tube=!tube;if(info&&tube){selected=6;mark=anchor(6)}sync()};
 function all(){unFocus();tube=true;leavePlan();nodes.forEach(n=>n.show=true);sync()}
 $('all').onclick=$('empty').onclick=all;
 $('plan').onclick=()=>{
@@ -270,6 +492,7 @@ $('plan').onclick=()=>{
  planMode=true;yaw=0;pitch=Math.PI/2;zoom=1;nodes.forEach((n,i)=>n.show=i===0);sync();
 };
 function run(from,to,speed){
+ if(info)pauseBuild();
  stop();unFocus();leavePlan();normal();if(!nodes.some(n=>n.show))all();
  const mine=job={};time=from;draw();playLabel(true);
  const t0=performance.now();
@@ -292,6 +515,10 @@ $('reset').onclick=()=>{unFocus();leavePlan();home();draw()};
 canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0014))};
 canvas.onkeydown=e=>{const k=e.key;if(k.startsWith('Arrow')){e.preventDefault();rotate(k==='ArrowLeft'?-20:k==='ArrowRight'?20:0,k==='ArrowUp'?15:k==='ArrowDown'?-15:0)}
 if(k==='+'||k==='=')scale(1.2);if(k==='-')scale(1/1.2)};
+let tap=null;
+canvas.addEventListener('pointerdown',e=>{tap=info&&e.isPrimary?[e.clientX,e.clientY]:null});
+canvas.addEventListener('pointermove',e=>{if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>5)tap=null});
+canvas.addEventListener('pointerup',e=>{if(tap&&info)pick(e.clientX,e.clientY);tap=null});
 const fingers=new Map();
 function dist(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)};
@@ -299,9 +526,10 @@ canvas.onpointermove=e=>{let last=fingers.get(e.pointerId);if(!last)return;
  let d=fingers.size===2?dist():0;fingers.set(e.pointerId,e);
  if(d)scale(dist()/d);else if(fingers.size===1)rotate(e.x-last.x,e.y-last.y)};
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>fingers.delete(e.pointerId);
-refresh=sync;new ResizeObserver(draw).observe(canvas);language($('lang').value);
+$('infoSwitch').disabled=false;refresh=sync;new ResizeObserver(draw).observe(canvas);language($('lang').value);
 }
 if(typeof DecompressionStream!=='function')fallback();else init().catch(e=>{console.error(e);fallback()});
 </script></html>
+
 
 
