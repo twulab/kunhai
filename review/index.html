@@ -97,12 +97,24 @@ html body.desk :is(.bridge a,#kh-language select,#spatial-bar a,#zone-index a:no
 #whale #map.dark #drawing #finegrid>path{stroke-opacity:.33}
 #whale #map.dark #drawing #majorgrid>path{stroke-opacity:.55}
 </style>
-<body class="desk"><header><a href="/">KUNHAI</a><strong>鯤海遊憩生態教育園區</strong><div class="bridge"><a href="/directory/">網站目錄</a><a href="#issues">重點討論</a></div></header>
+<link rel="stylesheet" href="editorial.css">
+<body class="desk editorial"><header><a href="/">KUNHAI<small translate="no">INFORMATION SPACE</small></a><strong>鯤海遊憩生態教育園區</strong><div class="bridge"><a href="/directory/">網站目錄</a><a href="#issues">重點討論</a></div><span id="language-slot"></span></header>
 <main>
+<div class="review-layout">
+<section class="context">
+<figure class="locator">
+<div class="folio"><h2>鯨魚浮出水面</h2><small>意象示意，無比例</small></div>
+<a href="#site" aria-label="全區總覽" aria-describedby="concept-limit"><img width="640" height="360" loading="lazy" src="/review/basin-tail.png" alt="滯洪池、A 餐廳及右側翹起的金色鯨尾裝置構想。"></a>
+<figcaption id="concept-limit">概念示意。A 餐廳位置未核定，鯨尾裝置另案待定。</figcaption>
+</figure>
 <div id="spatial-bar"><a href="/review/spatial-review/" aria-describedby="spatial-note"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7.5V17L12 22 2 17V7.5Z M2 7.5l10 5 10-5M12 12.5V22"/><path d="M12 2v10.5" stroke-dasharray="2 2"/></svg><span>全區空間審查｜6DoF</span></a><a id="earth-entry" href="/review/earth-zoom/">從地球進入園區</a><small id="spatial-note">CAD 簡化模型，僅供空間討論。高程、水位、地理定位與 K 區界線未核定。不支援 WebXR。</small></div>
 <script>document.addEventListener('kunhai-language',()=>{document.querySelector('#spatial-bar a').href='/review/spatial-review/?lang='+encodeURIComponent(document.documentElement.lang)})</script>
+</section>
+<div class="sheets">
+<div class="folio"><h2>圖面索引</h2><small translate="no">A1-02　/　A2-01</small></div>
 <div id="zone-index" role="navigation" aria-label="圈號索引"></div>
 <div class="sta-nav" aria-label="圖面索引"></div>
+</div></div>
 <section class="station" hidden>
 <div class="rail"><h1></h1><small id="stamp" translate="no"></small><a id="pdf" target="_blank" rel="noopener">原始 PDF</a></div>
 <section id="zone-story" hidden>
