@@ -1,0 +1,158 @@
+{
+  "source": "owner-7309.glb",
+  "sha256": "642e2a53e26ff451ce2e3b95980ef22aeeb93a32221de36b7f6bb750f34706bf",
+  "reference": "IMG_7309.jpeg",
+  "sourceArcSHA256": "5064f6996d74eb63f0eb2d5d564f71bd6a0f0802c71c7c191b136835f06b160b",
+  "transform": "GLB(X,Y,Z) + (-51.8,1.015,-14.5) metres, then divide by 200. P1 local. No site registration.",
+  "layers": [
+    {
+      "id": "01_XY_Base",
+      "status": "plan XY only",
+      "source": "A2.glb"
+    },
+    {
+      "id": "02_Dining",
+      "status": "concept",
+      "source": "A2.glb"
+    },
+    {
+      "id": "03_Lookout",
+      "status": "concept",
+      "source": "A2.glb"
+    },
+    {
+      "id": "04_Arc_Glazing",
+      "status": "concept",
+      "source": "owner-7309.glb"
+    },
+    {
+      "id": "05_White_Branches",
+      "status": "concept",
+      "source": "owner-7309.glb"
+    },
+    {
+      "id": "06_Curved_PV",
+      "status": "concept",
+      "source": "owner-7309.glb"
+    }
+  ],
+  "parts": [
+    {
+      "id": "A7309-00",
+      "name": "7309 ∙ 邊柱與分枝根部",
+      "sourceMesh": 0,
+      "viewerLayer": "05_White_Branches",
+      "default": true,
+      "status": "concept",
+      "triangles": 1320
+    },
+    {
+      "id": "A7309-01",
+      "name": "7309 ∙ 白色弧形門架",
+      "sourceMesh": 1,
+      "viewerLayer": "05_White_Branches",
+      "default": true,
+      "status": "concept",
+      "triangles": 10824
+    },
+    {
+      "id": "A7309-02",
+      "name": "7309 ∙ 細分枝與腹桿",
+      "sourceMesh": 2,
+      "viewerLayer": "05_White_Branches",
+      "default": true,
+      "status": "concept",
+      "triangles": 22856
+    },
+    {
+      "id": "A7309-03",
+      "name": "7309 ∙ 柱腳底座",
+      "sourceMesh": 3,
+      "viewerLayer": "05_White_Branches",
+      "default": true,
+      "status": "concept",
+      "triangles": 1144
+    },
+    {
+      "id": "A7309-04",
+      "name": "7309 ∙ 弧面承托",
+      "sourceMesh": 4,
+      "viewerLayer": "05_White_Branches",
+      "default": true,
+      "status": "concept",
+      "triangles": 11332
+    },
+    {
+      "id": "A7309-05",
+      "name": "7309 ∙ 中脊接縫蓋板",
+      "sourceMesh": 5,
+      "viewerLayer": "05_White_Branches",
+      "default": true,
+      "status": "concept",
+      "triangles": 12
+    },
+    {
+      "id": "A7309-06",
+      "name": "7309 ∙ 中央圓管選項",
+      "sourceMesh": 6,
+      "viewerLayer": "05a_Pipe_Study",
+      "default": false,
+      "status": "concept",
+      "triangles": 224
+    },
+    {
+      "id": "A7309-07",
+      "name": "7309 ∙ 半透明發電面",
+      "sourceMesh": 7,
+      "viewerLayer": "06_Curved_PV",
+      "default": true,
+      "status": "concept",
+      "triangles": 11264
+    },
+    {
+      "id": "A7309-08",
+      "name": "7309 ∙ 光電玻璃載板",
+      "sourceMesh": 8,
+      "viewerLayer": "06_Curved_PV",
+      "default": true,
+      "status": "concept",
+      "triangles": 5632
+    },
+    {
+      "id": "A7309-09",
+      "name": "7309 ∙ 白色扣蓋與水切",
+      "sourceMesh": 9,
+      "viewerLayer": "06_Curved_PV",
+      "default": true,
+      "status": "concept",
+      "triangles": 23448
+    },
+    {
+      "id": "A7309-10",
+      "name": "7309 ∙ 弧形封邊",
+      "sourceMesh": 10,
+      "viewerLayer": "06_Curved_PV",
+      "default": true,
+      "status": "concept",
+      "triangles": 4112
+    },
+    {
+      "id": "A7309-11",
+      "name": "7309 ∙ 弧頂落地透窗",
+      "sourceMesh": 11,
+      "viewerLayer": "04_Arc_Glazing",
+      "default": true,
+      "status": "concept",
+      "triangles": 344
+    },
+    {
+      "id": "A7309-12",
+      "name": "7309 ∙ 白色窗梃與橫檔",
+      "sourceMesh": 12,
+      "viewerLayer": "04_Arc_Glazing",
+      "default": true,
+      "status": "concept",
+      "triangles": 3368
+    }
+  ]
+}

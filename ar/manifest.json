@@ -1,0 +1,94 @@
+{
+  "name": "KunHai Restaurant AR",
+  "version": "7309-tabletop-1.0",
+  "source": "115A004 A2-01 115/07/01 (plan XY only) + A2 lower concept + IMG_7309 curved module (concept)",
+  "scale": "1:200",
+  "metresPerUnit": 1,
+  "up": "Y",
+  "floor": "Y=0",
+  "axes_mm": [
+    423,
+    156
+  ],
+  "scaleReference_mm": 50,
+  "realScaleReference_m": 10,
+  "default": "owner",
+  "entry": {
+    "href": "index.html",
+    "bytes": 804593,
+    "type": "text/html",
+    "sha256": "03b8c7251532a38f95633b425b09a466099008e8bbc057c7e774c5d64dc1c2d1"
+  },
+  "qr": {
+    "resolve": "https://kunhai.pages.dev/ar/?lang=zh-Hant",
+    "relativeTo": "manifest.json",
+    "requiresHttps": true,
+    "published": true
+  },
+  "langs": [
+    "zh-Hant",
+    "en",
+    "ja",
+    "ko"
+  ],
+  "poster": {
+    "href": "7309.png",
+    "bytes": 392289,
+    "type": "image/png",
+    "sha256": "dcfe26ac76c69ff77944cea86c8ad157a9e9685cb8fdb49bfd1e8f9cf35bde05"
+  },
+  "variants": {
+    "owner": {
+      "widthHeightDepth_mm": [
+        628.0,
+        90.225,
+        260.0
+      ],
+      "glb": {
+        "href": "7309-owner-200.glb",
+        "bytes": 7632176,
+        "type": "model/gltf-binary",
+        "sha256": "942fb2903322908161e1ca30d868f51ccad7ca519044ac36f24fa6cfb270ce3b"
+      },
+      "usdz": {
+        "href": "7309-owner-200.usdz",
+        "bytes": 6722027,
+        "type": "model/vnd.usdz+zip",
+        "sha256": "cfaa03b0a49243343ca6a4b4b47aa91e85822ef86c0f0cdab478a8ff04cefeca"
+      }
+    },
+    "layers": {
+      "widthHeightDepth_mm": [
+        628.0,
+        389.225,
+        260.0
+      ],
+      "glb": {
+        "href": "7309-layers-200.glb",
+        "bytes": 7632136,
+        "type": "model/gltf-binary",
+        "sha256": "203776dfaea7b19cf95899f27bf25f1c1e196f340891986559a3ae8dc4b3b89d"
+      },
+      "usdz": {
+        "href": "7309-layers-200.usdz",
+        "bytes": 6722027,
+        "type": "model/vnd.usdz+zip",
+        "sha256": "cf00bed9c6347aed6161192fa7d3e8b264a8a24f51b0a42106613da269631400"
+      }
+    }
+  },
+  "comparison": "A owner white branching arches + curved translucent PV. B hides PV cells in browser only. No light transmittance, energy or structural analysis.",
+  "limits": "Only plan XY checked. Placement, dimensions of superstructure, joints, water, loads and roof unapproved. Display separations are not floors. Verify bar after placement. No real device test.",
+  "mobile": {
+    "ios": "AR Quick Look, rel=ar, #allowsContentScaling=0",
+    "android": "Scene Viewer intent, resizable=false",
+    "fallback": "Embedded offline WebGL 2 / PNG / GLB downloads",
+    "webxr": false
+  },
+  "components": {
+    "href": "components.json",
+    "bytes": 3806,
+    "type": "application/json",
+    "sha256": "0870146898121ab8ebd208e20cf54a03e6c1e08afbe884b22c20407642c1fd4d"
+  }
+}

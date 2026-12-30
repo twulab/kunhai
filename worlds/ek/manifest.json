@@ -1,0 +1,1854 @@
+{
+  "schema": 1,
+  "base": "/worlds/ek/",
+  "languages": [
+    "zh-Hant",
+    "en",
+    "ja",
+    "ko"
+  ],
+  "zones": [
+    {
+      "title": {
+        "zh-Hant": "園區管理室",
+        "en": "Park office",
+        "ja": "園内管理室",
+        "ko": "공원 관리실"
+      },
+      "sources": [
+        "03 · A1-02 · 115/07/15",
+        "12 · A2-05 · 115/06/20",
+        "22 · A3-05 · 115/05/21",
+        "28 · A4-03 · 115/03/13",
+        "29 · A4-03 · 115/03/13",
+        "計畫書 1150701 · PDF 81–83 · 圖 60–63"
+      ],
+      "basis": {
+        "zh-Hant": "依第 12 頁安排折角平面、園區解說與設備空間，參考第 22、28、29 頁的玻璃立面、斜撐與起伏雨棚。",
+        "en": "The angled plan, visitor information area and equipment room follow p. 12. The glazing, diagonal supports and sweeping canopy draw on pp. 22, 28 and 29.",
+        "ja": "折れ曲がる平面と園内案内・設備スペースは12頁を基に、ガラスの外壁、斜材、波打つ大屋根は22・28・29頁を参考にしています。",
+        "ko": "꺾인 평면과 공원 안내 공간, 설비실은 12쪽을 따랐습니다. 유리 외벽과 경사 지지대, 물결 모양 캐노피는 22·28·29쪽을 참고했습니다."
+      },
+      "pending": {
+        "zh-Hant": "第 03、12 頁的廁所分置圖面兩端。第 12 頁 A–H 軸標 2910，較早立剖面 A–J 軸標 3024.5，配置與軸線待核。",
+        "en": "Pages 03 and 12 place the restrooms at opposite ends. Page 12 labels grid A–H as 2910. Earlier elevations and sections label A–J as 3024.5. Confirm the layout and grid.",
+        "ja": "03頁と12頁ではトイレが反対側にあります。12頁の通り芯間はA–Hが2910、旧立面・断面図はA–Jが3024.5で、配置と通り芯の確認が必要です。",
+        "ko": "03쪽과 12쪽에서 화장실이 서로 반대편에 있습니다. 12쪽은 A–H축 간격을 2910으로, 이전 입면·단면도는 A–J축 간격을 3024.5로 표기해 배치와 축선을 확인해야 합니다."
+      },
+      "review": {
+        "zh-Hant": "從值勤位置檢查入口視線與訪客排隊動線，確認緊急聯絡點、雨棚抗風支撐及屋面排水去向。",
+        "en": "Check the view of the entrance from the staff desk and where visitors queue. Confirm the emergency contact point, canopy bracing for wind and roof drainage route.",
+        "ja": "受付から入口が見通せるか、列がどこにできるかを確認します。緊急連絡場所、大屋根の耐風補強、雨水の排水先も検討します。",
+        "ko": "근무 위치에서 출입구가 잘 보이는지, 방문객이 어디에 줄을 서는지 살펴봅니다. 비상 연락 지점과 캐노피의 내풍 보강, 지붕 빗물 배수 경로도 확인합니다."
+      },
+      "parts": {
+        "zh-Hant": "波形雨棚、鋼色斜撐、玻璃圍護、解說櫃台與展示牆。",
+        "en": "Wave canopy, steel-toned braces, glazing, reception desk and exhibits.",
+        "ja": "波形の大屋根、鋼色の斜材、ガラス外壁、受付、展示壁。",
+        "ko": "물결 지붕, 강재색 가새, 유리 외벽, 안내 데스크와 전시 벽."
+      },
+      "coordinates": {
+        "space": "local model",
+        "axes": "XYZ, Z up",
+        "unit": "metre for presentation only",
+        "geoTransform": null,
+        "siteTransform": null
+      },
+      "drawing": {
+        "page": 12,
+        "drawing": "A2-05",
+        "date": "115/06/20",
+        "method": "採第12頁壹層外牆、門扇、柱、衛生設備與雨棚外線。按 A1 1:60，圖左下外牆角對模型 (15.910,4.150)，平面旋轉180°。折角與設備供比對，非測量放樣。",
+        "controls": [
+          {
+            "pt": [
+              396.116,
+              868.03
+            ],
+            "xy": [
+              15.91,
+              4.15
+            ]
+          },
+          {
+            "pt": [
+              396.116,
+              674.392
+            ],
+            "xy": [
+              15.91,
+              0.051
+            ]
+          },
+          {
+            "pt": [
+              1587.358,
+              868.081
+            ],
+            "xy": [
+              -9.305,
+              4.151
+            ]
+          },
+          {
+            "pt": [
+              1901.41,
+              607.8
+            ],
+            "xy": [
+              -15.952,
+              -1.358
+            ]
+          },
+          {
+            "pt": [
+              1773.12,
+              455.242
+            ],
+            "xy": [
+              -13.237,
+              -4.587
+            ]
+          }
+        ],
+        "type": "approximate-local-reference",
+        "segments": 1963,
+        "origin": "PDF points from upper left; concept model XY in metres"
+      },
+      "overlayView": [
+        0,
+        0,
+        36,
+        16
+      ],
+      "sectionLocalY": [
+        -6,
+        6
+      ],
+      "displayOffset": {
+        "site": 0,
+        "plant": 0,
+        "frame": 3.7620000000000005,
+        "fit": 0.9690000000000001,
+        "roof": 8.892000000000001
+      },
+      "layers": [
+        "site",
+        "frame",
+        "roof",
+        "fit",
+        "plant"
+      ],
+      "lighting": {
+        "method": "Artistic WebGL shadow map and local lights, no solar or lux analysis",
+        "day": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "sunset": [
+          0.85,
+          -0.56,
+          0.31
+        ],
+        "night": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "nightDirect": 0.058,
+        "nightAmbientSquared": 0.155,
+        "localLightXYZA": [
+          [
+            -12.47,
+            -7.85,
+            0.87,
+            0.57
+          ],
+          [
+            -7.81,
+            -7.85,
+            0.87,
+            0.57
+          ],
+          [
+            -3.17,
+            -7.85,
+            0.87,
+            0.57
+          ],
+          [
+            1.55,
+            -7.85,
+            0.87,
+            0.57
+          ],
+          [
+            6.22,
+            -7.85,
+            0.87,
+            0.57
+          ],
+          [
+            9.95,
+            -7.85,
+            0.87,
+            0.57
+          ],
+          [
+            1.81,
+            1.87,
+            2.45,
+            2.25
+          ],
+          [
+            9.61,
+            0.91,
+            2.43,
+            2.45
+          ]
+        ]
+      },
+      "tourSecond": 85,
+      "zone": "E",
+      "status": {
+        "zh-Hant": "概念提案／待建築師核定",
+        "en": "Concept · Architect review pending",
+        "ja": "設計案／建築家の確認待ち",
+        "ko": "개념 제안 · 건축가 검토 대기"
+      },
+      "entry": "./?zone=E",
+      "url": "/worlds/ek/?zone=E",
+      "representative": "./E.jpg",
+      "model": "./E.bin",
+      "metadata": "./E.json",
+      "placement": null,
+      "verifiedPlacement": false,
+      "capabilities": [
+        "orbit",
+        "pinch-zoom",
+        "pan",
+        "WASD-QE",
+        "5 cameras",
+        "camera tour",
+        "canopy cutaway",
+        "5 layers",
+        "day/night/sunset",
+        "walk pad",
+        "Y section",
+        "layer separation",
+        "local plan overlay",
+        "engineering notes",
+        "1080p still"
+      ],
+      "flags": [
+        "independent-concept"
+      ]
+    },
+    {
+      "title": {
+        "zh-Hant": "紀念品販賣部",
+        "en": "Gift shop",
+        "ja": "土産売店",
+        "ko": "기념품 판매점"
+      },
+      "sources": [
+        "03 · A1-02 · 115/07/15",
+        "10 · A2-05 · 115/05/22",
+        "21 · A2-05 · 115/04/06",
+        "30 · A4-03 · 115/03/13",
+        "計畫書 1150701 · PDF 84–86 · 圖 64–67",
+        "計畫書 1150701 · PDF 98 · 圖 81",
+        "計畫書 1150701 · PDF 183 · §2"
+      ],
+      "basis": {
+        "zh-Hant": "依第 10 頁「G3 店鋪」與樓梯位置安排販賣部，第 21、30 頁的高台、欄杆與曲簷勾勒出店前入口。平台參考第 21、30 頁的 +60／+160，與第 10 頁的 75／175 不同。",
+        "en": "The shop follows the G3 retail space and stairs on p. 10. The raised platform, railings and curved eaves on pp. 21 and 30 frame the entrance. The platform follows +60/+160 on pp. 21 and 30. Page 10 gives 75/175.",
+        "ja": "10頁の「G3 店舗」と階段の位置に合わせて売店を配置し、21・30頁の高床、手すり、反りのある軒で入口を形づくりました。高床は21・30頁の+60／+160を参考にしています。10頁では75／175です。",
+        "ko": "10쪽의 G3 점포와 계단 위치를 따라 매장을 배치했습니다. 21·30쪽에 보이는 높은 기단과 난간, 곡선 처마가 입구를 둘러쌉니다. 기단은 21·30쪽의 +60/+160을 참고했습니다. 10쪽의 75/175와 다릅니다."
+      },
+      "pending": {
+        "zh-Hant": "總圖 F 圈標示販賣部，計畫書第 183 頁將「小神社」列為造型。第 10 頁面積式冠以「廁所」，計算範圍待核。",
+        "en": "The site plan labels F as a gift shop. Page 183 of the project plan describes a shrine-inspired design. The area formula on drawing page 10 says “restroom”. Confirm what it covers.",
+        "ja": "全体図のFは売店で、計画書183頁では小さな神社を模した意匠とされています。図面10頁の面積計算式には「トイレ」とあり、算定範囲の確認が必要です。",
+        "ko": "전체 배치도는 F를 기념품 판매점으로 표시하고, 계획서 183쪽은 작은 신사 형태의 디자인이라고 설명합니다. 도면 10쪽의 면적 산식에 ‘화장실’이라 적혀 있어 산정 범위를 확인해야 합니다."
+      },
+      "review": {
+        "zh-Hant": "檢查排隊與補貨是否占用通往牌坊的步道，並核對高台的無障礙進出方式、欄杆防護與簷下排水。",
+        "en": "Check whether queues or deliveries block the path to the gate. Review step-free access to the platform, guardrails and drainage below the eaves.",
+        "ja": "待機列や搬入が門へ続く歩道をふさがないか確認します。高床への段差のない経路、転落防止柵、軒下の排水も検討します。",
+        "ko": "대기 줄과 물품 반입이 정문으로 가는 보행로를 막는지 살펴봅니다. 기단까지의 무단차 접근 경로와 추락 방지 난간, 처마 아래 배수도 확인합니다."
+      },
+      "parts": {
+        "zh-Hant": "曲面瓦頂、紫色破風、白柱石階、木作展櫃及瓷器。",
+        "en": "Curved tile roof, violet bargeboards, white columns, stone steps, timber cases and ceramics.",
+        "ja": "曲面の瓦屋根、紫の破風、白柱と石段、木製の陳列棚と陶器。",
+        "ko": "곡면 기와지붕, 보라색 박공, 흰 기둥과 돌계단, 목재 진열장과 도자기."
+      },
+      "coordinates": {
+        "space": "local model",
+        "axes": "XYZ, Z up",
+        "unit": "metre for presentation only",
+        "geoTransform": null,
+        "siteTransform": null
+      },
+      "drawing": {
+        "page": 10,
+        "drawing": "A2-05",
+        "date": "115/05/22",
+        "method": "採第10頁壹層柱、平台與階梯線。按 A1 1:50，以 2/B 柱心對模型 (−1.590,2.255)，圖上方朝模型 +Y。未依高程變更平面位置。",
+        "controls": [
+          {
+            "pt": [
+              1662.952,
+              264.428
+            ],
+            "xy": [
+              -1.59,
+              2.255
+            ]
+          },
+          {
+            "pt": [
+              1842.873,
+              264.428
+            ],
+            "xy": [
+              1.584,
+              2.255
+            ]
+          },
+          {
+            "pt": [
+              1662.952,
+              391.987
+            ],
+            "xy": [
+              -1.59,
+              0.005
+            ]
+          },
+          {
+            "pt": [
+              1842.873,
+              391.987
+            ],
+            "xy": [
+              1.584,
+              0.005
+            ]
+          },
+          {
+            "pt": [
+              1662.952,
+              492.901
+            ],
+            "xy": [
+              -1.59,
+              -1.775
+            ]
+          }
+        ],
+        "type": "approximate-local-reference",
+        "segments": 1067,
+        "origin": "PDF points from upper left; concept model XY in metres"
+      },
+      "overlayView": [
+        0,
+        0,
+        9,
+        10
+      ],
+      "sectionLocalY": [
+        -4.3,
+        4.6
+      ],
+      "displayOffset": {
+        "site": 0,
+        "plant": 0,
+        "frame": 2.244,
+        "fit": 0.5780000000000001,
+        "roof": 5.304
+      },
+      "layers": [
+        "site",
+        "frame",
+        "roof",
+        "fit",
+        "plant"
+      ],
+      "lighting": {
+        "method": "Artistic WebGL shadow map and local lights, no solar or lux analysis",
+        "day": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "sunset": [
+          0.85,
+          -0.56,
+          0.31
+        ],
+        "night": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "nightDirect": 0.058,
+        "nightAmbientSquared": 0.155,
+        "localLightXYZA": [
+          [
+            -2.72,
+            -3.1,
+            0.72,
+            0.78
+          ],
+          [
+            -2.72,
+            -6.38,
+            0.72,
+            0.78
+          ],
+          [
+            2.72,
+            -3.1,
+            0.72,
+            0.78
+          ],
+          [
+            2.72,
+            -6.38,
+            0.72,
+            0.78
+          ],
+          [
+            -0.99,
+            -0.84,
+            3.55,
+            0.82
+          ],
+          [
+            -0.99,
+            1.17,
+            3.55,
+            0.82
+          ],
+          [
+            0.99,
+            -0.84,
+            3.55,
+            0.82
+          ],
+          [
+            0.99,
+            1.17,
+            3.55,
+            0.82
+          ]
+        ]
+      },
+      "tourSecond": 89,
+      "zone": "F",
+      "status": {
+        "zh-Hant": "概念提案／待建築師核定",
+        "en": "Concept · Architect review pending",
+        "ja": "設計案／建築家の確認待ち",
+        "ko": "개념 제안 · 건축가 검토 대기"
+      },
+      "entry": "./?zone=F",
+      "url": "/worlds/ek/?zone=F",
+      "representative": "./F.jpg",
+      "model": "./F.bin",
+      "metadata": "./F.json",
+      "placement": null,
+      "verifiedPlacement": false,
+      "capabilities": [
+        "orbit",
+        "pinch-zoom",
+        "pan",
+        "WASD-QE",
+        "5 cameras",
+        "camera tour",
+        "canopy cutaway",
+        "5 layers",
+        "day/night/sunset",
+        "walk pad",
+        "Y section",
+        "layer separation",
+        "local plan overlay",
+        "engineering notes",
+        "1080p still"
+      ],
+      "flags": [
+        "independent-concept"
+      ]
+    },
+    {
+      "title": {
+        "zh-Hant": "牌坊",
+        "en": "Entrance gate",
+        "ja": "入口の門",
+        "ko": "입구 기념문"
+      },
+      "sources": [
+        "03 · A1-02 · 115/07/15",
+        "10 · A2-05 · 115/05/22",
+        "20 · A3-04 · 115/03/13",
+        "計畫書 1150701 · PDF 85 · 圖 66",
+        "計畫書 1150701 · PDF 87 · 圖 68",
+        "計畫書 1150701 · PDF 99 · 圖 82"
+      ],
+      "basis": {
+        "zh-Hant": "以第 20 頁東西向立面的比例呈現雙柱、微翹的頂梁與中央懸鐘，讓人從步道和門下觀察構件關係。鳥居、幸福鐘、12 處汀步與 F 軸向參考第 03 頁及圖 82。F 背牆面水，階梯朝圖右。柱距有版差，位置僅供圖面比對。",
+        "en": "The twin columns, upturned top beam and suspended bell follow the proportions of the east and west elevations on p. 20. View them from the path or beneath the gate. The torii gate, bell, 12 stepping stones and axis to F follow p. 03 and Fig. 82. The rear wall faces the water and the stairs face right on the plan. Post spacing varies by revision.",
+        "ja": "20頁の東西立面の比率を基に、二本の柱、端が反り上がる上梁、中央の吊り鐘を表現しました。歩道と門の下から部材の関係を見比べられます。鳥居、幸福の鐘、12か所の飛び石、Fへの軸は03頁と図82を参考にしました。売店の背面は池側、階段は図の右側です。柱間は版により異なります。",
+        "ko": "20쪽 동·서측 입면 비례에 맞춰 두 기둥과 양끝이 들린 상부 보, 중앙의 매달린 종을 표현했습니다. 보행로와 문 아래에서 각 부재의 관계를 살펴볼 수 있습니다. 도리이, 행복의 종, 징검돌 12곳과 F 방향은 03쪽 및 그림 82를 참고했습니다. 매장 뒷면은 물을 향하고 계단은 도면 오른쪽입니다. 기둥 간격은 도면 버전에 따라 다릅니다."
+      },
+      "pending": {
+        "zh-Hant": "第 20 頁立面標註柱距 438、總寬 830，第 10 頁平面則為 876、1660。數值照錄，實際尺度與通行淨高待核。",
+        "en": "Page 20 shows column spacing of 438 and overall width of 830. Page 10 shows 876 and 1660. These are the original labels. Confirm the dimensions and clear height.",
+        "ja": "20頁の立面図は柱間438、全幅830、10頁の平面図は柱間876、全幅1660と記載されています。数値は原図のままで、実寸と通行有効高さは要確認です。",
+        "ko": "20쪽 입면도는 기둥 간격 438, 전체 폭 830으로, 10쪽 평면도는 각각 876, 1660으로 표기합니다. 원도 값을 그대로 옮겼으며 실제 치수와 통행 유효 높이는 확인이 필요합니다."
+      },
+      "review": {
+        "zh-Hant": "核對柱腳基礎、地下管線與鐘體吊點，並從池岸檢查步道高差、濕滑風險、防護措施和救援路線。",
+        "en": "Review column foundations, buried utilities and bell fixings. From the pond edge, check changes in path level, slip hazards, protective barriers and rescue access.",
+        "ja": "柱の基礎、埋設管、鐘の吊り金具を確認します。池の岸から歩道の段差、滑りやすい場所、安全柵、救助経路も点検します。",
+        "ko": "기둥 기초와 지하 배관, 종을 매다는 지점을 확인합니다. 연못 가장자리에서 보행로 단차와 미끄럼 위험, 안전시설, 구조 경로도 살펴봅니다."
+      },
+      "parts": {
+        "zh-Hant": "淡灰雙柱、翹梁、懸鐘與水面汀步。汀步間距及水位待核。",
+        "en": "Pale twin columns, curved beam, hanging bell and stepping stones. Gaps and water levels are unconfirmed.",
+        "ja": "灰色の二柱、反り梁、釣鐘、飛び石。石の間隔と水位は未確定です。",
+        "ko": "연회색 두 기둥, 곡선 보, 종과 징검다리. 돌 사이 간격 및 수위는 미확정입니다."
+      },
+      "coordinates": {
+        "space": "local model",
+        "axes": "XYZ, Z up",
+        "unit": "metre for presentation only",
+        "geoTransform": null,
+        "siteTransform": null
+      },
+      "drawing": {
+        "page": 10,
+        "drawing": "A2-05",
+        "date": "115/05/22",
+        "method": "僅作形狀歸一化。第10頁平面標柱距876、總長1660，第20頁立面標438、830。圖面向下轉為模型 +X，兩柱軸對 (−2.190,0) 與 (2.190,0)，不推定實際尺度或位置。",
+        "controls": [
+          {
+            "pt": [
+              566.845,
+              604.369
+            ],
+            "xy": [
+              -2.19,
+              0.0
+            ]
+          },
+          {
+            "pt": [
+              566.845,
+              1100.924
+            ],
+            "xy": [
+              2.19,
+              0.0
+            ]
+          },
+          {
+            "pt": [
+              538.498,
+              382.132
+            ],
+            "xy": [
+              -4.15,
+              -0.25
+            ]
+          },
+          {
+            "pt": [
+              595.191,
+              1323.161
+            ],
+            "xy": [
+              4.15,
+              0.25
+            ]
+          }
+        ],
+        "type": "local-normalized-comparison",
+        "segments": 1520,
+        "origin": "PDF points from upper left; concept model XY in metres"
+      },
+      "overlayView": [
+        0,
+        0,
+        11,
+        6
+      ],
+      "sectionLocalY": [
+        -1.1,
+        1.1
+      ],
+      "displayOffset": {
+        "site": 0,
+        "plant": 0,
+        "frame": 1.7820000000000003,
+        "fit": 0.4590000000000001,
+        "roof": 4.212000000000001
+      },
+      "layers": [
+        "site",
+        "frame",
+        "roof",
+        "fit",
+        "plant"
+      ],
+      "lighting": {
+        "method": "Artistic WebGL shadow map and local lights, no solar or lux analysis",
+        "day": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "sunset": [
+          0.85,
+          -0.56,
+          0.31
+        ],
+        "night": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "nightDirect": 0.058,
+        "nightAmbientSquared": 0.155,
+        "localLightXYZA": [
+          [
+            -2.19,
+            -0.32,
+            0.12,
+            0.94
+          ],
+          [
+            2.19,
+            -0.32,
+            0.12,
+            0.94
+          ],
+          [
+            0,
+            -0.18,
+            4.32,
+            0.8
+          ],
+          [
+            -1.642,
+            20.89,
+            3.55,
+            1.4
+          ],
+          [
+            0.338,
+            20.89,
+            3.55,
+            1.4
+          ],
+          [
+            -1.642,
+            18.88,
+            3.58,
+            1.4
+          ],
+          [
+            0.338,
+            18.88,
+            3.58,
+            1.4
+          ],
+          [
+            -0.652,
+            16.33,
+            0.86,
+            1.0
+          ]
+        ]
+      },
+      "axisReference": {
+        "source": "A1-02 · PDF03 · 115/07/15 · A1 1:600",
+        "scale_m_per_pt": 0.21166666666666667,
+        "local": "PDF top left pt (u,v). Local X = (v−409.319)×s, Y = (u−974.232)×s. Relative geometry only. Z and finishes conceptual.",
+        "master_origin_xy": [
+          -5.4542,
+          72.1108
+        ],
+        "source_sha256": "f45980f323afb9d395e886b4061bd0591dd96b1fdde856a289dbd4df687b11f8",
+        "g_column_glyph_centers_pt": [
+          [
+            974.233,
+            398.346
+          ],
+          [
+            974.231,
+            420.292
+          ]
+        ],
+        "g_crossbeam_limits_pt": [
+          389.658,
+          428.979
+        ],
+        "g_origin_pt": [
+          974.232,
+          409.319
+        ],
+        "g_caution": "Approximate glyph centres, about 4.65 m on p.03. p.10 shows 876/1660, p.20 438/830. The study retains the elevation, with no change of scale.",
+        "decoded_stream_lines": {
+          "gate": "42249–46178",
+          "stones": "46179–46228",
+          "F_stair_and_columns": "66975–67068",
+          "F_outer_box_and_basin": "67079–67082"
+        },
+        "f_core_center_pt": [
+          1063.6,
+          406.239
+        ],
+        "f_core_local": [
+          -0.652,
+          18.916
+        ],
+        "f_BDF_axis_u": [
+          1058.285,
+          1068.915,
+          1077.325
+        ],
+        "f_column_axis_v": [
+          398.728,
+          413.751
+        ],
+        "f_origin": [
+          -0.652,
+          20.046
+        ],
+        "f_rotation_deg": 180,
+        "f_stairs_toward": "PDF right (+Y), rear facing water. Report p.99 fig.82.",
+        "f_basin_center_pt": [
+          1102.215,
+          398.089
+        ],
+        "f_basin_local": [
+          -2.377,
+          27.09
+        ],
+        "stones_pt": [
+          [
+            968.099,
+            408.648
+          ],
+          [
+            973.437,
+            408.656
+          ],
+          [
+            978.775,
+            408.663
+          ],
+          [
+            984.112,
+            408.671
+          ],
+          [
+            989.837,
+            408.648
+          ],
+          [
+            995.175,
+            408.656
+          ],
+          [
+            1000.512,
+            408.663
+          ],
+          [
+            1005.85,
+            408.67
+          ],
+          [
+            1011.187,
+            408.677
+          ],
+          [
+            1016.525,
+            408.685
+          ],
+          [
+            1021.862,
+            408.692
+          ],
+          [
+            1027.2,
+            408.699
+          ]
+        ],
+        "stones_local": [
+          [
+            -0.142,
+            -1.298
+          ],
+          [
+            -0.14,
+            -0.168
+          ],
+          [
+            -0.139,
+            0.962
+          ],
+          [
+            -0.137,
+            2.091
+          ],
+          [
+            -0.142,
+            3.303
+          ],
+          [
+            -0.14,
+            4.433
+          ],
+          [
+            -0.139,
+            5.563
+          ],
+          [
+            -0.137,
+            6.692
+          ],
+          [
+            -0.136,
+            7.822
+          ],
+          [
+            -0.134,
+            8.952
+          ],
+          [
+            -0.133,
+            10.082
+          ],
+          [
+            -0.131,
+            11.212
+          ]
+        ],
+        "stones_caution": "12 traces. Second and terminal outlines partly hidden or open. Width and depth interpreted from adjacent intact outlines. No extension upstream of first stone.",
+        "contour": "01-master/plan.json · basin[0].pt indices 63–166, first point clipped at far edge. Concept water surface, not a water level or approved boundary."
+      },
+      "axisDrawing": {
+        "page": 3,
+        "drawing": "A1-02",
+        "date": "115/07/15",
+        "controls": [
+          {
+            "pt": [
+              974.233,
+              398.346
+            ],
+            "xy": [
+              -2.323,
+              0.0
+            ]
+          },
+          {
+            "pt": [
+              974.231,
+              420.292
+            ],
+            "xy": [
+              2.323,
+              -0.0
+            ]
+          },
+          {
+            "pt": [
+              974.232,
+              409.319
+            ],
+            "xy": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "pt": [
+              968.099,
+              408.648
+            ],
+            "xy": [
+              -0.142,
+              -1.298
+            ]
+          },
+          {
+            "pt": [
+              1027.2,
+              408.699
+            ],
+            "xy": [
+              -0.131,
+              11.212
+            ]
+          },
+          {
+            "pt": [
+              1063.6,
+              406.239
+            ],
+            "xy": [
+              -0.652,
+              18.916
+            ]
+          },
+          {
+            "pt": [
+              1058.285,
+              398.728
+            ],
+            "xy": [
+              -2.242,
+              17.791
+            ]
+          },
+          {
+            "pt": [
+              1068.915,
+              413.751
+            ],
+            "xy": [
+              0.938,
+              20.041
+            ]
+          },
+          {
+            "pt": [
+              1077.325,
+              413.751
+            ],
+            "xy": [
+              0.938,
+              21.821
+            ]
+          },
+          {
+            "pt": [
+              1102.215,
+              398.089
+            ],
+            "xy": [
+              -2.377,
+              27.09
+            ]
+          }
+        ],
+        "method": "依 A1 1:600 比對相對位置。以 G 柱圖樣中點為原點，圖右為 +Y，圖下為 +X。G 柱、鐘與樑取向量端點外包線，保留汀步、F 與手水亭平面主線。F 階梯背向水面，柱距與立面版差待核。",
+        "segments": 256
+      },
+      "axisView": [
+        0,
+        12.1,
+        14,
+        34
+      ],
+      "tourSecond": 93,
+      "zone": "G",
+      "status": {
+        "zh-Hant": "概念提案／待建築師核定",
+        "en": "Concept · Architect review pending",
+        "ja": "設計案／建築家の確認待ち",
+        "ko": "개념 제안 · 건축가 검토 대기"
+      },
+      "entry": "./?zone=G",
+      "url": "/worlds/ek/?zone=G",
+      "representative": "./G.jpg",
+      "model": "./G.bin",
+      "metadata": "./G.json",
+      "placement": null,
+      "verifiedPlacement": false,
+      "capabilities": [
+        "orbit",
+        "pinch-zoom",
+        "pan",
+        "WASD-QE",
+        "5 cameras",
+        "camera tour",
+        "canopy cutaway",
+        "5 layers",
+        "day/night/sunset",
+        "walk pad",
+        "Y section",
+        "layer separation",
+        "local plan overlay",
+        "engineering notes",
+        "1080p still"
+      ],
+      "flags": [
+        "independent-concept"
+      ]
+    },
+    {
+      "title": {
+        "zh-Hant": "廁所1",
+        "en": "Restroom 1",
+        "ja": "トイレ1",
+        "ko": "화장실 1"
+      },
+      "sources": [
+        "03 · A1-02 · 115/07/15",
+        "14 · A2-06 · 115/05/04",
+        "24 · A3-06 · 115/03/13",
+        "32 · A4-04 · 115/02/26",
+        "計畫書 1150701 · PDF 88 · 圖 69–70",
+        "計畫書 1150701 · PDF 90–91 · 圖 73–74"
+      ],
+      "basis": {
+        "zh-Hant": "第 14 頁標示建築面積 32.02m²，設男女廁、無障礙兼親子廁所與清潔工作間。南向入口與波紋牆參考第 24 頁。",
+        "en": "Page 14 lists a building area of 32.02m², separate men’s and women’s rooms, an accessible family restroom and a cleaning room. The south entrance and wave-pattern walls follow p. 24.",
+        "ja": "14頁の建築面積は32.02m²です。男女別トイレ、バリアフリー対応の親子トイレ、清掃作業室を備え、南側の入口と波模様の壁は24頁を参考にしています。",
+        "ko": "14쪽에는 건축면적 32.02m²와 남녀 화장실, 장애인과 영유아 동반 가족이 함께 이용할 수 있는 화장실, 청소 작업실이 표시돼 있습니다. 남쪽 출입구와 물결무늬 벽은 24쪽을 참고했습니다."
+      },
+      "pending": {
+        "zh-Hant": "本版 H 依圖作廁所。第 24 頁立面總高標 330，第 32 頁剖面標 RFL+350，屋面標高與量測基準待核。",
+        "en": "The drawings identify H as a restroom. Page 24 gives an overall height of 330. The section on p. 32 reads RFL+350. Confirm the roof level and reference datum.",
+        "ja": "図面に従いHはトイレとしています。24頁の立面図は全高330、32頁の断面図はRFL+350とあり、屋根高さと基準面の確認が必要です。",
+        "ko": "도면에 따라 H를 화장실로 표시했습니다. 24쪽 입면도에는 전체 높이 330, 32쪽 단면도에는 RFL+350으로 기재돼 지붕 높이와 기준면을 확인해야 합니다."
+      },
+      "review": {
+        "zh-Hant": "沿入口檢查輪椅與嬰兒車迴轉空間、門扇操作及視線遮蔽，再核對清潔動線、地坪排水與給水接點。",
+        "en": "Check turning space for wheelchairs and strollers, door operation and privacy at the entrance. Review cleaning access, floor drainage and water connections.",
+        "ja": "入口で車いすやベビーカーが向きを変えられるか、扉の開閉や目隠しに支障がないか確認します。清掃動線、床排水、給水接続も検討します。",
+        "ko": "입구에서 휠체어와 유아차가 방향을 바꿀 공간, 문 여닫기, 시선 차단을 확인합니다. 청소 동선과 바닥 배수, 급수 연결 지점도 살펴봅니다."
+      },
+      "parts": {
+        "zh-Hant": "薄平頂、通風百葉、灰階波紋外牆、木平台、洗手台與扶手。",
+        "en": "Thin flat roof, ventilation louvres, undulating grey walls, timber deck, basins and grab rails.",
+        "ja": "薄い陸屋根、換気ルーバー、灰色の波形壁、木製デッキ、洗面台と手すり。",
+        "ko": "얇은 평지붕, 환기 루버, 회색 물결 벽, 목재 데크, 세면대와 손잡이."
+      },
+      "coordinates": {
+        "space": "local model",
+        "axes": "XYZ, Z up",
+        "unit": "metre for presentation only",
+        "geoTransform": null,
+        "siteTransform": null
+      },
+      "drawing": {
+        "page": 14,
+        "drawing": "A2-06",
+        "date": "115/05/04",
+        "method": "A1 1:60。PDF 左上起算，局部原點 (475.890, 324.573) pt，每 pt 換算 0.0254 × 60 ÷ 72 m，右為 +X、上為 +Y，僅平移，未旋轉擬合。H 外牆矩形四角取中心，平面正面牆線照錄，入口開口與第 24 頁立面差異待核。原圖局部筆畫抽稀，曲線折線化。概念對照，非測量或施工依據。",
+        "controls": [
+          {
+            "pt": [
+              254.079,
+              236.817
+            ],
+            "xy": [
+              -4.695,
+              1.858
+            ]
+          },
+          {
+            "pt": [
+              697.702,
+              236.817
+            ],
+            "xy": [
+              4.695,
+              1.858
+            ]
+          },
+          {
+            "pt": [
+              697.702,
+              412.33
+            ],
+            "xy": [
+              4.695,
+              -1.858
+            ]
+          },
+          {
+            "pt": [
+              254.079,
+              412.33
+            ],
+            "xy": [
+              -4.695,
+              -1.858
+            ]
+          }
+        ],
+        "type": "approximate-local-reference",
+        "segments": 962,
+        "origin": "PDF points from upper left; concept model XY in metres"
+      },
+      "overlayView": [
+        0,
+        0,
+        12,
+        6
+      ],
+      "sectionLocalY": [
+        -2.3,
+        2.3
+      ],
+      "displayOffset": {
+        "site": 0,
+        "plant": 0,
+        "frame": 1.584,
+        "fit": 0.40800000000000003,
+        "roof": 3.7439999999999998
+      },
+      "layers": [
+        "site",
+        "frame",
+        "roof",
+        "fit",
+        "plant"
+      ],
+      "lighting": {
+        "method": "Artistic WebGL shadow map and local lights, no solar or lux analysis",
+        "day": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "sunset": [
+          0.85,
+          -0.56,
+          0.31
+        ],
+        "night": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "nightDirect": 0.058,
+        "nightAmbientSquared": 0.155,
+        "localLightXYZA": [
+          [
+            -6.61,
+            -5.33,
+            0.7,
+            0.62
+          ],
+          [
+            6.61,
+            -5.33,
+            0.7,
+            0.62
+          ],
+          [
+            -3.88,
+            -1.92,
+            2.74,
+            1.02
+          ],
+          [
+            -1.37,
+            -1.92,
+            2.74,
+            1.02
+          ],
+          [
+            1.32,
+            -1.92,
+            2.74,
+            1.02
+          ],
+          [
+            3.18,
+            -1.92,
+            2.74,
+            1.02
+          ],
+          [
+            1.51,
+            0.1,
+            2.0,
+            0.46
+          ],
+          [
+            -1.4,
+            0.4,
+            1.9,
+            0.43
+          ]
+        ]
+      },
+      "tourSecond": 98,
+      "zone": "H",
+      "status": {
+        "zh-Hant": "概念提案／待建築師核定",
+        "en": "Concept · Architect review pending",
+        "ja": "設計案／建築家の確認待ち",
+        "ko": "개념 제안 · 건축가 검토 대기"
+      },
+      "entry": "./?zone=H",
+      "url": "/worlds/ek/?zone=H",
+      "representative": "./H.jpg",
+      "model": "./H.bin",
+      "metadata": "./H.json",
+      "placement": null,
+      "verifiedPlacement": false,
+      "capabilities": [
+        "orbit",
+        "pinch-zoom",
+        "pan",
+        "WASD-QE",
+        "5 cameras",
+        "camera tour",
+        "canopy cutaway",
+        "5 layers",
+        "day/night/sunset",
+        "walk pad",
+        "Y section",
+        "layer separation",
+        "local plan overlay",
+        "engineering notes",
+        "1080p still"
+      ],
+      "flags": [
+        "independent-concept"
+      ]
+    },
+    {
+      "title": {
+        "zh-Hant": "廁所2",
+        "en": "Restroom 2",
+        "ja": "トイレ2",
+        "ko": "화장실 2"
+      },
+      "sources": [
+        "03 · A1-02 · 115/07/15",
+        "14 · A2-06 · 115/05/04",
+        "24 · A3-06 · 115/03/13",
+        "33 · A4-04 · 115/02/26",
+        "計畫書 1150701 · PDF 89–91 · 圖 71–74"
+      ],
+      "basis": {
+        "zh-Hant": "第 14 頁標示建築面積 44.66m²，長向配置多座洗手盆、廁間及無障礙廁所。西向入口與波紋立面參考第 24 頁。門洞位置優先參考第 14 頁。弧網與梯塔僅依圖 71–72 表達鄰近設施。",
+        "en": "Page 14 lists a building area of 44.66m². Multiple basins, stalls and an accessible restroom line the long plan. The west entrance and wave-pattern façade follow p. 24. Openings follow p. 14. The curved net and stair tower suggest nearby features from Figs. 71–72.",
+        "ja": "14頁記載の建築面積は44.66m²です。細長い平面に洗面台、個室、バリアフリートイレを配置し、西側の入口と波模様の外壁は24頁を参考にしています。開口の位置は14頁を優先し、曲面ネットと階段塔は図71～72の周辺施設を示しています。",
+        "ko": "14쪽에 표기된 건축면적은 44.66m²입니다. 긴 평면을 따라 여러 세면대와 칸막이 화장실, 장애인 화장실을 배치했습니다. 서쪽 출입구와 물결무늬 입면은 24쪽을 참고했습니다. 개구부 위치는 14쪽을 우선했습니다. 곡면 그물과 계단탑은 그림 71~72의 주변 시설을 표현합니다."
+      },
+      "pending": {
+        "zh-Hant": "第 24 頁立面標 330，第 33 頁剖面標 RFL+350。同頁並列 H、I 剖面，須核對 I 棟的屋面高度與通風開口。",
+        "en": "Page 24 shows 330, while p. 33 marks RFL+350. The latter includes sections of both H and I. Confirm the roof height and ventilation openings for I.",
+        "ja": "24頁の立面図には330、33頁の断面図にはRFL+350とあります。33頁にはHとIの断面が併記されており、Iの屋根高さと換気開口の確認が必要です。",
+        "ko": "24쪽 입면도에는 330, 33쪽 단면도에는 RFL+350으로 표기돼 있습니다. 33쪽에 H와 I의 단면이 함께 실려 있어 I동의 지붕 높이와 환기구를 확인해야 합니다."
+      },
+      "review": {
+        "zh-Hant": "沿冒險場方向檢查尖峰人流與入口高差，確認洗手區排隊空間、地面防滑、通風及污水接管位置。",
+        "en": "Check peak visitor flow from the adventure course and level changes at the entrance. Review waiting space at the basins, slip resistance, ventilation and sewer connections.",
+        "ja": "冒険広場からの混雑時の動線と入口の段差を確認します。洗面台の待機スペース、床の滑りにくさ、換気、汚水管の接続位置も検討します。",
+        "ko": "모험장에서 오는 혼잡 시간대의 보행 흐름과 입구 단차를 확인합니다. 세면대 앞 대기 공간과 바닥 미끄럼 방지, 환기, 오수관 연결 위치도 살펴봅니다."
+      },
+      "parts": {
+        "zh-Hant": "灰色波紋牆、長排洗手台、通風百葉及白柱網架。頂蓋圖層含網架。",
+        "en": "Wave relief, long wash counter, ventilation louvres and a white-column mesh canopy. The canopy layer includes the mesh.",
+        "ja": "波形壁、長い洗面台、換気ルーバー、白柱のネット屋根。屋根レイヤーにネットを含みます。",
+        "ko": "물결 벽, 긴 세면대, 환기 루버와 흰 기둥 그물 차양. 지붕 레이어에 그물이 포함됩니다."
+      },
+      "coordinates": {
+        "space": "local model",
+        "axes": "XYZ, Z up",
+        "unit": "metre for presentation only",
+        "geoTransform": null,
+        "siteTransform": null
+      },
+      "drawing": {
+        "page": 14,
+        "drawing": "A2-06",
+        "date": "115/05/04",
+        "method": "A1 1:60。PDF 左上起算，局部原點 (532.807, 774.820) pt，每 pt 換算 0.0254 × 60 ÷ 72 m，右為 +X、上為 +Y，僅平移，未旋轉擬合。I 主牆四角取中心，含局部外皮線。以第 14 頁平面入口為主，與西立面差異待核。原圖局部筆畫抽稀，曲線折線化。概念對照，非測量或施工依據。",
+        "controls": [
+          {
+            "pt": [
+              230.917,
+              690.973
+            ],
+            "xy": [
+              -6.392,
+              1.775
+            ]
+          },
+          {
+            "pt": [
+              834.699,
+              690.973
+            ],
+            "xy": [
+              6.392,
+              1.775
+            ]
+          },
+          {
+            "pt": [
+              834.696,
+              858.667
+            ],
+            "xy": [
+              6.392,
+              -1.775
+            ]
+          },
+          {
+            "pt": [
+              230.914,
+              858.666
+            ],
+            "xy": [
+              -6.392,
+              -1.775
+            ]
+          }
+        ],
+        "type": "approximate-local-reference",
+        "segments": 1512,
+        "origin": "PDF points from upper left; concept model XY in metres"
+      },
+      "overlayView": [
+        0,
+        0,
+        16,
+        7
+      ],
+      "sectionLocalY": [
+        -2.4,
+        2.4
+      ],
+      "displayOffset": {
+        "site": 0,
+        "plant": 0,
+        "frame": 1.6500000000000001,
+        "fit": 0.42500000000000004,
+        "roof": 3.9000000000000004
+      },
+      "layers": [
+        "site",
+        "frame",
+        "roof",
+        "fit",
+        "plant"
+      ],
+      "lighting": {
+        "method": "Artistic WebGL shadow map and local lights, no solar or lux analysis",
+        "day": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "sunset": [
+          0.85,
+          -0.56,
+          0.31
+        ],
+        "night": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "nightDirect": 0.058,
+        "nightAmbientSquared": 0.155,
+        "localLightXYZA": [
+          [
+            -5.1,
+            -1.94,
+            2.75,
+            0.92
+          ],
+          [
+            -3.1,
+            -1.94,
+            2.75,
+            0.92
+          ],
+          [
+            -1.16,
+            -1.94,
+            2.75,
+            0.92
+          ],
+          [
+            1.38,
+            -1.94,
+            2.75,
+            0.92
+          ],
+          [
+            3.57,
+            -1.94,
+            2.75,
+            0.92
+          ],
+          [
+            5.37,
+            -1.94,
+            2.75,
+            0.92
+          ],
+          [
+            -7,
+            -2.3,
+            1.55,
+            0.68
+          ],
+          [
+            7.39,
+            -2.53,
+            1.3,
+            0.68
+          ]
+        ]
+      },
+      "tourSecond": 106,
+      "zone": "I",
+      "status": {
+        "zh-Hant": "概念提案／待建築師核定",
+        "en": "Concept · Architect review pending",
+        "ja": "設計案／建築家の確認待ち",
+        "ko": "개념 제안 · 건축가 검토 대기"
+      },
+      "entry": "./?zone=I",
+      "url": "/worlds/ek/?zone=I",
+      "representative": "./I.jpg",
+      "model": "./I.bin",
+      "metadata": "./I.json",
+      "placement": null,
+      "verifiedPlacement": false,
+      "capabilities": [
+        "orbit",
+        "pinch-zoom",
+        "pan",
+        "WASD-QE",
+        "5 cameras",
+        "camera tour",
+        "canopy cutaway",
+        "5 layers",
+        "day/night/sunset",
+        "walk pad",
+        "Y section",
+        "layer separation",
+        "local plan overlay",
+        "engineering notes",
+        "1080p still"
+      ],
+      "flags": [
+        "independent-concept"
+      ]
+    },
+    {
+      "title": {
+        "zh-Hant": "團康活動區",
+        "en": "Group activity area",
+        "ja": "団体活動広場",
+        "ko": "단체 활동 구역"
+      },
+      "sources": [
+        "03 · A1-02 · 115/07/15",
+        "13 · A2-06 · 115/04/12",
+        "23 · A3-06 · 115/03/13",
+        "34 · A4-04 · 115/02/26",
+        "計畫書 1150701 · PDF 92–94 · 圖 75–78"
+      ],
+      "basis": {
+        "zh-Hant": "依第 03 頁分開呈現活動草地與盥洗服務棟。服務棟依第 13 頁兩端浴室、中央廁間配置，長簷及柱列參考第 23、34 頁。草坡與圍網參考圖 75–76，弧形座席、遮陽帆與戶外教具為提案。",
+        "en": "Page 03 distinguishes the activity lawn from the washroom building. Page 13 places showers at either end and toilets in the middle. The long eaves and column rows draw on pp. 23 and 34. The bank and fence draw on Figs. 75–76. Curved seating, a shade sail and teaching equipment are proposed.",
+        "ja": "03頁に沿って活動用の芝生広場と水回り棟を分けました。13頁を基に両端にシャワー室、中央にトイレを配置し、長い軒と列柱は23・34頁を参考にしています。斜面とフェンスは図75～76を参考にし、曲線ベンチ、日よけと教材は提案です。",
+        "ko": "03쪽을 따라 활동 잔디밭과 위생시설동을 구분했습니다. 13쪽대로 양끝에 샤워실, 중앙에 화장실을 두었으며 긴 처마와 기둥 배열은 23·34쪽을 참고했습니다. 비탈과 울타리는 그림 75~76을 참고했고 곡선형 좌석, 그늘막, 교구는 제안입니다."
+      },
+      "pending": {
+        "zh-Hant": "第 03 頁在活動區與男生盥洗室各有一處 J 圈。服務棟長向第 13 頁標 2930，第 23、34 頁標 3250，編號、範圍與跨距待核。",
+        "en": "Page 03 marks both the lawn and the men’s washroom with J. The long dimension is 2930 on p. 13 and 3250 on pp. 23 and 34. Confirm zone labels, boundaries and bay spacing.",
+        "ja": "03頁は活動広場と男性用洗面室の両方にJの丸印があります。棟の長手方向は13頁で2930、23・34頁で3250とあり、記号、範囲、柱間の確認が必要です。",
+        "ko": "03쪽에서 활동 구역과 남자 세면실에 각각 J 표시가 있습니다. 건물의 긴 쪽 치수는 13쪽에 2930, 23·34쪽에 3250으로 표시돼 구역 기호와 범위, 기둥 간격을 확인해야 합니다."
+      },
+      "review": {
+        "zh-Hant": "檢查團體集合、分流與疏散路線，核對草地排水、盥洗入口的隱私、無障礙浴室及尖峰供排水需求。",
+        "en": "Review gathering points, separate routes for groups and emergency exits. Check lawn drainage, privacy at the washroom entrance, accessible showers and peak water and drainage demand.",
+        "ja": "集合場所、グループごとの移動経路、避難経路を確認します。芝生の排水、入口の目隠し、車いす対応シャワー室、ピーク時の給排水量も検討します。",
+        "ko": "단체 집결과 인원 분산, 대피 동선을 점검합니다. 잔디밭 배수와 세면실 입구의 시선 차단, 장애인 샤워실, 혼잡 시간대 급배수 수요도 확인합니다."
+      },
+      "parts": {
+        "zh-Hant": "教學遮陽帆、木席、長廊、兩端盥洗間與中央廁所。疊圖只對照服務棟。",
+        "en": "Teaching sail, timber seats, gallery, showers and central toilets. The overlay covers the service building alone.",
+        "ja": "日よけ、木製ベンチ、廊下、シャワー室と中央トイレ。重ね図は水回り棟のみです。",
+        "ko": "교육용 그늘막, 목재 좌석, 회랑, 양쪽 샤워실과 중앙 화장실. 중첩은 위생시설동에만 적용합니다."
+      },
+      "coordinates": {
+        "space": "local model",
+        "axes": "XYZ, Z up",
+        "unit": "metre for presentation only",
+        "geoTransform": null,
+        "siteTransform": null
+      },
+      "drawing": {
+        "page": 13,
+        "drawing": "A2-06",
+        "date": "115/04/12",
+        "method": "A1 1:60。PDF 左上起算，局部原點 (1112.038, 484.431) pt，每 pt 換算 0.0254 × 60 ÷ 72 m，右為 +X、上為 +Y，僅平移，未旋轉擬合。僅團康服務棟，取 A、F 與 1、3 軸交會附近四角紅柱中心。依第 13 頁軸距 29.30 × 9.32 m 示意，不套用立剖 3250，不定位草地或重複圈號。原圖局部筆畫抽稀，曲線折線化。概念對照，非測量或施工依據。",
+        "controls": [
+          {
+            "pt": [
+              419.894,
+              264.294
+            ],
+            "xy": [
+              -14.65,
+              4.66
+            ]
+          },
+          {
+            "pt": [
+              1804.144,
+              264.245
+            ],
+            "xy": [
+              14.65,
+              4.66
+            ]
+          },
+          {
+            "pt": [
+              1804.206,
+              704.568
+            ],
+            "xy": [
+              14.65,
+              -4.66
+            ]
+          },
+          {
+            "pt": [
+              419.909,
+              704.616
+            ],
+            "xy": [
+              -14.65,
+              -4.66
+            ]
+          }
+        ],
+        "type": "approximate-local-reference",
+        "segments": 4513,
+        "origin": "PDF points from upper left; concept model XY in metres"
+      },
+      "overlayView": [
+        0,
+        0,
+        32,
+        13
+      ],
+      "sectionLocalY": [
+        -5.8,
+        5.8
+      ],
+      "displayOffset": {
+        "site": 0,
+        "plant": 0,
+        "frame": 2.3760000000000003,
+        "fit": 0.6120000000000001,
+        "roof": 5.6160000000000005
+      },
+      "layers": [
+        "site",
+        "frame",
+        "roof",
+        "fit",
+        "plant"
+      ],
+      "lighting": {
+        "method": "Artistic WebGL shadow map and local lights, no solar or lux analysis",
+        "day": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "sunset": [
+          0.85,
+          -0.56,
+          0.31
+        ],
+        "night": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "nightDirect": 0.058,
+        "nightAmbientSquared": 0.155,
+        "localLightXYZA": [
+          [
+            -8.95,
+            -5.14,
+            0.71,
+            0.84
+          ],
+          [
+            8.95,
+            -5.14,
+            0.71,
+            0.84
+          ],
+          [
+            -11.3,
+            -4.23,
+            2.62,
+            1.61
+          ],
+          [
+            -5.45,
+            -4.23,
+            2.62,
+            1.61
+          ],
+          [
+            0,
+            -4.23,
+            2.62,
+            1.61
+          ],
+          [
+            5.47,
+            -4.23,
+            2.62,
+            1.61
+          ],
+          [
+            11.21,
+            -4.23,
+            2.62,
+            1.61
+          ],
+          [
+            7.86,
+            -13.22,
+            2.7,
+            3.5
+          ]
+        ]
+      },
+      "tourSecond": 115,
+      "zone": "J",
+      "status": {
+        "zh-Hant": "概念提案／待建築師核定",
+        "en": "Concept · Architect review pending",
+        "ja": "設計案／建築家の確認待ち",
+        "ko": "개념 제안 · 건축가 검토 대기"
+      },
+      "entry": "./?zone=J",
+      "url": "/worlds/ek/?zone=J",
+      "representative": "./J.jpg",
+      "model": "./J.bin",
+      "metadata": "./J.json",
+      "placement": null,
+      "verifiedPlacement": false,
+      "capabilities": [
+        "orbit",
+        "pinch-zoom",
+        "pan",
+        "WASD-QE",
+        "5 cameras",
+        "camera tour",
+        "canopy cutaway",
+        "5 layers",
+        "day/night/sunset",
+        "walk pad",
+        "Y section",
+        "layer separation",
+        "local plan overlay",
+        "engineering notes",
+        "1080p still"
+      ],
+      "flags": [
+        "duplicate-marker"
+      ]
+    },
+    {
+      "title": {
+        "zh-Hant": "停車與交通構想",
+        "en": "Parking and access concept",
+        "ja": "駐車場と動線の構想",
+        "ko": "주차 및 통행 구상"
+      },
+      "sources": [
+        "03 · A1-02 · 115/07/15"
+      ],
+      "basis": {
+        "zh-Hant": "獨立的交通概念提案，位置未定。透過步車分流、光電車棚與雨水花園，討論從下車、遮蔭到步行的體驗。",
+        "en": "This stand-alone access concept has no assigned location. Separate paths for people and vehicles, a solar carport and a rain garden illustrate the walk from drop-off to shade.",
+        "ja": "敷地を特定しない交通計画の提案です。歩車分離、太陽光発電付きカーポート、雨庭を通して、降車後に日陰を歩く体験を検討します。",
+        "ko": "위치가 정해지지 않은 독립적인 교통 구상입니다. 보행로와 차로의 분리, 태양광 주차 차양, 빗물정원을 통해 하차 후 그늘까지 걷는 경험을 살펴봅니다."
+      },
+      "pending": {
+        "zh-Hant": "第 03 頁總圖供對照，圖上沒有 K 圈。用途、位置、邊界與容量均待核，示意車格及原圖停車數量均不代表 K 的車位數。",
+        "en": "Page 03 is for reference and has no K marker. Use, location, boundaries and capacity are open. Neither the spaces shown here nor the parking totals on the plan set a count for K.",
+        "ja": "参照用の03頁の全体図にはKの丸印がありません。用途、位置、境界、収容台数は未定です。模型の区画数や原図の駐車台数はKの台数を示すものではありません。",
+        "ko": "참고용 03쪽 전체 배치도에는 K 표시가 없습니다. 용도와 위치, 경계, 수용 규모는 미정입니다. 모형의 주차 구획이나 원도의 주차 대수는 K의 주차 대수를 의미하지 않습니다."
+      },
+      "review": {
+        "zh-Hant": "先確認使用需求，再比較行人穿越點、無障礙下車區、車輛轉彎及救援通道，並檢討車棚抗風、配電和雨水溢流。",
+        "en": "Confirm the intended use before comparing crossings, accessible drop-off areas, turning paths and emergency access. Review canopy wind loads, electrical distribution and stormwater overflow.",
+        "ja": "利用目的を確認したうえで、横断場所、バリアフリー対応の乗降場、車両の旋回、緊急車両の通路を比較します。屋根の耐風性、配電、雨水の越流先も検討します。",
+        "ko": "이용 목적부터 확인한 뒤 횡단 지점, 교통약자 승하차 구역, 차량 회전 동선과 긴급차량 통로를 비교합니다. 차양의 내풍성, 배전, 빗물 월류 경로도 검토합니다."
+      },
+      "parts": {
+        "zh-Hant": "光電板示意、分枝鋼色車棚、自行車架、雨水花園與步行帶。沒有 K 原圖可疊合。",
+        "en": "Illustrative solar panels, forked canopy supports, bike racks, rain garden and walkway. No source plan exists for K.",
+        "ja": "太陽光パネル案、分岐柱の屋根、駐輪ラック、雨庭と歩道。Kに重ねる原図はありません。",
+        "ko": "태양광 패널, 분기형 차양 기둥, 자전거 거치대, 빗물정원과 보행로. K는 중첩할 원도가 없습니다."
+      },
+      "coordinates": {
+        "space": "local model",
+        "axes": "XYZ, Z up",
+        "unit": "metre for presentation only",
+        "geoTransform": null,
+        "siteTransform": null
+      },
+      "drawing": {
+        "type": "illustrative-circulation-only",
+        "source": null,
+        "controls": []
+      },
+      "overlayView": [
+        0,
+        0,
+        29,
+        19
+      ],
+      "sectionLocalY": [
+        -3.8,
+        6
+      ],
+      "displayOffset": {
+        "site": 0,
+        "plant": 0,
+        "frame": 2.4090000000000003,
+        "fit": 0.6205,
+        "roof": 5.694
+      },
+      "layers": [
+        "site",
+        "frame",
+        "roof",
+        "fit",
+        "plant"
+      ],
+      "lighting": {
+        "method": "Artistic WebGL shadow map and local lights, no solar or lux analysis",
+        "day": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "sunset": [
+          0.85,
+          -0.56,
+          0.31
+        ],
+        "night": [
+          -0.84,
+          -0.58,
+          0.682
+        ],
+        "nightDirect": 0.058,
+        "nightAmbientSquared": 0.155,
+        "localLightXYZA": [
+          [
+            -1.51,
+            -0.44,
+            0.81,
+            0.78
+          ],
+          [
+            -1.51,
+            4.64,
+            0.81,
+            0.78
+          ],
+          [
+            1.51,
+            -0.44,
+            0.81,
+            0.78
+          ],
+          [
+            1.51,
+            4.64,
+            0.81,
+            0.78
+          ],
+          [
+            -8.34,
+            1.55,
+            3.61,
+            2.61
+          ],
+          [
+            -3.74,
+            1.55,
+            3.61,
+            2.61
+          ],
+          [
+            3.74,
+            1.55,
+            3.61,
+            2.61
+          ],
+          [
+            8.34,
+            1.55,
+            3.61,
+            2.61
+          ]
+        ]
+      },
+      "tourSecond": 126,
+      "zone": "K",
+      "status": {
+        "zh-Hant": "概念提案／待建築師核定",
+        "en": "Concept · Architect review pending",
+        "ja": "設計案／建築家の確認待ち",
+        "ko": "개념 제안 · 건축가 검토 대기"
+      },
+      "entry": "./?zone=K",
+      "url": "/worlds/ek/?zone=K",
+      "representative": "./K.jpg",
+      "model": "./K.bin",
+      "metadata": "./K.json",
+      "placement": null,
+      "verifiedPlacement": false,
+      "capabilities": [
+        "orbit",
+        "pinch-zoom",
+        "pan",
+        "WASD-QE",
+        "5 cameras",
+        "camera tour",
+        "canopy cutaway",
+        "5 layers",
+        "day/night/sunset",
+        "walk pad",
+        "Y section",
+        "layer separation",
+        "proposed walking paths",
+        "engineering notes",
+        "1080p still"
+      ],
+      "flags": [
+        "unlocated",
+        "use-undetermined",
+        "capacity-undetermined"
+      ]
+    }
+  ]
+}
