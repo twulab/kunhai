@@ -116,7 +116,7 @@ html body.contents-page .cover figcaption{line-height:1.7;font-size:14px}
 body.contents-page .front figure.cover{display:block;margin:1.6rem 0 1.8rem}
 @media(max-width:970px){html body.contents-page .front figure.cover{width:min(100%,560px);margin-block:18px}}
 @media(orientation:landscape) and (max-height:520px){html body.contents-page .front figure.cover{width:280px}}
-</style><style>.station-route{flex-wrap:wrap}#activeAr{display:none}body:has(#whale[open]) #activeAr{display:inline-flex;min-height:46px;padding:0 14px;align-items:center;border-radius:14px;background:#e4f3ec;color:#124850}.station-route #tabletop{display:inline-flex;min-height:46px;align-items:center;background:#124857;color:white;border-radius:14px;padding:8px 14px}#spatial-bar .meeting{background:#123f50!important;color:white!important}</style><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["建築師會議", "Architect meeting", "建築設計会議", "건축 설계 회의"], ["A　建築師會議","A · Architect meeting","A 設計会議","A 설계 회의"]]);document.addEventListener("kunhai-language",()=>{let a=document.getElementById("tabletop");if(a)a.title=a.textContent})</script><body class="desk editorial"><header><a href="/">KUNHAI<small translate="no">INFORMATION SPACE</small></a><strong translate="no">鯤海遊憩生態教育園區</strong><div class="bridge"><a href="/directory/">網站目錄</a><a href="#issues">重點討論</a></div><span id="language-slot"></span></header>
+</style><style>.station-route{flex-wrap:wrap}#activeAr{display:none}body:has(#whale[open]) #activeAr,#activeAr[data-zone]{display:inline-flex;min-height:46px;padding:0 14px;align-items:center;border-radius:14px;background:#e4f3ec;color:#124850}.station-route #tabletop{display:inline-flex;min-height:46px;align-items:center;background:#124857;color:white;border-radius:14px;padding:8px 14px}#spatial-bar .meeting{background:#123f50!important;color:white!important}</style><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["建築師會議", "Architect meeting", "建築設計会議", "건축 설계 회의"], ["A　建築師會議","A · Architect meeting","A 設計会議","A 설계 회의"]]);document.addEventListener("kunhai-language",()=>{let a=document.getElementById("tabletop");if(a)a.title=a.textContent})</script><body class="desk editorial"><header><a href="/">KUNHAI<small translate="no">INFORMATION SPACE</small></a><strong translate="no">鯤海遊憩生態教育園區</strong><div class="bridge"><a href="/directory/">網站目錄</a><a href="#issues">重點討論</a></div><span id="language-slot"></span></header>
 <main>
 <div class="review-layout">
 <section class="context">
@@ -207,7 +207,8 @@ body.contents-page .front figure.cover{display:block;margin:1.6rem 0 1.8rem}
   const key=document.querySelector('#zone-index [aria-current]')?.textContent?.trim()
   const k=/^[A-K]$/.test(key)?key:''
   anchor.querySelector('em').textContent=k
-  document.getElementById('activeAr').href='/ar/?lang='+document.documentElement.lang;const room=document.getElementById('tabletop');room.href='/meeting/?zone='+(k||'S');room.querySelector('b').textContent=k?k+'　':''
+  const ar=document.getElementById('activeAr');if(k)ar.dataset.zone=k;else delete ar.dataset.zone
+ ar.href='/ar/'+(k&&k!=='A'?k+'/?from=review&':'?')+'lang='+document.documentElement.lang;ar.textContent=(k?k+' · ':'')+'AR 1:200';const room=document.getElementById('tabletop');room.href='/meeting/?zone='+(k||'S');room.querySelector('b').textContent=k?k+'　':''
   anchor.href='/control/?lang='+document.documentElement.lang+'&z='+(k==='A'?3:k?1:0)+'&zone='+(k||'P')
  }
  new MutationObserver(update).observe(document.getElementById('zone-index'),{subtree:true,attributes:true,attributeFilter:['aria-current']})

@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KunHai · AR</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(14px,3vw,48px);max-width:1440px;min-height:100vh;color:#10384a;background:linear-gradient(140deg,#e1f1fc,#f8fbfa 55%,#d5efe5);font:16px/1.65 system-ui,sans-serif}header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{justify-content:space-between;border-bottom:1px solid #19586745;padding-bottom:16px}b,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.11em}main{display:grid;grid-template-columns:1.9fr 1fr;gap:3vw;margin:26px 0}h1{font-size:clamp(24px,3.6vw,50px);margin:.2em 0 .6em;line-height:1.2}button,select,a,label{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1.35;font-family:inherit;font-size:14px;font-weight:600;min-height:44px;text-decoration:none;color:inherit;background:linear-gradient(165deg,#ffffffbb,#d7f3f45c);border:1px solid #ffffffed;box-shadow:0 2px 7px #0d415315,inset 0 -1px 1px #42768838;border-radius:25px;padding:9px 15px}a:hover,button:hover,label:hover{border-color:#078f81}button[aria-pressed=true],.main{background:#114456;color:white}button:focus-visible,a:focus-visible{outline:3px solid #c04824}figure{margin:0;position:relative;background:radial-gradient(ellipse at 45% 26%,#f7fcff,#a6c6cd);border-radius:18px;overflow:hidden}figure img,canvas{display:block;width:100%;height:clamp(340px,40vw,590px);object-fit:contain}canvas{touch-action:none}#tools{margin:12px 0}#layers{margin:10px 0 16px}#state{color:#983622}aside{min-width:0}p{font-size:15px}#ar img{width:30px;height:23px;border-radius:6px;object-fit:cover;margin-right:9px}#ar:after{content:attr(aria-label)}[hidden]{display:none!important}section{min-width:0}footer{padding:14px 0;border-top:1px solid #15506035;color:#316374;font-size:13px}#hint{font-size:14px}@media(max-width:860px){main{display:block;margin:14px 0}aside{margin-top:22px}figure img,canvas{height:min(50vh,85vw)}button,select,a,label{padding:8px 12px}header b{font-size:11px}header{padding-bottom:10px}}
+#return{min-height:44px;display:inline-flex;align-items:center;padding:5px 11px;border-radius:12px;background:#e9f6f5;border:1px solid #9dbfca;color:#0c3f49;text-decoration:none}
+ #scaleNote{font-weight:550;color:#114e50;margin-top:0}
+ #tools button,#layers button,nav a,select,button{min-width:44px;min-height:44px}
+ @media(max-width:510px){header{gap:3px}header b{font-size:11px}#return{font-size:13px;padding-inline:8px}header select{font-size:14px;padding-inline:5px;max-width:92px}}
+</style><header><a id="return" href="/meeting/?zone=E">← 會議</a><b>KUNHAI　/　E　 ·　AR　1:200</b><select id="lang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
+<h1></h1><nav><a id="ar" class="main" rel="ar" hidden><img src="E.jpg" alt=""></a><button id="start" class="main"></button><a id="usd" download href="E.usdz">USDZ ↓</a><a id="glb" href="E.glb" download>GLB ↓</a><label id="pick" hidden><input type="file" accept=".glb" hidden>GLB ↑</label></nav>
+<main><section><figure><img id="cover" src="E.jpg" alt=""><canvas hidden></canvas></figure><nav id="tools" hidden><button id="home">↺</button><button id="top">⊤</button><button id="pan" aria-pressed="false">✥</button><button id="minus">−</button><button id="plus">＋</button></nav><nav id="layers"></nav><p id="hint"></p></section>
+<aside><p id="scaleNote"></p><small id="state"></small><p id="size"></p><p id="basis"></p><p id="pending"></p><small id="sources"></small></aside></main><footer>KunHai　/　E　 ·　1:200</footer>
+<script>
+const d={"title": {"zh-Hant": "園區管理室", "en": "Park office", "ja": "園内管理室", "ko": "공원 관리실"}, "zone": "E", "layers": ["site", "frame", "roof", "fit", "plant"], "pending": {"zh-Hant": "第 03、12 頁的廁所分置圖面兩端。第 12 頁 A–H 軸標 2910，較早立剖面 A–J 軸標 3024.5，配置與軸線待核。", "en": "Pages 03 and 12 place the restrooms at opposite ends. Page 12 labels grid A–H as 2910. Earlier elevations and sections label A–J as 3024.5. Confirm the layout and grid.", "ja": "03頁と12頁ではトイレが反対側にあります。12頁の通り芯間はA–Hが2910、旧立面・断面図はA–Jが3024.5で、配置と通り芯の確認が必要です。", "ko": "03쪽과 12쪽에서 화장실이 서로 반대편에 있습니다. 12쪽은 A–H축 간격을 2910으로, 이전 입면·단면도는 A–J축 간격을 3024.5로 표기해 배치와 축선을 확인해야 합니다."}, "status": {"zh-Hant": "概念提案／待建築師核定", "en": "Concept · Architect review pending", "ja": "設計案／建築家の確認待ち", "ko": "개념 제안 · 건축가 검토 대기"}, "basis": {"zh-Hant": "依第 12 頁安排折角平面、園區解說與設備空間，參考第 22、28、29 頁的玻璃立面、斜撐與起伏雨棚。", "en": "The angled plan, visitor information area and equipment room follow p. 12. The glazing, diagonal supports and sweeping canopy draw on pp. 22, 28 and 29.", "ja": "折れ曲がる平面と園内案内・設備スペースは12頁を基に、ガラスの外壁、斜材、波打つ大屋根は22・28・29頁を参考にしています。", "ko": "꺾인 평면과 공원 안내 공간, 설비실은 12쪽을 따랐습니다. 유리 외벽과 경사 지지대, 물결 모양 캐노피는 22·28·29쪽을 참고했습니다."}, "parts": {"zh-Hant": "波形雨棚、鋼色斜撐、玻璃圍護、解說櫃台與展示牆。", "en": "Wave canopy, steel-toned braces, glazing, reception desk and exhibits.", "ja": "波形の大屋根、鋼色の斜材、ガラス外壁、受付、展示壁。", "ko": "물결 지붕, 강재색 가새, 유리 외벽, 안내 데스크와 전시 벽."}, "sources": ["03 · A1-02 · 115/07/15", "12 · A2-05 · 115/06/20", "22 · A3-05 · 115/05/21", "28 · A4-03 · 115/03/13", "29 · A4-03 · 115/03/13", "計畫書 1150701 · PDF 81–83 · 圖 60–63"], "coordinates": {"space": "local model", "axes": "XYZ, Z up", "unit": "metre for presentation only", "geoTransform": null, "siteTransform": null}, "mm": [313.0, 205.56, 52.43], "hash": "37c20ee33b5b10f4cb9bc4fd2491c887105e0661a265223f7574c139c554af56", "bytes": 17426460},q=s=>document.querySelector(s),el=s=>q('#'+s),can=q('canvas'),offline=location.protocol==='file:',lang=el('lang')
+const labels=[
+['開啟 3D','桌上 AR','回正','俯視','模型含景觀 · 寬 × 深 × 高','拖曳旋轉，雙指或滾輪縮放。下載與 AR 均為完整模型。','無法開啟 3D，請使用封面或下載模型。','選取本資料夾內的 GLB 進行離線預覽。','陳設','骨架','植栽','屋面','場地','封面'],
+['View 3D','Tabletop AR','Reset','Plan','Model with context · W × D × H','Drag to orbit, pinch or scroll to zoom. Files and AR show all layers.','3D unavailable. Use the cover or model download.','Choose this folder’s GLB to preview offline.','Fit-out','Frame','Planting','Roof','Site','Cover'],
+['3D 表示','卓上 AR','リセット','上面','周囲含む模型 · 幅 × 奥行 × 高さ','ドラッグで回転、ピンチで拡大。AR と配布ファイルは全層表示。','3D 非対応。表紙またはモデルをご利用ください。','同じフォルダの GLB を選択してください。','内装','骨組','植栽','屋根','敷地','表紙'],
+['3D 보기','탁상 AR','초기화','평면','주변 포함 모형 · 폭 × 깊이 × 높이','드래그로 회전, 두 손가락으로 확대. 파일과 AR은 모든 레이어를 표시합니다.','3D 사용 불가. 표지 또는 모델을 이용하세요.','같은 폴더의 GLB를 선택하세요.','비품','골조','식재','지붕','부지','표지']]
+let panX=0,panY=0,pan=false;el("pan").onclick=()=>{pan=!pan;el("pan").setAttribute("aria-pressed",pan)};let L,ready=false,failed=false,draw=()=>{},zoom=1,yaw=.45,pitch=.55
+function translate(){
+ let c=lang.value;document.documentElement.lang=c;L=labels[lang.selectedIndex]
+ const i=lang.selectedIndex,r=el('return'),from=new URLSearchParams(location.search).get('from')
+ const toReview=from==='review',toDocs=from==='downloads',zone=d.zone
+ r.href=toReview?'/review/?lang='+c+'#'+['play','discovery','ecology','office','shop','gate','wc1','wc2','camp','traffic']['BCDEFGHIJK'.indexOf(zone)]:toDocs?'/downloads/?lang='+c+'#ar-zones':'/meeting/?zone='+zone+'&resume=1'
+ r.textContent='← '+(toReview?['圖面','Plans','図面','도면']:toDocs?['下載','Files','資料','파일']:['會議','Meet','会議','회의'])[i]
+ el('scaleNote').textContent=['1:200 桌上概念模型。請用標示毫米核對擺放比例，非現地 1:1 定位。裝置擺放尚待實測。','1:200 concept model. Check the listed millimetres on your device. Physical placement is untested. No 1:1 registration.','1:200 卓上模型。表示寸法を端末上で確認してください。実機配置は未検証で、現地の原寸表示には対応しません。','1:200 탁상 모형. 표기된 mm로 크기를 확인하세요. 실기 배치는 검증 전이며 현장 1:1 정합은 지원하지 않습니다.'][i]
+ document.title=q('h1').textContent=d.zone+'　'+d.title[c]
+ for(let k of ['state','basis','pending'])el(k).textContent=d[k==='state'?'status':k][c]
+ el('pan').textContent=['平移','Pan','移動','이동'][lang.selectedIndex];el('size').textContent=L[4]+'　'+d.mm.join(' × ')+' mm';el('sources').textContent=d.sources.join('　/　')
+ el('start').textContent=L[can.hidden?0:13];el('ar').setAttribute('aria-label',L[1]);el('home').textContent=L[2];el('top').textContent=L[3]
+ el('hint').textContent=L[failed?6:offline&&!ready?7:5]
+ let names=d.zone<'E'?d.parts[c].split(/ *\/ */):L.slice(8)
+ q('#layers').querySelectorAll('button').forEach((b,i)=>b.textContent=names[i]||d.layers[i])
+}
+lang.value=Object.keys(d.title).includes(new URLSearchParams(location.search).get('lang'))?new URLSearchParams(location.search).get('lang'):'zh-Hant'
+lang.onchange=translate;translate()
+const ar=el('ar'),ios=ar.relList.supports?.('ar')||/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+if(location.protocol==='https:'&&(ios||/Android/.test(navigator.userAgent))){
+ ar.hidden=false;ar.href=ios?el('usd').href+'#allowsContentScaling=0':'intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(el('glb').href)+'&mode=ar_preferred&resizable=false#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(el('glb').href)+';end;'
+}
+function show(v){can.hidden=el('tools').hidden=el('layers').hidden=!v;el('cover').hidden=v;translate();if(v)draw()}
+async function open3D(file){
+ if(ready)return show(can.hidden)
+ if(offline&&!file)return q('input').click()
+ el('start').disabled=true
+ try{
+ const bytes=await(file||await fetch(el('glb').href)).arrayBuffer()
+ if(bytes.byteLength!==d.bytes)throw Error('Unexpected model')
+ if(crypto.subtle&&Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')!==d.hash)throw Error('Version mismatch')
+ scene(bytes);ready=true;failed=false;show(true)
+ }catch(e){console.error(e);failed=true;show(false)}
+ finally{el('start').disabled=false}
+}
+q('input').onchange=e=>{if(e.target.files[0])open3D(e.target.files[0])};el('start').onclick=()=>open3D()
+function scene(bytes){
+const n=new DataView(bytes).getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,n)))
+const gl=can.getContext('webgl2',{antialias:true,alpha:true});if(!gl)throw Error('WebGL2')
+const pr=gl.createProgram()
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(pr,s)}
+shader(gl.VERTEX_SHADER,`layout(location=0)in vec3 p;layout(location=1)in vec3 n;uniform mat3 R;uniform vec3 scale;uniform vec2 offset;uniform float h;out vec3 N,P;
+void main(){P=p;N=n;vec3 v=R*(p-vec3(0,h,0));gl_Position=vec4(v*scale,1.);gl_Position.xy+=offset;}`)
+shader(gl.FRAGMENT_SHADER,`precision highp float;in vec3 N,P;uniform mat3 R;uniform highp sampler2DShadow depthMap;uniform float diam,h;uniform vec4 color;uniform vec3 emit;uniform float rough,metal,wood;out vec4 result;
+void main(){vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;vec3 sun=normalize(vec3(-.4,.85,.5));vec3 eye=transpose(R)*vec3(0,0,1);float spec=pow(max(dot(n,normalize(sun+eye)),0.),mix(95.,8.,rough));
+vec3 base=color.rgb;float grain=sin(P.y*11200.+P.z*3000.+sin(P.x*580.+P.z*210.)*2.);
+base*=1.+wood*.085*grain*max(0.,1.-fwidth(grain));
+vec3 right=normalize(cross(vec3(0,1,0),sun)),up=cross(sun,right),v=P-vec3(0,h,0);
+vec3 st=.5+vec3(dot(v,right),dot(v,up),-dot(v,sun))*.98/diam;
+float vis=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)vis+=texture(depthMap,st+vec3(float(i)/1536.,float(j)/1536.,-.00023))/9.;
+vec3 light=vec3(.34,.40,.46)+n.y*.12+vec3(1.,.88,.72)*max(0.,dot(n,sun))*.85*vis;
+spec*=vis;
+vec3 c=base*light+spec*(.09+.48*metal)+emit*.5+vec3(.09,.13,.17)*pow(1.-clamp(dot(n,eye),0.,1.),4.)*(1.-rough);
+c=min(c,vec3(.72))+.27*(1.-exp(-max(c-.72,vec3(0.))/.27));result=vec4(pow(max(c,vec3(0.)),vec3(.4545)),color.a);}`)
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr)
+const u=Object.fromEntries('R scale h color emit rough metal wood'.split(' ').map(k=>[k,gl.getUniformLocation(pr,k)]))
+const items=[],buttons=[]
+function put(i,t){let a=g.accessors[i],v=g.bufferViews[a.bufferView];gl.bindBuffer(t,gl.createBuffer());gl.bufferData(t,new Uint8Array(bytes,28+n+v.byteOffset,v.byteLength),gl.STATIC_DRAW);return a}
+g.meshes.forEach((m,i)=>{
+ let b=document.createElement('button');b.setAttribute('aria-pressed','true');b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(buttons.every(x=>x.getAttribute('aria-pressed')==='false'))buttons.forEach(x=>x.setAttribute('aria-pressed','true'));draw()};buttons.push(b);el('layers').append(b)
+ for(let p of m.primitives){
+ let vao=gl.createVertexArray();gl.bindVertexArray(vao)
+ ;[p.attributes.POSITION,p.attributes.NORMAL].forEach((a,j)=>{put(a,gl.ARRAY_BUFFER);gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,3,gl.FLOAT,false,0,0)})
+ let a=put(p.indices,gl.ELEMENT_ARRAY_BUFFER),mat=g.materials[p.material]
+ items.push({b,vao,a,mat,m:mat.pbrMetallicRoughness})
+ }
+})
+items.sort((a,b)=>b.m.baseColorFactor[3]-a.m.baseColorFactor[3])
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+const shadow=gl.createProgram()
+function bindShader(type,body){
+ const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+body);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(shadow,s)
+}
+const side=1536,diam=Math.hypot(...d.mm)/1000
+bindShader(gl.VERTEX_SHADER,'layout(location=0)in vec3 p;uniform float diam,h;void main(){vec3 z=normalize(vec3(-.4,.85,.5)),x=normalize(cross(vec3(0,1,0),z)),y=cross(z,x);vec3 v=p-vec3(0,h,0);gl_Position=vec4(vec3(dot(v,x),dot(v,y),-dot(v,z))*1.96/diam,1.);}')
+bindShader(gl.FRAGMENT_SHADER,'precision highp float;void main(){}')
+gl.linkProgram(shadow)
+const tex=gl.createTexture(),fb=gl.createFramebuffer()
+gl.bindTexture(gl.TEXTURE_2D,tex)
+gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,side,side,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null)
+for(let a of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,a,gl.LINEAR)
+for(let a of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE)
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE)
+gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0)
+gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE)
+let cache=''
+function shadows(){
+ const signature=buttons.map(b=>b.getAttribute('aria-pressed')).join(',')
+ if(signature===cache)return
+ cache=signature;gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,side,side)
+ gl.useProgram(shadow);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT)
+ gl.uniform1f(gl.getUniformLocation(shadow,'diam'),diam);gl.uniform1f(gl.getUniformLocation(shadow,'h'),d.mm[2]/2000)
+ gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.25,3)
+ for(let {b,vao,a,m} of items)if(b.getAttribute('aria-pressed')==='true'&&m.baseColorFactor[3]===1){
+ gl.bindVertexArray(vao);gl.drawElements(gl.TRIANGLES,a.count,a.componentType,0)
+ }
+ gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(pr)
+ gl.uniform1f(gl.getUniformLocation(pr,'diam'),diam)
+}
+draw=()=>{
+ if(can.hidden)return
+ const ratio=Math.min(2,devicePixelRatio),W=Math.round(can.clientWidth*ratio),H=Math.round(can.clientHeight*ratio)
+ if(W!==can.width||H!==can.height){can.width=W;can.height=H}
+ shadows();gl.uniform2f(gl.getUniformLocation(pr,'offset'),panX,panY)
+ gl.viewport(0,0,W,H);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ let a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch),r=[a,b*s,-b*c,0,c,s,b,-a*s,a*c],dims=d.mm.map(x=>x/1000)
+ let w=Math.abs(a)*dims[0]+Math.abs(b)*dims[1],h=Math.abs(b*s)*dims[0]+Math.abs(a*s)*dims[1]+c*dims[2]
+ let k=1.78*zoom/Math.max(w*H/W,h)
+ gl.uniformMatrix3fv(u.R,false,r);gl.uniform3f(u.scale,k*H/W,k,-1.8/Math.hypot(...dims));gl.uniform1f(u.h,dims[2]/2)
+ for(let {b,vao,a,m,mat} of items){
+ if(b.getAttribute('aria-pressed')!=='true')continue
+ gl.bindVertexArray(vao);gl.depthMask(m.baseColorFactor[3]===1)
+ gl.uniform4fv(u.color,m.baseColorFactor);gl.uniform3fv(u.emit,mat.emissiveFactor);gl.uniform1f(u.rough,m.roughnessFactor);gl.uniform1f(u.metal,m.metallicFactor);gl.uniform1f(u.wood,/wood|teak|oak|bark/i.test(mat.name)?1:0)
+ gl.drawElements(gl.TRIANGLES,a.count,a.componentType,0)
+ }
+ can.dataset.view=JSON.stringify([yaw,pitch,zoom,gl.getError()])
+}
+window.onresize=draw
+}
+function scale(f){zoom=Math.max(.45,Math.min(10,zoom*f));draw()}
+el('home').onclick=()=>{panX=panY=0;zoom=1;yaw=.45;pitch=.55;draw()};el('top').onclick=()=>{panX=panY=0;yaw=0;pitch=Math.PI/2;zoom=1;draw()}
+el('plus').onclick=()=>scale(1.22);el('minus').onclick=()=>scale(.82)
+can.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0015))}
+let fingers=new Map(),gap=()=>Math.hypot(...[0,1].map(i=>[...fingers.values()][0][i]-[...fingers.values()][1][i]))
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY])}
+can.onlostpointercapture=can.onpointercancel=can.onpointerup=e=>fingers.delete(e.pointerId)
+can.onpointermove=e=>{let p=fingers.get(e.pointerId);if(!p)return;let old=fingers.size===2?gap():0;fingers.set(e.pointerId,[e.clientX,e.clientY]);if(old)return scale(gap()/old);if(pan||e.shiftKey){panX+=2*(e.clientX-p[0])/can.clientWidth;panY-=2*(e.clientY-p[1])/can.clientHeight;return draw()}yaw+=(e.clientX-p[0])*.008;pitch=Math.max(.03,Math.min(Math.PI/2,pitch+(e.clientY-p[1])*.008));draw()}
+can.onwebglcontextlost=()=>{failed=true;ready=false;show(false)}
+</script></html>

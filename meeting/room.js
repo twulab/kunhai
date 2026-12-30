@@ -29,7 +29,7 @@ if(new URL(location.href).searchParams.get('resume')==='1'){
 function remember(){
  try{sessionStorage.setItem(resumeKey,JSON.stringify({zone:s.zone,hash:new URL(bookmark(s)).hash,host}))}catch{}
 }
-on('road',remember);on('sceneDoor',remember);on('priority',remember)
+on('longTake',remember);on('road',remember);on('sceneDoor',remember);on('priority',remember)
 $('priority').onclick=()=>{remember();modal('A 區・優先參考','<p>連續圓弧、白色分枝拱架、兩側落地玻璃與無中柱空間為首要意向。中央接合構件截面待技師確認。</p><h3>York University Station</h3><p>雙曲次架、分片編碼與安裝公差</p><h3>Gosford Gate</h3><p>冷成型鋼分片與弧面接縫</p><h3>Angelo Caputo’s Fresh Markets</h3><p>鋼主梁、雙曲次架與接頭</p><h3>The Whale</h3><p>觀景動線與可步行屋頂的構造差異</p><div class="actions"><a class="action" id="sourceCases" href="/review/structures/?lang=zh-Hant#priority">開啟案例與原圖來源</a></div>');return false}
 on('visual',()=>{if(photo()&&s.low&&isA()){toggleLow();changeMode('paired')}else {if(photo()&&isA())s.model=true;changeMode(photo()?'paired':'picture')}})
 on('photo',()=>{s.focus=s.focus?'':'right';sync()})
@@ -65,11 +65,11 @@ function sync(){
  room.dataset.focus=s.focus;room.classList.toggle('hosting',host);room.classList.toggle('registered',reg())
  $('flat').dataset.light=dual()?s.a.light:1; $('space').dataset.light=isModel()&&!reg()?s.a.light:1
  document.title=(k==='S'?'全區':k+' '+title)+'｜鯤海建築師會議'
- put('key',k==='S'?'◎':k);put('place',title)
+ $('longTake').href='/voyage/?zone='+k;put('key',k==='S'?'◎':k);put('place',title)
  put('stamp',r.doc+'　'+r.date+'　PDF '+id)
  put('state',state);put('scope',scope)
  $('pdf').href=r.href;$('pdf').title='開啟 '+r.sheet;$('pdf').setAttribute('aria-label','開啟原始 PDF '+id+' '+r.doc)
- show('extra',!!other);show('priority',a);show('road',k==='S');show('modelAR',a)
+ show('extra',!!other);show('priority',a);show('road',k==='S');show('modelAR',k!=='S')
  if(other){put('extra',sub+' ↗');$('extra').href=sheets[other].href;$('extra').title=sheets[other].sheet}
  $('review').href='/review/?lang=zh-Hant#'+['site','whale','play','discovery','ecology','office','shop','gate','wc1','wc2','camp','traffic'][keys.indexOf(k)]
  put('question',cmp()&&!dual()?old+' '+idea:q);put('phase',host?'主持議程':'本區討論')
@@ -488,13 +488,20 @@ dialog.addEventListener('close',()=>dialog.classList.remove('palette'))
 on('layers',layers)
 function more(){
  const aux=nd()[7],links=aux?'<a id="also" target="_blank" rel="noopener" href="'+sheets[aux].href+'">'+s.zone+'　'+nd()[8]+' PDF '+aux+' ↗</a>':''
- modal('圖面、模型與操作','<div class="actions">'+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">A2-01 平面模型</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
+ modal('圖面、模型與操作','<div class="actions">'+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">A2-01 平面模型</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
  '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。K 尚無落點。</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–K 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 使用同源圓拱模組，請在相容裝置確認擺放尺寸。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
  on('table',drawingTable);on('qa',()=>showList(0));on('picture',()=>{close();select('A');changeMode('picture')});on('lite',()=>{close();toggleLow()})
 }
 on('more',more)
 function openAR(){
  remember()
+ if(!isA()){
+  const k=s.zone
+  if(!/^[B-K]$/.test(k))return
+  const u='/ar/'+k+'/'
+  modal(k+'　'+nd()[0]+' · 1:200','<div class="actions"><a class="action" id="arSite" href="'+u+'?lang=zh-Hant&from=meeting">3D 與桌上 AR</a><a download href="'+u+k+'.glb">下載 GLB</a><a download href="'+u+k+'.usdz">下載 USDZ</a></div><p>'+labels[k]+'</p><img id="qr" src="'+u+'qr.png" alt="手機掃描開啟 '+k+' 區桌上概念模型"><p>按開啟 3D 才載入模型。實機擺放尚待驗證，請在相容裝置核對毫米尺寸。此為桌上討論模型，未做現地 1:1 校準。</p>')
+  return
+ }
  modal('圓拱餐廳　·　桌上 AR 1:200','<div class="actions"><a id="arSite" class="action" href="/ar/?lang=zh-Hant&from=meeting">3D 與桌上 AR</a><a id="arZip" download href="/ar/KunHai-Restaurant-AR-offline.zip">離線包</a></div><p>手機請掃描正式站網址，選擇整體或六層拆解。白色分枝拱、圓弧光電屋面與 3D 場景採用同一來源模組。上部結構和接頭待核。</p><img id="qr" src="./tabletop-qr.png" alt="手機開啟圓拱餐廳 AR 的網址 QR 碼"><p>相容的 iPhone、iPad 或 Android 裝置可嘗試 AR。實機擺放和透明度尚待驗證。請先核對模型上 10 m 的標尺是否為 5 cm。</p><div class="actions"><a href="/ar/7309-owner-200.glb" download>下載 GLB</a><a href="/ar/7309-owner-200.usdz" download>下載 USDZ</a><button id="flatAr">原 A2-01 平面</button></div><p class="hint">離線包解壓後可開啟 index.html 觀看 3D。原生 AR 及外部圖面需連網。</p>')
  on('flatAr',drawingTable)
 }

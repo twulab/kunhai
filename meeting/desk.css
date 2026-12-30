@@ -258,3 +258,10 @@ dialog.palette{margin:4px auto auto;width:96vw;max-height:51dvh}
 #modelAR{color:#0b4856;font-weight:680}
 @media(max-width:1119px){#modelAR{padding-inline:6px}#sceneDoor span{display:none}}
 @media(max-width:420px){#current .docs{gap:3px}#room #pdf{padding-inline:5px}#room .docs #sceneDoor,#modelAR{padding:0;min-width:44px}}
+
+.mast #longTake{padding-inline:12px;color:#d0f1e7;border:1px solid #badcd844;white-space:nowrap;gap:6px}
+.mast #longTake strong{font:600 16px system-ui}
+@media(max-width:1350px){.identity span{display:none}}
+@media(max-width:1040px){#longTake span:nth-child(2){display:none}.mast #longTake{padding:0 5px}}
+@media(max-width:550px){.mast{gap:3px;padding-inline:7px}.mast #longTake{gap:1px;padding:0;width:44px}.mast #longTake svg{width:15px;height:15px}.mast .mark{font-size:16px}.mast #host{padding-inline:5px}}
+@media(max-width:366px){.mast .mark{font-size:0;letter-spacing:0;min-width:44px}.mast .mark span[data-i]{display:inline-flex}.mast nav{gap:1px}}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>鯤海 · 水岸長鏡頭｜會議放映</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101a19;color:#f3f6ea;font:16px/1.55 system-ui,"PingFang TC",sans-serif}
+main{padding:16px;display:grid;gap:14px;margin:auto;max-width:1260px;grid-template-rows:auto minmax(0,1fr) auto auto;min-height:0;height:100vh;height:100dvh}
+header,footer,section{display:flex;gap:12px;justify-content:space-between;align-items:center}
+header{font-size:13px;letter-spacing:.08em;color:#b2ddcd}
+b{letter-spacing:.21em;color:#fff}
+video{width:100%;min-width:0;height:100%;min-height:0;object-fit:contain;display:block;background:#0b1312;cursor:pointer}
+video,select,button,input,a{touch-action:manipulation}
+h1{font-size:clamp(19px,2vw,25px);margin:0;font-weight:520}
+p{margin:4px 0;color:#c3d5d2}
+button,a,select{display:block;padding:8px 13px;border-radius:5px;color:inherit;background:#1f302e;border:1px solid #486159;min-height:44px;text-decoration:none;font:inherit;cursor:pointer;white-space:nowrap}
+button{color:#142a24;background:#b3dec9;min-width:78px;font-weight:600}
+input[type=range]{min-height:44px;flex:1;accent-color:#b3dec9;min-width:0;cursor:pointer;margin:0}
+time{font:14px ui-monospace,monospace}
+select{min-width:0;max-width:38%;text-overflow:ellipsis}
+[hidden]{display:none}
+a{font-size:14px;display:flex;align-items:center}
+label{font-size:14px}
+@media(orientation:portrait){
+ main{height:auto;padding:14px}
+ video{height:auto;aspect-ratio:16/9}
+ section{align-items:stretch;flex-direction:column}
+ select{width:100%;max-width:none}
+ section>div{min-height:112px}
+ footer{display:grid;grid-template-columns:auto 1fr auto}
+ input[type=range]{grid-column:1/3;grid-row:1;width:100%}
+ time{font-size:12px}
+ button{grid-column:1}a{justify-self:end}
+}
+@media(orientation:landscape) and (max-height:560px){
+ main{grid-template-columns:minmax(0,1fr) 30%;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:8px 14px}
+ header,footer{grid-column:1/3}
+ section{align-items:stretch;flex-direction:column;justify-content:center;overflow:auto;min-width:0}
+ h1{font-size:18px}
+ p,select{font-size:14px}
+ select{max-width:none;width:100%}
+}
+main{max-width:1480px}
+header a{background:transparent;color:#d5eee8;border:1px solid #78969061;border-radius:22px;letter-spacing:0}
+button,footer a,select{border-radius:14px}
+#fly{background:#22483f}
+header b{margin-right:auto;margin-left:12px}
+header b span{letter-spacing:.05em;color:#badbce;font-weight:500}
+section{padding-inline:5px}
+#missing{position:fixed;top:65px;left:5%;right:5%;padding:10px;background:#ffedbe;color:#332111;border-radius:12px}
+#movie{border-radius:15px}
+@media(max-width:700px){header{gap:6px}.grade{display:none}header b{text-align:center;font-size:12px;margin:auto}header b span{display:block}header a{padding:5px 10px;font-size:14px}footer a{justify-self:stretch;justify-content:center}section>div{min-height:96px}}
+@media(orientation:landscape) and (max-height:560px){header{gap:5px}header b span{display:none}main{padding-block:2px}#movie{border-radius:8px}#note{line-height:1.4}section{padding-right:0}}
+</style>
+<main>
+<header><a id="return" href="/meeting/">← 會議</a><b>KUNHAI　<span>水岸長鏡頭</span></b><span class="grade">概念示意 · 待測量</span><a id="raw" href="waterfront.mp4">開啟 MP4 ↗</a></header>
+<video id="movie" controls playsinline muted preload="none" poster="cover.jpg" src="waterfront.mp4" aria-label="無聲會議影片"></video>
+<section>
+<div aria-live="polite"><h1 id="title"></h1><p id="note"></p></div>
+<select id="menu" aria-label="導覽章節"></select>
+</section>
+<footer><button id="toggle">播放</button><input type="range" id="seek" min="0" max="240" step=".01" value="0" aria-label="播放時間"><time id="clock"></time><a id="fly" href="flight/">進入 3D</a><a href="flight/#t=81&amp;hall=1">主廳淨空</a></footer>
+<div id="missing" role="alert" hidden>可再按原生播放鍵、開啟 MP4 或選擇 3D。3D 需要 WebGL 2。</div>
+</main>
+<script>
+const chapters=[{"t": 0, "label": "地球  /  西太平洋", "desc": "海岸線依 Natural Earth。地表、雲層與光線為概念示意。"}, {"t": 14, "label": "臺灣  /  西南海岸", "desc": "從臺灣海峽看向臺南。區域概覽，未套用地籍。"}, {"t": 23, "label": "臺南市  /  安南區", "desc": "十二佃路與公學路五段一帶。參考業主 KML，無衛星影像。"}, {"t": 30, "label": "穿雲  /  切換模型尺度", "desc": "以十二佃路兩端對位。KML 與七月圖局部有差異，轉場為示意。"}, {"t": 37, "label": "鯤海全區  /  圖界比對", "desc": "青線為 V2，黃虛線為手繪 KML。兩者局部不合，非地籍。"}, {"t": 42, "label": "十二佃路  /  北側入口", "desc": "圖示路幅 20 米。人車銜接與農地為示意，兩側計畫道路未開闢。"}, {"t": 46, "label": "鯨身、空地、餐廳與翹尾", "desc": "由左至右依序看四段空間。留白及獨立裝置的尺寸與位置待核。"}, {"t": 55, "label": "滯洪池  /  鯨身", "desc": "沿池岸下降，水面、岸緣和植群皆為概念示意。"}, {"t": 68, "label": "池岸與前庭  /  保留空地", "desc": "沿原圖入口線通往前庭。人車動線、鋪面及台階待核。"}, {"t": 72, "label": "A 親子餐廳  /  入口", "desc": "由前庭看向連續圓弧光電板、細白分枝拱與落地玻璃。"}, {"t": 75, "label": "A 門廊  /  玻璃局部剖視", "desc": "鏡頭穿越處僅在預覽剖開兩小段玻璃，實際門洞與動線待核。"}, {"t": 81, "label": "A 室內  /  拱架與採光", "desc": "主廳採無中柱構想。觀景層、家具與人物為比例示意。"}, {"t": 88, "label": "A 回望水岸  /  剖視", "desc": "經相鄰玻璃剖面離開，觀察室內與池岸之間的距離。"}, {"t": 96, "label": "A 外廊  /  升至二樓", "desc": "從簷口外側升高，沿觀景平台展開。"}, {"t": 104, "label": "A 二樓觀景平台", "desc": "同一組白拱、玻璃護欄與內退立面。自由探索未限制穿模。"}, {"t": 112, "label": "獨立翹尾  /  餐廳後方", "desc": "原尾板獨立高翹，不接屋頂。位置、角度與高度待核。"}, {"t": 119, "label": "A 連續圓弧光電屋頂", "desc": "半透明光電板沿弧面分格。中央接合、透光率與無中柱結構待核。"}, {"t": 131, "label": "B 極限冒險場", "desc": "按總圖屋頂線、軌道與軸點試排。挑戰設施與高度為提案。"}, {"t": 139, "label": "C 探索教育場", "desc": "依花架虛線與遊具圖元安排，攀爬設施和遮陽形式待核。"}, {"t": 147, "label": "D 生態教育屋", "desc": "沿西側弧線與八組屋緣展開。材質、步道與活動空間待確認。"}, {"t": 156, "label": "午後轉暮  /  池畔", "desc": "壓縮日夜時間。日落方位與水面倒影為視覺設計。"}, {"t": 165, "label": "E 園區管理室", "desc": "圈號為圖面索引。小圖為管理室獨立提案，尚未定位。"}, {"t": 169, "label": "F 紀念品販賣部", "desc": "小圖為神社造型販賣部。面積計算範圍與位置待核。"}, {"t": 173, "label": "G 牌坊", "desc": "鳥居與懸鐘採低亮軸線提案。圈號在水面，柱距與軸線待核。"}, {"t": 178, "label": "H 廁所1", "desc": "小圖為廁所一的獨立提案。圈號供索引，位置及尺寸待核。"}, {"t": 185, "label": "I 廁所2", "desc": "小圖為廁所二的獨立提案。配置與進出動線待確認。"}, {"t": 194, "label": "J 團康活動區", "desc": "母版有兩個 J 圈號。僅索引其中一處，位置與活動範圍待核。"}, {"t": 202, "label": "K 新增停車場｜位置待核", "desc": "小圖示意停車與夜間引導光。K 位置未定，總圖不另增車格。"}, {"t": 211, "label": "夜幕  /  回到池畔", "desc": "建築與景觀夜光為設計示意。各區均為提案，K 位置待核。"}, {"t": 220, "label": "玻璃廳  /  夜間迎賓", "desc": "室內暖光透過弧面光電板與玻璃，岸邊保留暗帶。全為光環境提案。"}, {"t": 224, "label": "北側入口  /  停靠與步行", "desc": "停靠區採下照光，步道低位引導。車格、動線和燈位待確認。"}, {"t": 232, "label": "翹尾  /  夜間主景", "desc": "暖色掠光描出獨立裝置。亮度、眩光與能耗尚待實測及工程評估。"}];
+// A.7309-R2 plan review cues for the meeting projection, independent of the film.
+const notes={42:"十二佃路圖示 20 米。東、西側計畫道路未開闢，出入口與後勤動線待核。",
+119:"北簷與停車帶平面投影重疊，淨高及柱位待核。光電分格和接合為提案。",
+224:"停靠下照、步道低光。北簷與停車帶投影重疊，車格與淨高待核。"};
+for(const c of chapters)if(notes[c.t])c.desc=notes[c.t];
+for(const c of chapters)c.desc=({"37": "手繪 KML 與新版總圖有差異，黃線僅供定位討論。地籍及高程須測量。", "42": "十二佃路圖示 20 米。東、西側計畫道路未開闢，出入口與後勤動線待核。", "119": "北簷與停車帶平面投影重疊，淨高及柱位待核。光電分格和接合為提案。", "224": "停靠下照、步道低光。北簷與停車帶投影重疊，車格與淨高待核。", "165": "未定位概念圖卡。圈號為圖面索引。小圖為管理室獨立提案，尚未定位。", "169": "未定位概念圖卡。小圖為神社造型販賣部。面積計算範圍與位置待核。", "173": "未定位概念圖卡。鳥居與懸鐘採低亮軸線提案。圈號在水面，柱距與軸線待核。", "178": "未定位概念圖卡。小圖為廁所一的獨立提案。圈號供索引，位置及尺寸待核。", "185": "未定位概念圖卡。小圖為廁所二的獨立提案。配置與進出動線待確認。", "194": "未定位概念圖卡。母版有兩個 J 圈號。僅索引其中一處，位置與活動範圍待核。", "202": "未定位概念圖卡。小圖示意停車與夜間引導光。K 位置未定，總圖不另增車格。"})[c.t]||c.desc;
+const $=id=>document.getElementById(id);
+const v=$('movie'), m=$('menu'),s=$('seek');
+const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+for(const chapter of chapters)m.add(new Option(fmt(chapter.t)+'  '+chapter.label,chapter.t));
+
+const args=new URLSearchParams(location.search),zone=args.get('zone')
+if(args.get('from')==='directory'){$('return').href='/directory/';$('return').textContent='← 目錄'}
+else if(/^[SABCDEFGHIJK]$/.test(zone||''))$('return').href='/meeting/?zone='+zone+'&resume=1'
+const stamp=new URLSearchParams(location.hash.slice(1))
+let request=Math.min(240,Math.max(0,Number(stamp.get('t'))||0))
+const go3D=t=>'flight/'+location.search+'#t='+t.toFixed(2)
+$('fly').nextElementSibling.href=go3D(81)+'&hall=1'
+function ui(){
+ const t=request??v.currentTime, row=chapters.reduce((a,b)=>t>=b.t-.04?b:a)
+ if($('title').textContent!==row.label){$('title').textContent=row.label;$('note').textContent=row.desc;m.value=row.t}
+ $('clock').textContent=fmt(t)+' / 04:00';s.value=t;$('fly').href=go3D(t)
+ $('raw').href='waterfront.mp4#t='+t.toFixed(2)
+ $('toggle').textContent=v.ended?'重播':v.paused?'播放':'暫停'
+}
+function apply(){
+ if(v.readyState>=1 && request!==null){const t=request;request=null;if(Math.abs(t-v.currentTime)>.05)v.currentTime=t}
+ ui()
+}
+function cue(t){
+ request=t;ui()
+ if(v.readyState<1){v.preload='auto';if(v.networkState!==2)v.load()}else apply()
+}
+function act(){
+ if(!v.paused){v.pause();return}
+ v.preload='auto';if(v.error)v.load()
+ const start=v.play()
+ if(start)start.catch(e=>{if(e.name!=='AbortError')$('missing').hidden=false})
+}
+for(const e of ['timeupdate','seeked','play','pause','ended'])v.addEventListener(e,ui)
+v.addEventListener('loadedmetadata',apply)
+v.addEventListener('playing',()=>{$('missing').hidden=true})
+$('toggle').onclick=act
+for(const el of [m,s])el.addEventListener(el===m?'change':'input',()=>cue(Number(el.value)))
+v.onerror=()=>{$('missing').hidden=false}
+window.addEventListener('pagehide',()=>v.pause())
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();act()}})
+ui()
+if(request>0)cue(request)
+</script></html>
