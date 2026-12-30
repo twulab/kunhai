@@ -56,9 +56,9 @@ section{padding-inline:5px}
  .screen button:hover{background:#1d524c}
  .screen progress{display:block;width:100%;height:6px;margin-top:9px;accent-color:#b2efd7}
  @media(orientation:portrait){.screen{width:100%;aspect-ratio:16/9}}
- </style>
+ @media(max-width:790px){header .grade{display:none}}@media(max-width:540px){header b{display:none}header a{padding:4px 8px}header #parkLink{background:#214141;color:#ddfff4}}</style>
 <main>
-<header><a id="return" href="/meeting/">← 會議</a><b>KUNHAI　<span>水岸長鏡頭</span></b><span class="grade">概念示意 · 待測量</span><a id="raw" href="waterfront.mp4">開啟 MP4 ↗</a></header>
+<header><a id="return" href="/meeting/">← 會議</a><b>KUNHAI　<span>水岸長鏡頭</span></b><span class="grade">概念示意 · 待測量</span><a id="parkLink" href="/park/?from=voyage">全園漫遊</a><a id="raw" href="waterfront.mp4">開啟 MP4 ↗</a></header>
 <div class="screen"><video id="movie" playsinline muted preload="none" poster="cover.jpg" aria-label="無聲會議影片"></video>
  <button id="screenPlay" aria-label="播放四分鐘無聲導覽">▶　播放 04:00</button>
  <div id="fetching" role="status" hidden>準備影片　<span id="percent">0%</span><progress id="buffer" max="24513864" value="0"></progress></div></div>
@@ -83,6 +83,7 @@ const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60
 for(const chapter of chapters)m.add(new Option(fmt(chapter.t)+'  '+chapter.label,chapter.t));
 
 const args=new URLSearchParams(location.search),zone=args.get('zone')
+if(/^[A-KS]$/.test(zone||''))$('parkLink').href+='&entry='+zone+(zone==='S'?'#overview=1':'#zone='+zone)
 if(args.get('from')==='directory'){$('return').href='/directory/';$('return').textContent='← 目錄'}
 else if(/^[SABCDEFGHIJK]$/.test(zone||''))$('return').href='/meeting/?zone='+zone+'&resume=1'
 const stamp=new URLSearchParams(location.hash.slice(1))

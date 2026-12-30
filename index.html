@@ -70,14 +70,27 @@ body.contents-page .front figure.cover{display:block;margin:1.6rem 0 1.8rem}
 #opening #conference:hover{background:#fff!important}
 #opening #conference span:last-child{font-size:21px;margin-left:7px}
 @media (max-height:540px) and (orientation:landscape){#opening #conference{margin-top:10px;font-size:15px!important;min-height:44px!important;padding:0 10px!important}}
-@media(max-width:500px){#opening #conference{margin-top:16px;min-height:46px!important}}</style><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["建築師會議", "Architect meeting", "建築設計会議", "건축 설계 회의"], ["A 區桌上 AR", "A · Tabletop AR", "A 卓上 AR", "A 탁상 AR"]]);document.addEventListener("kunhai-language",()=>{let a=document.getElementById("tabletop");if(a)a.href="/ar/?lang="+document.documentElement.lang})</script><body class="ocean">
+@media(max-width:500px){#opening #conference{margin-top:16px;min-height:46px!important}}</style><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["建築師會議", "Architect meeting", "建築設計会議", "건축 설계 회의"], ["A 區桌上 AR", "A · Tabletop AR", "A 卓上 AR", "A 탁상 AR"]]);document.addEventListener("kunhai-language",()=>{let a=document.getElementById("tabletop");if(a)a.href="/ar/?lang="+document.documentElement.lang})</script><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(["全園漫遊","Park walk","園内散策","공원 산책"]);document.addEventListener("kunhai-language",()=>{const a=document.getElementById('parkLink');if(a){const u=new URL(a.href);u.searchParams.set('lang',document.documentElement.lang);a.href=u.pathname+u.search+u.hash}})</script><style>
+#opening .doors{display:flex;align-items:stretch;gap:11px;margin-top:clamp(16px,3vh,34px)}
+#opening .doors #conference{margin:0}
+#opening .doors #parkLink{pointer-events:auto;min-height:48px;letter-spacing:.04em;font-weight:600;font-size:16px;background:linear-gradient(145deg,#185667bf,#022d46bb)!important}
+#opening #parkLink svg{color:#baffeb;flex:none}
+@media(max-width:600px),(max-height:540px){
+#opening .doors{margin-top:16px;gap:8px;width:calc(100vw - var(--edge)*2)}
+#opening .doors #conference,#opening .doors #parkLink{font-size:15px!important;letter-spacing:0;min-height:46px;padding:0 12px!important;gap:7px}
+#opening .doors #conference span:last-child{margin-left:0}
+}
+@media(max-width:430px){#opening .doors #conference span:last-child{display:none}html[lang=en] #opening .doors :is(#parkLink,#conference){font-size:14px!important;padding:0 9px!important;gap:5px}}
+@media(max-width:365px){#opening .doors #conference svg{display:none}#opening .doors #conference,#opening .doors #parkLink{padding-inline:8px!important}}
+@media(max-height:540px) and (orientation:landscape){#opening .doors{margin-top:10px}}
+</style><body class="ocean">
 <section id="opening" aria-label="鯤海遊憩生態教育園區">
 <picture><source media="(orientation:portrait)" srcset="/ocean-portrait.webp"><img src="/ocean-desktop.webp" fetchpriority="high" alt="鯨魚穿過灑入海中的陽光"></picture>
 <canvas id="sun" aria-hidden="true"></canvas>
 <header><div class="wordmark" translate="no"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M1 8Q6 4 12 8T23 8M1 13Q6 9 12 13T23 13M1 18Q6 14 12 18T23 18"/></svg>鯤海遊憩生態教育園區</div>
 <button id="swim" type="button" aria-label="暫停水波與光影" hidden></button>
 <a href="/directory/" class="contents"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 6h18M3 12h13M3 18h18"/></svg><span>網站目錄</span></a><span id="language-slot"></span></header>
-<div class="overture"><h1 translate="no">KUNHAI</h1><div class="prologue"><i></i><span>北冥有魚，其名為鯤</span></div><a id="conference" href="/meeting/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-5 0h10M7 13V8h5v5m0-3h5v3"/></svg><span>建築師會議</span><span aria-hidden="true">→</span></a></div>
+<div class="overture"><h1 translate="no">KUNHAI</h1><div class="prologue"><i></i><span>北冥有魚，其名為鯤</span></div><div class="doors"><a id="conference" href="/meeting/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-5 0h10M7 13V8h5v5m0-3h5v3"/></svg><span>建築師會議</span><span aria-hidden="true">→</span></a><a id="parkLink" href="/park/?from=home"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg><span>全園漫遊</span></a></div></div>
 <div class="routes"><div class="pair"><a class="reading" href="#story"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span>鯤與建築</span></a>
 <a class="tourDoor" data-tour href="/tour/"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>18 站導覽</span></a></div><div class="passage" role="navigation" aria-label="園區導覽">
 <a href="/review/earth-zoom/" id="earth-entry"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3 12h18M4.8 6.3Q12 10 19.2 6.3M4.8 17.7Q12 14 19.2 17.7"/></svg><span>地球定位</span></a>

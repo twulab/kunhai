@@ -354,11 +354,16 @@ footer{text-align:center;color:#c4d6d0;font-size:13px;margin:0 auto 14px}
  #film h2{font-size:15px}
  #filmClose{min-width:56px;padding:6px 10px}
 }
-</style><style>#filmLoading:not([hidden]){position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);display:grid;gap:12px;width:min(280px,64vw);place-items:center;text-align:center;padding:22px;background:#0e2424ec;border:1px solid #6496876e;z-index:3;border-radius:16px}#loadingBar{width:100%;accent-color:#94edd7}@media(orientation:landscape) and (max-height:540px){#filmLoading:not([hidden]){left:35%}}</style></head>
+</style><style>#filmLoading:not([hidden]){position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);display:grid;gap:12px;width:min(280px,64vw);place-items:center;text-align:center;padding:22px;background:#0e2424ec;border:1px solid #6496876e;z-index:3;border-radius:16px}#loadingBar{width:100%;accent-color:#94edd7}@media(orientation:landscape) and (max-height:540px){#filmLoading:not([hidden]){left:35%}}</style><style>.outing{gap:12px;white-space:nowrap}.outing a{display:inline-flex;min-height:44px;align-items:center;color:#f4fff9;text-decoration:none}.outing #parkLink{font:550 14px/1 system-ui;letter-spacing:0;border-radius:12px;padding:0 12px;background:#213e38;color:#dbffee;border:1px solid #50796d}#stage>header .outing #parkLink:hover{background:#376559}
+@media(max-width:1150px){#stage>header .outing span{display:none}.outing{gap:8px}#stage>header .outing a{letter-spacing:.02em}}
+@media(max-width:890px){#stage>header .outing #parkLink{font-size:13px;padding:0 8px}}
+@media(min-width:721px) and (max-width:930px){#stage>header .status{font-size:12px;white-space:normal;max-width:126px}}
+@media(orientation:landscape) and (max-height:540px) and (max-width:740px){#stage>header .status{display:none}#stage>header{grid-template-columns:minmax(0,1fr) auto auto auto}}
+</style></head>
 <body>
 <main id="stage">
 <header>
-  <a class="brand" id="tourBack" href="/" aria-label="返回首頁">← KUNHAI<span>WebGL　/　18</span></a>
+  <div class="brand outing"><a id="tourBack" href="/" aria-label="返回首頁">← KUNHAI<span>WebGL　/　18</span></a><a id="parkLink" href="/park/">全園漫遊</a></div>
   <div class="status">概念示意／待測量</div>
 
   <button id="filmOpen" type="button" aria-controls="film" aria-haspopup="dialog"><span>全程影片</span> <i>02:09</i></button>
@@ -441,6 +446,7 @@ document.documentElement.lang=language; document.title=tr(document.title)
 const by=id=>document.getElementById(id),locale=by('locale');locale.value=language
 const pathLang=path=>path+'?lang='+language
 for(const link of document.querySelectorAll('a'))link.href=pathLang(link.pathname)
+by('parkLink').href+='&from=tour';by('parkLink').textContent=['全園漫遊','Park walk','園内散策','공원 산책'][pos]
 const ret={review:'/review/',directory:'/directory/'}[params.get('from')]
 if(typeof ret==='string'){by('tourBack').href=pathLang(ret);by('tourBack').setAttribute('aria-label',ret==='/review/'?'互動圖面':'網站目錄')}
 locale.onchange=()=>{

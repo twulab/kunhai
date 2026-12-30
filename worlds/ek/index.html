@@ -7,7 +7,7 @@
 <title>KUNHAI / E–K</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="world.css">
-</head>
+<style>#parkLink{min-height:44px;min-width:44px;color:#075653;background:#bde5d9;border-radius:9px;font:600 14px/1.25 system-ui;padding-inline:9px;white-space:nowrap}#parkLink:hover{color:white;background:#13504b}@media(max-width:768px){.links #parkLink{padding:0 5px}.links{gap:2px}}@media(max-width:359px){header .logo{font-size:0}}</style></head>
 <body>
 <header>
   <a class="logo" id="home" href="/" aria-label="KUNHAI">
@@ -16,7 +16,7 @@
   </a>
   <nav id="zones" aria-label="E–K"></nav>
   <div class="links">
-    <a id="plan" href="/review/"><i data-icon="plan"></i><span data-t="plan"></span></a>
+    <a id="parkLink" href="/park/">漫遊</a><a id="plan" href="/review/"><i data-icon="plan"></i><span data-t="plan"></span></a>
     <a id="tour" href="/tour/"><i data-icon="tour"></i><span data-t="tour"></span></a>
     <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">EN</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
   </div>
@@ -81,4 +81,12 @@
 </aside>
 <noscript>KUNHAI · JavaScript / WebGL 2</noscript>
 <script type="module" src="visit.js"></script>
-</body></html>
+<script>
+(()=>{const a=document.getElementById('parkLink');function update(){
+ const u=new URL(location.href),l=document.documentElement.lang,z=u.searchParams.get('zone')||'E';
+ const key=/^[A-K]$/.test(z)?z:'E'
+ a.textContent=({en:'Walk',ja:'散策',ko:'산책'})[l]||'漫遊'
+ a.title=({en:'Park walk',ja:'園内散策',ko:'공원 산책'})[l]||'全園漫遊'
+ a.href='/park/?from=ek&lang='+encodeURIComponent(l)+'&entry='+key+'#zone='+key
+}update();new MutationObserver(update).observe(document.documentElement,{attributeFilter:['lang']});window.addEventListener('load',update);a.addEventListener('click',update)})()
+</script></body></html>
