@@ -66,6 +66,21 @@ body.desk .sta-nav #traffic:not([open]) summary small{display:block;color:#83401
  body.desk .sta-nav details:is(#whale,#play,#discovery):not([open]) summary small{display:block;font-size:0}
  body.desk .sta-nav details:is(#whale,#play,#discovery):not([open]) summary small::before{content:attr(data-adj);font:600 13px ui-monospace,monospace}
 }
+@media not all and (prefers-reduced-transparency:reduce){
+html body.desk .sta-nav>details:not([open]){box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Review controls over the existing ocean gradient. */
+html body.desk :is(.bridge a,#kh-language select,#spatial-bar a,#zone-index a:not([aria-current]),.sta-nav>details:not([open])>summary):not(:active){
+ background:linear-gradient(115deg,#ffffff70 0%,#ffffff1a 28%,#ffffff09 54%,#ffffff40 76%,#fff1 87%),linear-gradient(175deg,#c4f1fc35,#87d9e542 70%,#dcfff82e)!important;
+ box-shadow:inset 0 1px #ffffffdb,inset 0 -1px #77bbc22b,0 3px 8px -3px #08456825!important;
+ -webkit-backdrop-filter:none;backdrop-filter:none
+}
+html body.desk :is(.bridge a,#kh-language select,#spatial-bar a,#zone-index a:not(:last-child),.sta-nav>details:not([open])>summary):not(:hover):not(:active):not([aria-current]){
+ border-color:#ffffffd6 #89bfc550 #649ead40 #ffffffbd!important
+}
+}
+#whale #map.dark #drawing{shape-rendering:geometricPrecision}
+#whale #map.dark #drawing #finegrid>path{stroke-opacity:.33}
+#whale #map.dark #drawing #majorgrid>path{stroke-opacity:.55}
 </style>
 <body class="desk"><header><a href="/">KUNHAI</a><strong>鯤海遊憩生態教育園區</strong><div class="bridge"><a href="/directory/">網站目錄</a><a href="#issues">重點討論</a></div></header>
 <main>
