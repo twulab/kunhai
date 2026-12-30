@@ -36,6 +36,7 @@ function open(i){
  $('#quality').innerHTML=para(whale?['線位依 A2-01 擷取。圖中軸號與 P1–P5 為校核索引，部分圖塊未展開。','DWG ↔ PDF 06　·　65 點最大偏差 0.061 mm，尾鰭 294 點單向抽查最大 1.041 mm。','P1 = (0, 0) m　·　+Y ↑　·　AR 1:200　·　423 × 156 mm','屋頂與高度待同版立剖面確認。']:['PDF 03 原向量圖，北向依圖示。紙面距離換算公尺，未套疊 KML。','03、04 舊預覽四點配準 RMS 0.309 m，並非實測精度。現僅顯示 03，未核現地座標。','尚待同版三維資料。'])
  $('#quality').innerHTML+=refsHtml
  $('#facts').innerHTML=whale?'<p><span>平面軸距</span><strong>84.60 × 31.20 m</strong></p><p><span>主體與尾鰭包絡</span><strong>115.35669 × 36.41752 m</strong></p><p><span>尾鰭水平間隔</span><strong>ΔX 8.05963 m</strong></p><a href="#issues">重點討論</a>':para([['全區平面圖・左下','北側停車與道路，出入口方向待確認。','','J 團康活動區，露營為討論選項。','B 極限冒險場與 C 探索教育場。'][i]])
+ if(data[i][0]==='play') $('#facts').insertAdjacentHTML('beforeend','<a href="/review/play-facilities/" style="display:inline-block;white-space:normal;overflow-wrap:anywhere;max-width:95%">B 極限冒險場／C 探索教育場｜遊樂與共融設施</a>')
  kind=buttons('#modes',whale?['精密平面','七月原圖','疊圖','3D 浮雕']:['局部','全張'],j=>{if(!whale){fit(j?sheet():box);kind.forEach((b,k)=>b.setAttribute('aria-pressed',j===k));return}setMode(j)})
  places=buttons('#places',[...Object.keys(zones),...(whale?['全張']:['北向圖例'])],j=>{
  if(j===Object.keys(zones).length){if(whale){setMode(1);fit(sheet())}else fit(paperZone([129,296,48,45]));return}
