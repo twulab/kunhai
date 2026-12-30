@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>全球鯨魚意象建築 · KUNHAI</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#093852;--sea:#006390;--green:#006c59;--line:#aecfda;--soft:#44677b;scroll-padding:16px}
+body{margin:0 auto;max-width:1370px;padding:0 clamp(15px,4vw,64px);color:var(--ink);background:radial-gradient(ellipse 58% 480px at 82% 5%,#bfeee9,transparent),linear-gradient(145deg,#e0f3fc,#f7fcff 39%,#ebfaf5);font:16px/1.6 "Helvetica Neue",Arial,"PingFang TC",sans-serif;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+:lang(ko){word-break:keep-all}
+h1,h2,h3,p,figure{margin:0}
+a{color:var(--sea);text-decoration:none}
+button,select{color:inherit;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0077ad;outline-offset:4px}
+header,nav,.group,summary,.sources,.meta,.actions,.top,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:16px 0;border-bottom:1px solid var(--ink);justify-content:space-between}
+.brand{display:flex;align-items:center;gap:6px;font-size:21px;letter-spacing:-.8px;font-weight:800}
+.brand svg{width:34px}
+.glass,select,button{display:inline-flex;text-align:center;align-items:center;justify-content:center;min-height:44px;border:1px solid #94bfcc;border-radius:14px;padding:8px 15px;font-size:14px;font-weight:650;line-height:1.35;color:#094766;background:radial-gradient(ellipse 68% 74% at 27% 0,#fff,transparent),linear-gradient(168deg,#ffffffde,#edfaffbd 56%,#bbebeeaa 91%,#f4ffff);box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px #16668018,0 2px 2px #08466912,0 6px 15px -6px #114b6945}
+select{max-width:100%;padding:7px}
+.glass:hover,button:hover,select:hover{border-color:#006790}
+.primary,[aria-pressed=true]{color:white;border-color:var(--sea);background:linear-gradient(166deg,#1d87a8,#006189 62%,#007d85);box-shadow:inset 0 2px 2px #ffffff80,inset 0 -2px 2px #00344a73,0 4px 10px #07587835}
+.hero{display:grid;gap:16px;align-items:center;padding:26px 0}
+h1{font-size:clamp(30px,8.65vw,62px);line-height:1.09;letter-spacing:-.047em;text-wrap:balance}
+:lang(en) h1{font-size:clamp(36px,8.5vw,62px)}
+.hero p{font-size:clamp(16px,1.55vw,20px);line-height:1.6;text-wrap:pretty;margin:15px 0 19px;max-width:32em;color:var(--soft)}
+figure svg{display:block;width:100%}
+figcaption{display:flex;justify-content:center;flex-wrap:wrap;font-size:13px;gap:5px 14px;color:var(--soft)}
+figcaption span{display:flex;align-items:center;gap:5px}
+figcaption i{width:15px;height:4px}
+figcaption small{width:100%;text-align:center;font-size:12px}
+section{border-top:2px solid var(--ink);padding:20px 0 40px}
+.top{justify-content:space-between;margin-bottom:16px}
+h2{font-size:clamp(24px,2.7vw,33px);letter-spacing:-.03em;line-height:1.25}
+output,.num{font:600 14px/1.3 ui-monospace,monospace;color:var(--sea)}
+nav{gap:8px;margin-bottom:20px}
+details{border-top:1px solid var(--line);scroll-margin:8px}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:clamp(78px,21vw,138px) 1fr 30px;gap:9px;padding:15px 0;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:hover .name{color:#0075a7}
+.name{display:block;font-size:clamp(19px,2vw,26px);font-weight:700;line-height:1.22;letter-spacing:-.025em;margin:3px 0}
+.place,.team,.sub{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.sub{color:var(--green);font-size:13px;font-weight:650}
+.num{margin-right:9px}
+.meta{grid-column:2/3;gap:5px 10px;font-size:13px}
+.state{color:var(--green);font-weight:650}
+.state:before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:currentColor;border-radius:50%}
+.s1{color:#0062a1}.s2{color:#924514}
+.icon{grid-column:3;grid-row:1/3;justify-self:end;width:30px;height:30px;background:#fff9;border:1px solid #9bbfcd;display:grid;place-items:center;border-radius:50%;font:22px/1 Arial;color:var(--sea)}
+.icon:after{content:"+"}[open] .icon:after{content:"−"}
+.thumb{grid-row:1/3;width:100%}
+[open]{background:#ffffffba;border-top:2px solid var(--sea)}
+[open] summary,.body{padding-inline:12px}
+.body{padding-bottom:22px}
+.info,.questions{display:grid;gap:18px}
+.info>div{border-top:1px solid var(--line);padding-top:12px}
+h3{font-size:16px;letter-spacing:-.01em;line-height:1.35;margin-bottom:7px;color:var(--sea)}
+.info .ask h3,.ask p{color:var(--green)}
+.ask p{font-weight:600}
+.sources{margin-top:22px;gap:8px}
+.sources strong{font-size:14px;margin-right:6px}
+.sources a,.sources button{font-size:13px;padding:8px 12px}
+.note{color:var(--soft);font-size:14px;margin-top:18px}
+.questions{margin-top:25px}
+.questions article{border-top:1px solid var(--line);padding-top:14px}
+.questions h3{font-size:20px;margin:8px 0}
+.questions .num{color:var(--green)}.questions a{display:inline-flex;align-items:center;min-width:46px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+footer{font-size:13px;white-space:nowrap;text-align:center;border-top:1px solid var(--ink);padding:20px 0 28px;color:var(--soft)}
+@media(max-width:520px){header .brand{font-size:17px}header .brand svg{width:25px}header{gap:8px}header .glass{order:3;width:100%;justify-content:flex-start}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:8px}summary{gap:6px;grid-template-columns:23% minmax(0,1fr) 27px}.icon{width:26px;height:26px;font-size:18px}.meta{grid-column:2/4;padding-right:25px}.actions .glass{flex:1;font-size:13px;padding:8px}.team{font-size:13px}.body,[open] summary{padding-inline:8px}}
+@media(min-width:521px){header .glass{margin-left:auto}.questions{grid-template-columns:1fr 1fr}.hero{max-width:740px;margin:auto}figure{max-width:620px;margin:auto}.body,[open] summary{padding-inline:18px}.thumb{grid-row:1}.icon{grid-row:1;grid-column:4}.meta{grid-column:3;display:grid}summary{grid-template-columns:22% 1fr 23% 32px;gap:15px}.sources button{margin-left:auto}}
+@media(min-width:850px){.hero{grid-template-columns:42% 58%;max-width:none;padding:38px 0;gap:0}figure{width:100%;max-width:none}h1{font-size:clamp(40px,4.35vw,63px)}:lang(en) h1{font-size:clamp(40px,4.4vw,62px)}.intro{padding-right:16px}.info{grid-template-columns:repeat(3,1fr);gap:26px}.questions{gap:30px}.place,.team{font-size:15px}.meta{grid-template-columns:1fr 1fr;font-size:15px}summary{grid-template-columns:16% 1fr 31% 44px;gap:24px;padding:19px 22px}[open] summary,.body{padding-inline:22px}.thumb{max-height:94px}.icon{width:36px;height:36px}nav{gap:12px}.questions article{padding-right:24px}.top{margin-bottom:18px}.hero p{max-width:24em}}
+@media print{body{background:white;font-size:12px}header,nav,.actions,.icon,.sources button{display:none}details,article{break-inside:avoid}.hero{grid-template-columns:1fr 1fr}.info{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M1 3Q13 1 20 12Q27 1 39 3Q36 16 24 18L22 24H18L16 18Q4 16 1 3" fill="#0076a2"/><path d="M1 27Q11 20 21 26Q30 30 39 23" fill="none" stroke="#009b79" stroke-width="3"/></svg>KUNHAI</div>
+<a class="glass" id="back" href="/review/#whale">← 03　親子餐廳</a>
+<select id="lang" aria-label="語言 / Language / 言語 / 언어"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
+<main><div class="hero"><div class="intro"><h1>全球鯨魚意象建築</h1><p id="lead"></p><div class="actions"><a class="glass primary" href="#cases"></a><a class="glass" href="#topics"></a></div></div>
+<figure><svg viewBox="0 0 660 308" aria-hidden="true" fill="none">
+<defs>
+ <linearGradient id="skin" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#92e3e2"/><stop offset="1" stop-color="#1194ba"/></linearGradient>
+ <linearGradient id="glass" x2=".1" y2="1"><stop stop-color="#045e82"/><stop offset="1" stop-color="#8ce2f5"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#4994ad" stroke-opacity=".22"/></pattern>
+ <pattern id="rib" width="22" height="30" patternUnits="userSpaceOnUse" patternTransform="skewY(-7)"><path d="M1 0V32" stroke="#f7ffff" stroke-width="2"/></pattern>
+ <path id="backCurve" d="M31 214C77 78 196 46 338 105S486 186 533 93"/>
+ <g id="person" stroke-linecap="round" stroke="#063653" stroke-width="3"><circle cy="-19" r="2" fill="#063653" stroke="none"/><path d="M0-14V-8M-3 0L0-8L3 0M-4-8L0-14L4-8"/></g>
+</defs>
+<path d="M0 12H660V300H0Z" fill="url(#grid)"/>
+<g stroke="#528ea6" stroke-width=".85" stroke-dasharray="4 5"><path d="M6 222H654M83 22V288M323 6V297M534 8V280M20 248L648 172M23 70H640"/></g>
+<path d="M12 228L156 284L633 222L498 181Z" fill="#b2dadf"/>
+<path d="M43 225L147 268L603 212L507 180Z" fill="#ebffff" stroke="#5899b0"/>
+<path d="M91 182L403 152L480 178L483 213L171 253L91 222Z" fill="url(#glass)" stroke="#07587e" stroke-width="2"/>
+<path d="M171 201L480 178V214L171 253ZM91 181L171 201V253L91 222Z" fill="url(#rib)"/>
+<g stroke="#03496a" stroke-width="3"><path d="M171 251V179L402 152L485 178V214M215 246V174M260 240V168M305 236V163M350 230V158M395 224V152M440 219V164M171 220L484 181"/></g>
+<path d="M311 182L350 177V230L311 235Z" fill="#063957"/><path d="M303 236L356 229L379 237L327 244Z" fill="#fcffff" stroke="#167390"/>
+<path d="M31 214C77 78 196 46 338 105S486 186 533 93L591 131C542 227 459 181 382 149S214 125 128 254Z" fill="url(#skin)" stroke="#00799f" stroke-width="2"/>
+<g stroke="#007da0" stroke-width="1" opacity=".75" id="mesh"></g>
+<path d="M128 254C214 125 305 117 382 149S542 227 591 131" stroke="#035476" stroke-width="5"/>
+<path d="M533 93Q475 103 431 23Q507 20 548 61Q587 7 648 20Q633 109 590 132Z" fill="url(#skin)" stroke="#087a99" stroke-width="2"/>
+<g stroke="#138db0"><path d="M431 23Q522 71 590 132M468 27Q534 67 590 132M508 35Q551 70 590 132M548 61L590 132M648 20Q581 59 590 132M616 22Q566 63 590 132M579 34Q558 63 590 132M456 56Q512 62 560 82Q597 39 642 43M479 76Q535 84 574 106Q604 68 631 73"/></g>
+<path d="M174 117L297 103L346 121L220 136Z" fill="#c0fff0" stroke="#00765d" stroke-width="2"/><path d="M220 136L346 121V128L220 144L174 125V117Z" fill="#00866c"/>
+<path d="M174 117V100L220 119L346 104V121M220 119V136M248 115V132M283 111V128M315 108V124M197 110V127" stroke="#087964" stroke-width="1.3"/>
+<use href="#person" x="251" y="118"/><use href="#person" transform="translate(264 117) scale(.7)"/><use href="#person" x="295" y="248"/><use href="#person" transform="translate(308 246) scale(.7)"/><use href="#person" x="409" y="233"/>
+<g stroke="#057da0" stroke-linecap="round"><path d="M25 269H106M61 278H95M146 293H239M485 252H623M550 262H652M514 272H583"/><path d="M67 64q9-6 17 1q8-10 17-8M105 42q6-4 12 1q6-7 12-5" stroke-width="2"/></g>
+</svg><figcaption></figcaption></figure></div>
+<section id="cases"><div class="top"><h2></h2><output aria-live="polite"></output></div><nav></nav><div id="list"></div></section>
+<section id="topics"><div class="top"><h2></h2><a href="#cases" class="glass"></a></div><div class="questions"></div><p class="note"></p></section></main>
+<footer>Powered by 昭志工業股份有限公司</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const langs=['zh-Hant','en','ja','ko'];
+let pref;
+try{pref=localStorage.getItem('kunhai.lang')}catch{}
+let lang=[new URLSearchParams(location.search).get('lang'),pref,'zh-Hant'].find(x=>langs.includes(x)),filter=0;
+const t=s=>s.split('|')[langs.indexOf(lang)]??s;
+const num=n=>String(n).padStart(2,'0');
+const sketches=[
+'M5 59Q66 -19 155 59L120 58Q85 22 26 59Z M46 49V59H120V52M65 43V59M84 42V59M103 45V59',
+'M9 59V43Q58 -12 136 40L151 43L148 59Z M9 43H151M34 43L49 23M55 43L67 19M77 43L86 21M98 43L103 26M117 43L119 32M22 43V59M55 43V59M88 43V59M121 43V59',
+'M6 9Q54 12 80 39Q115 9 154 9Q133 41 89 46H71Q25 38 6 9Z M27 31V59H132V33M41 36V59M70 46V59M89 46V59M120 36V59',
+'M9 59C6 22 56 14 90 30Q128 44 150 24L144 58H105Q83 37 62 59Z M25 59A17 17 0 1 1 59 59ZM51 24L25 11L87 6L61 24Z',
+'M6 59L34 17L71 46L101 29L154 59ZM34 17L39 58M101 29L93 58M51 59V45H63V59M112 57H127L112 45Z',
+'M6 40C7 14 70 10 101 31Q126 41 140 9L154 20Q145 48 101 49L117 59H39L54 48Q7 54 6 40ZM21 25Q12 42 36 50M42 19Q26 32 54 48M61 18Q44 31 73 50M82 23Q64 37 95 48M101 31Q89 41 109 47',
+'M38 44Q54 1 87 7Q108 12 115 44Z M38 45V60H115V45M53 45Q69 9 87 7M71 45Q82 9 87 7M90 45L87 7M10 44H148M47 50H106V56H47Z',
+'M13 15L147 36L145 51L106 59H44L12 49Z M12 24L147 44M13 35L146 50M32 18V54M57 22V59M82 26V59M107 31V57M132 34V54'
+];
+const lerp=(a,b,f)=>a+(b-a)*f;
+const edgeA=[31,214,77,78,196,46,338,105,486,186,533,93],edgeB=[128,254,214,125,305,117,382,149,459,181,591,131];
+const curve=f=>edgeA.map((a,i)=>lerp(a,edgeB[i],f));
+const lines=[];
+for(let i=1;i<8;i++){let p=curve(i/8); lines.push('M'+p.slice(0,2)+'C'+p.slice(2,8)+'S'+p.slice(8))}
+function at(p,u){
+ let a=u<1?p.slice(0,8):[p[6],p[7],2*p[6]-p[4],2*p[7]-p[5],...p.slice(8)];
+ let f=u<1?u:u-1;
+ while(a.length>2)a=a.slice(2).map((x,i)=>lerp(a[i],x,f));
+ return a;
+}
+for(let i=1;i<32;i++){let u=i/16;lines.push('M'+at(edgeA,u)+'L'+at(edgeB,u))}
+$('#mesh').innerHTML='<path d="'+lines.join('')+'"/>';
+const ui={
+ "back": "親子餐廳|Family restaurant|親子レストラン|가족 식당",
+ "title": "全球鯨魚意象建築|Whale-inspired Architecture|世界のクジラ建築|세계의 고래 건축",
+ "intro": "滯洪池是鯨身。親子餐廳是浮出水面的鯨尾。另設翹起尾巴的裝置藝術，仍待確認。|The detention pond forms the whale’s body. The family restaurant is its tail rising above the water. A separate upturned tail sculpture is still under consideration.|調整池がクジラの体です。親子レストランは水面から現れる尾びれです。尾を跳ね上げた姿のアート作品は別途検討中です。|홍수 조절용 저류지는 고래의 몸통입니다. 가족 식당은 수면 위로 올라온 고래 꼬리입니다. 별도로 꼬리를 치켜든 모습의 조형물은 검토 중입니다.",
+ "topics": "鯤海討論題|Questions for Kunhai|鯤海での検討点|쿤하이 논의 주제",
+ "cases": "全球案例|Case studies|世界の事例|세계 사례",
+ "filters": [
+  "全部|All|すべて|전체",
+  "具象鯨形|Whale forms|クジラの姿|고래 형상",
+  "鯨背與尾鰭|Backs & tails|背と尾びれ|등과 꼬리",
+  "故事與名稱|Story & name|物語と名前|이야기와 이름"
+ ],
+ "status": [
+  "已建成|Built|竣工|완공",
+  "預定開放|Opening planned|開館予定|개관 예정",
+  "提案已終止|Cancelled proposal|計画中止|계획 중단"
+ ],
+ "caption": "構造比較示意｜原創線圖，無比例|Structural study · Original sketches, not to scale|構造比較用の概念図・縮尺なし|구조 비교용 개념도 · 축척 없음",
+ "shape": "形態與用途|Form and use|形と用途|형태와 용도",
+ "frame": "構造與材料|Structure and materials|構造と材料|구조와 재료",
+ "refs": "原始資料與圖集|Sources and galleries|資料と写真|자료와 사진",
+ "ask": "帶回鯤海|For Kunhai|鯤海への問い|쿤하이에 적용한다면",
+ "link": "複製案例連結|Copy case link|リンクをコピー|링크 복사",
+ "copied": "已複製|Copied|コピー済み|복사됨",
+ "index": "回到案例|Back to cases|事例へ戻る|사례로 돌아가기",
+ "au": "原案終止決議見 Busselton Jetty 2023/24 年報附註 19（AUDC）。市議會紀錄另說明碼頭合約終止及岸上設施。|See Busselton Jetty’s 2023/24 annual report, note 19, under AUDC for the cancellation. Council minutes cover the pier contract and shore facility.|中止の記録はBusselton Jetty 2023/24年報注記19の「AUDC」を参照。桟橋の契約と陸上施設は市議会議事録に記載。|중단 근거는 Busselton Jetty 2023/24 연례 보고서 주석 19 AUDC 항목 참조. 부두 계약과 육상 시설은 시의회 회의록에 나온다.",
+ "legend": [
+  "主架|Frame|主架構|주골조",
+  "曲面外殼|Curved skin|曲面外装|곡면 외피",
+  "觀景台|Lookout|展望台|전망대"
+ ],
+ "topicsList": [
+  [
+   "哪些部位要承重？|What carries the loads?|どこで荷重を支えるか|어디서 하중을 받을까",
+   "比較整體雙曲屋頂與規則柱網加獨立防水層。後者可試用次架撐起分片外殼，另畫觀景台的支撐與接點。|Compare a load-bearing curved roof with a regular grid and a separate weather barrier. For the latter, sketch panel supports and a distinct support path for the deck.|曲面屋根全体で支える案と、整形の柱割りに防水層を独立させる案を比較。後者は外装下地と展望台の支持・接合を別々に描く。|곡면 지붕이 하중을 받는 안과 규칙적인 기둥에 독립 방수층을 둔 안을 비교한다. 후자는 외장 하부틀과 전망대 지지부를 따로 그려 본다.",
+   "01 / 04"
+  ],
+  [
+   "一家人怎麼走？|How do families move?|家族はどう歩くか|가족은 어떻게 이동할까",
+   "從餐桌畫到觀景台，試走推車路線。標出視線死角、防滑、欄杆防攀、疏散出口與強風封閉點。|Trace a stroller route from table to lookout. Mark blind spots, slip risks, climbable edges, exits and high-wind closure points.|食卓から展望台までベビーカーの経路をたどり、死角、防滑、手すりの乗り越え防止、避難口、強風時の閉鎖位置を確認する。|식탁에서 전망대까지 유모차 동선을 그린다. 사각지대, 미끄럼 방지, 난간 오름 방지, 대피구와 강풍 시 통제 지점을 표시한다.",
+   "05 / 06"
+  ],
+  [
+   "光電留在哪裡？|Where could solar fit?|太陽光パネルはどこに置くか|태양광은 어디에 둘까",
+   "把緩坡候選區、遊客區及維修通道分開標。比較尾鰭投影、板面眩光、排水與換板動線。|Map shallow slopes, visitor areas and maintenance access separately. Check tail shadows, glare, drainage and panel replacement routes.|緩勾配の候補地、来場者エリア、保守通路を分け、尾びれの影、反射光、排水、交換経路を検討する。|완만한 경사면, 관람 구역, 정비 통로를 구분한다. 꼬리 그림자와 눈부심, 배수 및 패널 교체 경로를 살핀다.",
+   "02 / 03"
+  ],
+  [
+   "海風從哪裡進？|What faces the sea wind?|海風をどう受けるか|바닷바람은 어디로 들까",
+   "按臺灣沿海颱風與鹽霧條件，請團隊檢視尾端風壓、異種金屬接觸、接縫滲水及清洗檢修空間。|For Taiwan’s coastal typhoons and salt spray, ask the team to review wind pressure at the tips, mixed-metal contact, joint leakage and cleaning access.|台湾沿岸の台風と塩害を想定し、先端の風圧、異種金属の接触、目地からの浸水、清掃空間を確認する。|대만 해안의 태풍과 염분을 고려해 끝단 풍압, 이종 금속 접촉, 이음부 누수와 청소 공간을 검토한다.",
+   "04 / 06"
+  ]
+ ],
+ "note": "概念討論用。結構、荷重、無障礙及法規須由建築師與技師核定，未作造價評估。|Concepts for discussion. Architects and engineers must verify structure, loads, accessibility and codes. No cost assessment.|検討用の概念。構造、荷重、バリアフリー、法適合は建築士・技術者の確認が必要。工費未算定。|논의용 개념이다. 구조, 하중, 접근성, 법규는 건축사와 기술사의 확인이 필요하다. 공사비는 산정하지 않았다."
+};
+const works=[
+ [
+  "andenes",
+  2,
+  1,
+  "The Whale",
+  "挪威・安德內斯|Andenes, Norway|ノルウェー・アンデネス|노르웨이 안데네스",
+  "Dorte Mandrup",
+  "2027.06.04",
+  "鯨背步道|Walkable back|背を歩く|등 위 산책로",
+  "海洋教育中心的屋頂沿著岸邊三處高點隆起，延伸為看海步道。館方公告的是開放日，未核實竣工交付日。|Three high points on the shore shape a whale-like back and a public lookout. The announced date is for opening. Handover is unconfirmed.|海辺の高い場所を3点結び、クジラの背を思わせる屋根を展望路に。公表日は開館予定日で、引渡日は未確認。|해안의 높은 세 지점을 따라 고래 등 같은 지붕을 산책로와 전망대로 계획했다. 공지된 날짜는 개관 예정일이며 준공 인도일은 미확인이다.",
+  "Norconsult 說明鋼梁沿曲線排列，與現澆雙曲混凝土板共同受力，跨度可達 30 m。|Norconsult describes curved steel beams acting together with a cast-in-place, doubly curved concrete slab over spans up to 30 m.|曲線に沿う鉄骨梁と現場打ちの二方向に湾曲したコンクリート床版による合成構造。Norconsult によると最大スパンは30 m。|Norconsult에 따르면 곡선 강재 보와 현장 타설 이중 곡면 콘크리트 슬래브가 함께 하중을 지탱한다. 최대 경간은 30 m다.",
+  "全屋面開放或只做局部觀景台，哪一種更容易在強風時管制？|Would a short viewing deck be easier to close in high winds than a whole roof?|強風時に閉鎖しやすいのは全面歩行屋根か、一部の展望台か。|강풍 때 지붕 전체와 일부 전망대 중 어디를 통제하기 쉬울까?",
+  [
+   [
+    "https://thewhale.com/about/content-and-concept",
+    "The Whale"
+   ],
+   [
+    "https://norconsult.no/prosjekter/the-whale/",
+    "Norconsult"
+   ]
+  ]
+ ],
+ [
+  "kaikyokan",
+  1,
+  0,
+  "海響館|Kaikyokan|海響館|가이쿄칸",
+  "日本・下關|Shimonoseki, Japan|日本・下関|일본 시모노세키",
+  "日本設計|Nihon Sekkei|日本設計|니혼셋케이",
+  "2000.11",
+  "玻璃鯨背|Glass silhouette|ガラスの背|유리 지붕",
+  "水族館沿用舊鯨館的側影，流線玻璃頂面向關門海峽。館內設藍鯨骨骼與體驗展區。|A glass roof facing the Kanmon Straits recalls the old Whale Hall. Inside are a blue whale skeleton and hands-on exhibits.|かつての「くじら館」の姿を流線形のガラス屋根に継承。館内にはシロナガスクジラの骨格と体験展示がある。|옛 고래관 윤곽을 유선형 유리 지붕에 담았다. 내부에는 대왕고래 골격과 체험 전시가 있다.",
+  "總樓地板 12,025 m²。日本設計列明鋼骨鋼筋混凝土及鋼構（SRC、S），未交代玻璃接點。|12,025 m² of floor area. Nihon Sekkei lists steel-reinforced concrete and steel (SRC, S). Glazing joints are unspecified.|延床12,025 m²。日本設計はSRC造・S造と記載。ガラスの接合部は未確認。|연면적 12,025 m². 설계사 자료에 따르면 SRC·철골 구조다. 유리 접합부는 미확인이다.",
+  "哪一段需要透明採光，哪一段要為餐桌遮陽？|Where should the roof admit light, and where do tables need shade?|どこで採光し、どの席を日差しから守るか。|어디에 빛을 들이고 어느 좌석에 그늘을 만들까?",
+  [
+   [
+    "https://www.nihonsekkei.co.jp/projects/1352/?lang=en",
+    "日本設計 · Nihon Sekkei"
+   ]
+  ]
+ ],
+ [
+  "mangatawa",
+  2,
+  0,
+  "Mangatawa Tari",
+  "紐西蘭・帕帕莫阿|Pāpāmoa, New Zealand|ニュージーランド・パパモア|뉴질랜드 파파모아",
+  "First Principles Architects",
+  "",
+  "尾鰭分岔|Split flukes|尾びれの分岐|갈라진 꼬리",
+  "辦公室平面與屋頂取自當地毛利三鯨傳說中幼鯨 Kopukairoa 的尾鰭。2018 年獲紐西蘭建築師學會地區獎，竣工年份待核。|The plan and roof trace the calf Kopukairoa’s tail in a local Māori story of three whales. It won a regional NZIA award in 2018. Completion year unverified.|地元マオリの三頭のクジラの伝説から、子クジラ Kopukairoa の尾びれを平面と屋根に反映。2018年NZIA地域賞受賞。竣工年は未確認。|현지 마오리 설화 속 아기 고래 Kopukairoa의 꼬리가 평면과 지붕의 모티프다. 2018년 NZIA 지역상을 받았다. 준공 연도는 미확인이다.",
+  "施工方 Form 記錄 380 m² 辦公空間、外露層壓梁與高斜頂。尾端接合詳圖待核。|Builder Form records 380 m² of offices, exposed laminated beams and sloping ceilings. Tip connections are unverified.|施工者Formによると、執務室は380 m²で、積層梁を見せた勾配天井。尾端の接合詳細は未確認。|시공사 Form은 사무 공간 380 m²와 노출 적층보, 경사 천장을 기록했다. 꼬리 끝 접합 상세는 미확인이다.",
+  "從入口和池岸看，尾鰭都要完整可見嗎？|Must both flukes be visible from the entrance and the pond?|入口と池畔の両方から尾びれ全体を見せるか。|입구와 연못가 양쪽 모두에서 꼬리 전체가 보여야 할까?",
+  [
+   [
+    "https://www.firstprinciplesarchitects.com/commercial-architecture/mangatawa-tari",
+    "First Principles"
+   ],
+   [
+    "https://www.formnz.co.nz/project/mangatawa-tari/",
+    "Form"
+   ],
+   [
+    "https://www.nzia.co.nz/awards/local-architecture-awards/mangatawa-tari/7350/",
+    "NZIA"
+   ]
+  ]
+ ],
+ [
+  "whale-gate",
+  1,
+  0,
+  "金沙縵島鯨魚大門|Whale Gate|クジラの門|고래 대문",
+  "中國・商丘|Shangqiu, China|中国・商丘|중국 상추",
+  "Wutopia Lab · 俞挺|Wutopia Lab · Yu Ting|Wutopia Lab · 俞挺|Wutopia Lab · 위팅",
+  "2026.01",
+  "鯨眼入口|Eye as entrance|目が入口|눈 속 출입구",
+  "金沙縵島住宅入口以鯨眼開門，穿孔鋁板把噴水意象變成雨棚。頭頂平台限住戶使用。|The eye becomes a gate at Golden Island. Perforated aluminium turns the spout into a canopy. The upper deck is for residents only.|住宅地の門をクジラの目に、潮吹きを有孔アルミの雨よけに置き換えた。頭上のテラスは住民専用。|주거 단지 출입구는 고래 눈에, 타공 알루미늄 차양은 물줄기에 해당한다. 상부 전망대는 주민 전용이다.",
+  "242 m²。主鋼骨透過連桿接到鋁板次架，再分設防水鋁板、雙曲蜂巢鋁板與鰭形構件。|242 m². Rods connect a steel frame to secondary rails. Waterproof aluminium panels sit behind doubly curved honeycomb panels and fins.|242 m²。鉄骨とアルミ下地を連結材で結び、防水アルミ板の外側に二方向に曲げたハニカムパネルとひれ状の部材を配置。|242 m². 주철골과 외장 하부틀을 연결봉으로 잇고 방수 알루미늄판 밖에 이중 곡면 허니컴 패널과 지느러미 부재를 둔다.",
+  "能否只在最醒目的入口採雙曲板，其餘用重複板型？|Could double curvature be limited to the entrance, with repeated panels elsewhere?|自由曲面を入口に絞り、ほかは同形のパネルを繰り返せるか。|입구에만 이중 곡면을 쓰고 나머지는 같은 패널을 반복할 수 있을까?",
+  [
+   [
+    "https://www.thepaper.cn/newsDetail_forward_34368845",
+    "俞挺 · The Paper"
+   ],
+   [
+    "https://www.amazingarchitecture.com/public-space/whale-gate-henan-china-by-wutopia-lab",
+    "Amazing Architecture"
+   ]
+  ]
+ ],
+ [
+  "pingtung",
+  3,
+  0,
+  "鯨魚小學校|A Whale Story|クジラの小学校|고래 초등학교",
+  "臺灣・屏東|Pingtung, Taiwan|台湾・屏東|대만 핑둥",
+  "丁尺建築師事務所|J.R Architects|J.R Architects|J.R Architects",
+  "2019",
+  "環抱校園|Sheltering form|囲む校舎|감싸는 학교",
+  "小學與長者日照共用校園。量體像游來護住孩子的鯨魚，折板延伸為可攀爬的坡面。|A school and elder day centre share a campus. Like a whale sheltering children, the building wraps around play slopes.|小学校と高齢者デイサービスの複合施設。子どもを守るクジラを、登って遊べる斜面と校舎の配置で表現した。|초등학교와 노인 주간 보호 시설이 함께 쓰는 공간이다. 아이들을 품는 고래의 모습을 놀이 경사면과 건물 배치에 담았다.",
+  "1,268 m²。斜牆與折板圍院擋風，公開說明未詳列主結構及配筋。|1,268 m². Angled walls and folded planes shelter the courtyard from wind. Frame and reinforcement details are unverified.|1,268 m²。傾斜壁と折板で中庭を風から守る。主構造と配筋の詳細は未確認。|1,268 m². 경사 벽과 접힌 면으로 안뜰의 바람을 막는다. 주구조와 배근 상세는 미확인이다.",
+  "能否讓孩子沿低坡看海，家長從餐桌就能一路看見？|Could a low sea-view path stay in sight of seated parents?|海を見る子どもの小径を、食卓から見守れるか。|낮은 바다 전망길을 걷는 아이를 식탁에서 지켜볼 수 있을까?",
+  [
+   [
+    "https://jr-architects.com/project01.asp?Pid=4B44EDC2E90B697FF16D709A1C392CA1",
+    "J.R Architects"
+   ],
+   [
+    "https://www.archdaily.com/937785/a-whale-story-jr-architects",
+    "ArchDaily"
+   ]
+  ]
+ ],
+ [
+  "anping",
+  1,
+  0,
+  "大魚的祝福|The Blessing of the Whale|クジラの祝福|고래의 축복",
+  "臺灣・臺南安平|Anping, Tainan, Taiwan|台湾・台南安平|대만 타이난 안핑",
+  "楊士毅|Yang Shih-yi|楊士毅|양스이",
+  "2019.01",
+  "透空鯨腹|Open belly|透ける腹部|열린 고래 배",
+  "安平港邊長 23 m 的公共藝術。下層仰望臺灣島彩玻，上層俯看同一幅圖。|In a 23 m harbour sculpture, visitors see the same coloured-glass map of Taiwan from below and above.|港に立つ全長23 mのパブリックアート。ガラスの台湾を下から見上げ、上から見下ろせる。|항구에 세운 길이 23 m의 공공미술 작품이다. 색유리로 만든 대만 지도를 위아래에서 볼 수 있다.",
+  "鯨身上部以 3,714 支不鏽鋼管焊接，島形嵌 448 片釉燒玻璃。鯨腹曲線兼作支撐。|The upper body uses 3,714 welded stainless tubes. The island holds 448 fired glass panels. Curved belly members support the work.|上部はステンレス管3,714本を溶接。島には焼成ガラス448枚をはめ込み、腹部の曲線で全体を支持。|상부는 스테인리스 강관 3,714개를 용접했다. 섬에는 구운 색유리 448장을 끼웠고 배의 곡선 부재가 작품을 지탱한다.",
+  "透空鰭片可否只做入口地標，留出清洗與檢修空間？|Could open fins mark just the entrance and still leave room for cleaning?|透かしのひれを入口に限り、清掃や点検の空間を残せるか。|개방형 지느러미를 입구에만 두고 청소와 점검 공간을 확보할 수 있을까?",
+  [
+   [
+    "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=3736855",
+    "臺南市政府|Tainan City|台南市政府|타이난시"
+   ]
+  ]
+ ],
+ [
+  "busselton",
+  1,
+  2,
+  "澳洲水下探索中心|Australian Underwater Discovery Centre|豪州水中探訪センター|호주 수중 탐사 센터",
+  "澳洲・巴瑟爾頓|Busselton, Australia|オーストラリア・バッセルトン|호주 버셀턴",
+  "BACA Architects",
+  "",
+  "探頭出水|Spyhopping|海面から顔を出す|수면 위로 내민 머리",
+  "900 m² 的 Cetacean 方案模仿鯨魚探頭，參觀路徑下至水下觀察室。營運方終止原案，岸上探索中心是另一設施。|The 900 m² Cetacean concept recalls a whale lifting its head. Visitors would descend to an underwater chamber. The operator dropped this scheme. The shore centre is separate.|海面に頭を出す姿を表した900 m²の案。海中観察室へ下りる計画だったが事業者が中止。陸上の施設は別物。|900 m² 규모의 제안은 머리를 내민 고래에서 착안해 수중 관찰실로 내려가도록 했다. 운영사가 중단한 원안이며 육상 센터는 별개다.",
+  "設計採開片釉瓷面材，事務所附剖面與分解圖。未見可驗證的竣工構造。|BACA shows crackle-glazed porcelain, a section and an exploded view. No as-built structure verified.|ひび模様の釉薬を施した磁器を提案。設計者の断面図と分解図がある。竣工仕様は未確認。|빙열 유약을 입힌 자기 마감안이다. 설계사 단면도와 분해도가 있으며 준공 구조는 확인되지 않았다.",
+  "不下水，單靠窗高變化能否讓孩子感受水面上下？|Could changing window heights suggest diving without going underwater?|窓の高さだけで水中に潜る感覚をつくれるか。|창 높이 변화만으로 물속에 들어가는 느낌을 줄 수 있을까?",
+  [
+   [
+    "https://www.baca.uk.com/australian-underwater-discovery-centre",
+    "BACA"
+   ],
+   [
+    "https://www.busselton.wa.gov.au/documents/13602/20241016-minutes-ordinary-council-meeting-16-october-2024#page=118",
+    "Busselton · PDF"
+   ]
+  ]
+ ],
+ [
+  "amsterdam",
+  3,
+  0,
+  "The Whale",
+  "荷蘭・阿姆斯特丹|Amsterdam, Netherlands|オランダ・アムステルダム|네덜란드 암스테르담",
+  "de Architekten Cie.",
+  "2000",
+  "同名住宅|A namesake|同名の集合住宅|이름이 같은 주택",
+  "這座街廓住宅以鯨為名。斜頂與抬高的角落讓日光進入中庭，未見設計方主張模仿鯨形。|This housing block shares the name. A sloping roof and lifted corners admit daylight to a courtyard. The designers make no claim of a whale likeness.|同名の集合住宅。中庭に光を導く傾斜屋根と持ち上げた隅が特徴で、クジラを模したとの説明はない。|이름이 같은 공동 주택이다. 경사 지붕과 들어 올린 모서리로 중정에 빛을 들인다. 고래 형상을 본떴다는 설명은 없다.",
+  "立面包鋅，重複窗框排出變化。鋅屬表面材料，主承重系統未核。|Zinc cladding and repeated window units give the elevations a rhythm. The primary frame is unverified.|亜鉛の外装と同形の窓枠を反復。亜鉛は仕上げ材で、主構造は未確認。|아연 외장과 같은 창틀을 반복했다. 아연은 마감재이며 하중을 지탱하는 주구조는 미확인이다.",
+  "若保留規則柱網，只抬高端部，餐廳輪廓還能辨識嗎？|Would a regular grid with only the ends raised still read as a whale?|柱割りをそろえ、端だけ上げてもクジラに見えるか。|기둥 간격을 일정하게 두고 양 끝만 들어 올려도 고래로 보일까?",
+  [
+   [
+    "https://www.cie.nl/the-whale?lang=en",
+    "de Architekten Cie."
+   ],
+   [
+    "https://www.architectuurgids.nl/project/list_projects_of_city/cit_id/17/prj_id/2270",
+    "Architectuurgids"
+   ]
+  ]
+ ]
+];
+function caseUrl(id){
+ const url=new URL(location.href);
+ url.searchParams.set('lang',lang);url.hash=id;
+ return url.href
+}
+function show(){
+ $('#lang').value=lang;
+ document.documentElement.lang=lang;document.title=t(ui.title)+' · KUNHAI';
+ $('#back').href='/review/?lang='+lang+'#whale';$('#back').textContent='← 03　'+t(ui.back);
+ $('h1').textContent=t(ui.title);$('#lead').textContent=t(ui.intro);
+ $('.actions a').textContent=t(ui.cases)+' ↓';$('.actions a:last-child').textContent=t(ui.topics)+' ↓';
+ $('figcaption').innerHTML=ui.legend.map((s,i)=>'<span><i style="background:'+['#03496a','#1194ba','#00866c'][i]+'"></i>'+t(s)+'</span>').join('')+'<small>'+t(ui.caption)+'</small>';
+ $('#cases h2').textContent=t(ui.cases);
+ $('nav').setAttribute('aria-label',t(ui.cases));
+ $('nav').innerHTML=ui.filters.map((s,i)=>'<button aria-pressed="'+(filter===i)+'">'+t(s)+'</button>').join('');
+ let opened=new Set(Array.from(document.querySelectorAll('details[open]'),d=>d.id));
+ $('#list').innerHTML=works.map(([id,group,status,title,place,team,year,tag,shape,frame,ask,refs],i)=>
+ `<details id="${id}" data-group="${group}" ${opened.has(id)||location.hash==='#'+id||(!location.hash&&i===0&&!opened.size)?'open':''}>
+ <summary>
+ <svg class="thumb" viewBox="0 0 160 74" aria-hidden="true"><path d="M2 60H158M43 67H88" stroke="#28a993"/><path d="${sketches[i]}" fill="#adE6ef" stroke="#086a91" stroke-width="1.7" stroke-linejoin="round"/></svg>
+ <span><span class="sub"><span class="num">${num(i+1)}</span>${t(tag)}</span><span class="name">${t(title)}</span><span class="place">${t(place)}</span><span class="team">${t(team)}</span></span>
+ <span class="meta"><span class="state s${status}">${t(ui.status[status])}</span><span>${year}</span></span><span class="icon" aria-hidden="true"></span></summary>
+ <div class="body"><div class="info">${['shape','frame','ask'].map((k,j)=>`<div class="${k}"><h3>${t(ui[k])}</h3><p>${t([shape,frame,ask][j])}</p></div>`).join('')}</div>
+ <div class="sources"><strong>${t(ui.refs)}</strong>${refs.map(([url,label])=>`<a class="glass" href="${url}" rel="noopener noreferrer" target="_blank">${t(label)} ↗</a>`).join('')}
+ <button>${t(ui.link)}</button></div>${id==='busselton'?'<p class="note">'+t(ui.au)+'</p>':''}</div></details>`).join('');
+ $('#topics h2').textContent=t(ui.topics);$('#topics a').textContent='↑ '+t(ui.index);
+ $('.questions').innerHTML=ui.topicsList.map(([title,copy,refs])=>`<article><div class="num">${refs.split(' / ').map(n=>'<a href="#'+works[+n-1][0]+'">↗ '+n+'</a>').join('　')}</div><h3>${t(title)}</h3><p>${t(copy)}</p></article>`).join('');
+ $('#topics .note').textContent=t(ui.note);
+ applyFilter(filter);
+}
+function applyFilter(n){
+ filter=n;
+ Array.from($('nav').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ let count=0;
+ for(const d of $('#list').children){
+   d.hidden=!!n&&Number(d.dataset.group)!==n;
+   if(!d.hidden)count++;
+ }
+ $('output').textContent=num(count)+' / '+num(works.length);
+}
+$('nav').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ applyFilter(Array.from($('nav').children).indexOf(e.target));
+ if(works.some(w=>location.hash==='#'+w[0]))history.replaceState(null,'',location.pathname+location.search+'#cases');
+};
+$('#lang').onchange=e=>{
+ lang=e.target.value;
+ try{localStorage.setItem('kunhai.lang',lang);history.replaceState(null,'',caseUrl(location.hash))}catch{}
+ show();
+};
+$('#list').onclick=async e=>{
+ let b=e.target.closest('button');if(!b)return;
+ const url=caseUrl(b.closest('details').id);
+ try{await navigator.clipboard.writeText(url); b.textContent=t(ui.copied);setTimeout(()=>b.textContent=t(ui.link),1800)}
+ catch{window.prompt(t(ui.link),url)}
+};
+function route(){
+ const d=document.getElementById(location.hash.slice(1));
+ if(d?.tagName==='DETAILS'){
+   if(d.hidden)applyFilter(0);
+   d.open=true;d.scrollIntoView({block:'start'});
+ }
+}
+window.addEventListener('hashchange',route);
+show();route();
+</script></body></html>
