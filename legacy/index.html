@@ -1,13 +1,291 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#060c17">
-<title>鯤海生態遊訓園區｜昭志工業</title><link rel="icon" href="https://tainan-greenhouse-closed.pages.dev/favicon.png" type="image/png"><link rel="apple-touch-icon" href="https://tainan-greenhouse-closed.pages.dev/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="昭志工業"><meta name="application-name" content="昭志工業"><meta property="og:type" content="website"><meta property="og:site_name" content="昭志工業"><meta property="og:title" content="鯤海生態遊訓園區｜昭志工業"><meta property="og:url" content="https://tainan-greenhouse-closed.pages.dev/kunhai/"><meta property="og:description" content="鯤海生態遊訓園區：規劃中"><meta property="og:image" content="https://tainan-greenhouse-closed.pages.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="description" content="鯤海生態遊訓園區：規劃中">
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#f8fbfb">
+<title>V1 舊版參考｜鯤海遊憩生態教育園區</title><script defer src="/i18n.js"></script><link rel="icon" href="https://tainan-greenhouse-closed.pages.dev/favicon.png" type="image/png"><link rel="apple-touch-icon" href="https://tainan-greenhouse-closed.pages.dev/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="昭志工業"><meta name="application-name" content="昭志工業"><meta property="og:type" content="website"><meta property="og:site_name" content="昭志工業"><meta property="og:title" content="鯤海遊憩生態教育園區｜V1"><meta property="og:url" content="https://kunhai.pages.dev/legacy/"><meta property="og:description" content="V1 歷史方案，非現行施工圖。"><meta property="og:image" content="https://kunhai.pages.dev/og-kunhai.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="description" content="V1 歷史方案，非現行施工圖。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://tainan-greenhouse-closed.pages.dev/site.css"><link rel="stylesheet" href="https://tainan-greenhouse-closed.pages.dev/kunhai/kunhai.css?v=1.2.0">
-<script src="https://tainan-greenhouse-closed.pages.dev/i18n-dict.js"></script><script src="https://tainan-greenhouse-closed.pages.dev/kunhai/dict.js?v=1.2.0"></script><script src="https://tainan-greenhouse-closed.pages.dev/i18n.js"></script>
-</head><body>
-<script src="https://tainan-greenhouse-closed.pages.dev/nav.js"></script>
+
+<style id="archive-layout">
+/* Presentation local to this V1 document. Original gallery, drawing and model remain in place. */
+html:has(#archive-v1){scroll-padding-top:128px;background:#f8fbfb;color-scheme:light}
+#archive-v1{
+ --sea:#073e56;--ink-v1:#0e3348;--copy:#365468;--green:#006d5c;--line:#c9dce1;
+ --rail:max(5vw,calc((100vw - 1280px)/2),env(safe-area-inset-left));
+ --glass-v1:linear-gradient(157deg,#fffefef7,rgba(240,249,252,.78) 56%,rgba(226,243,244,.8));
+ --shade:inset 0 1px 0 white,inset 0 -1px 0 #faffff8c,0 2px 6px #123d5310;
+ --face:"Helvetica Neue","PingFang TC","Noto Sans TC","Hiragino Kaku Gothic ProN","Apple SD Gothic Neo",sans-serif;
+ font:400 16px/1.7 var(--face);background:#fff;color:var(--ink-v1);font-synthesis:none;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility
+}
+#archive-v1 main{--b:calc(17px * var(--fs,1));font:400 var(--b)/1.75 var(--face);color:var(--ink-v1);counter-reset:folio}
+#archive-v1 :is(main,footer) .wrap,#archive-v1 footer.wrap{width:100%;max-width:none;margin-inline:auto;padding-inline:var(--rail);box-sizing:border-box}
+#archive-v1 :is(button,select,a){-webkit-tap-highlight-color:transparent;transition:background-color .18s,color .18s,box-shadow .18s}
+#archive-v1 :is(#site,#v1,.toc,.seg,#rest3d,#lb,#menu,#kh-language) :is(button,select,a){
+ font-family:var(--face);font-weight:500;display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;
+ min-height:44px;line-height:1.32;border:1px solid #bcd3dd!important;border-radius:14px!important;
+ background:var(--glass-v1)!important;box-shadow:var(--shade)!important;color:var(--ink-v1)!important;
+ text-decoration:none!important;text-shadow:none;backdrop-filter:blur(10px) saturate(116%);-webkit-backdrop-filter:blur(10px) saturate(116%)
+}
+#archive-v1 :is(#site,#v1,.toc,.seg,#rest3d,#lb,#menu,#kh-language) :is(button,select,a):hover{
+ color:var(--sea)!important;background:#e1f2f5!important;border-color:#739ead!important
+}
+#archive-v1 :is(#site,main .toc,#idea,#learn,#rest3d) :is(button,a):is([aria-pressed=true],[aria-expanded=true],[aria-current=true]){
+ background:var(--sea)!important;border-color:var(--sea)!important;color:white!important;box-shadow:inset 0 1px 0 #ffffff38,0 2px 5px #003e5215!important
+}
+#archive-v1 :is(a,button,select):focus-visible{outline:3px solid #00718b!important;outline-offset:2px;box-shadow:0 0 0 3px #fff!important}
+/* A single rail for global navigation and the original language picker. */
+#archive-v1 #site{display:flex;position:sticky;top:0;align-items:center;height:68px;gap:12px;padding:0 calc(var(--rail) + 122px) 0 var(--rail);
+ box-sizing:border-box;flex-wrap:nowrap;background:#fffffff5;backdrop-filter:blur(14px);border:0;color:var(--ink-v1);font-size:14px;z-index:60}
+#archive-v1 #site .br{justify-content:flex-start;font-size:19px;letter-spacing:.09em;font-weight:600;margin-right:auto}
+#archive-v1 #site :is(.br,.in a){border:0!important;box-shadow:none!important;background:transparent!important;height:auto;white-space:nowrap;backdrop-filter:none;padding:0}
+#archive-v1 #site .in{align-items:center;gap:clamp(12px,1.5vw,27px);margin:0 10px 0 0}
+#archive-v1 #site .in a:hover,#archive-v1 #site .br:hover{color:var(--green)!important}
+#archive-v1 #fsz{display:flex;position:static;align-items:center;gap:4px;margin:0;padding:0;flex:none;background:none;border:0}
+#archive-v1 #fsz span{font:400 13px var(--face);color:var(--copy);margin-right:5px}
+#archive-v1 #fsz button{width:44px;min-width:44px;height:44px;padding:0;font-size:14px}
+#archive-v1 #mbtn{padding:0 15px;font-size:14px;white-space:nowrap;gap:7px}
+#archive-v1 #mbtn i,#archive-v1 #mbtn i::before,#archive-v1 #mbtn i::after{border-color:currentColor}
+html body#archive-v1 #kh-language{position:fixed;inset:12px var(--rail) auto auto;width:110px;height:44px;font-size:0;z-index:62;display:flex;padding:0;margin:0;gap:0;box-sizing:border-box;background:none}
+html body#archive-v1 #kh-language select{width:100%;height:44px;padding:0 10px;font:500 16px var(--face);cursor:pointer}
+#archive-v1 #menu{background:#f7fbfcfa;color:var(--ink-v1);border-color:var(--line);top:68px;box-shadow:0 16px 44px #002e4626;max-height:calc(100svh - 76px);overflow-y:auto}
+#archive-v1 #menu a{padding:6px 14px;font-size:14px;margin:2px}
+#archive-v1 #menu :is(summary,b,h3,span){color:var(--ink-v1)}
+#archive-v1 main #v1{display:grid;grid-template-columns:auto 1fr;gap:19px;align-items:center;padding:9px var(--rail)!important;
+ background:#07394e!important;border:0!important;color:#fff!important;font:400 14px/1.62 var(--face)!important;letter-spacing:.02em}
+body#archive-v1:has(#rest3d) main #v1 a[href]{position:relative;gap:11px;margin:0 12px 0 0!important;padding:0 16px!important;
+ border:1px solid #badce270!important;background:linear-gradient(155deg,#ffffff24,#b4e7ee0a)!important;
+ color:#fff!important;box-shadow:inset 0 1px 0 #ffffff2b!important;font:500 13px/1 var(--face);letter-spacing:.115em}
+body#archive-v1:has(#rest3d) main #v1 a[href]:hover{background:#ffffff33!important}
+body#archive-v1:has(#rest3d) main #v1 a[href]::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+body#archive-v1:has(#rest3d) main #v1 a[href]::after{content:none}
+/* No crop or dark overlay on the original 16:9 perspective. */
+#archive-v1 .kh0{display:grid;min-height:0;grid-template-columns:37% 63%;align-items:center;background:#f4f9fa;overflow:hidden}
+#archive-v1 .kh0::before{content:none}
+#archive-v1 .kh0>img{position:static;grid-area:1/2;z-index:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+#archive-v1 .kh0 .wrap{grid-area:1/1;padding:36px 3.5vw 36px var(--rail)}
+#archive-v1 .kh0 .eye{display:flex;align-items:center;gap:12px;font-size:.84em;font-weight:500;color:var(--green);letter-spacing:.12em;line-height:1.5;margin:0 0 21px}
+#archive-v1 .kh0 .eye::before{content:"";width:31px;height:2px;background:currentColor}
+#archive-v1 .kh0 h1{font:500 clamp(32px,3.25vw,64px)/1.2 var(--face);color:var(--sea);margin:0;letter-spacing:.012em;text-wrap:balance;overflow-wrap:anywhere}
+#archive-v1 .kh0 .lead{color:var(--copy);margin:20px 0 0;font-size:1.05em;line-height:1.8;text-wrap:pretty;max-width:24em}
+#archive-v1 .kh0 .cap{inset:auto 20px 18px auto;padding:6px 12px;border:1px solid #fff9;border-radius:10px;
+ background:#073247dc;color:white;font-size:calc(13px * var(--fs,1));letter-spacing:.045em;text-shadow:none;backdrop-filter:blur(8px)}
+#archive-v1 .toc{top:68px;background:#f7fbfcf5;backdrop-filter:blur(12px);border:solid var(--line);border-width:1px 0}
+#archive-v1 .toc .wrap{gap:9px;padding-block:10px;counter-reset:tab;scroll-padding-inline:var(--rail)}
+#archive-v1 .toc a{counter-increment:tab;gap:12px;flex:1 0 auto;white-space:nowrap;padding:10px 18px;font-size:.9em}
+#archive-v1 .toc a::before{content:counter(tab,decimal-leading-zero);font:500 12px var(--face);letter-spacing:.035em;color:var(--green);font-variant-numeric:tabular-nums}
+#archive-v1 .toc a[aria-current=true]::before{color:#b9f9ee}
+/* Drawing sheet and section hierarchy */
+#archive-v1 main>section{counter-increment:folio;color:var(--ink-v1);padding:0;border:0}
+#archive-v1 main>section+section{border-top:1px solid var(--line)}
+#archive-v1 main>section>.wrap{padding-block:clamp(38px,4.4vw,72px)}
+#archive-v1 main>section h2{display:flex;align-items:baseline;gap:17px;margin:0 0 14px;font:500 1.75em/1.35 var(--face);color:var(--sea);letter-spacing:.018em;text-wrap:balance}
+#archive-v1 main>section h2::before{content:counter(folio,decimal-leading-zero);color:var(--green);font:500 15px/1.2 var(--face);letter-spacing:.06em;border-top:2px solid;padding-top:8px;min-width:30px}
+#archive-v1 main :is(h3,.gal b){font-weight:500;letter-spacing:.025em;color:var(--ink-v1)}
+#archive-v1 main :is(.lead,.pn p,.gal span,.tl span){color:var(--copy);font-weight:400;line-height:1.75}
+#archive-v1 main .lead{margin:0;text-wrap:pretty;max-width:52em}
+#archive-v1 main .note{font-size:.89em;color:#466273;line-height:1.7;margin:16px 0 0}
+#archive-v1 :is(.mp,.gal,.day,.fls,.tl){margin-top:28px}
+#archive-v1 .mp{gap:clamp(20px,3vw,48px)}
+#archive-v1 .mapbox{border:1px solid var(--line);background:#f3f8f9;overflow:hidden}
+#archive-v1 #map .site{fill:#d5eada;stroke:#6f9884}
+#archive-v1 #map #tr circle{fill:#91b9a5}
+#archive-v1 #map .sm text,#archive-v1 #map .nn text{fill:#12364a;stroke:#f4faf9;stroke-width:6px;paint-order:stroke;font-weight:500}
+#archive-v1 #map .big text{stroke:#113646;stroke-width:5px;letter-spacing:.01em}
+#archive-v1 #map .pt.on path{fill:#007ca6;stroke:#003f58;stroke-width:5}
+#archive-v1 #map .pt:focus-visible path{stroke:#f8bc4e;stroke-width:9}
+#archive-v1 #map .nn path{fill:var(--sea)}
+#archive-v1 .seg{display:flex;gap:8px;flex-wrap:wrap}
+#archive-v1 .seg button{padding:7px 22px;font-size:.94em}
+#archive-v1 .det .seg{margin-bottom:16px}
+#archive-v1 .det .seg button{flex:1;padding-inline:6px}
+#archive-v1 .pn img{border:0;border-radius:2px}
+#archive-v1 .pn h3{margin:18px 0 5px;font-size:1.2em}
+#archive-v1 main .dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);margin-top:30px;padding-top:21px}
+#archive-v1 .dims :is(dt,dd){text-wrap:pretty;overflow-wrap:anywhere;margin:0}
+#archive-v1 .dims dt{color:var(--green);font-weight:500}
+#archive-v1 .dims dd{font-size:1.16em;color:var(--ink-v1);font-variant-numeric:tabular-nums;line-height:1.5;margin-top:5px}
+/* Keep the engine's own stage, dimensions, hints, orientation and full-screen states. */
+#archive-v1 main #restaurant>.k3t{padding-bottom:28px}
+#archive-v1 #restaurant>.wrap:last-child{padding-top:24px}
+#archive-v1 #restaurant .dims{margin-top:0;border:0;padding-top:0}
+#archive-v1 #rest3d{background:#071827;color:#fff}
+#archive-v1 #rest3d .ctl{gap:14px}
+#archive-v1 #rest3d :is(.vs,.zm){display:flex;gap:5px;background:none;box-shadow:none;border:none}
+#archive-v1 #rest3d .ctl button{font-size:15px;font-weight:500;padding:5px 13px;min-width:44px;margin:0}
+#archive-v1 #rest3d .zm button{padding:0;font-size:20px;width:44px}
+#archive-v1 #rest3d .ctl button[aria-pressed=true]{background:#b7f7e6!important;border-color:#64d3b6!important;color:#074b43!important}
+#archive-v1 #rest3d :is(.sim,.hint){color:white;font:400 13px/1.45 var(--face);text-shadow:0 1px 4px #04131d}
+#archive-v1 #rest3d .sim{background:#092939d4;border-radius:8px;padding:5px 10px}
+/* Gallery, water / power diagrams and timetable */
+#archive-v1 .gal{gap:28px 22px}
+#archive-v1 .gal button{background:none!important;border:none!important;border-radius:3px!important;box-shadow:none!important;backdrop-filter:none}
+#archive-v1 .gal figcaption{padding-top:11px}
+#archive-v1 .gal span{font-size:.91em}
+#archive-v1 #lb{background:#082738;color:#fff;border-radius:6px}
+#archive-v1 #lb button{font-size:26px;min-width:44px}
+#archive-v1 #green,#archive-v1 #when{background:#f5f9f9}
+#archive-v1 .fl h3{color:var(--green);margin:0 0 9px}
+#archive-v1 .fl li{border:0;border-left:2px solid #75ad9a;background:#e7f2ef;color:var(--ink-v1);padding:12px 16px;font-size:.95em;line-height:1.6;overflow-wrap:anywhere}
+#archive-v1 .fl li::after{border-color:#317867}
+#archive-v1 .dayt{width:100%;margin-top:14px;font-variant-numeric:tabular-nums}
+#archive-v1 .dayt :is(td,th){color:var(--ink-v1);border-color:white;overflow-wrap:anywhere;font-weight:400;opacity:1}
+#archive-v1 .dayt th{color:var(--sea);font-weight:500}
+#archive-v1 .dayt .a{background:#d7ecef}
+#archive-v1 .dayt .b{background:#d9f0e3}
+#archive-v1 .dayt .c{background:#f3eddc}
+#archive-v1 .dayt .d{background:#dbe9fa}
+#archive-v1 .dayt .all{background:#eff4f6}
+#archive-v1 .dayt.pick [data-g]:not(.on){background:#f2f6f8;color:#4b6270}
+#archive-v1 .dayt.pick .on{background:var(--sea);color:#fff;font-weight:500}
+#archive-v1 .chips{gap:7px}
+#archive-v1 .chips li{color:#185447;background:#f2f8f5;border:1px solid #c5ded5;border-radius:6px;padding:7px 13px}
+#archive-v1 .tl li::before{border-color:var(--green);background:#f5f9f9}
+#archive-v1 .tl li:not(:last-child){border-color:#8cbba9}
+#archive-v1 footer.wrap{font:400 14px/1.7 var(--face);color:#f0f8fc;background:#07394e;padding-block:22px;margin:0}
+#archive-v1 footer a{display:inline-flex;align-items:center;padding:0 14px;min-height:44px;font-weight:500;border-radius:14px;background:#ffffff12;color:white;border:1px solid #ffffff69;text-decoration:none}
+html body#archive-v1 #kh-credit{background:#07394e;color:#c5dfe7;font:400 13px/1.5 var(--face);text-align:left;padding:12px var(--rail) 20px;margin:0;border-top:1px solid #ffffff30}
+@media (min-width:1600px){
+ #archive-v1 .kh0{grid-template-columns:calc(50% - 155px) minmax(0,1fr)}
+ #archive-v1 .kh0 .wrap{padding-right:45px}
+}
+@media (max-width:1060px){#archive-v1 #site .in{display:none}}
+@media (min-width:1061px) and (max-width:1280px){
+ #archive-v1 #site .in{gap:10px;font-size:13px}
+ #archive-v1 #fsz span{display:none}
+ #archive-v1 #site{gap:8px}
+}
+@media (max-width:1180px){
+ #archive-v1 .kh0 .wrap{padding-right:22px}
+ #archive-v1 .kh0 h1{font-size:clamp(30px,3.22vw,44px)}
+ #archive-v1 .toc a{padding-inline:13px;gap:8px}
+}
+@media (max-width:899px){
+ #archive-v1 .kh0{grid-template-columns:100%}
+ #archive-v1 .kh0>img{grid-area:1/1}
+ #archive-v1 .kh0 .wrap{grid-area:2/1;padding:28px var(--rail) 32px}
+ #archive-v1 .kh0 h1{font-size:clamp(32px,5.2vw,44px)}
+ #archive-v1 .kh0 .eye{margin-bottom:10px;font-size:.82em}
+ #archive-v1 .kh0 .lead{margin-top:12px;font-size:1em}
+ #archive-v1 .kh0 .cap{grid-area:1/1;align-self:end;justify-self:end;inset:auto;position:relative;margin:0 14px 13px 0}
+ #archive-v1 .toc a{flex-grow:1}
+ #archive-v1 .gal{gap:24px 16px}
+}
+@media (max-width:740px){
+ html:has(#archive-v1){scroll-padding-top:120px}
+ #archive-v1{--rail:max(5vw,16px,env(safe-area-inset-left))}
+ #archive-v1 main{--b:calc(16px * var(--fs,1))}
+ body#archive-v1 #site{height:60px!important;min-height:60px!important;gap:5px;padding:0 102px 0 10px!important}
+ #archive-v1 #site .br{font-size:16px;letter-spacing:.025em}
+ body#archive-v1 #site #fsz{position:static!important;gap:3px;width:auto!important;inset:auto!important}
+ body#archive-v1 #site #fsz span{display:none!important}
+ #archive-v1 #fsz button{min-width:44px;padding:0;font-size:14px}
+ #archive-v1 #mbtn{padding:0 8px;gap:5px;font-size:14px}
+ html body#archive-v1 #kh-language{top:8px;right:10px;width:86px}
+ html body#archive-v1 #kh-language select{padding:0 5px}
+ #archive-v1 #menu{top:60px}
+ #archive-v1 main #v1{padding:12px var(--rail)!important;gap:14px;font-size:13px!important}
+ body#archive-v1:has(#rest3d) main #v1 a[href]{font-size:12px;letter-spacing:.045em;padding:0 10px!important;gap:5px;margin-right:10px!important}
+ body#archive-v1:has(#rest3d) main #v1 a[href]::after{right:-14px;height:30px}
+ #archive-v1 .toc{top:60px}
+ #archive-v1 .toc .wrap{padding-block:7px;gap:7px}
+ #archive-v1 .toc a{font-size:15px;padding:8px 13px}
+ #archive-v1 .kh0 .wrap{padding-block:24px}
+ #archive-v1 .kh0 .cap{padding:4px 8px;font-size:12px}
+ #archive-v1 main .lead,#archive-v1 main .pn p{font-size:1em}
+ #archive-v1 main>section h2{font-size:1.47em;gap:11px}
+ #archive-v1 main>section h2::before{min-width:24px;font-size:13px;padding-top:5px}
+ #archive-v1 .dims{gap:10px}
+ #archive-v1 main .dims dt{font-size:.86em}
+ #archive-v1 main .dims dd{font-size:1em}
+ #archive-v1 :is(.mp,.gal,.day,.fls,.tl){margin-top:21px}
+ #archive-v1 .gal{margin-inline:calc(-1 * var(--rail));padding-inline:var(--rail);scroll-padding-left:var(--rail)}
+ #archive-v1 .seg.day button{flex:1;padding:6px 5px}
+ #archive-v1 .dayt{font-size:.86em;line-height:1.4}
+ #archive-v1 .dayt td{padding-block:13px;border-width:2px}
+ #archive-v1 .dayt tr>:first-child{width:3.65em}
+ #archive-v1 .fl li,#archive-v1 .chips li{font-size:.96em}
+ #archive-v1 .note{font-size:.92em}
+}
+@media (max-width:640px){
+ #archive-v1 #rest3d .ctl{gap:9px}
+ #archive-v1 #rest3d .ctl button{font-size:14px;padding-inline:6px}
+ #archive-v1 #rest3d .ctl .see{max-width:calc(100% - 202px);height:auto}
+ #archive-v1 #rest3d .zm button{font-size:19px}
+ #archive-v1 #rest3d .hint{font-size:12px}
+ #archive-v1 .dayt [data-g]{hyphens:auto}
+}
+@media(max-width:409px){
+ body#archive-v1 #site{padding-inline:7px 94px!important;gap:4px}
+ #archive-v1 #site .br{font-size:14px;letter-spacing:0}
+ #archive-v1 #mbtn{padding:0 7px}
+ #archive-v1 #mbtn i{display:none!important}
+ html body#archive-v1 #kh-language{right:5px;width:84px}
+ #archive-v1 #fsz{gap:2px}
+}
+@media(max-width:373px){
+ body#archive-v1 #site{padding-right:96px;height:108px!important;flex-wrap:wrap;gap:0 8px}
+ #archive-v1 #fsz{order:3;flex:1 0 100%}
+ body#archive-v1 #site #fsz span{display:block!important}
+ #archive-v1 .toc,#archive-v1 #menu{top:108px}
+ html:has(#archive-v1){scroll-padding-top:168px}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(#archive-v1){scroll-behavior:auto}
+ #archive-v1 :is(a,button,.gal img,.pt path,.dayt td){transition:none}
+}
+
+#archive-v1 #menu button{width:100%;display:flex;justify-content:flex-start;padding:11px 14px;text-align:left;gap:9px}
+#archive-v1 #menu button :is(span,b,i,small){color:var(--ink-v1);white-space:normal}
+#archive-v1 #menu button :is(em,s){white-space:nowrap;flex-shrink:0;color:var(--green);min-width:19px}
+#archive-v1 #menu button s{margin-left:auto}
+#archive-v1 #menu button+button{margin-top:5px}
+#archive-v1 main #v1{text-wrap:balance}
+#archive-v1 .kh0 h1:lang(ko){word-break:keep-all}
+@media (min-width:1061px) and (max-width:1230px){
+ body#archive-v1 #site #fsz span{display:none!important}
+}
+@media(max-width:740px){
+ #archive-v1 .kh0 h1:lang(ja){word-break:keep-all;font-size:clamp(24px,7.2vw,33px)}
+ #archive-v1 .kh0 .lead:lang(zh-Hant){text-wrap:balance}
+}
+@media(min-width:410px) and (max-width:449px){
+ #archive-v1 #mbtn i{display:none!important}
+ #archive-v1 #site .br{font-size:15px}
+}
+@media(max-width:899px){
+ #archive-v1 .kh0 h1:lang(en){word-break:keep-all;text-wrap:pretty}
+ #archive-v1 .kh0 .lead{max-width:38em}
+}
+</style>
+</head><body id="archive-v1">
+<style>
+#archive-v1 #site #mbtn{display:inline-flex;min-width:44px;padding:0 12px}
+#archive-v1 #site .in{display:flex}
+#archive-v1 #menu[hidden]{display:none!important}
+#archive-v1 #menu:not([hidden]){position:fixed;inset:68px var(--rail) auto auto;display:grid;grid-template-columns:1fr;z-index:65;border-radius:14px;min-width:210px;max-width:90vw;padding:10px;background:#f4fbfc;opacity:1;visibility:visible;transform:none}
+#archive-v1 #fsz button[aria-pressed=true]{background:#104259!important;color:white!important}
+@media(max-width:1060px){#archive-v1 #site .in{display:none}#archive-v1 #site .br{margin-right:auto}}
+@media(max-width:740px){#archive-v1 #site #mbtn{font-size:0;padding:0}#archive-v1 #site #mbtn::before{content:"☰";font:18px/1 system-ui}#archive-v1 #site .br{font-size:14px;letter-spacing:0}#archive-v1 #menu:not([hidden]){top:60px}}
+@media(max-width:399px){#archive-v1 #site .br{display:none!important}}
+@media(max-width:373px){body#archive-v1 #site{height:60px!important;min-height:60px!important;gap:4px;flex-wrap:nowrap}#archive-v1 #site #fsz{flex:0 0 auto;order:0}body#archive-v1 #site #fsz span{display:none!important}#archive-v1 .toc{top:60px}html:has(#archive-v1){scroll-padding-top:118px}}
+</style>
+<nav id="site"><a class="br" href="/" translate="no">KUNHAI</a><div class="in"><a href="/directory/">網站目錄</a><a href="/review/">互動圖面</a></div>
+<div id="fsz"><span>字級</span><button type="button" data-v=".92">小</button><button type="button" data-v="1" aria-pressed="true">中</button><button type="button" data-v="1.15">大</button></div>
+<button type="button" id="mbtn" aria-controls="menu" aria-label="網站目錄" aria-expanded="false">目錄</button></nav>
+<div id="menu" hidden><a href="/">返回首頁</a><a href="/directory/">網站目錄</a><a href="/review/">互動圖面</a><a href="/control/?z=3&amp;zone=A">專業控制中心</a><a href="/downloads/">圖面下載</a></div>
+<script>
+(()=>{
+ const button=document.getElementById('mbtn'),menu=document.getElementById('menu')
+ const toggle=on=>{menu.hidden=!on;button.setAttribute('aria-expanded',String(on))}
+ button.onclick=()=>toggle(menu.hidden)
+ document.addEventListener('click',e=>{if(!button.contains(e.target)&&!menu.contains(e.target))toggle(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggle(false);button.focus()}})
+ const controls=document.querySelectorAll('#fsz button')
+ controls.forEach(el=>el.onclick=()=>{document.body.style.setProperty('--fs',el.dataset.v);controls.forEach(b=>b.setAttribute('aria-pressed',String(b===el)))})
+})()
+</script>
+
 <main>
-<aside id="v1" style="position:relative;z-index:5;background:#111;color:white;padding:12px 4%;font:14px/1.6 Helvetica,sans-serif;border-left:6px solid #e32b1c"><a style="color:white;margin-right:2em" href="/">← KUNHAI</a>V1 舊版參考｜非 1151230 最新建築師版本　新版 Site Plan 與鯨魚餐廳另建中</aside><header class="kh0"><img src="https://tainan-greenhouse-closed.pages.dev/kunhai/img/hero.webp" alt="" width="1920" height="1080" fetchpriority="high"><div class="wrap"><p class="eye">昭志工業｜規劃中</p><h1>鯤海生態遊訓園區</h1><p class="lead">給 12 歲以下孩子的戶外教室，從空中看像一隻浮出水面的鯨魚。</p></div><span class="cap">計畫透視圖，非實景</span></header>
-<nav class="toc" aria-label="本頁內容"><div class="wrap"><a href="#idea">構想</a><a href="#restaurant">餐廳 3D</a><a href="#place">設施</a><a href="#green">永續</a><a href="#learn">課程</a><a href="#when">時程</a><a href="#doc">內部資料</a></div></nav>
+<aside id="v1" style="position:relative;z-index:5;background:#111;color:white;padding:12px 4%;font:14px/1.6 Helvetica,sans-serif;border-left:6px solid #e32b1c"><a style="color:white;margin-right:2em" href="/">KUNHAI</a>V1 歷史方案，非現行施工圖。</aside><header class="kh0"><img src="https://tainan-greenhouse-closed.pages.dev/kunhai/img/hero.webp" alt="" width="1920" height="1080" fetchpriority="high"><div class="wrap"><p class="eye" translate="no">KUNHAI　/　V1 ARCHIVE</p><h1 translate="no">鯤海遊憩生態教育園區</h1><p class="lead">給 12 歲以下孩子的戶外教室，從空中看像一隻浮出水面的鯨魚。</p></div><span class="cap">計畫透視圖，非實景</span></header>
+<nav class="toc" aria-label="本頁內容"><div class="wrap"><a href="#idea">構想</a><a href="#restaurant">餐廳 3D</a><a href="#place">設施</a><a href="#green">永續</a><a href="#learn">課程</a><a href="#when">時程</a></div></nav>
 <!-- 狀態四格（現況、待決定、負責人、期限）由全站共用元件放在這裡 -->
 <div class="wrap" id="status-slot"></div>
 <section id="idea"><div class="wrap"><h2>一隻鯨魚，三個部分</h2><p class="lead">鯤是傳說中的大魚。台南鯤鯓一帶的沙洲，也像一隻隻鯤露出背部，園區因此取名。</p>
@@ -32,7 +310,7 @@
 <span class="north" aria-hidden="true"><i>N</i></span><span class="sim">設計模擬，非實景</span>
 <span class="hint"><span class="tc">單指旋轉｜雙指移動、縮放</span><span class="tm">拖曳旋轉｜右鍵拖曳移動</span></span>
 <div class="ctl"><button type="button" class="see" aria-pressed="false">看室內</button><span class="vs" role="group" aria-label="視角"><button type="button" data-v="S">南</button><button type="button" data-v="E">東</button><button type="button" data-v="N">北</button><button type="button" data-v="W">西</button><button type="button" data-v="T">俯視</button></span>
-<span class="zm"><button type="button" class="out" aria-label="縮小">−</button><button type="button" class="inn" aria-label="放大">+</button><button type="button" class="rst" aria-label="回到起始視角">↺</button><button type="button" class="big" aria-pressed="false" aria-label="放大到全螢幕">⤢</button></span></div></div>
+<span class="zm"><button type="button" class="out" aria-label="縮小">−</button><button type="button" class="inn" aria-label="放大">+</button><button type="button" class="rst" aria-label="回到起始視角">⌂</button><button type="button" class="big" aria-pressed="false" aria-label="放大到全螢幕">⛶</button></span></div></div>
 <div class="wrap"><dl class="dims"><div><dt>軸線長度</dt><dd>74.5 m</dd></div><div><dt>軸線深度</dt><dd>31.7 m</dd></div><div><dt>最高點</dt><dd>11.05 m</dd></div></dl>
 <p class="note">外形依設計階段的平面圖與四向立面圖建模，桿件數量、內裝與景觀為示意。</p></div></section>
 <section id="place"><div class="wrap"><h2>設施</h2><div class="gal">
@@ -46,10 +324,10 @@
 <h3 class="h3">課程主題</h3><ul class="chips"><li>濕地觀察</li><li>生態循環</li><li>能源教學</li><li>水資源</li><li>食農體驗</li><li>探索教育</li></ul>
 <h3 class="h3">一顆豆的旅程</h3><div class="fls one"><div class="fl"><h3>食農體驗</h3><ol><li>認識黃豆</li><li>磨成豆漿</li><li>看豆皮形成</li><li>做成豆腐</li></ol></div></div></div></section>
 <section id="when"><div class="wrap"><h2>目標時程</h2><ol class="tl"><li><b>2026 年</b><span>規劃設計與審查</span></li><li><b>2028 年中</b><span>完工、試營運</span></li><li><b>2028 年底</b><span>正式開放</span></li></ol><p class="note">日期是計畫書的目標，實際依審查與施工進度調整。</p></div></section>
-<section id="doc"><div class="wrap"><h2>計畫內部資料</h2><p class="lead">團隊討論用。數字照計畫書 115/07/01 版，都是預估，點開看。</p><details class="acc"><summary>投資金額與資金來源</summary><div class="bd"><div><p class="hero">2 億 9,488.8 萬元<small>投資總額 294,888,000 元</small></p><ul class="bars"><li><span>建築工程</span><b>139,740,000 元</b><i style="width:100.0%"></i></li><li><span>景觀工程</span><b>106,480,000 元</b><i style="width:76.2%"></i></li><li><span>其他設備</span><b>42,720,000 元</b><i style="width:30.6%"></i></li><li><span>機械設備</span><b>5,000,000 元</b><i style="width:3.6%"></i></li><li><span>停車場工程</span><b>948,000 元</b><i style="width:0.7%"></i></li></ul><div class="tw"><table class="dt "><thead><tr><th>細項</th><th>金額（元）</th></tr></thead><tbody><tr><th>親子餐廳</th><td>66,551,000</td></tr><tr><th>極限冒險場風雨棚</th><td>34,287,600</td></tr><tr><th>探索教育場</th><td>17,551,000</td></tr><tr><th>生態教育屋</th><td>7,066,000</td></tr><tr><th>團康活動區廁所</th><td>5,307,200</td></tr><tr><th>園區管理室</th><td>4,687,000</td></tr><tr><th>廁所三處</th><td>3,119,200</td></tr><tr><th>紀念品販賣部</th><td>1,171,000</td></tr><tr><th>太陽能設備</th><td>21,720,000</td></tr><tr><th>餐廳設備</th><td>20,000,000</td></tr><tr><th>極限運動設備</th><td>2,500,000</td></tr><tr><th>高低探索教育設施</th><td>2,500,000</td></tr><tr><th>消防設備</th><td>1,000,000</td></tr></tbody></table></div><p>資金：自有資金 80%、建設期借款 20%，借款分 20 年攤還。不對外募資。</p><p class="warn"><b>數字不一致</b>第一次審查回覆寫自有 70%、銀行融資 30%（第 167 頁）。</p><p class="warn"><b>數字不一致</b>投資表的太陽能是 724 坪、2,172 萬元；能源章寫屋頂約 2,000 坪、約 800 kW，預計補助可達 2,400 萬元（第 135 頁）。</p><p class="note">出處：計畫書第 123、132 頁。</p></div></div></details><details class="acc"><summary>收入預估（X4 穩定年）</summary><div class="bd"><div><p class="hero">7,150 萬元<small>年收入 71,500,000 元</small></p><ul class="bars"><li><span>團體套裝</span><b>20,100,000 元</b><i style="width:100.0%"></i></li><li><span>親子餐廳與餐飲</span><b>17,400,000 元</b><i style="width:86.6%"></i></li><li><span>遊訓活動</span><b>14,700,000 元</b><i style="width:73.1%"></i></li><li><span>場租活動</span><b>10,300,000 元</b><i style="width:51.2%"></i></li><li><span>紀念品與兒童遊戲區</span><b>9,000,000 元</b><i style="width:44.8%"></i></li></ul><p>以全年 300 個營運日估算，X5 起每年成長約 10%。</p><p class="warn"><b>數字不一致</b>年度人次：財務章寫最高約 10 萬人（第 123 頁），審查回覆寫每年 13 萬人（第 171 頁）。</p><p class="note">出處：計畫書第 124 至 126 頁。</p></div></div></details><details class="acc"><summary>十年損益與現金</summary><div class="bd"><div><div class="yr" role="img" aria-label="十年營收與稅後純益"><div><i class="r" style="height:0.0%"></i><i class="n" style="height:0.0%"></i><span>X1</span></div><div><i class="r" style="height:7.1%"></i><i class="n" style="height:0.0%"></i><span>X2</span></div><div><i class="r" style="height:45.2%"></i><i class="n" style="height:9.9%"></i><span>X3</span></div><div><i class="r" style="height:56.4%"></i><i class="n" style="height:16.4%"></i><span>X4</span></div><div><i class="r" style="height:62.1%"></i><i class="n" style="height:18.6%"></i><span>X5</span></div><div><i class="r" style="height:68.3%"></i><i class="n" style="height:22.1%"></i><span>X6</span></div><div><i class="r" style="height:75.1%"></i><i class="n" style="height:26.0%"></i><span>X7</span></div><div><i class="r" style="height:82.6%"></i><i class="n" style="height:30.5%"></i><span>X8</span></div><div><i class="r" style="height:90.9%"></i><i class="n" style="height:35.9%"></i><span>X9</span></div><div><i class="r" style="height:100.0%"></i><i class="n" style="height:42.4%"></i><span>X10</span></div></div><p class="lg"><i class="r"></i>營收　<i class="n"></i>稅後純益（X1、X2 為虧損）</p><div class="tw"><table class="dt num"><thead><tr><th>年度</th><th>營收</th><th>稅後純益</th><th>期末現金</th></tr></thead><tbody><tr><th>X1</th><td>0</td><td>−1,814</td><td>30,813</td></tr><tr><th>X2</th><td>8,939</td><td>−2,830</td><td>24,800</td></tr><tr><th>X3</th><td>57,200</td><td>12,572</td><td>54,470</td></tr><tr><th>X4</th><td>71,500</td><td>20,748</td><td>84,128</td></tr><tr><th>X5</th><td>78,650</td><td>23,570</td><td>108,650</td></tr><tr><th>X6</th><td>86,515</td><td>27,952</td><td>137,362</td></tr><tr><th>X7</th><td>95,166</td><td>32,994</td><td>168,948</td></tr><tr><th>X8</th><td>104,683</td><td>38,613</td><td>203,217</td></tr><tr><th>X9</th><td>115,152</td><td>45,460</td><td>241,353</td></tr><tr><th>X10</th><td>126,668</td><td>53,694</td><td>282,922</td></tr></tbody></table></div><p class="note">單位：新台幣千元。</p><p class="note">出處：計畫書第 128、131 頁。</p></div></div></details><details class="acc"><summary>投資指標</summary><div class="bd"><div><div class="tw"><table class="dt "><thead><tr><th>指標</th><th>計畫書結果</th></tr></thead><tbody><tr><th>淨現值（NPV）</th><td>約 1,365 萬元</td></tr><tr><th>內部報酬率（IRR）</th><td>約 4.00%</td></tr><tr><th>折現率</th><td>3.265%</td></tr><tr><th>回收期</th><td>約 8.79 年</td></tr></tbody></table></div><p class="note">出處：計畫書第 133 頁。</p></div></div></details><details class="acc"><summary>票價（未定案）</summary><div class="bd"><div><p>入園不收門票，採預約制。活動另外計價：</p><div class="tw"><table class="dt "><thead><tr><th>團體套裝（每人）</th><th>報價</th></tr></thead><tbody><tr><th>國小低年級</th><td>500 元</td></tr><tr><th>國小中年級</th><td>650 元</td></tr><tr><th>國小高年級</th><td>650 元</td></tr></tbody></table></div><div class="tw"><table class="dt "><thead><tr><th>遊訓活動（每人）</th><th>報價</th></tr></thead><tbody><tr><th>橫渡索橋、登高攀岩、高空下降</th><td>各 400 元</td></tr><tr><th>三項套裝</th><td>1,000 元</td></tr><tr><th>低空各單項</th><td>200 元</td></tr><tr><th>高空各單項</th><td>850 元</td></tr></tbody></table></div><p class="note">出處：計畫書第 115、118 頁。</p></div></div></details><details class="acc"><summary>人力配置</summary><div class="bd"><div><p class="hero">41 人<small>各部門相加，不含鐘點教師</small></p><ul class="bars"><li><span>餐飲部</span><b>17 人</b><i style="width:100.0%"></i></li><li><span>行銷部</span><b>11 人</b><i style="width:64.7%"></i></li><li><span>安全管理部</span><b>7 人</b><i style="width:41.2%"></i></li><li><span>總經理室</span><b>4 人</b><i style="width:23.5%"></i></li><li><span>會計部</span><b>2 人</b><i style="width:11.8%"></i></li></ul><p>至少 30% 職缺優先給當地居民，並開放青年實習。</p><p class="note">出處：計畫書第 116、119 頁。</p></div></div></details><details class="acc"><summary>營運方式</summary><div class="bd"><div><div class="tw"><table class="dt "><tbody><tr><th>對象</th><td>全國 12 歲以下學生的戶外教學，預約制團體為主，不設會員</td></tr><tr><th>行程</th><td>半日、一日、兩天一夜主題行程</td></tr><tr><th>淡季</th><td>寒暑假辦夏令營與主題活動</td></tr><tr><th>合作</th><td>旅行社、學校、教育機構統籌報名與交通</td></tr><tr><th>睦鄰</th><td>特定日每次邀安南區 300 位兒童免費入園；每月一次假日農市，場地優先給當地人</td></tr><tr><th>安全</th><td>高低空設施由受訓教練帶隊；設施定期檢查</td></tr></tbody></table></div><p class="warn"><b>數字不一致</b>每日人數：課程安排寫 200 人（第 108 頁），停車檢討用 300 人（第 53 頁），另寫每批可容納 700 人（第 106 頁）。</p><p class="note">出處：計畫書第 106 至 121 頁。</p></div></div></details><details class="acc"><summary>面積、停車與滯洪</summary><div class="bd"><div><div class="tw"><table class="dt num"><thead><tr><th>建物</th><th>樓地板面積（㎡）</th></tr></thead><tbody><tr><th>親子餐廳</th><td>2,200.00</td></tr><tr><th>極限冒險場</th><td>1,889.14</td></tr><tr><th>探索教育場</th><td>577.94</td></tr><tr><th>團康活動區廁所</th><td>273.08</td></tr><tr><th>生態教育屋</th><td>232.20</td></tr><tr><th>園區管理室</th><td>154.95</td></tr><tr><th>廁所二</th><td>44.66</td></tr><tr><th>紀念品販賣部</th><td>34.34</td></tr><tr><th>廁所一</th><td>32.02</td></tr><tr><th>合計</th><td>5,438.33</td></tr></tbody></table></div><div class="tw"><table class="dt "><tbody><tr><th>停車</th><td>汽車 40、機車 109、遊覽車 8</td></tr><tr><th>滯洪</th><td>有效滯洪體積 8,500 立方公尺，不提供水上活動</td></tr></tbody></table></div><p class="warn"><b>數字不一致</b>基地面積：35,140.68 ㎡（第 10 頁）與 33,798.34 ㎡（第 54 頁）。</p><p class="warn"><b>數字不一致</b>滯洪池：約 1 公頃（第 48 頁）、3,000 坪（第 92 頁）、約 0.75 公頃（第 137 頁）。</p><p class="warn"><b>數字不一致</b>機車位：109（第 53 頁）與 110（第 134 頁）。</p><p class="warn"><b>數字不一致</b>A 區、B 區名稱在第 87、92、97 頁對調。</p><p class="note">出處：計畫書第 53、57、137 頁。</p></div></div></details><details class="acc"><summary>審查意見與回覆</summary><div class="bd"><div><p>兩次審查的主要意見，依主題整理，不列委員姓名。</p><div class="rv2"><div><h4>用途</h4><p><em>意見</em>以 12 歲以下兒童為主，不能變成以大人為主</p><p><em>回覆</em>不採會員制，以學生戶外教學為主</p></div><div><h4>公益</h4><p><em>意見</em>要有當地居民的優惠與睦鄰措施</p><p><em>回覆</em>入園不收門票、弱勢優先免費、在地就業、假日農市</p></div><div><h4>露營</h4><p><em>意見</em>確認是否符合露營場規定</p><p><em>回覆</em>不設露營場，改為團康活動區</p></div><div><h4>攀岩等設施</h4><p><em>意見</em>依專業規範設置與管理</p><p><em>回覆</em>由專業團隊規劃設計，教練帶隊</p></div><div><h4>財務</h4><p><em>意見</em>收入與成本要說明怎麼算，補投資指標</p><p><em>回覆</em>補上計算假設、淨現值、報酬率與回收年限</p></div><div><h4>融資</h4><p><em>意見</em>銀行貸不下來怎麼辦</p><p><em>回覆</em>先用銀行融資，再用自有資金，工期一年</p></div><div><h4>滯洪與排水</h4><p><em>意見</em>依出流管制計畫辦理，池水常時有水的部分不能算滯洪量</p><p><em>回覆</em>常水位以下不計入，有效體積 8,500 立方公尺</p></div><div><h4>污水與水源</h4><p><em>意見</em>說明污水處理，以及怎麼防地下水鹽化</p><p><em>回覆</em>三套污水處理系統，處理後澆灌與補注湖水</p></div><div><h4>地面材料</h4><p><em>意見</em>少用人工草皮；廢輪胎與水泥塊要注意載重</p><p><em>回覆</em>改種自然草皮，用回收水滴灌；廢輪胎路基排水好、抗重壓</p></div><div><h4>建蔽與容積</h4><p><em>意見</em>風雨棚和牌坊旁建物要計入</p><p><em>回覆</em>已計入，在建蔽率 15%、容積率 30% 內</p></div></div><p class="note">出處：計畫書第 167 至 175 頁。</p></div></div></details></div></section>
+
 </main>
 <dialog id="lb" aria-label="放大圖片"><img alt=""><p></p><button type="button" aria-label="關閉">×</button></dialog>
-<footer class="wrap">昭志工業股份有限公司｜台南市仁德區太子路 138 號｜<a href="tel:062729185">06-2729185</a><br><small class="pw">Powered by 昭志工業 x 工一工<b>十</b>工</small></footer>
+
 <script>(function(){var d=document,q=function(s){return [].slice.call(d.querySelectorAll(s))};
 function part(p){q('#idea .seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p)});q('#idea .pn').forEach(function(x){x.hidden=x.dataset.p!==p});q('#map .pt').forEach(function(x){x.classList.toggle('on',x.dataset.p===p)})}
 q('#idea .seg button,#map .pt').forEach(function(b){b.addEventListener('click',function(){part(b.dataset.p)});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();part(b.dataset.p)}})});part('head');
@@ -57,6 +335,30 @@ q('.day button').forEach(function(b){b.onclick=function(){var on=b.getAttribute(
 var lb=d.getElementById('lb');q('.gal button').forEach(function(b){b.onclick=function(){var i=b.querySelector('img');lb.querySelector('img').src=i.src;lb.querySelector('p').textContent=b.parentNode.querySelector('b').textContent;lb.showModal()}});lb.addEventListener('click',function(){lb.close()});
 if('IntersectionObserver' in window){var L=q('.toc a'),o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)L.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.setAttribute('aria-current',on);if(on){var w=a.parentNode;w.scrollTo({left:a.offsetLeft-w.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})})},{rootMargin:'-35% 0px -60% 0px'});q('main section[id]').forEach(function(s){o.observe(s)})}
 })()</script>
-<script src="https://tainan-greenhouse-closed.pages.dev/ui.js"></script><script type="module" src="/legacy/restaurant3d.js?v=1.2.0"></script>
+<script type="module" src="/legacy/restaurant3d.js?v=1.2.0"></script>
 
-<script>document.querySelectorAll('a[href^="/"],img[src^="/"]').forEach(el=>{let a=el.tagName==='A'?'href':'src',v=el.getAttribute(a);if(!el.closest('#v1'))el.setAttribute(a,v==='/kunhai/'?'/legacy/':'https://tainan-greenhouse-closed.pages.dev'+v)})</script></body></html>
+<script id="archive-end">
+(() => {
+  const links = [...document.querySelectorAll('.toc a')]
+  const last = links[links.length - 1]
+  let timer, atEnd = false
+  function sync() {
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
+    if (!atBottom && !atEnd) return
+    atEnd = atBottom
+    const active = atBottom ? last : links.find(a => {
+      const r = document.querySelector(a.hash).getBoundingClientRect()
+      return r.top <= innerHeight * .38 && r.bottom > innerHeight * .38
+    })
+    if (!active || active.getAttribute('aria-current') === 'true') return
+    links.forEach(a => a.setAttribute('aria-current', String(a === active)))
+    const row = active.parentElement
+    row.scrollTo({left: active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2})
+  }
+  function settle() { clearTimeout(timer); timer = setTimeout(sync, 110) }
+  for (const name of ['scroll','resize','hashchange','pageshow']) {
+    addEventListener(name, settle, {passive:true})
+  }
+})()
+</script>
+</body></html>
