@@ -44,4 +44,13 @@ if(familyIcon){
  familyIcon.setAttribute('stroke-linecap','round')
  familyIcon.setAttribute('stroke','#064765')
 }
+</script><script>
+/* Keep the sheet's north arrow and the corner compass. Remove only the legend zoom preset. */
+const zoneButtons=document.getElementById('places')
+new MutationObserver(changes=>{
+ const names=['北向圖例','North arrow','方位記号','방위표']
+ for(const change of changes)for(const el of change.addedNodes){
+  if(el.nodeName==='BUTTON'&&names.includes(el.textContent.trim()))el.remove()
+ }
+}).observe(zoneButtons,{childList:true})
 </script></body></html>
