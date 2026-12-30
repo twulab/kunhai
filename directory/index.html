@@ -16,7 +16,18 @@ article{padding:0 20px;line-height:1.75;font-size:18px;max-width:810px}
 article span{display:inline-block;background:#eee;padding:4px 10px;margin:0 4px 6px 0;font-size:16px}
 article a{font-size:18px;color:#ac2014}ol{padding-left:1.5em}
 @media(max-width:780px){nav{grid-template-columns:1fr 1fr}section{margin-top:2rem}article{padding:0 14px}summary{padding-left:14px}article a{flex-wrap:wrap}article a small{font-size:14px}}
-.home{justify-content:flex-start}.home span,section a[href*="raw.githubusercontent.com"] small{text-decoration:underline;text-underline-offset:.2em}main nav a small{white-space:normal;text-wrap:balance}</style>
+.home{justify-content:flex-start}.home span,section a[href*="raw.githubusercontent.com"] small{text-decoration:underline;text-underline-offset:.2em}main nav a small{white-space:normal;text-wrap:balance}
+html body main>a.home[href]{display:inline-flex!important;align-items:center;justify-content:center;width:fit-content!important;max-width:100%;min-height:46px;padding:10px 22px!important;margin:0 0 clamp(24px,3vw,32px)!important;border-radius:999px!important;vertical-align:top}
+html body main>a.home[href],html body main>a.home[href] span{text-decoration:none!important}
+html body main>nav>a:focus-visible,html body main>a.home:focus-visible{outline:3px solid #e85729!important;outline-offset:4px}
+@media not all and (prefers-reduced-transparency:reduce){
+ html body main>a.home[href]:not(:active),html body main>nav[aria-label]>a[href]:not(:active){
+ background:linear-gradient(115deg,#ffffff70,#ffffff1a 28%,#ffffff09 54%,#ffffff40 76%,#fff1 87%),linear-gradient(175deg,#c4f1fc35,#87d9e542 70%,#dcfff82e)!important;
+ box-shadow:inset 0 1px #ffffffdb,inset 0 -1px #77bbc22b,0 3px 8px -3px #08456825!important;
+ -webkit-backdrop-filter:none;backdrop-filter:none}
+ html body main>a.home[href]:not(:hover),html body main>nav[aria-label]>a[href]:not(:hover){border-color:#ffffffd6 #89bfc550 #649ead40 #ffffffbd!important}
+}
+</style>
 <main><strong>鯤海遊憩生態教育園區</strong><h1>KUNHAI</h1><p style="line-height:1.65;margin:0 0 2rem">北冥有魚，其名為鯤。<br>出自《莊子・逍遙遊》<br><br>從海洋啟航，以生態與探索教育開啟孩子的無限想像。</p>
 <a class="home" href="/"><span>返回首頁</span></a><nav aria-label="網站目錄">
 <a href="/legacy/">V1 舊版參考<small>LEGACY</small></a>
