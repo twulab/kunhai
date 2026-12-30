@@ -25,7 +25,15 @@ html:not(:lang(zh)) p{line-height:1.55}html:not(:lang(zh)) .bar small{display:no
 @media(min-width:741px),(orientation:landscape){body.ocean .sea .journey #swim{position:static;transform:none;flex:none}body.ocean .sea .journey{justify-content:flex-start}body.ocean .sea .journey #earth-entry{margin-left:auto}}
 @media(max-width:950px){body.ocean .sea .journey a:is(.dive,.fast){font-size:15px!important;padding-inline:12px!important;text-align:center}}
 @media(orientation:landscape) and (max-width:740px){body.ocean .sea .journey{flex-wrap:nowrap;gap:5px}body.ocean .sea .journey a:is(.dive,.fast){font-size:13px!important;padding-inline:6px!important}}
-</style><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["從地球進入園區","From Earth to the park","地球から園内へ","지구에서 공원으로"]]);document.addEventListener('kunhai-language',()=>{document.getElementById('earth-entry').href='/review/earth-zoom/?lang='+encodeURIComponent(document.documentElement.lang)})</script><link rel="stylesheet" href="/ocean-theme.css"><style>
+html body.ocean .art.pair{aspect-ratio:16/9}
+.art.pair>svg{visibility:hidden}
+.art #basin-study{clip-path:none;object-fit:contain;filter:none}
+.art.pair #ink-kun{transform:scaleX(-1);clip-path:inset(0 0 0 calc(100% - var(--p)))}
+html body.ocean .art.pair .tag{top:8px;bottom:auto!important;height:fit-content;left:8px;max-width:44%;padding:5px;font-size:clamp(10px,1.5vw,13px)}
+.art.pair .line{left:clamp(20px,var(--p),calc(100% - 20px))}
+.art.pair .line:after{width:36px;line-height:36px;font-size:20px}
+@media(max-width:740px){body.ocean .switch button{height:auto;min-height:46px;white-space:normal;overflow-wrap:anywhere}}
+</style><script>window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["向左拖曳看全區，向右看鯤。滯洪池如鯨身，餐廳如鯨尾。意象對照，未精確套疊。","Drag left for the site, right for the whale. The basin suggests the body and the restaurant the tail. Conceptual comparison only, without spatial alignment.","左へ動かすと全体図、右へ動かすと鯤が見えます。調整池は胴、レストランは尾のイメージです。正確な重ね合わせではありません。","왼쪽으로 밀면 전체 부지, 오른쪽으로 밀면 곤이 보입니다. 유수지는 몸통, 레스토랑은 꼬리를 상징합니다. 정밀 중첩이 아닌 이미지 비교입니다."],["全區意象對照，向左顯示園區，向右顯示鯤","Compare views. Drag left for the site and right for the whale","左へ動かすと全体図、右へ動かすと鯤を表示","왼쪽은 전체 부지, 오른쪽은 곤 보기"],["02　/　鯨身與鯨尾","02　/　Body & tail","02　/　胴と尾","02　/　몸통과 꼬리"],["滯洪池、餐廳與翹尾裝置概念鳥瞰","Concept aerial of the basin, restaurant and tail sculpture","調整池、レストランと尾のオブジェの鳥瞰イメージ","유수지, 레스토랑과 꼬리 조형물 개념 조감도"],["從地球進入園區","From Earth to the park","地球から園内へ","지구에서 공원으로"]]);document.addEventListener('kunhai-language',()=>{document.getElementById('earth-entry').href='/review/earth-zoom/?lang='+encodeURIComponent(document.documentElement.lang)})</script><link rel="stylesheet" href="/ocean-theme.css"><style>
 body.ocean .art{aspect-ratio:4/3}
 body.ocean .art.edge:has([data-art]) .line{display:block;left:calc(100% - 28px);background:none}
 body.ocean .art.edge .line:after{top:78%}
@@ -50,10 +58,10 @@ body.ocean .sea #swim[hidden]{display:none}
 <section aria-label="從鯤到 A 棟鯨魚餐廳">
 <div class="art" style="--p:100%">
 <svg viewBox="-15 -14 132 57" aria-hidden="true"><image x="-15" y="-14" width="132" height="57" href="/review/a2-01.svg"/></svg>
-<img loading="lazy" decoding="async" alt="鯤自巨浪中躍起，化為展翅的鵬" src="/kun.webp">
+<img id="basin-study" loading="lazy" alt="滯洪池、餐廳與翹尾裝置概念鳥瞰" hidden><img id="ink-kun" loading="lazy" decoding="async" alt="鯤自巨浪中躍起，化為展翅的鵬" src="/kun.webp">
 <div class="line"></div><span class="tag">01　/　鯤與鵬</span>
-<input type="range" min="0" max="100" value="100" aria-label="插畫顯示比例，向左揭開七月平面"><button hidden class="pin service" aria-label="服務區議題">+</button><button hidden class="pin" aria-label="尾鰭議題">+</button></div>
-<div class="bar"><div class="switch"><button data-p="100">01　鯤與鵬</button><button data-p="72">02　對照</button><button data-p="0">03　餐廳平面</button></div><small>拖曳或選擇視圖</small></div>
+<input type="range" min="0" max="100" value="100" aria-label="全區意象對照，向左顯示園區，向右顯示鯤"><button hidden class="pin service" aria-label="服務區議題">+</button><button hidden class="pin" aria-label="尾鰭議題">+</button></div>
+<div class="bar"><div class="switch"><button data-p="100">01　鯤與鵬</button><button data-p="31">02　對照</button><button data-p="0">03　餐廳平面</button></div><small>拖曳或選擇視圖</small></div>
 <div id="note" aria-live="polite"></div></section></main>
 <nav aria-label="協作資源"><a href="/legacy/"><small>01　/　LEGACY</small>V1 舊版參考</a><a href="/downloads/"><small>02　/　DOWNLOADS</small>圖面下載</a><a class="issue" href="/directory/#issues"><small>03　/　V2-002　<span>置頂 · 業主偏好</span></small>屋頂與採光</a></nav>
 
@@ -61,9 +69,13 @@ body.ocean .sea #swim[hidden]{display:none}
 
 <script>
 const $=s=>document.querySelector(s),range=$('input'),buttons=document.querySelectorAll('[data-p]')
-let last
+let last,mode=0
 function draw(){
-const v=+range.value,k=v===100?0:v===0?2:1
+const v=+range.value,k=mode
+const study=$('#basin-study')
+study.hidden=k!==1
+if(k===1&&!study.hasAttribute('src'))study.src='/review/basin-tail.png'
+$('.art').classList.toggle('pair',k===1)
 $('.art').style.setProperty('--p',v+'%')
 $('.art').classList.toggle('edge',k!==1)
 range.setAttribute('aria-valuetext',v+'%')
@@ -72,12 +84,12 @@ if(k===last)return
 last=k
 document.querySelectorAll(".pin").forEach(b=>{b.hidden=k!==2;b.onclick=()=>$("#discussion").showModal()})
 buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
-$('.tag').textContent=['01　/　鯤與鵬','02　/　意象與平面','03　/　七月平面'][k]
-$('#note').innerHTML=['鯤化為鵬，從海面飛向天空。選「對照」，看看 A 棟親子餐廳如何以鯨魚為形。','向左拖曳，對照七月餐廳平面。橘色為分離尾鰭。','七月軸距 84.60 × 31.20 m，橘色為分離尾鰭。<a href="/review/#whale">檢視 A 棟</a>'][k]
+$('.tag').textContent=['01　/　鯤與鵬','02　/　鯨身與鯨尾','03　/　七月平面'][k]
+$('#note').innerHTML=['鯤化為鵬，從海面飛向天空。選「對照」，看看 A 棟親子餐廳如何以鯨魚為形。','向左拖曳看全區，向右看鯤。滯洪池如鯨身，餐廳如鯨尾。意象對照，未精確套疊。','七月軸距 84.60 × 31.20 m，橘色為分離尾鰭。<a href="/review/#whale">檢視 A 棟</a>'][k]
 }
 document.addEventListener("kunhai-language",draw)
-range.oninput=draw
-buttons.forEach(b=>b.onclick=()=>{range.value=b.dataset.p;draw()})
+range.oninput=()=>{mode=1;draw()}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;range.value=b.dataset.p;draw()})
 
 
 draw()
