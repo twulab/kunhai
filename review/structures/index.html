@@ -116,8 +116,28 @@ all('nav button').forEach((b,i)=>{b.onclick=()=>{all('article').forEach((a,j)=>{
 ;['主架','次架','圍護','光電','模板'].forEach((l,i)=>{let b=document.createElement('button'),g=all('svg>g')[i];b.textContent=l;b.style.setProperty('--c',g.getAttribute('stroke'));b.onclick=()=>{let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);g.style.opacity=on?1:0;$('#hint').innerHTML='<span>'+l+'</span> · <span>'+(on?'顯示':'隱藏')+'</span> · <span>'+['曲肋傳力至支座','次架調整外形','外皮阻雨隔熱','局部集電示意','成形時使用，依工法選配'][i]+'</span> · <span>非工程詳圖</span>'};$('#layers').append(b);b.click()});$('#hint').textContent='概念剖面 · 各層可切換，非同一施工組合或工程詳圖'
 const labels={"3D列印":"3D列印 · 3D printing","噴射混凝土":"噴射混凝土 · Shotcrete","壓力拱":"壓力拱 · Compression arch","拱":"拱 · Arch","木板殼":"木板殼 · Timber plate shell","木板網格":"木板網格 · Timber grid","木網殼":"木網殼 · Timber gridshell","桁架":"桁架 · Truss","機器人":"機器人 · Robotics","混凝土肋":"混凝土肋 · Concrete ribs","混凝土薄殼":"混凝土薄殼 · Thin concrete shell","混合":"混合 · Hybrid","測地穹頂":"測地穹頂 · Geodesic dome","玻璃":"玻璃 · Glass","砌體":"砌體 · Masonry","空間構架":"空間構架 · Space frame","立縫金屬":"立縫金屬 · Standing seam","竹構":"竹構 · Bamboo","竹網殼":"竹網殼 · Bamboo gridshell","索網":"索網 · Cable net","索網模板":"索網模板 · Cable net formwork","索膜":"索膜 · Tensile membrane","織物模板":"織物模板 · Fabric formwork","被動設計":"被動設計 · Passive design","重鋼":"重鋼 · Structural steel","鋼網殼":"鋼網殼 · Steel gridshell","集成木":"集成木 · Glulam","雙層網架":"雙層網架 · Double-layer grid","鞍形":"鞍形 · Saddle","預力":"預力 · Prestressing","預鑄":"預鑄 · Precast"};let keys=[1,4,7,6,5]
 $('#filters').innerHTML=keys.map((k,i)=>'<label>'+['國家','氣候','系統','成熟程度','用途'][i]+'<select><option value="">全部</option>'+[...new Set(D.flatMap(r=>r[k].split(' ')))].sort().map(v=>'<option value="'+v+'">'+(labels[v]||v)+'</option>').join('')+'</select></label>').join('')
-function link(n){return '<a target="_blank" rel="noopener noreferrer" href="'+U[n]+'">'+new URL(U[n]).hostname.replace('www.','')+([0,1,21,30].includes(+n)?'（直連受限）':'')+'</a>'}
-function render(){let rows=D.filter(r=>all('#filters select').every((s,i)=>!s.value||r[keys[i]].split(' ').includes(s.value)));$('#count').innerHTML=rows.length+' / '+D.length+'　<span>案例 · 氣候依所在地概分</span>';$('#list').innerHTML=rows.map(r=>'<div class=case><div translate=no><b>'+r[3]+'　'+r[1]+' · '+r[2]+'</b><h2>'+r[0]+'</h2><small>'+r[4]+' ／ '+r[5]+' ／ '+r[6]+'</small></div><div><strong>'+r[8]+'</strong><p>'+r[7].split(' ').map(v=>'<button data-tag="'+v+'">'+(labels[v]||v)+'</button>').join(' ')+'</p></div><div>'+r[9]+'<br><small>限制　'+r[10]+'</small><br>'+r[11].split(',').map(link).join(' ')+'</div></div>').join('')||'<p>沒有符合的案例，請放寬篩選條件。</p>';all('[data-tag]').forEach(b=>b.onclick=()=>{all('#filters select')[2].value=b.dataset.tag;render();$('#filters').scrollIntoView()})}
+function sourceName(n){
+  return new URL(U[n]).hostname.replace(/^www\./,'')+(/\.pdf(?:#|$)/i.test(U[n])?' · PDF':'')
+}
+function link(n){
+  return '<a class="case-source" rel="noreferrer" href="'+U[n]+'">'+sourceName(n)+'</a>'
+}
+function caseCard(r){
+  // Each of these four restricted secondary references has a working primary source.
+  const sources=r[11].split(',').filter(n=>![0,1,21,30].includes(+n))
+  const title='<a class="case-title" rel="noreferrer" href="'+U[sources[0]]+'">'+r[0]+'</a>'
+  const tags=r[7].split(' ').map(v=>'<button data-tag="'+v+'">'+(labels[v]||v)+'</button>').join(' ')
+  return '<div class="case"><div translate="no"><b>'+r[3]+'　'+r[1]+' · '+r[2]+'</b><h2>'+title+'</h2><small>'+r[4]+' ／ '+r[5]+' ／ '+r[6]+'</small></div>'+
+    '<div><strong>'+r[8]+'</strong><p>'+tags+'</p></div>'+
+    '<div>'+r[9]+'<br><small>限制　'+r[10]+'</small><div class="case-sources">'+sources.map(link).join('')+'</div></div></div>'
+}
+function render(){
+  const filters=all('#filters select')
+  const rows=D.filter(r=>filters.every((s,i)=>!s.value||r[keys[i]].split(' ').includes(s.value)))
+  $('#count').innerHTML=rows.length+' / '+D.length+'　<span>案例 · 氣候依所在地概分</span>'
+  $('#list').innerHTML=rows.map(caseCard).join('')||'<p>沒有符合的案例，請放寬篩選條件。</p>'
+  all('[data-tag]').forEach(b=>b.onclick=()=>{filters[2].value=b.dataset.tag;render();$('#filters').scrollIntoView()})
+}
 $('#filters').onchange=render;$('#clear').onclick=()=>{all('#filters select').forEach(s=>s.selectedIndex=0);render()};render()
 $('#terms').innerHTML='<h2>主承重形式與材料</h2><p>詞條按角色分組。材料可跨系統使用，沒有對應案例的技術在本庫尚無驗證。</p>'+T.map(t=>{if(t[0]==='#')return '<h2>'+t.slice(1)+'</h2>';let [cn,en,note,n]=t.split('|');return '<div class=term><strong>'+cn+'</strong><div lang=en>'+en+'</div><div>'+note.replace('；','，')+(n?'<br>'+link(n):'')+'</div></div>'}).join('')
 </script></html>

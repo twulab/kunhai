@@ -182,3 +182,98 @@ body:not(.ocean) main>nav> a,body:not(.ocean) .tools button{min-width:44px}
 @media(max-width:740px){body:has(#terms) nav button{flex:1 1 40%}body:has(#terms) #layers button{flex:1 1 28%}body:has(#terms) header a{padding:10px 8px}body:has(#terms) header{flex-wrap:wrap}body.ocean .sea header .brand{grid-row:2}body.ocean .sea header a.dir,body.ocean .sea header #kh-language{grid-row:1;grid-column:auto}body.ocean .sea header #kh-language{grid-column:2}}
 @media(max-height:610px) and (orientation:portrait){.sea h1{top:120px}}
 @media(max-width:640px){body:has(#rest3d) #site{min-height:112px;padding-bottom:56px;box-sizing:border-box}body:has(#rest3d) #site #fsz{position:absolute;right:12px;bottom:6px;top:auto}}
+
+/* Translucent controls with a lit upper bevel, a darker lower edge and a short contact shadow. */
+:root {
+  --glint: radial-gradient(ellipse 86% 70% at 24% -16%, #fff9, transparent 82%),
+           linear-gradient(112deg, transparent 18%, #ffffff20 31%, transparent 46%);
+  --glass: var(--glint), linear-gradient(168deg,#ffffffb8,#eefbff56 55%,#91d6e15e 90%,#f3ffffb8);
+  --edge: 1px solid #91bac99e;
+  --soft: inset 0 1.5px 1px #fff, inset 1px 0 1px #ffffffc9, inset 0 -2px 2px #37728a22,
+          0 2px 2px #0846691a,0 6px 14px -5px #09506c38;
+  --deep-glass: var(--glint),linear-gradient(169deg,#117696f2,#03435ceb 68%,#00677fd9);
+  --deep-edge: inset 0 1.5px 1px #ffffffa6,inset 1px 0 1px #c6fbff7d,inset 0 -2px 3px #00274563,
+               inset 0 -1px 1px #99fff9a1,0 2px 3px #08364e30,0 7px 15px -5px #06405f54;
+}
+body:not(:has(#rest3d)) {
+  background: radial-gradient(ellipse 70% 55% at 95% 6%,#98dedc50,transparent),
+              radial-gradient(ellipse 73% 46% at 7% 80%,#79c2e438,transparent),
+              linear-gradient(148deg,#d7eff9,#f8fcfd 45%,#ddf7ea) fixed;
+  background-attachment:fixed;
+}
+body :is(button:not(.pin),summary,select,nav a,.btn,.atlas,.cta,.dir,.journey a,.case-source,.home),
+body:has(#terms) header a {
+  transition:translate .16s ease,box-shadow .16s ease,border-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+body:not(.ocean) :is(.case,.term,details,.item) {
+  background:linear-gradient(127deg,#ffffffcb,#f8ffff69);
+  border-color:#ffffffef;
+  box-shadow:inset 0 1px #fff,0 0 0 1px #3884a21f,0 7px 22px -8px #0d536f2b;
+}
+body:not(.ocean) :is(header nav a,main>nav>a,article>a,.tools button,summary,.bar a,aside>a),
+body:has(#terms) header a,.ocean :is(.cta,.atlas,nav a) {
+  -webkit-backdrop-filter:blur(10px) saturate(150%);
+  backdrop-filter:blur(10px) saturate(150%);
+}
+body:not(.ocean) :is(nav button,.tools button,.filter button,.ctl button,#layers button):is([aria-pressed=true],:hover),
+body:not(.ocean) #list button:hover,body.ocean .switch button[aria-pressed=true],body.ocean .cta {
+  background:var(--deep-glass);
+  border:1px solid #0868899e;
+  box-shadow:var(--deep-edge);
+  color:white;
+  text-shadow:0 1px 2px #002e46;
+}
+body:has(#terms) :is(#layers,nav) button {border:1px solid #659aaf69}
+body:has(#terms) #layers button[aria-pressed=true] {background:var(--deep-glass);box-shadow:var(--deep-edge)}
+body:has(#terms) #list button {border:var(--edge);text-decoration:none;margin:3px 0;line-height:1.35}
+body:has(#terms) .case {position:relative;isolation:isolate}
+.case h2 .case-title {
+  display:inline;color:#005574;font:inherit;padding:0;
+  text-decoration:underline;text-decoration-thickness:1.5px;
+  text-decoration-color:#007b9f90;text-underline-offset:.17em;
+}
+.case-title::after {content:"";position:absolute;inset:0;border-radius:20px;cursor:pointer}
+.case-title:focus-visible::after {outline:3px solid #006d98;outline-offset:3px}
+.case-title:hover {color:#00634d;text-decoration-color:currentColor}
+.case :is(button,.case-source) {position:relative;z-index:1}
+.case-sources {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.case-sources .case-source {
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:100%;padding:7px 13px;
+  font-size:14px;line-height:1.35;font-weight:600;color:#064560;
+  text-decoration:underline;text-underline-offset:3px;
+  background:var(--glass);box-shadow:var(--soft);border:var(--edge);border-radius:22px;
+}
+.case-sources .case-source::before {
+  content:"";flex:none;width:16px;height:16px;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body.ocean .sea #swim,body.ocean .sea header #kh-language,body.ocean .sea :is(header a.dir,.journey a.fast,.journey a.dive) {
+  background:var(--glint),radial-gradient(ellipse 70% 70% at 80% 116%,#77fff570,transparent),
+    linear-gradient(168deg,#04426066,#022e498c 60%,#02273780)!important;
+  border:1px solid #e6ffff8c;border-top-color:#fff;border-bottom-color:#93edf6bf;
+  box-shadow:inset 0 2px 3px #ffffff63,inset 2px 0 1px #ffffff40,inset 0 -3px 4px #051b3857,
+             inset 0 -1px 1px #bffaffc7,0 3px 3px #001b3236,0 12px 25px -6px #001627a3;
+  -webkit-backdrop-filter:saturate(165%) blur(8px);
+  backdrop-filter:saturate(165%) blur(8px);
+  text-shadow:0 1px 4px #002438;color:#fff;
+}
+body.ocean .sea .journey a.dive {
+  background:var(--glint),linear-gradient(170deg,#f6fffee3,#a5ffead1 60%,#76d6ccbc 93%,#edfffdde)!important;
+  text-shadow:0 1px #ffffff8a;
+}
+@media(hover:hover) and (pointer:fine) {
+  body :is(button:not(.pin),summary,nav a,.btn,.atlas,.cta,.dir,.journey a,.case-source,.home):hover,
+  body:has(#terms) header a:hover {translate:0 -2px;border-color:#388aac}
+  body.ocean .sea :is(a.dir,.journey a):hover {border-color:white;box-shadow:var(--deep-edge),0 9px 24px #aaffff38}
+}
+body :is(button:not(.pin),summary,nav a,.btn,.atlas,.cta,.dir,.journey a,.case-source,.home):active,
+body:has(#terms) header a:active {translate:0 1px;box-shadow:inset 0 2px 5px #033f5e54}
+@media(prefers-reduced-motion:reduce) {
+  body.ocean .sea .journey a.dive {margin-right:0!important}
+  body :is(a,button,summary,select) {transition:none!important;translate:none!important}
+}
+@media(forced-colors:active) {
+  .case h2 .case-title,.case-sources .case-source {color:LinkText;text-decoration-color:currentColor}
+}
