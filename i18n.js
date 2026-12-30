@@ -2,6 +2,8 @@
 (() => {
 'use strict';
 const rows = [
+["設計預覽","Design preview","デザインプレビュー","디자인 미리보기"],
+["繁中概念版 ↗","Concept in Traditional Chinese ↗","コンセプト版（繁体字中国語）↗","콘셉트 버전 (번체 중국어) ↗"],
 ["鯤海遊棲生態教育園區", "鯤海遊棲生態教育園區 · Kunhai Ecological Learning Park", "鯤海遊棲生態教育園區（鯤海自然体験学習公園）", "鯤海遊棲生態教育園區 · 쿤하이 생태 체험 교육 공원"],
 ["北冥有魚，其名為鯤。", "北冥有魚，其名為鯤。 In the northern sea lives a fish named Kun.", "北冥有魚，其名為鯤。北の大海に魚がいる。その名を鯤という。", "北冥有魚，其名為鯤。 북쪽 바다에 물고기가 한 마리 있는데 그 이름은 곤이다."],
 ["出自《莊子・逍遙遊》", "From Zhuangzi, “Free and Easy Wandering” (《莊子・逍遙遊》)", "『荘子』逍遥遊篇より（《莊子・逍遙遊》）", "《장자》 소요유 편에서 (《莊子・逍遙遊》)"],
@@ -573,7 +575,7 @@ function start(){
   if(root.matches('a[href]:not([download])')&&!root.getAttribute('href').startsWith('#')){
    let u;
    try{u=new URL(root.href,document.baseURI)}catch{return}
-   if(u.origin===location.origin&&/^\/(?:legacy\/|review\/|downloads\/)?(?:index\.html)?$/.test(u.pathname)){
+   if(u.origin===location.origin&&/^\/(?:legacy\/|review\/|downloads\/|preview\/)?(?:index\.html)?$/.test(u.pathname)){
     u.searchParams.set('lang',lang);
     root.setAttribute('href',u.pathname+u.search+u.hash);
    }
