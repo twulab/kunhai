@@ -45,8 +45,8 @@ nav button{min-width:44px}nav button:last-child{width:auto;padding:0 12px}.tip{m
 @media(max-width:850px){.info article{grid-template-rows:clamp(286px,37svh,510px) auto auto}.info .viewer{min-height:0}.spacebar{margin-top:8px}#infoSwitch,#back{font-size:13px;padding:6px 9px}.spacebar>*{flex:auto;justify-content:center}#prompt{display:none}#console{padding:10px}#console .tools,#readout{gap:7px}#console button,#console select{font-size:13px;padding:0 9px}#console select{max-width:100%}#phase{font-size:11px}#limit{font-size:12px}#buildRange{width:30%}#ecoLabel{font-size:12px}.info .status{font-size:11px}}
 </style>
 <main>
-<header><div class="meta"><svg width="52" height="43" viewBox="0 0 52 43" fill="none" stroke="#92e9d7" stroke-width="1.75"><path d="M3 10Q20 9 26 22Q32 9 49 10Q46 22 34 24L29 32H23L18 24Q6 22 3 10ZM7 36Q14 32 21 36T35 36T49 36"/></svg><div><div class="eyebrow">KUNHAI　/　A2</div><h1>親子餐廳</h1></div></div><label>Language <select id="lang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></header>
-<div class="spacebar"><a id="back" href="/review/#whale">返回 A 親子餐廳討論</a><button id="infoSwitch" disabled aria-pressed="false">Information Space</button></div>
+<header><div class="meta"><svg width="52" height="43" viewBox="0 0 52 43" fill="none" stroke="#92e9d7" stroke-width="1.75"><path d="M3 10Q20 9 26 22Q32 9 49 10Q46 22 34 24L29 32H23L18 24Q6 22 3 10ZM7 36Q14 32 21 36T35 36T49 36"/></svg><div><div class="eyebrow" id="earlyA">A2　/　早期雙坡比較</div><h1>親子餐廳</h1></div></div><label>Language <select id="lang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></header>
+<a id="currentA" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px" href="/worlds/ad/?zone=A">現行圓弧方案 3D →</a><div class="spacebar"><a id="back" href="/review/#whale">返回 A 親子餐廳討論</a><button id="infoSwitch" disabled aria-pressed="false">Information Space</button></div>
 <div id="fallback" hidden><p id="notice"></p><img id="still" alt=""></div>
 <section>
 <article>
@@ -83,13 +83,17 @@ ko:'가족 식당|A 가족 식당 논의로 돌아가기|드래그로 회전 · 
 let L,refresh=()=>{},playing=false,failed=false,stored;
 try{stored=localStorage.getItem('kunhai.lang')}catch{}
 function language(code){
+ const langIndex=['zh-Hant','en','ja','ko'].indexOf(code)
+ $('earlyA').textContent=['A2 · 早期雙坡比較','A2 · Earlier gable','A2 · 初期切妻案','A2 · 초기 박공지붕'][langIndex]
+ $('currentA').href='/worlds/ad/?zone=A&lang='+code
+ $('currentA').textContent=['現行圓弧方案 3D →','Current curved roof · 3D →','現案のアーチ屋根 · 3D →','현재 아치 지붕 · 3D →'][langIndex]
  T=infoText[code];$('infoSwitch').textContent=code==='en'?'Component information':'Information Space ｜ '+T[0];
  L=copy[code].split('|');L.push(...[["中央圓管示意","看交會處","返回全景","H 型鋼列作比較。是否需要集力構件、傳力路徑與接頭形式待技師核算。"],["Ridge tube option","Junction","Full view","H-section alternative. The engineer must verify the need for a collector, load path and connections."],["棟の丸鋼管案","接合部","全体表示","H形鋼は比較案です。集力材の要否、荷重伝達と接合方法は構造技術者の検討が必要です。"],["중앙 강관 예시","접합부","전체 보기","H형강은 비교안입니다. 집력 부재의 필요성, 하중 전달 및 접합 방식은 구조기술자의 검토가 필요합니다."]][['zh-Hant','en','ja','ko'].indexOf(code)]);$('tube').textContent=L[42];$('joint').textContent=L[43];$('note').textContent=L[45];document.documentElement.lang=code;$('lang').value=code;
  document.title=L[0]+' | KUNHAI 03';
  for(const [s,k] of Object.entries({'h1':0,'#back':1,'.tip':2,'#reset':3,'#closeBtn':6,'#openBtn':7,'h2':8,'#all':9,'#empty':9,'#plan':10,'.gold':12,'#warning':13,'#status':19,'#notice':20}))document.querySelector(s).textContent=L[k];
  for(const [s,k] of Object.entries({'#minus':21,'#plus':22,'#range':23,'nav':24,'canvas':25}))document.querySelector(s).setAttribute('aria-label',L[k]);
  $('back').href=(location.protocol==='file:'?'https://kunhai.pages.dev':'')+'/review/?lang='+code+'#whale';
- $('entry').textContent=L[38];$('render').textContent=L[39];$('still').alt=L[0]+' · '+L[16]+' · '+L[12];
+ $('entry').textContent=L[38];$('render').textContent=['早期效果圖','Earlier view','初期案の画像','초기 투시도'][langIndex];$('still').alt=L[0]+' · '+L[16]+' · '+L[12];
  playLabel(playing);
  for(let i=0;i<6;i++)if($('layer'+i)){
  $('layer'+i).querySelector('b').textContent=L[26+i*2];

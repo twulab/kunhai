@@ -516,7 +516,7 @@ function openAR(){
 }
 on('modelAR',openAR)
 function drawingTable(){
- modal('A2-01 平面桌模　1:200','<p>依餐廳壹層圖製作的平面桌模。供核對輪廓與軸線，沒有新屋頂或立體拱架。實機 AR 擺放與比例尚待確認。</p><div class="actions"><a class="action" id="quickLook" rel="ar" href="/review/A2-01_tabletop_1-200.usdz#allowsContentScaling=0"><img width="24" height="24" src="/review/restaurant-model/A2-owner.png" alt="">iOS 快速查看</a><a id="glbLink" download href="/review/A2-01_tabletop_1-200.glb">下載 GLB</a><a id="usdLink" download href="/review/A2-01_tabletop_1-200.usdz">下載 USDZ</a><a href="/review/06.pdf" target="_blank" rel="noopener">PDF 06</a></div><p class="hint">請在相容的 iPhone 或 iPad 開啟快速查看。無法使用 AR 時，可回到 A 區進入 3D 場景或檢視原圖。</p><div class="actions"><button id="toA">A 區會議</button></div>')
+ modal('A2-01 平面桌模　1:200','<p>依餐廳壹層圖製作的平面桌模。供核對輪廓與軸線，沒有新屋頂或立體拱架。實機 AR 擺放與比例尚待確認。</p><div class="actions"><a class="action" id="quickLook" rel="ar" href="/review/A2-01_tabletop_1-200.usdz#allowsContentScaling=0"><img width="24" height="24" src="/apple-touch-icon.png" alt="">iOS 快速查看</a><a id="glbLink" download href="/review/A2-01_tabletop_1-200.glb">下載 GLB</a><a id="usdLink" download href="/review/A2-01_tabletop_1-200.usdz">下載 USDZ</a><a href="/review/06.pdf" target="_blank" rel="noopener">PDF 06</a></div><p class="hint">請在相容的 iPhone 或 iPad 開啟快速查看。無法使用 AR 時，可回到 A 區進入 3D 場景或檢視原圖。</p><div class="actions"><button id="toA">A 區會議</button></div>')
  on('toA',()=>{close();select('A')})
 }
 

@@ -359,6 +359,16 @@ footer{text-align:center;color:#c4d6d0;font-size:13px;margin:0 auto 14px}
 @media(max-width:890px){#stage>header .outing #parkLink{font-size:13px;padding:0 8px}}
 @media(min-width:721px) and (max-width:930px){#stage>header .status{font-size:12px;white-space:normal;max-width:126px}}
 @media(orientation:landscape) and (max-height:540px) and (max-width:740px){#stage>header .status{display:none}#stage>header{grid-template-columns:minmax(0,1fr) auto auto auto}}
+</style><style>
+#currentCover{position:absolute;inset:0;z-index:2;background:#102221;display:grid;place-items:center;pointer-events:none;border-radius:inherit;overflow:hidden}
+#currentCover[hidden],#archiveMark[hidden]{display:none}
+#currentCover img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+#currentCover span,#archiveMark{position:absolute;max-width:95%;top:12px;left:12px;background:#0b2827ef;padding:6px 12px;color:#dcfff7;letter-spacing:.035em;font:550 14px/1.4 system-ui;border-radius:8px}
+#archiveMark{pointer-events:none;z-index:1;top:auto;bottom:9px;left:9px;color:#fae6c0;font-size:13px;background:#132224e0}
+#currentCover button{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#f1fffaed;color:#102c29;box-shadow:0 2px 18px #0d191f40;font:600 15px system-ui;white-space:nowrap;border-radius:30px;min-height:44px;padding:8px 17px;pointer-events:auto}
+#currentCover button:hover{background:white}
+#stage header .status{letter-spacing:0}
+@media(max-width:680px),(max-height:540px){#currentCover span,#archiveMark{font-size:12px;left:6px;padding:4px 7px}#currentCover span{top:6px}#currentCover button{font-size:14px;bottom:5px;min-height:44px}#archiveMark{bottom:6px}}
 </style></head>
 <body>
 <main id="stage">
@@ -377,6 +387,8 @@ footer{text-align:center;color:#c4d6d0;font-size:13px;margin:0 auto 14px}
   <canvas id="scene" width="640" height="360" tabindex="0" aria-label="園區 3D 導覽，可單指轉向或雙指飛行" aria-describedby="help"></canvas>
   <div id="marker" aria-hidden="true" hidden><span id="letter"></span></div>
   <button id="flight" type="button" hidden>回到導覽</button>
+  <div id="currentCover"><img src="./cover.webp?r2=7309" alt=""><span></span><button type="button" id="begin18" disabled></button></div>
+  <div id="archiveMark" hidden></div>
   <div id="notice" role="status">正在載入園區模型…</div>
   </div>
 </figure>
@@ -458,6 +470,21 @@ const walker=document.createTreeWalker(by('stage'),NodeFilter.SHOW_TEXT);let nod
 while(node=walker.nextNode()){const k=node.data.trim();if(k&&terms[k])node.data=node.data.replace(k,tr(k))}
 for(const n of document.querySelectorAll('#tourLinks a'))n.textContent=tr(n.textContent)
 for(const el of document.querySelectorAll('[title],[aria-label]'))for(const attr of ['aria-label','title'])if(el.hasAttribute(attr))el.setAttribute(attr,tr(el.getAttribute(attr)))
+const currentCover=by('currentCover'),archiveMark=by('archiveMark'),begin18=by('begin18')
+const series=['早期導覽 · 18 站','Early tour · 18 stops','初期案 · 18地点','초기안 · 18곳'][pos]
+const historical=['早期方案 · 屋頂與翹尾已變更','Earlier design · Roof and tail since revised','初期案 · 屋根と尾びれは変更済み','초기안 · 지붕과 꼬리 변경 전'][pos]
+const nowView=['現行概念 · 高度待定','Current concept · Height pending','現案 · 高さ未定','현안 · 높이 미정'][pos]
+const currentNote=["滯洪池、預留空地、親子餐廳、獨立翹尾依序排列。地標高度待定。", "The basin, open ground, family restaurant and freestanding tail appear in sequence. Landmark height is undecided.", "調整池、空地、親子レストラン、独立した尾びれの順です。高さは未定です。", "저류지, 빈터, 가족 레스토랑, 독립된 꼬리 조형물 순입니다. 높이는 미정입니다."][pos]
+currentCover.querySelector('span').textContent=nowView
+currentCover.querySelector('img').alt=currentNote
+archiveMark.textContent=historical
+begin18.textContent=['▶　播放早期 18 站','▶　Play earlier tour','▶　初期案を再生','▶　초기 투어 재생'][pos]
+document.querySelector('#stage header .status').textContent=series
+by('filmOpen').querySelector('span').textContent=['前期影片','Early film','初期映像','초기 영상'][pos]
+by('feature').textContent=series
+by('filmInfo').textContent=historical+' · '+['概念示意，非實測','Concept only','概念図・実測ではありません','개념안 · 실측 아님'][pos]
+by('studioMovie').textContent=['舊短片','Old film','旧映像','이전 영상'][pos]
+by('studioStatus').textContent=nowView
 const film=by('film'),journey=by('journey'),list=by('filmStop')
 function setChapters(stops){
  stops.forEach((s,i)=>list.add(new Option(String(i+1).padStart(2,'0')+'   /   '+s.label,s.t)))
@@ -773,7 +800,7 @@ void main(){
   const api=window.kunhai={ready:false,error:null,frame:0,stats:{}};
   let playing=false, raf=0;
   function failed(reason) {
-    api.ready=false;
+    currentCover.hidden=true;api.ready=false;
     api.error=String(reason);
     cancelAnimationFrame(raf);
     playing=false;
@@ -1004,6 +1031,11 @@ void main(){
     const held=new Set();
     slider.max=end;
     for(const s of visible)menu.add(new Option(s.label,s.t));
+    function enterArchive(){
+      if(currentCover.hidden)return
+      currentCover.hidden=true;archiveMark.hidden=false;
+      if(current){$("title").textContent=current.label;$("note").textContent=current.desc||""}
+    }
     function caption(s){
       if(current===s)return;
       current=s;
@@ -1149,6 +1181,7 @@ void main(){
     }
     function seek(s){
       if(!Number.isFinite(s))return;
+      if(api.ready||s>0)enterArchive();
       pause();
       manual=false;
       t=clamp(s,stops[0].t,end);
@@ -1157,7 +1190,7 @@ void main(){
     }
     function start(){
       if(!api.ready)return;
-      if(t>=end) t=stops[0].t;
+      enterArchive();if(t>=end) t=stops[0].t;
       manual=false;
       held.clear();
       playing=true;
@@ -1166,6 +1199,7 @@ void main(){
     }
     function toggle(){if(playing)pause();else start();}
     function free(){
+      enterArchive();
       if(manual)return;
       pause();
       manual=true;
@@ -1260,12 +1294,16 @@ void main(){
     seek(Number.isFinite(atHash)?atHash:0);
     notice.hidden=true;
     api.ready=true;
-    play.disabled=slider.disabled=false;
+    play.disabled=slider.disabled=false;begin18.disabled=false;begin18.onclick=start
+    if(!currentCover.hidden){
+     $("title").textContent=['親子餐廳 · 圓弧屋頂','Family restaurant · Curved roof','親子レストラン · アーチ屋根','가족 레스토랑 · 아치 지붕'][pos]
+     $("note").textContent=currentNote
+    }
   }
   try{run();}catch(e){failed(e);}
 })();
 </script>
-<script id="studioData" type="application/json">{"movie": "./travelling.mp4", "gallery": "./gallery.webp", "aerial": "./aerial.webp", "old_gallery": "./old_gallery.webp", "old_aerial": "./old_aerial.webp", "lens": "./lens.webp"}</script>
+<script id="studioData" type="application/json">{"movie": "./travelling.mp4", "gallery": "./gallery.webp?r2=7309", "aerial": "./aerial.webp?r2=7309", "old_gallery": "./old_gallery.webp", "old_aerial": "./old_aerial.webp", "lens": "./lens.webp?r2=7309"}</script>
 
 <script>
 (() => {
@@ -1313,14 +1351,15 @@ void main(){
     compare.hidden=!pair;
     compare.setAttribute("aria-pressed",String(old));
     compare.textContent=old?tr("查看新版"):tr("查看舊版");
+    get("studioStatus").textContent=(movie||old)?series:nowView;
     if(movie){
-      caption.textContent=tr("餐廳橫移 · Eevee");
+      caption.textContent=historical;
       if(!video.hasAttribute("src"))video.src=mediaSet.movie;
       if(video.readyState>0)video.currentTime=0;
       playMuted();
     }else{
       const key=(old?"old_":"")+mode;
-      const label=titles[mode]+(old?tr(" · 舊版"):(mode==="lens"?tr(" · 新版"):tr(" · 新版 Cycles")));
+      const label=old?historical:titles[mode]+" · Cycles";
       still.alt=label+tr("，概念示意／待測量");
       caption.textContent=label;
       still.src=mediaSet[key];
@@ -1334,7 +1373,7 @@ void main(){
     document.body.classList.add("studio-up");
     launcher.setAttribute("aria-expanded","true");
     closeButton.focus({preventScroll:true});
-    view("movie");
+    view("aerial");
   }
   function restore(){
     if(dialog.hasAttribute("open"))return;
