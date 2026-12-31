@@ -18,13 +18,13 @@
 - **飛行時的巡遊沒接上**：原本飛行中按「巡遊」會變回步行。現在會空中繞全區一圈（約 72 秒），可以暫停、繼續，一碰搖桿或方向鍵就交還手動。路線在 `nav3d.js` 的 `path`。
 - **地球定位頁**：手機橫式和高度 710px 以下的螢幕，縮放的「−」不再被切掉。
 - **戰情室**：手機打開資訊欄時，不再蓋住 Z0 到 Z4。
+- **全區 3D 圖**（`review/spatial-review/`）：手指或滑鼠從圈號上開始拖，畫面現在會轉；點一下圈號仍會打開該區。這一項是第二批，接在 14:13 之後上線。
 
 ## stage.html 是什麼
-`tour/`、`voyage/flight/`、`park/lake/site/`、`review/earth-zoom/`、`control/` 這五頁是 0.5 到 13 MB 的單一大檔，我這邊傳不上去。所以原檔一字未改，改名成同資料夾的 `stage.html`；`index.html` 變成小頁，由 `stage.js` 載入原檔、補上 `<template id="patch">` 裡的修正，再用同一個網址顯示。載入失敗時會直接打開原檔。
+`tour/`、`voyage/flight/`、`park/lake/site/`、`review/earth-zoom/`、`review/spatial-review/`、`control/` 這六頁是 0.5 到 13 MB 的單一大檔，我這邊傳不上去。所以原檔一字未改，改名成同資料夾的 `stage.html`；`index.html` 變成小頁，由 `stage.js` 載入原檔、補上 `<template id="patch">` 裡的修正，再用同一個網址顯示。載入失敗時會直接打開原檔。
 能上傳大檔的話，可以把 patch 貼回原檔 `</body>` 前面，再改回 `index.html`，刪掉 `stage.html`。
 
 ## 還沒做
-- `review/spatial-review/` 沒有動。手指從地圖標記上開始拖，畫面不會轉（會被當成點標記）。
 - `voyage/flight/` 開頭 36 秒的地球段，一拖曳就跳到 0:37，這是原本的設計，沒有改。
 - `legacy/` 的樣式、圖片來自 tainan-greenhouse-closed.pages.dev，那邊的檔案一動，這頁就會跑版。
 - `voyage/`、`meeting/`、`park/lake/` 只有繁中。
