@@ -1,0 +1,29 @@
+{
+  "name": "鯤海遊憩生態教育園區",
+  "short_name": "鯤海",
+  "lang": "zh-Hant",
+  "description": "北冥有魚，其名為鯤。 出自《莊子・逍遙遊》 從海洋啟航，以生態與探索教育開啟孩子的無限想像。",
+  "display": "browser",
+  "theme_color": "#03476b",
+  "background_color": "#03476b",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
