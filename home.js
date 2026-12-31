@@ -40,9 +40,9 @@ function tab(i,focus){tabs.forEach((b,n)=>{b.setAttribute('aria-selected',n===i)
 tabs.forEach((b,i)=>{b.onclick=()=>tab(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)tab((i+d+tabs.length)%tabs.length,true)}});
 try{tab(+sessionStorage.khTab>0?1:0)}catch{}
 
-/* top bar turns to glass once the sea has scrolled past; a light parallax follows a mouse */
+/* top bar turns to glass once the sea has scrolled past */
 new IntersectionObserver(([e])=>document.body.classList.toggle('under',e.intersectionRatio<.9),{threshold:[.9]}).observe($('#opening'));
-if(matchMedia('(hover:hover) and (pointer:fine)').matches)$('#opening').addEventListener('pointermove',e=>{const s=$('#opening picture').style;s.setProperty('--mx',(.5-e.clientX/innerWidth)*18+'px');s.setProperty('--my',(.5-e.clientY/innerHeight)*14+'px')});
+
 
 /* whale comparison */
 const range=$('.art input'),art=$('.art'),seg=$$('.seg button'),note=$('#note');let mode=-1;
