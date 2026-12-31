@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102224"><meta name="referrer" content="no-referrer">
+<title>第六榀白色曲拱｜KUNHAI DESIGN REVIEW V3.0</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="review.css"><script type="module" src="app.js"></script>
+</head><body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-mark" viewBox="0 0 32 28"><path d="M2 26V16C2 0 30 0 30 16V26M6 26V17C6 4 26 4 26 17V26M2 17Q8 18 12 25M30 17Q24 18 20 25"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M9 3H3V9M15 3H21V9M21 15V21H15M9 21H3V15"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3H18V21L12 17L6 21Z"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4V10H9"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12H20"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M4 20L19 5M7 5H19V17"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3V16M5 9L12 16L19 9M4 20H20"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3V16M5 10L12 3L19 10M4 20H20"/></symbol>
+<symbol id="i-dual" viewBox="0 0 24 24"><path d="M3 4H21V20H3ZM12 4V20"/></symbol>
+</svg>
+<header><div class="brand"><svg><use href="#i-mark"/></svg>KUNHAI</div><span class="product">DESIGN REVIEW <b>V3.0</b></span><span class="crumb">A　親子餐廳　／　材質審閱</span><a class="return" href="/meeting/?zone=A">返回會議<svg><use href="#i-open"/></svg></a></header>
+<main>
+<section class="stage" aria-label="曲拱模型">
+ <canvas id="viewer" tabindex="0" aria-label="第六榀曲拱。拖曳旋轉、雙指或滾輪縮放。鍵盤方向鍵轉向、加減鍵縮放、Enter 選取。"></canvas>
+ <div id="busy" role="status">正在核對兩版模型與圖面…</div>
+ <div id="switcher" class="rail">
+  <button data-version="base" aria-pressed="true"><i class="swatch"></i>原案白</button>
+  <button data-version="finish" aria-pressed="false"><i class="swatch bronze"></i>試色銅</button>
+  <button data-version="pair" aria-pressed="false"><svg><use href="#i-dual"/></svg>並排</button>
+ </div>
+ <div id="split" hidden><span>01　原案白</span><span>02　試色銅</span></div>
+ <div class="tools rail">
+  <button id="closer" aria-label="放大" title="放大"><svg><use href="#i-plus"/></svg></button>
+  <button id="farther" aria-label="縮小" title="縮小"><svg><use href="#i-minus"/></svg></button>
+  <button id="reset" aria-label="重置鏡位" title="重置鏡位"><svg><use href="#i-reset"/></svg></button>
+ </div>
+ <div class="lower"><div class="rail cams"><button data-preset="close" aria-pressed="true">拱肩</button><button data-preset="arch" aria-pressed="false">整榀</button><button data-preset="context" aria-pressed="false">全景</button></div>
+ <div class="rail books"><button id="remember" title="儲存目前鏡位"><svg><use href="#i-bookmark"/></svg>存鏡位</button><button id="restore" title="套用已存鏡位"><svg><use href="#i-reset"/></svg>復位</button></div></div>
+ <div id="msg" hidden aria-live="polite"></div>
+</section>
+<aside>
+ <div class="identity"><div class="eyebrow"><span>ZONE A　 /　 FRAME 06</span><b>概念待核</b></div>
+ <div class="subject"><h1>第六榀白色曲拱</h1><button id="pick" aria-pressed="false"><svg><use href="#i-focus"/></svg><span>高亮</span></button></div>
+ <p class="code">KH-A-STR-003<span>/F06</span></p>
+ </div>
+ <nav aria-label="審閱內容"><button data-tab="model" aria-pressed="true">構件</button><button data-tab="plan" aria-pressed="false">圖面對照</button><button data-tab="issue" aria-pressed="false">問題紀錄<i id="dot"></i></button></nav>
+ <div id="content">
+ <section id="model">
+  <div class="strip"><h2>表面材質</h2><small id="activeCode">F06-W</small></div>
+  <div class="samples"><button data-sample="base" aria-pressed="true"><i class="white"></i><div><b>原案白</b><small>W · 基準版</small></div></button><svg><use href="#i-arrow"/></svg><button data-sample="finish" aria-pressed="false"><i class="copper"></i><div><b>暖銅色</b><small>C · 比較版</small></div></button></div>
+  <p class="bodytext">只比較第六榀主拱的表面色澤。試色供討論，業主指定的白色曲拱維持為基準。</p>
+  <div id="checkRow"><i></i><span>核對模型中</span></div>
+  <details id="audit"><summary>查看構件指紋</summary><div id="fingerprints"></div></details>
+  <dl><div><dt>來源版本</dt><dd>A.7309-R2</dd></div><div><dt>原構件群</dt><dd>KH-A-STR-003</dd></div><div><dt>本次子件</dt><dd>F06 · 第六榀主拱</dd></div></dl>
+  <p class="note">原模型將十一榀門架合為一組。F06 是本次拆分的識別碼，含同榀左右兩半拱。點選拱面或「高亮」可辨識範圍，查看材質時請關閉高亮。</p>
+  <a href="/worlds/ad/?zone=A&amp;from=meeting&amp;lang=zh-Hant&amp;inspect=1" class="ext" target="_blank" rel="noopener">開啟原構件群索引<svg><use href="#i-open"/></svg></a>
+ </section>
+ <section id="plan" hidden>
+  <div class="strip"><h2>壹層平面圖</h2><small>06　／　A2-01</small></div>
+  <button id="enlarge" aria-label="放大圖面對照"><img id="thumb" alt="第六榀投影與首層軸線"><span>放大<svg><use href="#i-open"/></svg></span></button>
+  <p class="measure">100 <small>mm</small><span>模型在鄰軸左側</span></p>
+  <p class="bodytext">自首軸起算，模型榀位為 40.20 m，鄰近圖軸為 40.30 m。這項差異需要建築師確認。原圖僅供平面參照，未給出此曲拱的截面或承載。</p>
+  <a class="ext" id="pdf" href="https://kunhai.pages.dev/review/06.pdf" target="_blank" rel="noopener">開啟原圖 06　·　115/07/01<svg><use href="#i-open"/></svg></a>
+  <p id="sheetProof" class="note"></p>
+  <button id="ask" class="secondary">將位置差異帶入問題紀錄</button>
+ </section>
+ <section id="issue" hidden>
+  <div class="strip"><h2>F06 審閱單</h2><small id="origin">範例 · 未指派</small></div>
+  <p id="linkInfo" hidden></p>
+  <form id="form" autocomplete="off">
+   <label>待核問題<textarea id="question" rows="3" maxlength="400" required></textarea></label>
+   <div class="fields"><label>負責人<input id="assignee" maxlength="64" placeholder="未指派"></label><label>期限<input id="due" type="date"></label></div>
+   <label>狀態<select id="status"><option value="open">待確認</option><option value="review">審閱中</option><option value="revisit">需再議</option></select></label>
+   <button class="primary" id="save" type="submit">儲存問題與目前鏡位</button>
+  </form>
+  <div class="actions"><button class="secondary" id="download"><svg><use href="#i-save"/></svg>匯出 JSON</button><button class="secondary" id="upload"><svg><use href="#i-upload"/></svg>匯入 JSON</button></div>
+  <input id="file" type="file" accept="application/json,.json" hidden>
+  <div role="status" id="feedback"></div>
+  <p class="note">記錄只保存在此瀏覽器。匯入成功會取代目前紀錄，請先匯出備份。未經核定，不會形成決議或通知其他人。</p>
+ </section>
+ </div>
+ <footer><span id="targetNote">A2-01　/　115.07.01</span><span>僅供設計審閱</span></footer>
+</aside>
+</main>
+<dialog id="drawing"><div><strong>F06 圖面</strong><button id="zoomSheet" type="button" aria-pressed="false">局部放大</button><button id="shrink">關閉　×</button></div><div class="sheet" tabindex="0" aria-label="平面圖軸線與柱腳投影"><img id="big" alt="原圖軸線與模型門架投影對照"></div><p id="panNote" hidden>左右滑動查看柱腳投影與 100 mm 差異</p></dialog>
+<noscript>請開啟 JavaScript 及 WebGL 2。</noscript>
+</body></html>

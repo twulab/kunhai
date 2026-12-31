@@ -13,6 +13,8 @@ const NS='kunhai.meeting.v1'
 try{draft=JSON.parse(sessionStorage.getItem(NS)||'{}')||{};stored=JSON.parse(localStorage.getItem(NS+'.views')||'[]').filter(v=>v&&typeof v.url==='string'&&v.url.startsWith(location.origin+'/meeting/?zone=')).slice(0,20)}catch{}
 const agenda=['S','A','B','C','D','E','F','G','H','I','J','K']
 const nd=()=>book[s.zone],sheet=()=>sheets[nd()[1]],isA=()=>s.zone==='A',isModel=()=>isA()&&s.model&&!s.low&&s.mode!=='picture',reg=()=>s.mode==='registered',cmp=()=>s.mode==='compare',dual=()=>cmp()&&isA()&&!s.low,photo=()=>s.mode==='picture'||(isA()&&s.low),dotPoint=k=>SITE.zones[k]?.[1]||null
+const f06='<a data-f06 class="action" hreflang="zh-Hant" href="/meeting/v3/?variant=pair&amp;view=close">V3 · 第六榀材質對照（繁中） ↗</a>'
+const f06Detail='<div class="actions">'+f06+'</div><p class="hint">KH-A-STR-003/F06 為本次審閱子件。白色為原案，銅色僅供試樣討論。</p>'
 const views=['連續圓拱與半透明光電玻璃','入口前庭','餐廳室內','池岸與留空','獨立鯨尾','入口平視・分枝拱架與採光屋面','水岸日景・步道與入口','同視角夕照・水岸與餐廳','鳥瞰・留空、餐廳與獨立翹尾']
 const sequence=[5,1,2,0,3,6,7,8,4]
 const studies=['entrance','water','sunset','aerial']
@@ -102,7 +104,7 @@ function sync(){
  put('caption2',dual()?'中央管・無':reg()?'底層 XY 疊圖':photo()?'概念渲染'+(a?' '+(sequence.indexOf(s.pic)+1)+'/'+views.length:''):isModel()?'圓拱方案':s.low?'平面參照':cmp()?'待核議題':'基地 3D')
  put('foot1',dual()?'同步旋轉，隱藏外皮以看清中央接合。':reg()?'P1 為局部原點，向右、向下為正，單位 m。':cmp()?old:'A1-02　115/07/15　·　圈心定位，非分區界線')
  put('foot2',dual()?'僅比較中央圓管配置，非結構計算。':reg()?'僅核對 A2 底層平面，未推定基地轉角或高度。':cmp()?idea:photo()?(a?views[s.pic]+'　·　點圖放大，配置與間距待核。':labels[k]):isModel()?lights[s.a.light]+'概念光照　·　'+(s.a.cut?'概念剖視，切面未封口':'選取構件看來源與待核事項'):s.low?'低運算模式，只顯示平面。':k==='K'?'K 無核定位置，全區僅供對照。':'總圖浮雕示意，高程與立體資料待核。')
- show('photo',photo());show('still',s.low&&!a&&!photo());show('volume',!s.low&&!isModel()&&!photo());show('owner',isModel()&&!reg());show('registered',reg());show('twin',dual());show('plan',!dual())
+ if($('compareF06'))show('compareF06',a&&photo()&&s.pic===5&&!s.focus);show('photo',photo());show('still',s.low&&!a&&!photo());show('volume',!s.low&&!isModel()&&!photo());show('owner',isModel()&&!reg());show('registered',reg());show('twin',dual());show('plan',!dual())
  show('modelTools',!photo());show('meter',!dual());show('overlay',reg());show('layerName',isModel()&&!reg()&&selected)
  put('layerName','A.'+[1,2,3,4,5,7,6,8][s.a.part]+'　'+parts[s.a.part]+'　↗')
  show('cross',reg()&&!!s.xy.point)
@@ -300,6 +302,7 @@ on('layerName',async()=>{
    title.textContent=v.name['zh-Hant']+' ・ '+v.code;scope.textContent=v.status['zh-Hant']
    ids.className='hint';ids.textContent=v.items[0].id+(v.items.length>1?' 至 '+v.items.at(-1).id:'')+'　'+v.source
    $('ids').append(title,scope,ids)
+   if(v.items.some(part=>part.id==='KH-A-STR-003'))ids.insertAdjacentHTML('afterend',f06Detail)
   }
   put('provenance',rec.scope);put('groupNames',rec.objects.map(o=>o.split('∙').pop().trim()).join('、'))
  }catch{message('無法開啟構件資料，請檢查網路。')}
@@ -471,7 +474,7 @@ function layers(){
  dialog.classList.add('palette')
  modal('A 區構件與概念光照','<div class="tools">'+lights.map((v,i)=>'<button data-lighting="'+i+'">'+v+'</button>').join('')+'</div><p class="hint">同視角概念光照，未做照度或日照計算。餐廳採暖光，獨立鯨尾為主景，濕地維持低光。</p><div class="tools">'+parts.map((v,i)=>'<button data-part="'+i+'" '+(dual()?'disabled':'')+'>'+v+'</button>').join('')+'</div>'+
  (dual()?'<p class="hint">並排時僅顯示拱架，對照中央圓管。</p>':'<label>六層分解　<output id="explodeValue"></output><input id="explode" type="range" min="0" max="100" value="'+Math.round(a.time*25)+'"></label>')+
- '<button id="slice">沿長軸剖切</button><label id="depthLine">剖切位置　<output id="depthValue"></output><input id="depth" type="range" min="-293" max="293" value="'+Math.round(a.cutX*1000)+'"></label><p class="hint">A.1 白色分枝拱含邊柱、拱肋及承托，A.2 為弧形光電外皮。中央管僅為比較選項。主次結構分工、接頭、高度及荷載待技師確認。剖視未封口。</p><div class="actions"><button class="action" id="done">回模型</button><button id="allOn">重設圖層</button></div>')
+ '<button id="slice">沿長軸剖切</button><label id="depthLine">剖切位置　<output id="depthValue"></output><input id="depth" type="range" min="-293" max="293" value="'+Math.round(a.cutX*1000)+'"></label><p class="hint">A.1 白色分枝拱含邊柱、拱肋及承托，A.2 為弧形光電外皮。中央管僅為比較選項。主次結構分工、接頭、高度及荷載待技師確認。剖視未封口。</p><div class="actions">'+f06+'<button class="action" id="done">回模型</button><button id="allOn">重設圖層</button></div>')
  const update=()=>{
   for(const b of all('[data-lighting]'))b.setAttribute('aria-pressed',+b.dataset.lighting===a.light)
   for(const b of all('[data-part]'))b.setAttribute('aria-pressed',!b.disabled&&!!(b.dataset.part==='6'?a.tube:b.dataset.part==='7'?a.road:a.mask[b.dataset.part]))
@@ -497,7 +500,7 @@ dialog.addEventListener('close',()=>dialog.classList.remove('palette'))
 on('layers',layers)
 function more(){
  const aux=nd()[7],links=aux?'<a id="also" target="_blank" rel="noopener" href="'+sheets[aux].href+'">'+s.zone+'　'+nd()[8]+' PDF '+aux+' ↗</a>':''
- modal('圖面、模型與操作','<div class="actions">'+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">A2-01 平面模型</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
+ modal('圖面、模型與操作','<div class="actions">'+(isA()?f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">A2-01 平面模型</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
  '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。K 尚無落點。</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–K 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 使用同源圓拱模組，請在相容裝置確認擺放尺寸。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
  on('table',drawingTable);on('qa',()=>showList(0));on('picture',()=>{close();select('A');changeMode('picture')});on('lite',()=>{close();toggleLow()})
 }

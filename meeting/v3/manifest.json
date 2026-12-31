@@ -1,0 +1,25 @@
+{
+  "source": "A.7309-R2",
+  "component": "KH-A-STR-003",
+  "element": "KH-A-STR-003/F06",
+  "drawing": {
+    "sheet": "A2-01",
+    "date": "115/07/01",
+    "sha256": "fe1436eb3481942a9a709910c271f3df1a1fc7bb0028383df9f30b901bb5c1da"
+  },
+  "guide": "da60374e4d81a54c9a9c03a331dc86b06526469dbc5de92633e31d417d8341ae",
+  "versions": {
+    "base": {
+      "revision": "A.7309-R2/F06-W",
+      "sha256": "e94a9353fe4440f56cc852f8dd1fc028879e523c3c49e9a919f5105c6f55c647",
+      "material": "e22e36f0c3c244b9cb1f9e6d40e16bd078418728469a47cd9bb15a5d8a11e95a"
+    },
+    "finish": {
+      "revision": "A.7309-R2/F06-C",
+      "sha256": "73256ecdb39de2ed566b5127fdc13a6db8d6e667163e8bc8814cafa8dc304769",
+      "material": "ad273e59cdeaef7eeeb4ecb83568416894573655bcb7bbcd0eea67386f02702e"
+    }
+  },
+  "geometry": "c320ab2cd539de515575ce7d24b6cefc498a22ad4392ec357614c4f5735f959d",
+  "transform": "8d26d2eb8da43312d822fd1fd8fba76adc8662742ee5ec210614bb206ca3470c"
+}

@@ -5,7 +5,7 @@
 <meta name="referrer" content="same-origin"><meta name="theme-color" content="#111b21">
 <title>建築師會議｜鯤海遊憩生態教育園區</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./desk.css"><script type="module" src="./room.js?shore2"></script>
+<link rel="stylesheet" href="./desk.css"><script type="module" src="./room.js?f06v3"></script>
 <style>
 .mast #field{border:1px solid #b3f0df77;color:#bfece0;padding:0 12px;gap:0}
 #field svg{margin-right:7px}
@@ -15,6 +15,11 @@
 @media(max-width:550px){.mast #field{width:44px;padding:0}.mast .mark{font-size:0;letter-spacing:0;min-width:44px}.mast .mark span[data-i]{display:inline-flex}.mast nav{gap:3px}}
 @media(max-width:389px){.mast nav{gap:0}.mast{padding-inline:2px;gap:0}}
 @media(max-width:359px){.mast nav{overflow-x:auto}.mast nav>*{flex-shrink:0}}
+#room #compareF06{position:absolute;left:10px;bottom:9px;min-width:44px;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:#0c3235e8;color:#f6fff9;box-shadow:0 2px 12px #11242225;border:1px solid #ffffff88;font:600 14px/1.3 system-ui;text-decoration:none;backdrop-filter:blur(8px)}
+#room #compareF06[hidden]{display:none}
+#room #compareF06:hover{background:#07554e}
+#room #compareF06 b{font:600 13px ui-monospace,monospace;color:#baf4df;letter-spacing:.04em}
+@media(max-width:700px),(max-height:540px){#room #compareF06{left:6px;bottom:6px;padding:0 9px;font-size:13px;gap:5px}#compareF06 .extra{display:none}}
 </style></head>
 <body>
 <main id="room">
@@ -66,6 +71,7 @@
 <canvas id="owner" tabindex="0" aria-label="分枝拱方案 3D，拖曳轉向，點構件辨識分層"></canvas>
 <canvas id="still" tabindex="0" aria-label="低運算平面參照" hidden></canvas>
 <img id="photo" draggable="false" alt="業主偏好外觀的概念示意圖" hidden>
+<a hidden id="compareF06" href="/meeting/v3/?variant=pair&amp;view=close" hreflang="zh-Hant" aria-label="V3 繁中，第六榀材質對照，白色與試色銅，僅供討論" title="繁中 · KH-A-STR-003/F06 · 白色原案與銅色試樣"><b>V3</b><span>第六榀<span class="extra">材質</span>對照</span> ↗</a>
 <canvas id="registered" aria-label="A2 底層正投影" hidden></canvas><canvas id="overlay" hidden></canvas><div id="volumePins" class="pins"></div>
 <div id="loader" role="status">載入立體模型…</div>
 <div id="modelTools" class="zoom"><button data-zoom="1.23" aria-label="放大右圖" data-i="plus"></button><button data-zoom=".813008" aria-label="縮小右圖" data-i="minus"></button></div>
