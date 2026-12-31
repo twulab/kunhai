@@ -38,7 +38,7 @@ body.home{margin:0;color:var(--ink);background:var(--deep);font:400 17px/1.7 sys
 /* entrance deck: three labelled groups on wide screens, tabs on narrow ones */
 .deck{grid-area:deck;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);margin-top:18px}
 .tabs{display:none}
-.group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:auto;align-content:start;padding:14px;border-radius:22px;background:linear-gradient(165deg,#1c62786b,#0428398c);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px #ffffff2b,0 18px 44px #00121c55}
+.group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start;padding:14px;border-radius:22px;background:linear-gradient(165deg,#1c62786b,#0428398c);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px #ffffff2b,0 18px 44px #00121c55}
 .group h2{grid-column:1/-1;font-size:15px;font-weight:600;letter-spacing:.12em;line-height:1.3;color:var(--mint);padding:0 4px 4px}
 .group a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:11px;align-items:center;min-height:62px;padding:9px 11px;border-radius:14px;background:#d9fbff14;border:1px solid #d8fbff24;transition:background .2s,border-color .2s}
 .group a svg{grid-row:1/3;color:#a9f5e3}.group b{font-size:16px;font-weight:600;line-height:1.35;align-self:end;word-break:keep-all}.group small{font-size:13.5px;line-height:1.4;color:var(--soft);align-self:start}
@@ -94,6 +94,7 @@ dialog{color:var(--ink);border:0;padding:0}
 
 @media(hover:hover){.group a:hover,.glass:hover,.pill:hover,.arrows button:hover:enabled,.ctl button:hover,.gtop button:hover{background:#e2fdff33;border-color:#e2fdff8c!important}.home :is(#play,.enter):hover{background:#fff}.strip a:hover img{scale:1.05}.more a:hover{color:var(--mint)}}
 @media(min-width:1600px) and (min-height:900px){body.home{font-size:18px}.lead{font-size:18px}.group b{font-size:18px}.group small{font-size:15px}.group a{min-height:72px;padding:12px 15px}}
+@media(min-width:1141px){.group{grid-template-rows:auto;grid-auto-rows:1fr;align-content:stretch}}
 @media(max-width:1240px) and (min-width:1141px){.group{padding:11px}.group a{padding:8px 9px;column-gap:8px}.group small{font-size:13px}}
 
 /* tablets in portrait and phones: one group at a time */
@@ -110,7 +111,7 @@ dialog{color:var(--ink);border:0;padding:0}
 .group a{min-height:64px;column-gap:9px;padding:9px}.wrap{padding-top:48px}.more{gap:4px 22px}.more .up{margin:0}.strip a{flex-basis:78vw}.arrows{display:none}
 }
 @media(orientation:portrait) and (max-width:1140px){#opening picture{bottom:15%}#opening:after{background:linear-gradient(180deg,#01192b99,#01192b00 38%),linear-gradient(0deg,var(--deep) 15%,#021c2ac9 24%,#021c2a00 52%)}}
-@media(max-width:350px){.home #play,.cta .glass{padding-inline:12px;gap:8px;font-size:15.5px;letter-spacing:0;white-space:nowrap}.group{padding:7px;gap:6px}.group a{padding:8px 7px;column-gap:7px}.group svg{width:18px;height:18px}.group b{font-size:15px}.group small{font-size:13px}.verse{letter-spacing:.08em}}
+@media(max-width:350px){.home #play,.cta .glass{padding-inline:12px;gap:8px;font-size:15.5px;letter-spacing:0;white-space:nowrap}.group{padding:7px;gap:6px}.group a{padding:8px 6px;column-gap:6px}.group a svg{width:16px;height:16px}.group b{font-size:15px}.group small{font-size:13px;letter-spacing:0}.verse{letter-spacing:.08em}}
 @media(min-width:2000px) and (min-height:1100px){body.home{font-size:21px}.mark b,.pill,.home #kh-language select{font-size:19px}.home #kh-language select{max-width:130px}.hero h1{font-size:104px}.hero{max-width:800px}.verse{font-size:30px}.lead{font-size:22px}.home #play,.glass{font-size:21px;min-height:62px;padding-inline:28px}.group{padding:22px;gap:12px}.group h2{font-size:19px}.group b{font-size:22px}.group small{font-size:18px}.group a{min-height:92px;padding:14px 20px}.group svg{width:30px;height:30px}.dive,.eye,.src,.bar p,.count{font-size:19px}.wrap{max-width:2000px}.home :is(.seg,.tabs) button,.strip span,.more,.home .ctl>*{font-size:20px}#guide h2{font-size:46px}}
 /* portrait tour: the camera pans across the wide picture, words sit below it */
 @media(orientation:portrait){
@@ -125,5 +126,7 @@ dialog{color:var(--ink);border:0;padding:0}
 #opening:after{background:linear-gradient(100deg,#01192bcc,#01192b33 60%),linear-gradient(0deg,#021c2acc,#021c2a00 60%)}
 #story{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px}.wrap{padding-top:66px}.strip a{flex-basis:260px}#guide h2{font-size:22px}#gd{font-size:15px;line-height:1.55;min-height:3.1em}.say{bottom:14px;column-gap:20px}.home .ctl>*{min-height:46px;min-width:46px;padding:0 12px}.stop span{display:none}
 }
-@media(orientation:landscape) and (max-height:350px){.hero h1{font-size:30px}.cta{flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}.home #play,.cta .glass{padding-inline:11px;font-size:15px;gap:7px}.home #swim{display:none}.group a{min-height:48px}.group small{display:none}.group a svg{grid-row:auto}#opening{column-gap:14px}}
+@media(orientation:landscape) and (max-height:350px){.hero h1{font-size:30px}.cta{flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}.home #play,.cta .glass{padding-inline:11px;font-size:15px;gap:7px}.home #swim{display:none}.group a{min-height:48px}.group small{display:none}.group a svg{grid-row:auto}.group b{align-self:center}#opening{column-gap:14px}}
+@media(orientation:landscape) and (max-height:540px) and (max-width:780px){.pill{padding:0;width:44px}.pill span,html:not(:lang(zh)) .mark b{display:none}.mark em{font-size:14.5px;font-weight:600;color:var(--ink)}.group{padding:7px;gap:7px}.group a{padding:6px 7px;column-gap:7px}.group a svg{width:18px;height:18px}.group b{font-size:15px}.group small{font-size:13px;letter-spacing:0}html:not(:lang(zh)) .cta{gap:7px}html:not(:lang(zh)) .cta>*{font-size:14.5px!important;padding-inline:9px!important;gap:6px}}
+@media(orientation:landscape) and (max-height:350px) and (max-width:600px){.group{padding:7px;gap:7px}.group a{padding:5px 8px;column-gap:7px}.group a svg{width:18px;height:18px}.group b{font-size:14.5px;letter-spacing:0;line-height:1.25}.verse{font-size:15px;letter-spacing:.02em;line-height:1.4}.home .tabs button{font-size:14px;letter-spacing:0;padding-inline:4px}html:lang(zh) :is(.group b,.verse){white-space:nowrap}html:not(:lang(zh)) .group b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel img.cam{animation-duration:1ms!important}.reel img{transition:none}#opening picture{transform:none!important}}
