@@ -15,15 +15,15 @@
 #ar-zones .arLine a:hover{background:#164f55;color:white}
 @media(max-width:510px){#ar-zones a{padding-inline:7px;font-size:14px}}
 </style>
-<details id="ar-zones" translate="no"><summary>A–K　桌上 AR · 1:200</summary><p></p><div id="ar-links"></div></details>
+<details id="ar-zones" translate="no"><summary>A–J　桌上 AR · 1:200</summary><p></p><div id="ar-links"></div></details>
 <script>
 ;(()=>{
-const names={A:{'zh-Hant':'親子餐廳',en:'Family restaurant',ja:'ファミリーレストラン',ko:'가족 식당'},...{"B": {"zh-Hant": "極限冒險場", "en": "Adventure course", "ja": "冒険広場", "ko": "모험 체험장"}, "C": {"zh-Hant": "探索教育場", "en": "Discovery field", "ja": "探究学習広場", "ko": "탐구 학습장"}, "D": {"zh-Hant": "生態教育屋", "en": "Ecology house", "ja": "生態学習棟", "ko": "생태 교육관"}, "E": {"zh-Hant": "園區管理室", "en": "Park office", "ja": "園内管理室", "ko": "공원 관리실"}, "F": {"zh-Hant": "紀念品販賣部", "en": "Gift shop", "ja": "土産売店", "ko": "기념품 판매점"}, "G": {"zh-Hant": "牌坊", "en": "Entrance gate", "ja": "入口の門", "ko": "입구 기념문"}, "H": {"zh-Hant": "廁所1", "en": "Restroom 1", "ja": "トイレ1", "ko": "화장실 1"}, "I": {"zh-Hant": "廁所2", "en": "Restroom 2", "ja": "トイレ2", "ko": "화장실 2"}, "J": {"zh-Hant": "團康活動區", "en": "Group activity area", "ja": "団体活動広場", "ko": "단체 활동 구역"}, "K": {"zh-Hant": "停車與交通構想", "en": "Parking and access concept", "ja": "駐車場と動線の構想", "ko": "주차 및 통행 구상"}}}
+const names={A:{'zh-Hant':'親子餐廳',en:'Family restaurant',ja:'ファミリーレストラン',ko:'가족 식당'},...{"B": {"zh-Hant": "極限冒險場", "en": "Adventure course", "ja": "冒険広場", "ko": "모험 체험장"}, "C": {"zh-Hant": "探索教育場", "en": "Discovery field", "ja": "探究学習広場", "ko": "탐구 학습장"}, "D": {"zh-Hant": "生態教育屋", "en": "Ecology house", "ja": "生態学習棟", "ko": "생태 교육관"}, "E": {"zh-Hant": "園區管理室", "en": "Park office", "ja": "園内管理室", "ko": "공원 관리실"}, "F": {"zh-Hant": "紀念品販賣部", "en": "Gift shop", "ja": "土産売店", "ko": "기념품 판매점"}, "G": {"zh-Hant": "牌坊", "en": "Entrance gate", "ja": "入口の門", "ko": "입구 기념문"}, "H": {"zh-Hant": "廁所1", "en": "Restroom 1", "ja": "トイレ1", "ko": "화장실 1"}, "I": {"zh-Hant": "廁所2", "en": "Restroom 2", "ja": "トイレ2", "ko": "화장실 2"}, "J": {"zh-Hant": "團康活動區", "en": "Group activity area", "ja": "団体活動広場", "ko": "단체 활동 구역"}}}
 const wrap=document.getElementById('ar-zones')
 function expand(){if(location.hash==='#ar-zones')wrap.open=true}
 function fill(){
  const code=document.documentElement.lang,i=Math.max(0,['zh-Hant','en','ja','ko'].indexOf(code))
- wrap.querySelector('summary').textContent='A–K　'+['桌上 AR 與模型','Tabletop AR & models','卓上 AR と模型','탁상 AR 및 모델'][i]+'　1:200'
+ wrap.querySelector('summary').textContent='A–J　'+['桌上 AR 與模型','Tabletop AR & models','卓上 AR と模型','탁상 AR 및 모델'][i]+'　1:200'
  wrap.querySelector('p').textContent=['點分區名稱開啟 3D 與桌上 AR。模型依需要下載，僅供概念審閱，未驗證實機擺放。','Select a zone for 3D and AR. Models load on demand for concept review. Physical placement remains untested.','各エリアから 3D と AR を開けます。模型は個別に読み込みます。構想段階で、実機配置は未検証です。','구역별 3D와 AR을 엽니다. 모델은 개별로 불러오며 실제 기기 배치는 검증 전입니다.'][i]
  const entries=[]
  for(const [k,title] of Object.entries(names)){

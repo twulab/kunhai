@@ -1,4 +1,4 @@
-import {catalogue as book,keys,icons,parts,lights,defaults,initialA,clamp,readState,bookmark} from './atlas.js?shore2'
+import {catalogue as book,boundary,keys,icons,parts,lights,defaults,initialA,clamp,readState,bookmark} from './atlas.js?k=230'
 import {SITE,sheets,meshes,solids,span,center,siteColors,pts} from './site.js'
 import {siteEngine} from './relief.js'
 const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),put=(id,t)=>$(id).textContent=t,
@@ -11,7 +11,7 @@ if(s.zone==='A'&&!location.hash.startsWith('#view1='))s.pic=5
 let draft={},stored=[]
 const NS='kunhai.meeting.v1'
 try{draft=JSON.parse(sessionStorage.getItem(NS)||'{}')||{};stored=JSON.parse(localStorage.getItem(NS+'.views')||'[]').filter(v=>v&&typeof v.url==='string'&&v.url.startsWith(location.origin+'/meeting/?zone=')).slice(0,20)}catch{}
-const agenda=['S','A','B','C','D','E','F','G','H','I','J','K']
+const agenda=keys
 const nd=()=>book[s.zone],sheet=()=>sheets[nd()[1]],isA=()=>s.zone==='A',isModel=()=>isA()&&s.model&&!s.low&&s.mode!=='picture',reg=()=>s.mode==='registered',cmp=()=>s.mode==='compare',dual=()=>cmp()&&isA()&&!s.low,photo=()=>s.mode==='picture'||(isA()&&s.low),dotPoint=k=>SITE.zones[k]?.[1]||null
 const f06='<a data-f06 class="action" hreflang="zh-Hant" href="/meeting/v3/?variant=pair&amp;view=close">V3 · 第六榀材質對照（繁中） ↗</a>'
 const f06Detail='<div class="actions">'+f06+'</div><p class="hint">KH-A-STR-003/F06 為本次審閱子件。白色為原案，銅色僅供試樣討論。</p>'
@@ -22,7 +22,7 @@ const study=()=>isA()&&s.pic>=5?'/park/'+studies[s.pic-5]:''
 const shiftPhoto=d=>{s.pic=sequence[(sequence.indexOf(s.pic)+sequence.length+d)%sequence.length];sync()}
 const pathFor=k=>'/worlds/'+(k<'E'?'ad':'ek')+'/'
 const pictureURL=()=>study()?study()+'.webp':pathFor(s.zone)+s.zone+(['','-court','-inside','-shore','-tail'][s.pic]||'')+(s.zone<'E'?'.webp':'.jpg')
-const labels={A:'先看池岸與留空，再看餐廳及獨立鯨尾。北簷與停車帶局部重疊，東側道路未開闢。道路銜接、餐廳落點與間距為提案，待測量與核圖。白色 LGS 拱架、透光弧面 BIPV 與觀景層仍待審查。',B:'極限冒險場的器材、地面與緩衝範圍供討論。',C:'原圖為探索教育場，團康活動配置待核。',D:'原圖為生態教育屋，養殖與水岸配置待核。',E:'園區管理室的外觀、入口及周邊綠化為概念。',F:'神社意象的紀念品販賣部為提案，排隊、補貨與臨街空間待核。',G:'原圖為牌坊，柱距有差異。鳥居、汀步與軸線仍待確認。',H:'H 原圖是廁所一，新住宿提案的位置與尺寸尚待核對。',I:'廁所二出入口、高差和無障礙路線待核。',J:'圖示團康活動區廁所與草地。第二處 J 男生盥洗室的位置與編號待核。',K:'停車與分流為新增議題。無核定座標、基地界線或車位數。'}
+const labels={A:'先看池岸與留空，再看餐廳及獨立鯨尾。北簷與停車帶局部重疊，東側道路未開闢。道路銜接、餐廳落點與間距為提案，待測量與核圖。白色 LGS 拱架、透光弧面 BIPV 與觀景層仍待審查。',B:'極限冒險場的器材、地面與緩衝範圍供討論。',C:'原圖為探索教育場，團康活動配置待核。',D:'原圖為生態教育屋，養殖與水岸配置待核。',E:'園區管理室的外觀、入口及周邊綠化為概念。',F:'神社意象的紀念品販賣部為提案，排隊、補貨與臨街空間待核。',G:'原圖為牌坊，柱距有差異。鳥居、汀步與軸線仍待確認。',H:'H 原圖是廁所一，新住宿提案的位置與尺寸尚待核對。',I:'廁所二出入口、高差和無障礙路線待核。',J:'圖示團康活動區廁所與草地。第二處 J 男生盥洗室的位置與編號待核。'}
 const resumeKey=NS+'.return'
 if(new URL(location.href).searchParams.get('resume')==='1'){
  try{
@@ -81,7 +81,7 @@ function sync(){
  $('pdf').href=r.href;$('pdf').title='開啟 '+r.sheet;$('pdf').setAttribute('aria-label','開啟原始 PDF '+id+' '+r.doc)
  show('extra',!!other);show('priority',a);show('road',k==='S');show('modelAR',k!=='S')
  if(other){put('extra',sub+' ↗');$('extra').href=sheets[other].href;$('extra').title=sheets[other].sheet}
- $('review').href='/review/?lang=zh-Hant#'+['site','whale','play','discovery','ecology','office','shop','gate','wc1','wc2','camp','traffic'][keys.indexOf(k)]
+ $('review').href='/review/?lang=zh-Hant#'+['site','whale','play','discovery','ecology','office','shop','gate','wc1','wc2','camp' ][keys.indexOf(k)]
  put('question',cmp()&&!dual()?old+' '+idea:q);put('phase',host?'主持議程':'本區討論')
  put('count',host?(task+1)+' / '+agenda.length:'')
  $('host').querySelector('b').textContent=host?'結束':'主持'
@@ -103,7 +103,7 @@ function sync(){
  put('caption1',dual()?'中央管・有':reg()?(s.paper?'原圖 06':'A2-01 線稿'):(cmp()?'原圖用途':'全區平面'))
  put('caption2',dual()?'中央管・無':reg()?'底層 XY 疊圖':photo()?'概念渲染'+(a?' '+(sequence.indexOf(s.pic)+1)+'/'+views.length:''):isModel()?'圓拱方案':s.low?'平面參照':cmp()?'待核議題':'基地 3D')
  put('foot1',dual()?'同步旋轉，隱藏外皮以看清中央接合。':reg()?'P1 為局部原點，向右、向下為正，單位 m。':cmp()?old:'A1-02　115/07/15　·　圈心定位，非分區界線')
- put('foot2',dual()?'僅比較中央圓管配置，非結構計算。':reg()?'僅核對 A2 底層平面，未推定基地轉角或高度。':cmp()?idea:photo()?(a?views[s.pic]+'　·　點圖放大，配置與間距待核。':labels[k]):isModel()?lights[s.a.light]+'概念光照　·　'+(s.a.cut?'概念剖視，切面未封口':'選取構件看來源與待核事項'):s.low?'低運算模式，只顯示平面。':k==='K'?'K 無核定位置，全區僅供對照。':'總圖浮雕示意，高程與立體資料待核。')
+ put('foot2',dual()?'僅比較中央圓管配置，非結構計算。':reg()?'僅核對 A2 底層平面，未推定基地轉角或高度。':cmp()?idea:photo()?(a?views[s.pic]+'　·　點圖放大，配置與間距待核。':labels[k]):isModel()?lights[s.a.light]+'概念光照　·　'+(s.a.cut?'概念剖視，切面未封口':'選取構件看來源與待核事項'):s.low?'低運算模式，只顯示平面。':'總圖浮雕示意，高程與立體資料待核。')
  if($('compareF06'))show('compareF06',a&&photo()&&s.pic===5&&!s.focus);show('photo',photo());show('still',s.low&&!a&&!photo());show('volume',!s.low&&!isModel()&&!photo());show('owner',isModel()&&!reg());show('registered',reg());show('twin',dual());show('plan',!dual())
  show('modelTools',!photo());show('meter',!dual());show('overlay',reg());show('layerName',isModel()&&!reg()&&selected)
  put('layerName','A.'+[1,2,3,4,5,7,6,8][s.a.part]+'　'+parts[s.a.part]+'　↗')
@@ -357,10 +357,10 @@ const agendaNote='請建築師與技師核對分流、高差、風雨與颱風�
 const items=()=>agenda.map((k,i)=>{
  const [title,id,state,scope,q,base,idea,other]=book[k],r=sheets[id]
  return [(i+1)+'  '+(k==='S'?'':k+'　')+title,r.doc+'  '+r.date+'  PDF '+id+(other?'　另參 PDF '+other:'')+'　'+state+'　'+scope,q,'紀錄　'+(draft[k]?.text||'＿＿＿＿＿＿＿＿＿＿＿＿＿＿')]
-})
+ }).concat(draft.K?.text?[[boundary,'既有紀錄',draft.K.text]]:[])
 const lists=[
  ['地主 Q&A','請勾選已討論的項目，再標記待誰確認。勾選只代表本次討論進度，工程事項仍由專業人員審查。',[
- 'A–K 範圍、進出口和餐廳周邊道路如何銜接？K 是否作停車？KML 與新版 CAD、測量地界差異由誰協調？',
+ 'A–K 範圍、進出口和餐廳周邊道路如何銜接？K 區界線如何確認？KML 與新版 CAD、測量地界差異由誰協調？',
  '夜間是否以餐廳暖光、鯨尾主景、鳥居和步道導引、濕地低光及停車後勤工作照明分區？是否以學校團體與親子為主，也開放一般訪客？餐飲與研習共用、規模及開放順序如何安排？',
  '是否依滯洪池鯨身、保留空地、餐廳、獨立翹尾的順序？確認連續圓拱透光屋面、兩側落地玻璃及無中柱意向，二樓是否開放觀景？',
  'B 冒險、C 探索或團康、D 生態教育或養殖，分別需要哪些設施？人工濕地與水循環如何配合？滯洪範圍、有效容量與出流請技師統一核對。',
@@ -448,7 +448,7 @@ function share(){
  function list(){
   $('local').replaceChildren()
   for(const item of stored){
-   const b=document.createElement('button');b.className='line';b.textContent=item.label
+   const b=document.createElement('button');b.className='line';b.textContent=/^(?:K\s)|[?&]zone=k(?:[&#]|$)/i.test(item.label+' '+item.url)?'K · '+boundary:item.label
    b.onclick=()=>{history.replaceState(null,'',item.url);restore();close()};$('local').append(b)
   }
  }
@@ -501,7 +501,7 @@ on('layers',layers)
 function more(){
  const aux=nd()[7],links=aux?'<a id="also" target="_blank" rel="noopener" href="'+sheets[aux].href+'">'+s.zone+'　'+nd()[8]+' PDF '+aux+' ↗</a>':''
  modal('圖面、模型與操作','<div class="actions">'+(isA()?f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">A2-01 平面模型</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
- '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。K 尚無落點。</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–K 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 使用同源圓拱模組，請在相容裝置確認擺放尺寸。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
+ '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。'+boundary+'</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–J 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 使用同源圓拱模組，請在相容裝置確認擺放尺寸。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
  on('table',drawingTable);on('qa',()=>showList(0));on('picture',()=>{close();select('A');changeMode('picture')});on('lite',()=>{close();toggleLow()})
 }
 on('more',more)
@@ -509,7 +509,7 @@ function openAR(){
  remember()
  if(!isA()){
   const k=s.zone
-  if(!/^[B-K]$/.test(k))return
+  if(!/^[B-J]$/.test(k))return
   const u='/ar/'+k+'/'
   modal(k+'　'+nd()[0]+' · 1:200','<div class="actions"><a class="action" id="arSite" href="'+u+'?lang=zh-Hant&from=meeting">3D 與桌上 AR</a><a download href="'+u+k+'.glb">下載 GLB</a><a download href="'+u+k+'.usdz">下載 USDZ</a></div><p>'+labels[k]+'</p><img id="qr" src="'+u+'qr.png" alt="手機掃描開啟 '+k+' 區桌上概念模型"><p>按開啟 3D 才載入模型。實機擺放尚待驗證，請在相容裝置核對毫米尺寸。此為桌上討論模型，未做現地 1:1 校準。</p>')
   return
@@ -535,7 +535,7 @@ document.addEventListener('keydown',e=>{
  const k=e.key.toUpperCase()
  if(k==='ENTER'&&e.target.closest('button,a'))return
  const commands={ARROWLEFT:()=>walk(-1),ARROWRIGHT:()=>walk(1),HOME:()=>select('S'),R:reset,V:toggleCompare,S:share,N:()=>showNotes(),L:toggleLow,ENTER:fullscreen,ESCAPE:()=>{s.focus='';sync()}}
- if(/^[A-K]$/.test(k))select(k)
+ if(/^[A-J]$/.test(k))select(k)
  else if(Object.hasOwn(commands,k))commands[k]()
  else return
  e.preventDefault()

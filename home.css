@@ -35,8 +35,8 @@ body.home{margin:0;color:var(--ink);background:var(--deep);font:400 17px/1.7 sys
 #swim{position:absolute;z-index:3;right:var(--r);top:calc(var(--bar) + env(safe-area-inset-top) + 6px);width:44px;height:44px;border-radius:50%!important}
 #swim:before{content:"";display:block;margin:auto;width:5px;height:14px;border-inline:3px solid}#swim.paused:before{width:0;height:0;border:7px solid transparent;border-left:11px solid;border-right:0;translate:2px}
 
-/* entrance deck: three labelled groups on wide screens, tabs on narrow ones */
-.deck{grid-area:deck;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);margin-top:18px}
+/* entrance deck: two labelled groups on wide screens, tabs on narrow ones */
+.deck{grid-area:deck;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(10px,1.4vw,22px);margin-top:18px}
 .tabs{display:none}
 .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start;padding:14px;border-radius:22px;background:linear-gradient(165deg,#1c62786b,#0428398c);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px #ffffff2b,0 18px 44px #00121c55}
 .group h2{grid-column:1/-1;font-size:15px;font-weight:600;letter-spacing:.12em;line-height:1.3;color:var(--mint);padding:0 4px 4px}
@@ -99,7 +99,7 @@ dialog{color:var(--ink);border:0;padding:0}
 
 /* tablets in portrait and phones: one group at a time */
 @media(max-width:1140px){
-.deck{display:block}.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:8px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.group{display:none;padding:9px;border-radius:20px}.group.on{display:grid}.group h2{display:none}
+.deck{display:block}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.group{display:none;padding:9px;border-radius:20px}.group.on{display:grid}.group h2{display:none}
 .hero{display:flex;flex-direction:column;align-self:stretch;max-width:none}.cta{margin-top:auto}.deck{margin-top:10px}
 #story{grid-template-columns:minmax(0,1fr)}#note{min-height:3.4em;max-width:none}
 #opening:after{background:linear-gradient(180deg,#01192b99,#01192b00 38%),linear-gradient(0deg,var(--deep) 0,#021c2ac4 22%,#021c2a00 52%)}
@@ -130,3 +130,52 @@ dialog{color:var(--ink);border:0;padding:0}
 @media(orientation:landscape) and (max-height:540px) and (max-width:780px){.pill{padding:0;width:44px}.pill span,html:not(:lang(zh)) .mark b{display:none}.mark em{font-size:14.5px;font-weight:600;color:var(--ink)}.group{padding:7px;gap:7px}.group a{padding:6px 7px;column-gap:7px}.group a svg{width:18px;height:18px}.group b{font-size:15px}.group small{font-size:13px;letter-spacing:0}html:not(:lang(zh)) .cta{gap:7px}html:not(:lang(zh)) .cta>*{font-size:14.5px!important;padding-inline:9px!important;gap:6px}}
 @media(orientation:landscape) and (max-height:350px) and (max-width:600px){.group{padding:7px;gap:7px}.group a{padding:5px 8px;column-gap:7px}.group a svg{width:18px;height:18px}.group b{font-size:14.5px;letter-spacing:0;line-height:1.25}.verse{font-size:15px;letter-spacing:.02em;line-height:1.4}.home .tabs button{font-size:14px;letter-spacing:0;padding-inline:4px}html:lang(zh) :is(.group b,.verse){white-space:nowrap}html:not(:lang(zh)) .group b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel img.cam{animation-duration:1ms!important}.reel img{transition:none}#opening picture{transform:none!important}}
+
+/* Two navigation groups use the original hero artwork and controls. */
+.home .deck i{font:500 13px/1.3 ui-monospace,monospace;letter-spacing:.08em;font-style:normal;opacity:.82;margin-right:10px}
+.home .deck .group{box-shadow:inset 0 1px #fff1,0 10px 30px #0116211c}
+.home .deck .group a{min-width:0;position:relative}
+.home .deck .group a :is(b,small){overflow-wrap:anywhere;word-break:normal;letter-spacing:0}
+.home .deck #guideEntry{background:linear-gradient(128deg,#77f5d62e,#85e3ff15);border-color:#9cffe45c}
+.home .deck #guideEntry svg{color:#b0ffe9}
+.home .deck #guideEntry:is(:hover,:focus-visible){background:#64d7c23d}
+@media(min-width:1141px),(min-width:760px) and (max-width:1140px) and (orientation:landscape) and (min-height:541px){
+ .deck #g0{grid-template-columns:minmax(0,.82fr) repeat(2,minmax(0,1fr))}
+ .deck #g0 #guideEntry{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px}
+ .deck #g0 #guideEntry :is(b,small){align-self:center}
+ .deck #g0 #guideEntry svg{width:28px;height:28px;margin-bottom:6px}
+}
+@media(max-width:1140px) and (orientation:portrait),(max-height:540px),(max-width:759px){
+ .deck #guideEntry{grid-column:1/-1;grid-template-columns:auto auto minmax(0,1fr);min-height:46px}
+ .deck #guideEntry svg{grid-row:auto}
+ .deck #guideEntry :is(small,b){align-self:center}
+ .deck #guideEntry small{justify-self:end;text-align:right}
+ .deck .group a{min-height:50px}
+ .deck #g0 a:not(:first-of-type){min-height:56px}
+}
+@media(max-width:600px),(max-height:540px){
+ .home .deck i{margin-right:6px;font-size:12px}
+ .home .deck .tabs button{font-size:15px}
+ .home .deck .group :is(b,small){line-height:1.28}
+ .home .deck .group a{column-gap:8px}
+ .home .deck .group small{font-size:13px}
+ .home .cta>*{justify-content:center;gap:8px;padding-inline:9px!important}
+ .home .cta .glass{font-size:16px}
+}
+@media(max-width:430px),(max-height:415px){
+ .home .deck .group a:not(#guideEntry) small{display:none}
+ .home .deck .group a:not(#guideEntry) b{align-self:center;grid-row:1/3}
+ .home .deck .group a:not(#guideEntry){min-height:52px}
+}
+@media(max-width:370px){
+ .home .deck .tabs button{font-size:14px}
+ .home .deck .tabs i{margin-right:4px}
+ .home .cta .glass,.home #play{font-size:14px;letter-spacing:0;white-space:normal;padding-inline:5px!important}
+ .home .deck .group b{font-size:14px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ .home .deck .group a:not(#guideEntry),.home .deck #guideEntry{min-height:44px}
+ .home .deck .group{gap:5px;padding:6px}
+ .home .deck .tabs{margin-bottom:5px}
+ .home .deck #guideEntry small{display:none}
+}

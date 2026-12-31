@@ -1,5 +1,5 @@
 {
-  "name": "KunHai · B–K",
+  "name": "KunHai · B–J",
   "scale": "1:200",
   "unit": "metre",
   "up": "Y",
@@ -751,85 +751,6 @@
         }
       ],
       "url": "/ar/J/",
-      "scope": "1:200 tabletop concept. No certified scale, georeferencing or device placement."
-    },
-    {
-      "title": {
-        "zh-Hant": "停車與交通構想",
-        "en": "Parking and access concept",
-        "ja": "駐車場と動線の構想",
-        "ko": "주차 및 통행 구상"
-      },
-      "zone": "K",
-      "layers": [
-        "site",
-        "frame",
-        "roof",
-        "fit",
-        "plant"
-      ],
-      "pending": {
-        "zh-Hant": "第 03 頁總圖供對照，圖上沒有 K 圈。用途、位置、邊界與容量均待核，示意車格及原圖停車數量均不代表 K 的車位數。",
-        "en": "Page 03 is for reference and has no K marker. Use, location, boundaries and capacity are open. Neither the spaces shown here nor the parking totals on the plan set a count for K.",
-        "ja": "参照用の03頁の全体図にはKの丸印がありません。用途、位置、境界、収容台数は未定です。模型の区画数や原図の駐車台数はKの台数を示すものではありません。",
-        "ko": "참고용 03쪽 전체 배치도에는 K 표시가 없습니다. 용도와 위치, 경계, 수용 규모는 미정입니다. 모형의 주차 구획이나 원도의 주차 대수는 K의 주차 대수를 의미하지 않습니다."
-      },
-      "status": {
-        "zh-Hant": "概念提案／待建築師核定",
-        "en": "Concept · Architect review pending",
-        "ja": "設計案／建築家の確認待ち",
-        "ko": "개념 제안 · 건축가 검토 대기"
-      },
-      "basis": {
-        "zh-Hant": "獨立的交通概念提案，位置未定。透過步車分流、光電車棚與雨水花園，討論從下車、遮蔭到步行的體驗。",
-        "en": "This stand-alone access concept has no assigned location. Separate paths for people and vehicles, a solar carport and a rain garden illustrate the walk from drop-off to shade.",
-        "ja": "敷地を特定しない交通計画の提案です。歩車分離、太陽光発電付きカーポート、雨庭を通して、降車後に日陰を歩く体験を検討します。",
-        "ko": "위치가 정해지지 않은 독립적인 교통 구상입니다. 보행로와 차로의 분리, 태양광 주차 차양, 빗물정원을 통해 하차 후 그늘까지 걷는 경험을 살펴봅니다."
-      },
-      "parts": {
-        "zh-Hant": "光電板示意、分枝鋼色車棚、自行車架、雨水花園與步行帶。沒有 K 原圖可疊合。",
-        "en": "Illustrative solar panels, forked canopy supports, bike racks, rain garden and walkway. No source plan exists for K.",
-        "ja": "太陽光パネル案、分岐柱の屋根、駐輪ラック、雨庭と歩道。Kに重ねる原図はありません。",
-        "ko": "태양광 패널, 분기형 차양 기둥, 자전거 거치대, 빗물정원과 보행로. K는 중첩할 원도가 없습니다."
-      },
-      "sources": [
-        "03 · A1-02 · 115/07/15"
-      ],
-      "mm": [
-        278.5,
-        182.0,
-        41.35
-      ],
-      "hash": "e4c22095d6604b02d25ccb2b5483f980f2e705704d1a35a7ab5cf5260f8bc025",
-      "bytes": 11767052,
-      "version": "EK · cce546176298",
-      "placementApproved": false,
-      "triangles": 160958,
-      "materials": 33,
-      "entry": "K/",
-      "assets": [
-        {
-          "path": "K/index.html",
-          "bytes": 19681,
-          "sha256": "7b6b150303a43a6bc54dd708c268f948041363443d4bda1f5145782329504d64"
-        },
-        {
-          "path": "K/K.jpg",
-          "bytes": 661008,
-          "sha256": "6ac9ebf05580d0fd03c04c50e5f2325aa577597d2e751225435557f5fd2b3d99"
-        },
-        {
-          "path": "K/K.glb",
-          "bytes": 11767052,
-          "sha256": "e4c22095d6604b02d25ccb2b5483f980f2e705704d1a35a7ab5cf5260f8bc025"
-        },
-        {
-          "path": "K/K.usdz",
-          "bytes": 11400358,
-          "sha256": "55948f2117170910ea8a83571c01563c75d20e28090aa322c1ec8d992d079c90"
-        }
-      ],
-      "url": "/ar/K/",
       "scope": "1:200 tabletop concept. No certified scale, georeferencing or device placement."
     }
   ]

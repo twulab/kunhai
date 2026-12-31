@@ -1,7 +1,7 @@
 import {Gallery,loadPacket,V,basis} from './engine.js';
 import {langs,words,titles} from './words.js';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const params=new URLSearchParams(location.search),zone=/^[E-K]$/.test(params.get('zone'))?params.get('zone'):'E';
+const params=new URLSearchParams(location.search),zone=/^[E-J]$/.test(params.get('zone'))?params.get('zone'):'E';
 let lang=langs.includes(params.get('lang'))?params.get('lang'):'zh-Hant';
 const app=document.body,stage=$('#stage'),canvas=$('#view'),img=$('#still'),t=k=>words[k][langs.indexOf(lang)];
 const path={
@@ -175,7 +175,7 @@ function language(){
   $('#tour').href+='#t='+data.tourSecond;
   document.title='KUNHAI · '+zone+' / '+data.title[lang];
   put('h1',data.title[lang]);img.alt=data.title[lang]+' · '+t('proposal');label(canvas,data.title[lang]+' · 3D');
-  $('#zones').replaceChildren(...manifest.zones.map(d=>{
+  $('#zones').replaceChildren(...manifest.zones.filter(d=>d.zone!=="K").map(d=>{
    const a=document.createElement('a');a.textContent=d.zone;a.href='./?zone='+d.zone+'&lang='+lang+(params.get('from')==='meeting'?'&from=meeting':'');
    label(a,d.zone+' · '+d.title[lang]);if(zone===d.zone)a.setAttribute('aria-current','page');return a
   }));
@@ -424,7 +424,7 @@ async function resumeFrame(){
 
 language();
 try{
- [manifest,info]=await Promise.all(['manifest.json',zone+'.json'].map(s=>fetch(s).then(r=>r.json())));
+ [manifest,info]=await Promise.all(['manifest.json?k=230',zone+'.json'].map(s=>fetch(s).then(r=>r.json())));
  data=manifest.zones.find(z=>z.zone===zone);language();
  const [model,nature]=await Promise.all([loadPacket(data.model),loadPacket('grove.bin')]);
  info.zone=zone;info.pools=data.lighting.localLightXYZA.flat();info.lift=data.displayOffset;world=new Gallery(canvas,model,nature,info);

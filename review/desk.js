@@ -11,7 +11,7 @@ const data=[
 ["wc1","廁所1","M16 4v24M11 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM4 23l3-9h2l3 9H4M8 23v5M27 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM20 21v-7h8v7M22 18v10M26 18v10",[151,50,57,38],{"周邊配置":[107,7,202,132]},["請核對北側入口至廁所的無障礙路徑、親子使用需求與給排水接點。"],"H","RESTROOM 1",""],
 ["wc2","廁所2","M16 4v24M11 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM4 23l3-9h2l3 9H4M8 23v5M27 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM20 21v-7h8v7M22 18v10M26 18v10",[117,140,44,53],{"周邊配置":[113,120,211,130]},["請核對冒險場至廁所的步行安全、地坪高差、通風及污水接管。"],"I","RESTROOM 2",""],
 ["camp","團康活動區","M19 7a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM11 18v-4h10v4M9 15a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM29 15a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM2 27v-5h8v5M22 27v-5h8v5M13 27v-7h6v7",[217,142,107,64],{"周邊配置":[113,120,211,130],"J 團康活動區":[218,145,105,57],"D 生態教育屋":[193,110,54,84]},["團康活動區與男生盥洗室各有一處 J 圈。請建築師確認編號與服務範圍。","七月圖標示 J 團康活動區，舊版回覆不設露營場。請先確認是否變更用途，營位與數量均未定。","若改設露營區，車行與人行如何分流？請核對排水、供電、衛生、無障礙及消防條件。"],"J","GROUP ACTIVITY AREA",""],
-["traffic","停車場","M4 21l3-9h18l3 9v6H4ZM4 19h24M8 23h4M20 23h4M11 9V2h5a3 3 0 010 6h-5M7 27v3M25 27v3",[104,8,305,81],{"原圖機車停車場":[109,11,113,38],"原圖汽車停車場":[281,33,126,53],"入口與牌坊":[200,65,83,53]},["K 是新增停車議題。原圖沒有 K，位置、邊界及容量待確認。","請確認車行、人行、落客與無障礙路徑。尖峰時段的交會點在哪裡？","請核對消防救援與物流通道、轉彎範圍及車位尺寸。車位數與法規符合性待核。"],"K","PARKING",""]
+["circulation","交通動線","M4 21l3-9h18l3 9v6H4ZM4 19h24M8 23h4M20 23h4M11 9V2h5a3 3 0 010 6h-5M7 27v3M25 27v3",[104,8,305,81],{"原圖機車停車場":[109,11,113,38],"原圖汽車停車場":[281,33,126,53],"入口與牌坊":[200,65,83,53]},["請確認車行、人行、落客與無障礙路徑。尖峰時段的交會點在哪裡？","請核對消防救援與物流通道、轉彎範圍及車位尺寸。車位數與法規符合性待核。"],"↔","CIRCULATION",""]
 ]
 // PDF 03, A1-02, 115/07/15. Label centres only, pt from upper left. J2 is unconfirmed.
 const circlePt={"A":[1268,339],"B":[704.7,879.1],"C":[1178,1006.3],"D":[967.4,720],"E":[1034.2,249.5],"F":[1055.3,442.2],"G":[951.8,409.7],"H":[728.7,297.7],"I":[570.4,696.6],"J":[1217.3,735.5],"J2":[1335.8,688.2]}
@@ -19,7 +19,7 @@ const cNotes=["巨人梯","賞鯨船","高牆","獨木橋","隔島跳躍"]
 const rows=$('.sta-nav'),refs=[],buttons=(id,names,fn)=>{let div=$(id);div.replaceChildren();return names.map((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>fn(i,b);div.append(b);return b})}
 station.hidden=true
 let active=-1,whale,mode,source,unit,O,S,L,T,W,H,ticket=0,task,svg,gl,stamp,measuring=false,pts=[],kind,places,modules={},box,focusBox
-// The summary letter is the link between this index and the PDF. K has no sheet point.
+// The summary letter is the link between this index and the PDF. The circulation view has no sheet point.
 let currentCircle=null,pendingA=false
 const indexLinks=data.map(([id,title,,,,,code],i)=>{
  const a=document.createElement('a')
@@ -34,8 +34,8 @@ function markIndex(i){
  indexLinks.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
 function zoneInfo(code){
- if(code==='◎')return para(['A–J 為原圖圈號。K 為新增討論，尚未劃界。'])
- if(code==='K')return para(['K 是新增停車議題。原圖沒有 K，位置、邊界及容量待確認。','原圖註記汽車 39 輛、機車 177 輛。兩項數字僅供對照，K 尚未核定。'])
+ if(code==='◎')return para(["A–J 為原圖圈號。","K 區｜不納入本期公共遊憩與停車規劃，界線待確認。"])
+ if(code==='↔')return para(["原圖註記汽車 39 輛、機車 177 輛。兩項數字僅供對照。"])
  const pos=k=>'<span class="coordinate" translate="no">'+(k==='J2'?'J ②':k)+'　('+circlePt[k].join(', ')+') pt</span>'
  return '<strong>圈號位置</strong>'+pos(code)+(code==='J'?pos('J2')+para(['第二處 J · 男生盥洗室，待核。']):'')+para(['座標指向原圖圈心，從紙面左上向右、向下計算。分區界線另核。'])+
  (code==='C'?para(['原圖部分文字以編碼顯示。以下為可轉讀的原文例子，設備規格待核。'])+'<div class="decoded" translate="no">'+cNotes.join(' · ')+'</div>':'')
@@ -65,7 +65,7 @@ function paintCircle(){
 
 data.forEach(([id,title,path,area,zones,q,code,english,adj],i)=>{
  let d=document.createElement('details');d.id=id;refs.push(d)
- d.innerHTML='<summary><i translate="no">'+code+'</i><svg aria-hidden="true" viewBox="0 0 32 32"><path d="'+path+'"/></svg><span>'+title+'</span><small translate="no">'+((adj?adj+'　/　':'')+(code==='A'?'A2-01　·　06':code==='K'?'K　/　?':'A1-02　·　03'))+'</small></summary>'
+ d.innerHTML='<summary><i translate="no">'+code+'</i><svg aria-hidden="true" viewBox="0 0 32 32"><path d="'+path+'"/></svg><span>'+title+'</span><small translate="no">'+((adj?adj+'　/　':'')+(code==='A'?'A2-01　·　06':'A1-02　·　03'))+'</small></summary>'
  const s=d.querySelector('summary')
  const label=document.createElement('em');label.setAttribute('translate','no');label.textContent=english;s.querySelector('span').after(label)
  if(adj)s.querySelector('small').dataset.adj=adj
@@ -75,14 +75,12 @@ data.forEach(([id,title,path,area,zones,q,code,english,adj],i)=>{
  const sync=()=>[...sw.options].forEach((o,n)=>o.textContent=data[n][6]+' '+(window.KunhaiI18n?.t(data[n][1])||data[n][1]))
  document.addEventListener('kunhai-language',sync);sync()
  sw.onclick=e=>e.stopPropagation();s.append(sw)
- if(code==='K')s.querySelector('small').textContent='新增提案'
- if(code==='K')s.querySelector('small').removeAttribute('translate')
  s.addEventListener('click',e=>{if(d.open&&e.target!==sw){requestAnimationFrame(()=>{s.focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:'instant'})})}})
  rows.append(d)
  d.ontoggle=()=>{if(d.open){if(active===i)return;refs.forEach(e=>{if(e!==d)e.open=false});active=i;d.append(station);station.hidden=false;open(i);history.replaceState(null,'','#'+id);requestAnimationFrame(()=>d.scrollIntoView({block:'start',behavior:'instant'}))}
  else if(active===i){stop();markIndex(-1);active=-1;station.hidden=true;document.body.classList.remove('expand');if(location.hash==='#'+id)history.replaceState(null,'',location.pathname+location.search)}}
 })
-function route(){let h=location.hash.slice(1);if(h==='cut'){history.replaceState(null,'',location.pathname+location.search);return}let i=data.findIndex(d=>d[0]===h||d[6]===h.toUpperCase());if(i>=0){refs[i].open=true;refs[i].scrollIntoView({block:'start'})}else if(h==='issues'||h==='v2-002')requestAnimationFrame(()=>document.getElementById(h).scrollIntoView())}
+function route(){let h=location.hash.slice(1);const u=new URL(location.href);if(/^(?:k|traffic|zone=k)$/i.test(h)||/^k$/i.test(u.searchParams.get('zone')||'')){h='site';u.searchParams.delete('zone');u.hash=h;history.replaceState(null,'',u)}if(h==='cut'){history.replaceState(null,'',location.pathname+location.search);return}let i=data.findIndex(d=>d[0]===h||d[6]===h.toUpperCase());if(i>=0){refs[i].open=true;refs[i].scrollIntoView({block:'start'})}else if(h==='issues'||h==='v2-002')requestAnimationFrame(()=>document.getElementById(h).scrollIntoView())}
 // The shared B/C page still returns to #play. Restore C only on a return from that page.
 try{
  const origin=sessionStorage.getItem('kh.playOrigin')

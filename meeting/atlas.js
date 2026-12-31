@@ -1,5 +1,13 @@
+const lang=new URL(location.href).searchParams.get('lang');
+const idx=Math.max(0,['zh-Hant','en','ja','ko'].indexOf(lang))
+export const boundary=["K 區｜不納入本期公共遊憩與停車規劃，界線待確認。","Zone K is outside this phase’s public recreation and parking plans. Boundary to be confirmed.","K 区は今期の一般向けレクリエーション・駐車場計画の対象外です。境界は確認中です。","K 구역은 이번 단계의 공공 여가 및 주차 계획에서 제외됩니다. 경계는 확인 중입니다."][idx]
+function backToSite(){
+ const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('zone','S')
+ if(idx)u.searchParams.set('lang',lang)
+ history.replaceState(null,'',u);return defaults('S')
+}
 export const catalogue={
- S:['全區總覽','03','全區圈號已對照','原圖 A–J・K 待定位','親子、長者與無障礙動線如何和送貨、緊急車輛分流？請核對場地高差及風雨遮蔽。','全區平面 A1-02，A–J 依原圖圈號。','分區界線、高程和地理方向仍待測量。'],
+ S:['全區總覽','03','全區圈號已對照','原圖 A–J・K '+["界線待確認","Boundary pending","境界確認中","경계 확인 중"][idx],'親子、長者與無障礙動線如何和送貨、緊急車輛分流？請核對場地高差及風雨遮蔽。'+' '+boundary,'全區平面 A1-02，A–J 依原圖圈號。','分區界線、高程和地理方向仍待測量。'],
  A:['親子餐廳','06','底層 XY 已核對','白拱架與透光屋面待核','確認滯洪池鯨身 → 保留空地 → 餐廳 → 獨立高翹鯨尾。白色 LGS 拱架與深色半透明 BIPV 如何排水、抵禦颱風？','壹層 A2-01，僅底層平面可作幾何對照。','偏好白色拱架與半透明光電屋頂。二樓、結構及材料待核。','07','貳層'],
  B:['極限冒險場','08','原圖圈號已對照','設施配置待核','滯洪池如何因應暴雨？請核對池岸高差、退縮與救援通道。','極限冒險場原平面。','核對設施範圍、落地緩衝與救援路徑。'],
  C:['探索教育場','09','團康提案待核','原圖為探索教育場','若調整為團康用途，關卡、集合空間及救援動線如何配合？','原圖為探索教育場。','團康用途尚待核圖，未變更原配置。'],
@@ -10,7 +18,6 @@ export const catalogue={
  H:['廁所一','14','住宿提案待核','原圖仍為廁所一','住宿提案要採用哪張新圖？請確認範圍及既有衛生設施如何處理。','H 原圖為廁所一，與 I 共用圖面。','新住宿尚缺核定圖面，未將原圈號當作住宿界線。'],
  I:['廁所二','14','原圖圈號已對照','地坪與管線待核','入口地坪高差、無障礙路線和污水接管如何協調？','I 原圖為廁所二，與 H 共用圖面。','請核對高差、出入口和污水接管。'],
  J:['團康活動區','03','第二處 J 待核','附圖只含廁所','請核對第二處 J 男生盥洗室、團康區和廁所的界線。住宿需求在哪一區？','J 依 A1-02 原圈號。另附 PDF 13 廁所圖。','第二處 J 的標註與範圍尚待核對。','13','廁所圖'],
- K:['新增停車議題','03','位置待核定','使用者增列・無座標','請指定停車方案的位置、邊界和容量。原圖沒有 K 圈號。','總圖僅供對照。原圖沒有 K 座標。','使用者新增，尚無核定落點與車格。']
 }
 export const parts=['白色 LGS 分枝拱','弧面 BIPV','落地玻璃與入口','獨立鯨尾','陳設與植栽','觀景層','中央圓管','道路與出入口']
 export const lights=['上午','正午','夕陽','夜間']
@@ -22,10 +29,12 @@ export const defaults=(zone='A')=>({zone,mode:zone==='A'?'picture':'paired',pic:
 export const clamp=(n,a,b)=>Math.min(b,Math.max(a,n))
 export function readState(){
  const requested=new URL(location.href).searchParams.get('zone')
+ if(/^k$/i.test(requested||'')||/^#(?:zone=)?k$/i.test(location.hash))return backToSite()
  let s=defaults(keys.includes(requested)?requested:'A')
  if(!location.hash.startsWith('#view1='))return s
  try{
   let value=JSON.parse(decodeURIComponent(location.hash.slice(7)))
+  if(/^k$/i.test(value.zone||''))return backToSite()
   if(!keys.includes(value.zone))throw Error()
   let state=defaults(value.zone)
   function copy(out,src){

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="kh-version" content="2.2.1"><meta name="theme-color" content="#02293d">
+<meta name="kh-version" content="2.3.0"><meta name="theme-color" content="#02293d">
 <title>鯤海遊憩生態教育園區</title>
 <meta name="description" content="北冥有魚，其名為鯤。 出自《莊子・逍遙遊》 從海洋啟航，以生態與探索教育開啟孩子的無限想像。">
 <link rel="canonical" href="https://kunhai.pages.dev/">
@@ -19,11 +19,20 @@
 <script>if(['#issues','#downloads'].includes(location.hash))location.replace('/directory/'+location.search+location.hash)</script>
 <link rel="preload" as="image" type="image/webp" media="(orientation:portrait)" href="/ocean-portrait.webp">
 <link rel="preload" as="image" type="image/webp" media="(orientation:landscape)" href="/ocean-desktop.webp">
-<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/home.css?k=230">
 <!-- i18n.js adds the old ocean theme unless this link exists. The home page has its own styles. --><link rel="x-own-theme" href="/ocean-theme.css">
-<script defer src="/home.js"></script><script defer src="/i18n.js"></script><script defer src="/ocean-14b1.js"></script>
-</head><body class="home">
+<script defer src="/home.js?k=230"></script><script defer src="/i18n.js?k=230"></script><script defer src="/ocean-14b1.js"></script>
+<script>
+window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["沉浸探索","Immersive Exploration","没入体験","몰입형 탐험"],["專業審查","Design Review","設計レビュー","설계 검토"],["6DoF 空間審查","6DoF spatial review","6DoF 空間レビュー","6DoF 공간 검토"],["18 站導覽","18-stop tour","18 地点ツアー","18개 지점 투어"],["AI 導覽","AI guide","AI ガイド","AI 가이드"],["十幕圖文導覽","10 illustrated stops","10 場面のガイド","10장면 해설"],["開始導覽","Start tour","ガイド開始","가이드 시작"],["建築師會議","Architect meeting","建築設計会議","건축 설계 회의"],["無聲影片 · 3:49","Silent film · 3:49","無声映像 · 3:49","무성 영상 · 3:49"],["早期路線與建築圖集","Early route and gallery","初期ルートと建築図集","초기 경로와 건축 도록"],["3D 步行與飛行","Walk or fly in 3D","3D で歩く・飛ぶ","3D 걷기와 비행"],["從地球飛到基地","Fly from Earth to site","地球から敷地へ","지구에서 부지까지"],["檢視全區空間關係","Inspect the site model","敷地全体の配置を確認","전체 배치 확인"],["會議與延伸參考","Meetings and references","会議と参考資料","회의 및 참고 자료"],["A 區桌上 AR","A · Tabletop AR","A 卓上 AR","A 탁상 AR"],["環池步道與光電","Lake walk and solar (中文)","湖畔の歩道と太陽光（中文）","호숫길과 태양광 (中文)"],["共融遊具","Inclusive play","インクルーシブ遊具","통합 놀이시설"],["檢視餐廳模型","Inspect the restaurant model","レストラン模型を表示","식당 모형 검토"],["水岸長鏡頭","Waterfront film","水辺の長回し","수변 롱테이크"],["全園漫遊","Park walk","園内散策","공원 산책"],["全區與 A–J 分區圖說","Site plan and zones A–J","全体図と A–J の各図面","전체 배치도와 A–J 구역 도면"]]);
+document.addEventListener('kunhai-language',()=>{
+ for(const a of document.querySelectorAll('.guide a[href^="/"],.deck a[href^="/"],.more a[href^="/"]')){
+  const u=new URL(a.href);if(!u.pathname.endsWith('/'))continue;
+  u.searchParams.set('lang',document.documentElement.lang);a.href=u.pathname+u.search+u.hash
+ }
+})
+</script></head><body class="home">
 <svg hidden aria-hidden="true">
+<symbol id="spark" viewBox="0 0 24 24"><path d="M9 2Q9 11 1 12Q9 13 9 22Q10 13 18 12Q10 11 9 2Z M19 2V8 M16 5H22 M19 16V21 M16.5 18.5H21.5"/></symbol>
 <symbol id="walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.8"/><path d="m8 21 3-6-1-5 3-2 2 4 3 1M10 10l-3 1-1 3M12 14l3 3 1 4"/></symbol>
 <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.6-2.8z"/></symbol>
 <symbol id="wave" viewBox="0 0 24 24"><path d="M2 8q5-4 10 0t10 0M2 13q5-4 10 0t10 0M2 18q5-4 10 0t10 0"/></symbol>
@@ -54,23 +63,19 @@
 <canvas id="sun" aria-hidden="true"></canvas><button id="swim" type="button" aria-label="暫停水波與光影" hidden></button>
 <div class="hero"><h1 translate="no">KUNHAI</h1><p class="verse">北冥有魚，其名為鯤</p>
 <p class="lead">從海洋啟航，以生態與探索教育開啟孩子的無限想像。</p>
-<div class="cta"><button id="play" type="button"><i></i><span>自動導覽</span></button><a class="glass" href="/park/?from=home"><svg><use href="#walk"/></svg><span>全園漫遊</span></a></div></div>
-<div class="deck"><div class="tabs" role="tablist" aria-label="網站入口"><button role="tab" id="t0" aria-controls="g0" aria-selected="true">看園區</button><button role="tab" id="t1" aria-controls="g1" aria-selected="false" tabindex="-1">看圖面</button><button role="tab" id="t2" aria-controls="g2" aria-selected="false" tabindex="-1">開會討論</button></div>
-<div class="group on" id="g0" role="tabpanel" aria-labelledby="t0"><h2>看園區</h2>
-<a href="/park/?from=home"><svg><use href="#walk"/></svg><b>全園漫遊</b><small>3D 步行與飛行</small></a>
-<a href="/tour/"><svg><use href="#film"/></svg><b>18 站導覽</b><small>兩分鐘影片導覽</small></a>
-<a href="/voyage/"><svg><use href="#wave"/></svg><b>水岸長鏡頭</b><small>四分鐘無聲電影</small></a>
-<a href="/review/earth-zoom/"><svg><use href="#globe"/></svg><b>地球定位</b><small>從地球飛到基地</small></a></div>
-<div class="group" id="g1" role="tabpanel" aria-labelledby="t1"><h2>看圖面</h2>
-<a href="/review/"><svg><use href="#map"/></svg><b>互動圖面</b><small>A 到 K 分區看圖</small></a>
-<a href="/review/spatial-review/"><svg><use href="#cube"/></svg><b>全區空間審查</b><small>6DoF 看模型</small></a>
-<a href="/control/?z=3&amp;zone=A"><svg><use href="#layers"/></svg><b>專業控制中心</b><small>拆解 A 棟構件</small></a>
-<a href="/downloads/"><svg><use href="#get"/></svg><b>圖面下載</b><small>DWG、PDF 原檔</small></a></div>
-<div class="group" id="g2" role="tabpanel" aria-labelledby="t2"><h2>開會討論</h2>
-<a href="/meeting/"><svg><use href="#talk"/></svg><b>建築師會議</b><small>逐區看圖與討論</small></a>
-<a href="/directory/#issues"><svg><use href="#roof"/></svg><b>屋頂與採光</b><small>V2-002 業主偏好</small></a>
-<a href="/ar/"><svg><use href="#ar"/></svg><b>A 區桌上 AR</b><small>手機看餐廳模型</small></a>
-<a href="/review/structures/"><svg><use href="#arch"/></svg><b>曲面結構圖庫</b><small>全球 27 個案例</small></a></div></div>
+<div class="cta"><button id="play" type="button"><i></i><span>開始導覽</span></button><a class="glass" href="/meeting/"><svg><use href="#talk"/></svg><span>建築師會議</span></a></div></div>
+<div class="deck"><div class="tabs" role="tablist" aria-label="網站入口"><button role="tab" id="t0" aria-controls="g0" aria-selected="true" tabindex="0"><i translate="no">01</i><span>沉浸探索</span></button><button role="tab" id="t1" aria-controls="g1" aria-selected="false" tabindex="-1"><i translate="no">02</i><span>專業審查</span></button></div><div class="group on" id="g0" role="tabpanel" aria-labelledby="t0"><h2><i translate="no">01</i><span>沉浸探索</span></h2>
+<a href="/?tour=1" id="guideEntry" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#spark"/></svg><b>AI 導覽</b><small>十幕圖文導覽</small></a>
+<a href="/park/?from=home"><svg aria-hidden="true"><use href="#walk"/></svg><b>全園漫遊</b><small>3D 步行與飛行</small></a>
+<a href="/tour/"><svg aria-hidden="true"><use href="#film"/></svg><b>18 站導覽</b><small>早期路線與建築圖集</small></a>
+<a href="/voyage/"><svg aria-hidden="true"><use href="#wave"/></svg><b>水岸長鏡頭</b><small>無聲影片 · 3:49</small></a>
+<a href="/review/earth-zoom/"><svg aria-hidden="true"><use href="#globe"/></svg><b>地球定位</b><small>從地球飛到基地</small></a>
+</div><div class="group" id="g1" role="tabpanel" aria-labelledby="t1"><h2><i translate="no">02</i><span>專業審查</span></h2>
+<a href="/review/"><svg aria-hidden="true"><use href="#map"/></svg><b>互動圖面</b><small>全區與 A–J 分區圖說</small></a>
+<a href="/review/spatial-review/"><svg aria-hidden="true"><use href="#cube"/></svg><b>6DoF 空間審查</b><small>檢視全區空間關係</small></a>
+<a href="/control/?z=3&amp;zone=A"><svg aria-hidden="true"><use href="#layers"/></svg><b>專業控制中心</b><small>拆解 A 棟構件</small></a>
+<a href="/downloads/"><svg aria-hidden="true"><use href="#get"/></svg><b>圖面下載</b><small>DWG、PDF 原檔</small></a>
+</div></div>
 <a class="dive" href="#story"><span>鯤與建築</span><svg><use href="#down"/></svg></a>
 </section>
 
@@ -83,7 +88,7 @@
 
 <section class="wrap" id="zones"><div class="bar"><h2>分區快覽</h2><p>概念示意，尺寸與位置待建築師確認。</p><div class="arrows"><button id="zl" aria-label="往左看"><svg><use href="#prev"/></svg></button><button id="zr" aria-label="往右看"><svg><use href="#next"/></svg></button></div></div><div class="strip" tabindex="0" aria-label="分區快覽"></div></section>
 
-<nav class="wrap more" aria-label="更多內容"><a href="/directory/">網站目錄</a><a href="/park/lake/">環池步道與光電</a><a href="/review/play-facilities/">共融遊具</a><a href="/legacy/">V1 舊版參考</a><a class="up" href="#opening"><svg><use href="#up"/></svg><span>回到開場</span></a></nav></main>
+<nav class="wrap more" aria-label="更多內容"><a href="/directory/">網站目錄</a><a href="/directory/#issues">屋頂與採光</a><a href="/ar/">A 區桌上 AR</a><a href="/review/structures/">曲面結構圖庫</a><a href="/park/lake/">環池步道與光電</a><a href="/review/play-facilities/">共融遊具</a><a href="/legacy/">V1 舊版參考</a><a class="up" href="#opening"><svg><use href="#up"/></svg><span>回到開場</span></a></nav></main>
 
 <dialog id="guide" aria-label="自動導覽"><div class="reel"></div><div class="ticks" aria-hidden="true"></div>
 <div class="gtop"><button id="gfull" aria-label="全螢幕" hidden><svg><use href="#full"/></svg></button><button id="gx" aria-label="關閉導覽"><svg><use href="#x"/></svg></button></div>

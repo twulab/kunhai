@@ -7,12 +7,12 @@
   const media = matchMedia('(max-width:1050px), (pointer:coarse) and (max-width:1366px)');
   const $ = selector => document.querySelector(selector);
   const names = {
-    'zh-Hant':['全區總覽','親子餐廳','極限冒險場','探索教育場','生態教育屋','園區管理室','紀念品販賣部','牌坊','廁所 1','廁所 2','團康活動區','停車場','分區圖面','原圖 PDF','H 住宿提案、K 停車場界線待核。','其他入口'],
-    en:['Site plan','Family Restaurant','Adventure Course','Discovery Play','Ecology Center','Park Office','Gift Shop','Torii and Bell','Restroom 1','Restroom 2','Group Activities','Parking','Zone plans','PDF sheets','H lodging and K parking limits are pending review.','More'],
-    ja:['全体図','親子レストラン','冒険広場','探究学習広場','生態学習館','管理事務所','売店','鳥居と鐘','トイレ 1','トイレ 2','団体活動広場','駐車場','エリア図','原図 PDF','H 宿泊案・K 駐車場の範囲は未承認です。','その他'],
-    ko:['전체 배치도','가족 식당','모험 놀이터','탐구 학습장','생태 교육관','관리 사무소','기념품점','도리이와 종','화장실 1','화장실 2','단체 활동장','주차장','구역 도면','원본 PDF','H 숙박안과 K 주차장 경계는 검토 중입니다.','더 보기']
+    'zh-Hant':['全區總覽','親子餐廳','極限冒險場','探索教育場','生態教育屋','園區管理室','紀念品販賣部','牌坊','廁所 1','廁所 2','團康活動區','交通動線','分區圖面','原圖 PDF','H 住宿提案待核圖。 K 區｜不納入本期公共遊憩與停車規劃，界線待確認。','其他入口'],
+    en:['Site plan','Family Restaurant','Adventure Course','Discovery Play','Ecology Center','Park Office','Gift Shop','Torii and Bell','Restroom 1','Restroom 2','Group Activities','Circulation','Zone plans','PDF sheets','H lodging awaits drawing review. Zone K is outside this phase’s public recreation and parking plans. Boundary to be confirmed.','More'],
+    ja:['全体図','親子レストラン','冒険広場','探究学習広場','生態学習館','管理事務所','売店','鳥居と鐘','トイレ 1','トイレ 2','団体活動広場','交通動線','エリア図','原図 PDF','H 宿泊案は図面照合待ちです。 K 区は今期の一般向けレクリエーション・駐車場計画の対象外です。境界は確認中です。','その他'],
+    ko:['전체 배치도','가족 식당','모험 놀이터','탐구 학습장','생태 교육관','관리 사무소','기념품점','도리이와 종','화장실 1','화장실 2','단체 활동장','교통 동선','구역 도면','원본 PDF','H 숙박안은 도면 확인이 필요합니다. K 구역은 이번 단계의 공공 여가 및 주차 계획에서 제외됩니다. 경계는 확인 중입니다.','더 보기']
   };
-  const fragments = 'site whale play discovery ecology office shop gate wc1 wc2 camp traffic'.split(' ');
+  const fragments = 'site whale play discovery ecology office shop gate wc1 wc2 camp circulation'.split(' ');
   let undo = [], activeLocale;
   function put(node, to, before=null) {
     const mark = document.createComment('original navigation slot');
@@ -70,7 +70,7 @@
     fragments.forEach((slug,i)=>{
       const a=group('a','kh-zone',zones);
       a.href=link(review,slug);
-      group('b','',a,null,i?'ABCDEFGHIJK'[i-1]:'◎');
+      group('b','',a,null,i?'ABCDEFGHIJ↔'[i-1]:'◎');
       group('span','',a,null,t[i]);
     });
     group('div','kh-status',atlas,null,t[14]).translate=false;
@@ -80,15 +80,7 @@
     const sheets=group('a','kh-pdf',dock,null,t[13]);
     sheets.href=link(pdf,'sheets');
     sheets.translate=false;
-    put(downloads,dock);
-    // Collapse a repeated chapter only if its live destination is still present.
-    for (const target of [review, $('.cover a[data-tour]')]) {
-      if (!target) continue;
-      const twin=[...document.querySelectorAll('#chapters a')].find(a=>a.href===target.href);
-      if (!twin) continue;
-      twin.dataset.khRepeat='';
-      undo.push(()=>delete twin.dataset.khRepeat);
-    }
+    const files=group('a','kh-files',dock,null,downloads.querySelector('b').textContent); files.href=link(downloads,'');
     return true;
   }
   const narrow = matchMedia('(max-width:359px)');
