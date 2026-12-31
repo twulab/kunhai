@@ -1,0 +1,421 @@
+/* Local enhancement, gated by mobile-wayfinding.js. No viewer assets bundled. */
+body[data-kh-way] {
+  --ink-kh:#0a3046; --sea-kh:#00685d; --line-kh:rgb(15 70 88/.19);
+  --edge-kh:clamp(14px,4.7vw,54px); --safe-kh:max(12px,env(safe-area-inset-bottom));
+}
+body[data-kh-way] :is(a,button,select,summary) {touch-action:manipulation}
+body[data-kh-way] :is(a,button,select,summary):focus-visible {outline:3px solid #038697!important;outline-offset:2px;box-shadow:0 0 0 5px white!important}
+body[data-kh-way] :is(a,button,select,summary) {scroll-margin-block:12px 96px}
+body[data-kh-way] #kh-language select {min-height:44px!important;font-size:16px!important}
+
+/* Homepage. Preserve the original canvas, wordmark and secondary routes. */
+body[data-kh-way=home] #opening {
+  display:flex!important; flex-direction:column; min-height:100svh!important;height:auto!important;
+  box-sizing:border-box; padding:0 max(var(--edge-kh),env(safe-area-inset-right)) var(--safe-kh) max(var(--edge-kh),env(safe-area-inset-left));
+  gap:0;
+}
+body[data-kh-way=home] #opening header {
+  position:relative!important;inset:auto!important; display:flex!important; flex-wrap:wrap; align-items:center;
+  width:100%!important; padding:max(14px,env(safe-area-inset-top)) 0 0!important; gap:5px; order:0;
+}
+body[data-kh-way=home] #opening .wordmark {width:auto!important; flex:1 1 130px;font-size:clamp(13px,3.65vw,17px)!important;letter-spacing:.04em!important;line-height:1.45}
+body[data-kh-way=home] #opening #kh-language {margin:0!important; width:92px!important;min-width:0!important}
+body[data-kh-way=home] #opening #swim:not([hidden]) {margin:0!important;min-width:44px;min-height:44px}
+body[data-kh-way=home] #opening .overture {position:relative!important;inset:auto!important;transform:none!important;width:100%!important;margin:clamp(20px,5svh,70px) 0 auto!important;padding:0 0 32px!important}
+body[data-kh-way=home] #opening h1 {font-size:clamp(42px,13.6vw,88px)!important;letter-spacing:.07em!important}
+body[data-kh-way=home] #opening .prologue {font-size:clamp(16px,4vw,20px)!important;line-height:1.55}
+body[data-kh-way=home] #opening .doors:empty {display:none}
+body[data-kh-way=home] #opening .kh-deck,
+body[data-kh-way=home] #opening .routes {
+  display:grid!important; position:relative!important; inset:auto!important;transform:none!important;z-index:5;
+  width:min(100%,640px)!important;align-self:center;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  padding:0!important;margin:0!important;align-items:stretch;order:2;
+}
+body[data-kh-way=home] #opening .routes {order:3;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:9px!important;gap:0; border-top:1px solid #c5f6f745}
+body[data-kh-way=home] #opening .routes :is(.pair,.passage) {display:contents!important}
+body[data-kh-way=home] #opening :is(.routes,.kh-deck) a {
+  display:flex!important;align-items:center!important; justify-content:center!important;text-align:center;flex-direction:row!important;gap:5px!important;
+  padding:7px 3px!important;margin:0!important;border:1px solid #d6faff55!important;background:rgb(14 52 76/.5)!important;
+  color:#fff!important;font-size:clamp(15px,3.9vw,18px)!important;font-weight:550!important;letter-spacing:.015em!important;line-height:1.38!important;
+  box-shadow:inset 0 1px 0 #ffffff15!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere;
+  height:auto!important;min-height:49px!important;width:auto!important;min-width:0!important;border-radius:13px!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+body[data-kh-way=home] #opening .kh-deck #parkLink {
+  grid-column:1/-1;gap:12px!important;min-height:62px!important;background:linear-gradient(116deg,#f2fcffef,#bef6e9ee)!important;
+  color:#063643!important;font-size:20px!important;letter-spacing:.065em!important;font-weight:650!important;
+  justify-content:flex-start!important; padding-inline:20px!important;border-radius:17px!important;border-color:#fbffffb0!important;text-shadow:none!important;
+}
+body[data-kh-way=home] #opening .kh-deck #parkLink:after,
+body[data-kh-way=index] #parkLink:after {content:"→"!important;font:400 27px/1 system-ui!important; margin-left:auto!important;position:static!important}
+body[data-kh-way=home] #opening .kh-deck #parkLink svg {width:23px!important;height:23px!important}
+body[data-kh-way=home] #opening .kh-deck a:not(#parkLink) :is(svg,[aria-hidden]),
+body[data-kh-way=home] #opening .routes svg {display:none!important}
+body[data-kh-way=home] #opening .routes a {
+  font-size:clamp(14px,3.65vw,16px)!important;letter-spacing:0!important;padding-inline:1px!important;font-weight:450!important;
+  border:0!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:none!important;text-shadow:0 1px 5px #002132;min-height:46px!important
+}
+body[data-kh-way=home] #opening .routes a span {color:white!important;font:inherit!important;white-space:normal!important}
+@media (min-width:740px) and (orientation:landscape) {
+  body[data-kh-way=home] #opening .kh-deck {align-self:flex-end;width:clamp(380px,48vw,585px)!important}
+  body[data-kh-way=home] #opening .routes {align-self:flex-end;width:clamp(380px,48vw,585px)!important}
+  body[data-kh-way=home] #opening .overture {position:absolute!important;top:27%!important;left:max(var(--edge-kh),env(safe-area-inset-left))!important;width:40%!important;margin:0!important}
+  body[data-kh-way=home] #opening h1 {font-size:5.5vw!important}
+  body[data-kh-way=home] #opening header {margin-bottom:auto!important}
+}
+@media (max-width:360px) {
+  body[data-kh-way=home] #opening .wordmark svg {display:none}
+  body[data-kh-way=home] #opening .routes a {font-size:14px!important}
+}
+@media (max-width:520px) {
+  html:lang(en) body[data-kh-way=home] #opening .routes {grid-template-columns:1fr 1fr}
+}
+
+/* Directory. One cinematic entry, an index of actual drawing fragments and a thumb bar. */
+body[data-kh-way=index] {
+  background:linear-gradient(157deg,#e7f5f9 1%,#f9fcfc 43%,#e8f5f1 100%) fixed!important;
+  color:var(--ink-kh);padding:0 max(var(--edge-kh),env(safe-area-inset-right)) calc(100px + var(--safe-kh)) max(var(--edge-kh),env(safe-area-inset-left))!important;
+  margin:0!important;max-width:none!important;
+}
+body[data-kh-way=index] :is(#mast,main) {width:100%!important;max-width:1200px!important;padding-inline:0!important;margin-inline:auto!important}
+body[data-kh-way=index] #mast {
+  display:flex!important; flex-wrap:wrap;align-items:center;gap:7px!important;justify-content:space-between;
+  padding-block:max(8px,env(safe-area-inset-top)) 8px!important;border-bottom:1px solid var(--line-kh)
+}
+body[data-kh-way=index] #mast>a:first-child {display:flex!important;flex-direction:column;justify-content:center;min-height:44px; font-size:19px!important;line-height:1.25;letter-spacing:.1em}
+body[data-kh-way=index] #mast>a small {font-size:8px!important;letter-spacing:.135em!important}
+body[data-kh-way=index] #mast strong {display:none!important}
+body[data-kh-way=index] #mast .shortcuts {margin-left:auto!important;gap:0!important;width:auto!important}
+body[data-kh-way=index] #mast .shortcuts a,
+body[data-kh-way=index] .kh-review {
+  display:inline-flex!important; align-items:center;min-height:44px;min-width:44px;justify-content:center;
+  padding:0 6px!important;color:#075c5c!important;line-height:1.28!important;font-size:15px!important; font-weight:600!important;
+  border:0!important;background:none!important;box-shadow:none!important; text-decoration:none!important
+}
+body[data-kh-way=index] #kh-language {width:92px!important;margin:0!important}
+body[data-kh-way=index] main {padding-top:0!important}
+body[data-kh-way=index] .guide {display:block!important;padding-top:0!important}
+body[data-kh-way=index] .front {padding:0!important;max-width:none!important}
+body[data-kh-way=index] .kh-spread {display:block!important;margin:0 0 24px!important;border-bottom:1px solid var(--line-kh);padding:0 0 21px}
+body[data-kh-way=index] .kh-intro h1 {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:clamp(27px,7.7vw,40px)!important;line-height:1.23!important;letter-spacing:.04em!important;
+  font-weight:550!important;margin:clamp(13px,2.3svh,26px) 0 14px!important;color:var(--ink-kh)!important
+}
+body[data-kh-way=index] .kh-intro h1:after {content:"INDEX";font:550 11px/1.3 ui-monospace,monospace;color:#146f68;letter-spacing:.18em}
+body[data-kh-way=index] #parkLink {
+  display:flex!important;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;
+  width:100%!important;min-height:clamp(92px,14.5svh,178px); padding:16px 6%!important;margin:0!important;
+  color:white!important; text-shadow:0 1px 9px #00314e;font-size:clamp(21px,5.7vw,27px)!important;
+  line-height:1.3!important;font-weight:600!important;letter-spacing:.04em!important;
+  border-radius:18px!important;border:0!important;
+  background:linear-gradient(95deg,#00243ded,#00345518 78%),url('/ocean-desktop.webp') center 53% / cover!important;
+  box-shadow:inset 0 0 0 1px #ffffff26,0 6px 16px #0b496710!important
+}
+body[data-kh-way=index] #parkLink:after {
+  display:grid!important;place-items:center;width:44px;height:44px;flex:0 0 auto;
+  border:1px solid #efffff88;border-radius:50%;background:#062f4d4f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+}
+body[data-kh-way=index] .kh-atlas {display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important}
+body[data-kh-way=index] .kh-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 0 6px}
+body[data-kh-way=index] .kh-heading h2 {margin:0!important;padding:0!important;font-size:clamp(19px,5vw,24px)!important;line-height:1.3!important;font-weight:600!important;letter-spacing:.04em!important}
+body[data-kh-way=index] .kh-review:after {content:"↗";margin-left:6px}
+body[data-kh-way=index] .kh-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(10px,3.8vw,30px)}
+body[data-kh-way=index] .kh-grid .kh-zone {
+  display:flex!important;align-items:center;gap:7px;min-height:clamp(47px,6.65svh,64px);box-sizing:border-box;
+  border-top:1px solid var(--line-kh);text-decoration:none;color:var(--ink-kh);
+  padding:6px 1px;margin:0;line-height:1.35;white-space:normal;overflow-wrap:anywhere;
+  font-size:clamp(16px,4.36vw,19px);font-weight:500;letter-spacing:0
+}
+body[data-kh-way=index] .kh-zone b {color:var(--sea-kh);flex:0 0 21px;text-align:left;font:550 17px/1.3 ui-monospace,monospace}
+body[data-kh-way=index] .kh-zone small {margin-left:auto;color:#9e3626;font-size:13px;font-weight:550;flex:none}
+body[data-kh-way=index] .kh-zone:is(:active,:focus-visible) {background:#d8efeb}
+body[data-kh-way=index] .kh-dock {
+  position:fixed!important;left:50%!important;transform:translateX(-50%);bottom:var(--safe-kh)!important;z-index:40;
+  display:grid!important;grid-template-columns:1.15fr 1fr 1fr;align-items:stretch;gap:0!important;box-sizing:border-box;
+  width:min(620px,calc(100% - 24px))!important;margin:0!important;padding:6px!important;
+  background:rgb(246 253 255/.9)!important;backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  border-radius:21px;border:1px solid #c4dbde;box-shadow:0 5px 23px #0034531e,inset 0 1px 1px white
+}
+body[data-kh-way=index] .kh-dock a {
+  display:flex!important;align-items:center;justify-content:center;text-align:center;text-decoration:none!important;min-width:0!important;
+  width:auto!important;min-height:50px;box-sizing:border-box;margin:0!important;padding:7px 4px!important;
+  line-height:1.33!important;letter-spacing:0!important;white-space:normal!important;overflow-wrap:anywhere;
+  color:var(--ink-kh)!important;font-size:clamp(15px,4.1vw,18px)!important;font-weight:600!important;
+  border:0!important;border-radius:14px!important;box-shadow:none!important;background:none!important
+}
+body[data-kh-way=index] .kh-dock a.meeting {background:#0b5058!important;color:#fff!important}
+body[data-kh-way=index] .kh-dock a:last-child {position:relative}
+body[data-kh-way=index] .kh-dock a:last-child:before {content:"";position:absolute;left:0;top:22%;height:56%;border-left:1px solid var(--line-kh)}
+body[data-kh-way=index] .kh-dock :is(i,small,svg), body[data-kh-way=index] .kh-dock a:after {display:none!important}
+body[data-kh-way=index] .kh-dock b {font:inherit!important}
+body[data-kh-way=index] .front>.chapter {display:none!important}
+body[data-kh-way=index] #waterfront {margin:6px 0 15px!important;min-height:46px}
+body[data-kh-way=index] #chapters a {min-height:54px}
+body[data-kh-way=index] .front .cover {margin:0 0 24px!important}
+@media (max-width:360px) {
+ body[data-kh-way=index] .kh-zone b {flex-basis:15px}
+ body[data-kh-way=index] .kh-grid .kh-zone {gap:4px}
+ body[data-kh-way=index] #mast>a:first-child {font-size:17px!important}
+ body[data-kh-way=index] #mast>a small {font-size:7px!important}
+ body[data-kh-way=index] #mast {gap:3px!important}
+ body[data-kh-way=index] #kh-language {width:86px!important}
+ body[data-kh-way=index] .kh-heading {padding-top:5px}
+ body[data-kh-way=index] .kh-dock a {padding-inline:2px!important}
+}
+html:lang(en) body[data-kh-way=index] .kh-zone {flex-wrap:wrap;align-content:center}
+html:lang(en) body[data-kh-way=index] .kh-zone span {flex:1 1 70%}
+@media (min-width:650px) {
+ body[data-kh-way=index] .kh-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-kh-way=index] .kh-heading {padding:22px 0 12px}
+ body[data-kh-way=index] #parkLink {min-height:clamp(155px,24svh,265px)}
+ body[data-kh-way=index] .front .cover {max-width:500px}
+}
+@media (min-width:740px) and (orientation:landscape) {
+ body[data-kh-way=index] .kh-spread {display:grid!important;grid-template-columns:32% 1fr;column-gap:5%; padding-top:24px}
+ body[data-kh-way=index] .kh-grid {grid-template-columns:repeat(3,minmax(0,1fr));column-gap:15px}
+ body[data-kh-way=index] .kh-intro {display:flex;flex-direction:column}
+ body[data-kh-way=index] .kh-intro h1 {margin:0 0 14px!important;font-size:30px!important}
+ body[data-kh-way=index] #parkLink {flex:1}
+ body[data-kh-way=index] .kh-heading {padding:0 0 6px}
+}
+@media (max-height:510px) and (min-width:740px) {
+ body[data-kh-way=index] .kh-spread {padding-top:9px}
+ body[data-kh-way=index] #mast {padding-block:4px!important}
+ body[data-kh-way=index] .kh-grid .kh-zone {min-height:44px;gap:4px;font-size:16px}
+ body[data-kh-way=index] .kh-zone b {flex-basis:17px}
+ body[data-kh-way=index] .kh-dock {bottom:max(5px,env(safe-area-inset-bottom))!important}
+ body[data-kh-way=index] .kh-dock a {min-height:44px}
+ body[data-kh-way=index] .kh-heading {padding:0}
+ body[data-kh-way=index] .kh-intro h1 {font-size:25px!important}
+}
+/* Keep theme-wide link rules out of new navigation without altering the original theme. */
+@layer khNavigation {
+ body[data-kh-way=home] #opening .kh-deck a:not(#parkLink) {
+   color:white!important;background:linear-gradient(112deg,#225064a6,#10324885)!important;
+   border:1px solid #d6faff59!important;padding:7px 3px!important;font-size:clamp(15px,3.9vw,18px)!important;
+   height:auto!important;white-space:normal!important;min-width:0!important;line-height:1.36!important;
+   border-radius:13px!important; text-shadow:none!important
+ }
+ body[data-kh-way=home] #opening .kh-deck a :is(span,svg) {color:inherit!important;font:inherit!important;letter-spacing:inherit!important;white-space:normal!important}
+ body[data-kh-way=home] #opening .kh-deck a:not(#parkLink) :is(svg,[aria-hidden]) {display:none!important}
+ body[data-kh-way=index] :is(.kh-intro,.kh-atlas,.kh-spread,.kh-heading,.kh-grid) {
+   border:0!important;box-shadow:none!important;background:none!important
+ }
+ body[data-kh-way=index] .kh-heading h2 {color:var(--ink-kh)!important;border:0!important}
+ body[data-kh-way=index] .kh-grid .kh-zone {
+   justify-content:flex-start!important; background:none!important;box-shadow:none!important;
+   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;
+   border:0!important;border-top:1px solid var(--line-kh)!important;
+ }
+ body[data-kh-way=index] .kh-grid .kh-zone:active {background-color:#dcefea!important}
+ body[data-kh-way=index] .kh-zone b {font:600 17px/1 ui-monospace,monospace!important;color:var(--sea-kh)!important}
+ body[data-kh-way=index] .kh-zone span {color:var(--ink-kh)!important;font-weight:500!important}
+ body[data-kh-way=index] .kh-zone small {color:#a23524!important}
+ body[data-kh-way=index] .kh-zone:after {display:none!important}
+ body[data-kh-way=index] .kh-intro h1:after {display:inline-block!important;content:'INDEX'!important;color:#156d67!important}
+ body[data-kh-way=index] .kh-spread {min-height:calc(100svh - 62px - var(--safe-kh));box-sizing:border-box; padding-bottom:84px!important}
+ body[data-kh-way=index] .kh-atlas {align-self:start}
+ body[data-kh-way=index] .kh-intro {align-self:start}
+ body[data-kh-way=index] #mast .shortcuts a {background:none!important;border:0!important;box-shadow:none!important}
+ body[data-kh-way=index] #parkLink {border-radius:18px!important}
+ body[data-kh-way=index] .kh-review {border:0!important;padding:0 0 0 8px!important}
+ body[data-kh-way=index] .kh-dock a.meeting {background:linear-gradient(115deg,#09475b,#0c665d)!important}
+ body[data-kh-way=index] .kh-dock a.meeting:after {display:none!important}
+ body[data-kh-way=index] .kh-dock {background:rgb(247 253 254/.92)!important}
+ body[data-kh-way=index] .kh-dock a {box-shadow:none!important}
+ body[data-kh-way=index] .kh-dock a:last-child {background:none!important}
+ body[data-kh-way=index] .kh-dock a:last-child b {color:var(--ink-kh)!important}
+
+ /* Drawings and PDF packages: preserve all existing warnings and control handlers. */
+ body[data-kh-way=drawing] .station .station-route {
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   gap:6px!important;align-items:stretch!important;margin:8px 0!important
+ }
+ body[data-kh-way=drawing] .station .station-route a:not([hidden]):not(#activeAr:not([data-zone])) {
+   display:flex!important;align-items:center!important;justify-content:center!important;text-align:center;
+   height:auto!important;min-height:44px!important;min-width:0!important;width:100%!important;max-width:none!important;
+   padding:6px 4px!important;margin:0!important;box-sizing:border-box; gap:4px!important;
+   flex-wrap:wrap!important;white-space:normal!important;line-height:1.32!important;font-size:15px!important;
+   border:1px solid #b5ced5!important;border-radius:12px!important;box-shadow:none!important
+ }
+ body[data-kh-way=drawing] .station .station-route a span {font-size:inherit!important;line-height:inherit!important;white-space:normal!important}
+ body[data-kh-way=drawing] .station .station-route #zone-control {grid-column:1/-1!important;justify-content:space-between!important;padding-inline:14px!important}
+ body[data-kh-way=drawing] .station .station-route #zone-control * {color:white!important}
+ body[data-kh-way=drawing] .station .station-route .tourLink {grid-column:1/-1!important}
+ body[data-kh-way=drawing] :is(.station-route,#spatial-bar) a svg {width:19px!important;min-width:19px!important;max-width:19px!important;height:19px!important;flex:none!important}
+ body[data-kh-way=drawing] :is(#pdf,#zone-index a,.bridge a, .station button, .station select, .sta-nav summary),
+ body[data-kh-way=files] :is(.jump,.shortcuts a,#sheets a) {min-height:44px!important;min-width:44px!important;box-sizing:border-box}
+ @media(max-width:980px) {
+   body[data-kh-way=drawing] .review-layout {display:flex!important;flex-direction:column!important;gap:20px!important}
+   body[data-kh-way=drawing] .sheets {order:-1!important;min-width:0!important;width:100%!important}
+   body[data-kh-way=drawing] #zone-index {grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important}
+   body[data-kh-way=drawing] #zone-index a {min-width:44px!important;padding:0!important;justify-content:center!important}
+ }
+ @media(min-width:720px) {
+   body[data-kh-way=drawing] .station .station-route {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+   body[data-kh-way=drawing] .station .station-route .tourLink {grid-column:auto!important}
+ }
+ /* Meeting: reuse the live buttons (including state and on-click navigation). */
+ body[data-kh-way=room] #room #zones button {min-width:44px!important;min-height:44px!important}
+ body[data-kh-way=room] #room .mast {background:linear-gradient(105deg,#07293b,#124749)!important}
+ body[data-kh-way=room] #room .mast nav :is(a,button) {border-radius:12px!important;min-width:44px!important;min-height:44px!important}
+ body[data-kh-way=room] #room .cap :is(a,button),body[data-kh-way=room] #room .docs :is(a,button) {min-width:44px!important;min-height:44px!important}
+ @media (max-width:610px) and (orientation:portrait) {
+   body[data-kh-way=room] #room .rail {height:auto!important;min-height:96px!important}
+   body[data-kh-way=room] #room #zones {
+     display:grid!important;grid-template-columns:repeat(6,minmax(44px,1fr))!important;gap:1px 4px!important;
+     padding:3px 8px!important;height:auto!important;max-height:none!important;width:100%!important
+   }
+   body[data-kh-way=room] #room #zones button {width:auto!important;max-width:none!important;min-height:44px!important;height:44px!important;border-radius:11px!important}
+   body[data-kh-way=room] #room #zones button[aria-current=true] {background:#095658!important;color:white!important}
+   body[data-kh-way=room] #room #current {grid-template-columns:minmax(0,1fr) auto!important;row-gap:1px!important}
+   body[data-kh-way=room] #room #stamp {white-space:normal!important;line-height:1.3!important}
+   body[data-kh-way=room] #room #place {white-space:normal!important;line-height:1.2!important}
+   body[data-kh-way=room] #room .status {justify-content:flex-end!important}
+ }
+ @media (max-height:520px) and (min-width:740px) {
+   body[data-kh-way=room] #room {grid-template-columns:104px minmax(0,1fr)!important}
+   body[data-kh-way=room] #room #zones {display:grid!important;grid-template-columns:1fr 1fr!important;align-content:start!important;gap:3px!important}
+   body[data-kh-way=room] #room #zones button {width:100%!important;min-height:44px!important;height:44px!important}
+ }
+ @media (max-width:359px) {
+   body[data-kh-way=room] #room .mast nav {scroll-snap-type:x proximity}
+   body[data-kh-way=room] #room .mast nav > * {scroll-snap-align:center}
+   body[data-kh-way=room] #room .cap {gap:1px!important}
+   body[data-kh-way=room] #room .cap .minor {padding-inline:2px!important}
+ }
+ /* The park controls stay on their original canvas and use the site's own active state. */
+ body[data-kh-way=park] :is(header,footer) :is(button,select,a),body[data-kh-way=park] :is(#flags,#browse) {
+   border-radius:13px!important;min-width:44px!important;min-height:44px!important;
+   border-color:#eeffff57!important;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)
+ }
+ body[data-kh-way=park] header :is(button,select,a),body[data-kh-way=park] :is(#flags,#browse) {background-color:rgb(4 37 52/.79)!important;color:#fff!important}
+ body[data-kh-way=park] footer {bottom:max(14px,env(safe-area-inset-bottom))!important}
+ body[data-kh-way=park] header select {font-size:16px!important}
+ @media(prefers-reduced-motion:reduce) {
+    body[data-kh-way] :is(.kh-spread,.kh-deck,.kh-dock,.kh-zone,.routes,.station-route,#zones) *,
+    body[data-kh-way] :is(.kh-spread,.kh-deck,.kh-dock,.kh-zone,.routes,.station-route,#zones) {
+      transition:none!important;animation:none!important;scroll-behavior:auto!important
+    }
+ }
+}
+@layer khNavigation {
+ body[data-kh-way] #kh-language select {white-space:nowrap!important;word-break:normal!important;padding-inline:10px 21px!important;line-height:1.3!important}
+ body[data-kh-way] #kh-language:lang(en) {width:105px!important}
+ body[data-kh-way=index] .kh-intro h1:after {
+   width:auto!important;height:auto!important;position:static!important;inset:auto!important;
+   white-space:nowrap!important;writing-mode:horizontal-tb!important;background:none!important;
+   border:0!important;box-shadow:none!important;transform:none!important;font-size:11px!important
+ }
+ body[data-kh-way=index] .kh-grid {padding:0!important;margin:0!important;row-gap:0!important}
+ body[data-kh-way=index] .kh-zone :is(b,span) {margin:0!important;padding:0!important}
+ body[data-kh-way=index] .kh-zone b {font-family:ui-monospace,'SFMono-Regular',Menlo,monospace!important;font-weight:500!important}
+ body[data-kh-way=index] .kh-zone span {font:inherit!important}
+ body[data-kh-way=index] .kh-status {
+   display:block!important;font-size:14px!important;letter-spacing:.015em;line-height:1.45!important;
+   padding:10px 0 0!important;color:#9c3827!important;border-top:1px solid var(--line-kh)
+ }
+ body[data-kh-way=index] .kh-heading {padding:8px 0 4px!important}
+ body[data-kh-way=index] .kh-heading h2 {font-family:inherit!important}
+ body[data-kh-way=drawing] .station .station-route {padding:4px 0!important}
+ body[data-kh-way=drawing] .station .station-route :is(#activeAr,#tabletop) {grid-column:auto!important}
+ body[data-kh-way=drawing] #zone-index {grid-template-columns:repeat(6,minmax(44px,1fr))!important}
+ body[data-kh-way=drawing] #zone-index a {grid-column:auto!important;overflow-wrap:anywhere;line-height:1.2!important;white-space:normal!important;text-align:center}
+ body[data-kh-way=drawing] #zone-index a:first-child {font-size:14px!important}
+ @media (max-height:510px) and (min-width:740px) {
+  body[data-kh-way=index] #mast {padding-block:4px!important;min-height:0!important;height:auto!important}
+  body[data-kh-way=index] .kh-heading {padding:0!important}
+  body[data-kh-way=index] .kh-status {padding-top:5px!important}
+  body[data-kh-way=index] .kh-spread {padding-top:4px!important}
+ }
+ @media (min-width:650px) and (min-height:650px) {
+  body[data-kh-way=index] .kh-spread {min-height:0!important;padding-bottom:24px!important}
+  body[data-kh-way=index] .kh-heading {padding:12px 0!important}
+  body[data-kh-way=index] .kh-zone {min-height:clamp(60px,7.6svh,80px)!important}
+  body[data-kh-way=index] .front>p {max-width:100%!important}
+ }
+ @media (max-width:359px) {
+   body[data-kh-way=room] #room :is(.dock,.mast,.mast nav,.dock>div) {gap:1px!important;padding-inline:1px!important}
+   body[data-kh-way=room] #room :is(.dock,.mast) :is(a,button) {width:44px!important;min-width:44px!important;height:44px!important;padding:0!important}
+   body[data-kh-way=room] #room .dock .secondary {display:flex!important}
+   body[data-kh-way=room] #room .dock #full {color:var(--ink-kh)!important}
+   body[data-kh-way=room] #room .dock #full b {display:none!important}
+   body[data-kh-way=room] #room .dock {padding-inline:0!important;justify-content:center!important}
+ }
+ @media(max-width:380px) {
+   body[data-kh-way=index] .kh-intro h1:after {display:none!important}
+   body[data-kh-way=index] .kh-heading {padding:3px 0!important}
+   body[data-kh-way=home] #opening .wordmark {flex-basis:125px!important}
+ }
+}
+@layer khNavigation {
+ body[data-kh-way=index] .kh-status {border-top:1px solid var(--line-kh)!important;font-weight:500!important}
+ body[data-kh-way=index] .kh-dock {margin:0!important}
+ body[data-kh-way=index] .kh-grid a,
+ body[data-kh-way=index] .kh-grid a span {letter-spacing:0!important}
+ body[data-kh-way=index] .kh-heading :is(h2,a) {margin:0!important}
+ body[data-kh-way=index] .kh-spread .kh-dock :is(a,span,b) {overflow-wrap:anywhere!important}
+ body[data-kh-way=index] .kh-spread .kh-dock a {min-height:50px!important}
+ body[data-kh-way=index] #mast .shortcuts {flex:none!important;width:auto!important}
+ @media(max-width:379px) {
+   body[data-kh-way=index] #mast {
+     display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto!important;
+     gap:4px!important
+   }
+   body[data-kh-way=index] #mast>* {grid-column:auto!important;grid-row:auto!important}
+   body[data-kh-way=index] #mast .shortcuts a {padding:0 2px!important;font-size:14px!important}
+   body[data-kh-way=index] #mast #kh-language {min-width:0!important;width:84px!important}
+   body[data-kh-way=index] #mast #kh-language:lang(en) {width:101px!important}
+   body[data-kh-way=index] #mast #kh-language select {width:100%!important;min-width:0!important}
+   body[data-kh-way=index] #mast>a:first-child {font-size:16px!important;white-space:nowrap!important}
+   body[data-kh-way=index] #mast>a:first-child small {font-size:7px!important}
+   body[data-kh-way=index] .kh-intro h1 {margin:10px 0!important}
+   body[data-kh-way=index] #parkLink {min-height:88px!important}
+   body[data-kh-way=index] .kh-grid .kh-zone {min-height:46px!important}
+ }
+ @media(max-height:510px) and (min-width:740px) {
+   body[data-kh-way=index] .kh-spread .kh-dock a {min-height:44px!important}
+ }
+ @media(min-width:650px) {
+   body[data-kh-way=index] .kh-spread~p {margin:14px 0!important}
+   body[data-kh-way=index] .front .cover {max-width:460px!important}
+ }
+ body[data-kh-way=index] #chapters a[data-kh-repeat] {display:none!important}
+ body[data-kh-way=index] #chapters i {display:none!important}
+ body[data-kh-way=index] #chapters a:not([data-kh-repeat]) {grid-template-columns:1fr auto auto!important}
+ body[data-kh-way=room] #room #stamp {word-spacing:0!important}
+}
+@layer khNavigation {
+ @media(max-width:359px) {
+   body[data-kh-way=room] #room #right .cap {gap:0!important;padding-inline:2px!important}
+   body[data-kh-way=room] #room #right .cap h2 {min-width:0!important;max-width:calc(100% - 224px)!important;white-space:normal!important;line-height:1.1!important}
+   body[data-kh-way=room] #room #caption2 {white-space:normal!important;overflow-wrap:anywhere!important;font-size:13px!important}
+   body[data-kh-way=room] #room #right .paneChoice {gap:0!important}
+ }
+}
+@layer khNavigation {
+ /* Native select has an accessible name. Leave its full localized value in view. */
+ body[data-kh-way=drawing] header #kh-language {
+  display:inline-flex!important;align-items:center!important;justify-content:end!important;
+  width:102px!important;min-width:102px!important;max-width:none!important;font-size:0!important
+ }
+ body[data-kh-way=drawing] header #kh-language select {
+  display:block!important;min-width:96px!important;width:100%!important;max-width:none!important;
+  font-size:16px!important;min-height:44px!important;white-space:nowrap!important
+ }
+ @media(max-width:410px) {
+   body[data-kh-way=drawing] #zone-index {grid-template-columns:repeat(4,minmax(44px,1fr))!important}
+   body[data-kh-way=drawing] #zone-index a:first-child {font-size:14px!important}
+   html:lang(ja) body[data-kh-way=home] #opening .routes {grid-template-columns:1fr 1fr!important}
+ }
+ @media(max-width:360px) {
+   body[data-kh-way=home] #opening .wordmark {letter-spacing:0!important;text-wrap:balance}
+   body[data-kh-way=home] #opening:has(#swim:not([hidden])) .wordmark {flex-basis:110px!important}
+   html:lang(zh-Hant) body[data-kh-way=home] #opening:has(#swim:not([hidden])) #kh-language {width:87px!important;min-width:0!important}
+ }
+ body[data-kh-way=drawing] .station-route a[hidden],
+ body[data-kh-way=room] #room .mast [hidden],
+ body[data-kh-way=room] #room .dock [hidden] {display:none!important}
+}
