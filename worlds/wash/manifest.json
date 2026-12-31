@@ -1,0 +1,148 @@
+{
+  "zone": "J",
+  "variant": "wash",
+  "type": "architectural-study",
+  "selectedByTypology": true,
+  "approved": false,
+  "placementVerified": false,
+  "entry": "/worlds/wash/?lang=zh-Hant&view=0",
+  "title": {
+    "zh-Hant": "盥洗與更衣",
+    "en": "Wash & change",
+    "ja": "シャワー・更衣室",
+    "ko": "샤워·탈의 공간"
+  },
+  "status": {
+    "zh-Hant": "概念提案／待建築師核定",
+    "en": "Concept · Architect review pending",
+    "ja": "設計案／建築家の確認待ち",
+    "ko": "개념 제안 · 건축가 검토 대기"
+  },
+  "basis": {
+    "zh-Hant": "選用 J 服務棟試作，適用棟別待核。沿用第 13 頁 A2-06 柱網 29.30 × 9.32 m 與全園母版方向。第 03 頁兩處 J 圈標示待釐清，原圖疊合僅供局部比對。",
+    "en": "J’s service building is the test case. The intended building is still open. The study retains the 29.30 × 9.32 m column grid on A2-06, p. 13, and the site model’s orientation. The two J markers on p. 03 need clarification. The overlay compares local geometry only.",
+    "ja": "Jのサービス棟で試作しています。対象棟は未確定です。13頁のA2-06の柱割り29.30 × 9.32 mと全体模型の向きを維持しました。03頁のJ印2か所は要確認です。原図の重ね合わせは局部の比較用です。",
+    "ko": "J 서비스동을 예시로 삼았으며 적용할 동은 미정입니다. 13쪽 A2-06의 기둥 축간 29.30 × 9.32 m와 전체 모형의 방향을 유지했습니다. 03쪽의 두 J 표시는 확인이 필요합니다. 원도 중첩은 국부 비교용입니다."
+  },
+  "parts": {
+    "zh-Hant": "從平面圖左側的女區及右側的男區進入，兩翼分設更衣與淋浴。中央設共用洗手台與鏡面，轉折遮屏阻隔直接視線。單人淋浴採壁裝 U 型圓弧桿與不透明防水浴簾。",
+    "en": "The plan places women’s changing and showers on the left and men’s on the right. Shared basins and mirrors occupy the centre. Offset screens interrupt sightlines. Each private shower uses a wall-mounted curved U-shaped rail and an opaque waterproof curtain.",
+    "ja": "平面図の左に女性用、右に男性用の更衣・シャワー室を設け、中央で洗面台と鏡を共用します。折れた目隠しで視線を遮り、個別シャワーには壁付けの曲線状のU字レールと不透明な防水カーテンを提案します。",
+    "ko": "평면도 왼쪽은 여성용, 오른쪽은 남성용 탈의·샤워실이며 중앙의 세면대와 거울은 함께 사용합니다. 꺾인 가림막으로 시선을 차단하고 개별 샤워실은 벽 고정식 U자형 곡선 봉과 불투명 방수 커튼으로 가립니다."
+  },
+  "pending": {
+    "zh-Hant": "原中央廁所部分改作整裝區，受影響的親子及無障礙廁所須保留或另案安排。圖上方預留廁所空間，右側預留輔助淋浴。廁間重排、容納人數、器具數量、乾濕分流、視線隱私、無障礙及性別友善配置均待建築師確認。",
+    "en": "Part of the central WC area becomes a shared vanity. Retain the affected family and accessible toilets or provide alternatives. Space remains reserved for toilets at the top of the plan and an assisted shower at right. The architect must review the WC layout, capacity, fixture counts, wet and dry routes, privacy, accessibility and gender-inclusive provision.",
+    "ja": "中央のトイレの一部を身支度用に変更します。影響を受ける親子用・バリアフリートイレは維持するか、代替案の検討が必要です。図の上部にトイレ、右側に介助用シャワーの空間を確保しました。便房配置、定員、器具数、乾湿動線、プライバシー、バリアフリー、性別に配慮した計画は建築家の確認待ちです。",
+    "ko": "기존 중앙 화장실 일부를 단장 공간으로 바꾸면 영향을 받는 가족 화장실과 장애인 화장실은 유지하거나 대안을 마련해야 합니다. 도면 위쪽에 화장실, 오른쪽에 보조 샤워실 공간을 남겼습니다. 화장실 재배치, 수용 인원, 설비 수량, 건식·습식 동선, 사생활 보호, 접근성 및 성별을 포용하는 배치는 건축가의 확인이 필요합니다."
+  },
+  "review": {
+    "zh-Hant": "濕區試鋪 300 × 300 mm 塑膠互扣格構地磚。地坪層次、材質、防滑、排水、清潔衛生與防火性能需廠商及技師核實。浴簾桿固定與承載、浴簾遮蔽及維護方式亦待確認。",
+    "en": "The wet area trials 300 × 300 mm interlocking plastic grid tiles. Suppliers and engineers must verify floor layers, material, slip resistance, drainage, hygiene and fire performance. Rail fixings, load capacity, curtain coverage and maintenance also need review.",
+    "ja": "浴室床には300 × 300 mmの樹脂製ジョイント格子タイルを試験的に採用。床構成、材質、防滑性、排水、衛生、防火性能をメーカーと技術者が確認する必要があります。レールの固定と耐荷重、カーテンの遮蔽性と保守方法も要確認です。",
+    "ko": "습식 구역에는 300 × 300 mm 플라스틱 조립식 격자 타일을 시험 적용했습니다. 바닥 구성, 재질, 미끄럼 저항, 배수, 위생, 방화 성능은 제조사와 기술자의 확인이 필요합니다. 봉 고정 방식과 내하력, 커튼 가림 범위와 유지관리도 검토해야 합니다."
+  },
+  "privacy": {
+    "zh-Hant": "兩翼的中央淋浴間在無人時收起浴簾，以展示設備。使用時須拉合，完整遮蔽效果待核。",
+    "en": "The centre shower in each wing is shown unoccupied with the curtain open to reveal the fittings. Close curtains for use. Full visual privacy needs verification.",
+    "ja": "両側の中央のシャワーは、設備を見るため無人でカーテンを開けた状態です。使用時は閉じます。外から見えないか確認が必要です。",
+    "ko": "양쪽 가운데 샤워 칸은 비어 있는 상태에서 설비를 볼 수 있도록 커튼을 열어 두었습니다. 사용 시 커튼을 닫으며 완전한 가림 여부는 확인이 필요합니다."
+  },
+  "lang": [
+    "zh-Hant",
+    "en",
+    "ja",
+    "ko"
+  ],
+  "drawingLanguage": "zh-Hant",
+  "sources": [
+    "03 A1-02 115/07/15",
+    "13 A2-06 115/04/12",
+    "23 A3-06 115/03/13",
+    "34 A4-04 115/02/26"
+  ],
+  "master": "R2 / CTRL.J / existing conceptual placement",
+  "masterMatrix": [
+    [
+      0.9989625811576843,
+      0.04553878679871559,
+      0.0,
+      56.317569732666016
+    ],
+    [
+      -0.04553878679871559,
+      0.9989625811576843,
+      0.0,
+      13.844380378723145
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "masterURL": "/park/?lang=zh-Hant&from=ek&entry=J#zone=J",
+  "original": "/worlds/ek/?zone=J&lang=zh-Hant",
+  "bridge": "park-link.js",
+  "views": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "representative": "lounge.jpg",
+  "renderings": [
+    "lounge.jpg",
+    "bath.jpg"
+  ],
+  "sheets": [
+    "plan.svg",
+    "section.svg",
+    "flow.svg"
+  ],
+  "grid": {
+    "x": [
+      -14.65,
+      -8.25,
+      -2.75,
+      2.75,
+      8.25,
+      14.65
+    ],
+    "y": [
+      4.66,
+      0.0,
+      -4.66
+    ],
+    "unit": "local m for visualisation"
+  },
+  "drawing": {
+    "page": 13,
+    "src": "J-lines.json",
+    "segments": 4513
+  },
+  "model": "J.bin",
+  "parameters": "J.json",
+  "layers": [
+    "roof",
+    "frame",
+    "site",
+    "dry",
+    "wet",
+    "screen",
+    "fit",
+    "reserve"
+  ],
+  "poses": [
+    "middleClosed",
+    "middleOpen"
+  ]
+}
