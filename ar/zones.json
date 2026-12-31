@@ -70,8 +70,8 @@
       "assets": [
         {
           "path": "B/index.html",
-          "bytes": 19935,
-          "sha256": "82e3849716f707c92e9ce4a4958526258fea480f7ebb7068e7a87412a9dc79aa"
+          "bytes": 20712,
+          "sha256": "75c2cdd7bbd27b8f2641cccaef08ade28c7ad0649e95e32752b14befd483aa9f"
         },
         {
           "path": "B/B.webp",
@@ -149,8 +149,8 @@
       "assets": [
         {
           "path": "C/index.html",
-          "bytes": 19782,
-          "sha256": "1d875c7f6ce8e54366b2670b075cce526afe924e91d87f8044c593cd64d48647"
+          "bytes": 20559,
+          "sha256": "3b339bc2336931aa4055eeaf17a44ea9eb4007906ca7bb2b59a6ad4df9765cab"
         },
         {
           "path": "C/C.webp",
@@ -228,8 +228,8 @@
       "assets": [
         {
           "path": "D/index.html",
-          "bytes": 19602,
-          "sha256": "bf42e5c3387153bb932903049322181e39fcad7551a6d85aad7b04e2943b6228"
+          "bytes": 20379,
+          "sha256": "72cdeefb2370844d0204aa574ec28df290107010040ec828fcc03bacc45dc6c9"
         },
         {
           "path": "D/D.webp",
@@ -312,8 +312,8 @@
       "assets": [
         {
           "path": "E/index.html",
-          "bytes": 19491,
-          "sha256": "04aa0ed58308eaa567d5e399c942930083c63ccc30b566dbb8ff0578f343eca9"
+          "bytes": 20268,
+          "sha256": "a671e5ba4e3bb2a6d8c9f65c1fca2ae370c2ce38dbb57b049f695f1cddfbb8c4"
         },
         {
           "path": "E/E.jpg",
@@ -397,8 +397,8 @@
       "assets": [
         {
           "path": "F/index.html",
-          "bytes": 19955,
-          "sha256": "1d21b5dc3c1d9caa5e9075c28f401d3140a2895c4dd7b92332cfd2e83cfa5f8c"
+          "bytes": 20732,
+          "sha256": "5c098f19bc585788877f69e1c1ab9fe16b7c6199204db7a196d16030d720be45"
         },
         {
           "path": "F/F.jpg",
@@ -481,8 +481,8 @@
       "assets": [
         {
           "path": "G/index.html",
-          "bytes": 20406,
-          "sha256": "cf41fef5d4260cf5a11d484d9930efc1bdb531ac2ef1cfbb44937c69591a1bb4"
+          "bytes": 21183,
+          "sha256": "4861de3671d1ed2366af143fab646dc90a239206c8a3b11cb8db36f9510b3b50"
         },
         {
           "path": "G/G.jpg",
@@ -565,8 +565,8 @@
       "assets": [
         {
           "path": "H/index.html",
-          "bytes": 19640,
-          "sha256": "2b81056c76e97d083cb6cfb2e859b02db1b2f365da2e206dcd8964339b7c0352"
+          "bytes": 20417,
+          "sha256": "bc92fa0d9438e7cfa9bad52171d10f2d18642355a494838604a1ddb8eb03f4c3"
         },
         {
           "path": "H/H.jpg",
@@ -648,8 +648,8 @@
       "assets": [
         {
           "path": "I/index.html",
-          "bytes": 20093,
-          "sha256": "135543c88e484ee4a137a889a2ce13af818f6f9fe5c466f53442ee6b7b2316b1"
+          "bytes": 20870,
+          "sha256": "8ac5a224a16a57de2af033bc0c7d32c2b2b0575869bf425410e37e59f71ddff3"
         },
         {
           "path": "I/I.jpg",
@@ -731,8 +731,8 @@
       "assets": [
         {
           "path": "J/index.html",
-          "bytes": 20202,
-          "sha256": "ac64a5e57a80501114e7edcf69c6535e106a0ab895325873bfa336c8b3503224"
+          "bytes": 20979,
+          "sha256": "caceb661cc4de80a076b77450b2bf9e8d2daf51c97e8b98edc3af851b4ff5007"
         },
         {
           "path": "J/J.jpg",

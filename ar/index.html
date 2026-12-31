@@ -57,7 +57,11 @@ nav button{min-width:44px}nav button:last-child{width:auto;padding:0 12px}.tip{m
 /* Touch review */
 #console button,#console select,#ecoLabel,#back,.joint button,button,a,select{min-height:44px;min-width:44px}
 #console button,#console select{height:44px}
-</style>
+</style><style>.osFiles,#desk .osFiles{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%}
+.osFiles a,#desk .osFiles a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;min-width:112px;padding-inline:11px;white-space:nowrap;letter-spacing:0}
+.osFiles a small,#desk .osFiles a small{display:inline;font:600 11px/1.2 system-ui;opacity:.84;letter-spacing:.02em;color:inherit}
+@media(max-width:520px){.osFiles,#desk .osFiles{display:grid;grid-template-columns:.91fr 1.09fr;width:100%}.osFiles a,#desk .osFiles a{min-width:0;padding:6px 3px;font-size:14px;gap:5px}}
+@media(max-width:352px){.osFiles a,#desk .osFiles a{flex-direction:column;gap:2px}}</style>
 <main>
 <header><div class="meta"><svg width="52" height="43" viewBox="0 0 52 43" fill="none" stroke="#92e9d7" stroke-width="1.75"><path d="M3 10Q20 9 26 22Q32 9 49 10Q46 22 34 24L29 32H23L18 24Q6 22 3 10ZM7 36Q14 32 21 36T35 36T49 36"/></svg><div><div class="eyebrow">KUNHAI　/　7309</div><h1>親子餐廳</h1></div></div><label>Language <select id="lang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></header>
 <div class="spacebar"><a id="back" href="/review/#whale">返回 A 親子餐廳討論</a><button id="infoSwitch" disabled aria-pressed="false">Information Space</button></div>
@@ -66,7 +70,7 @@ nav button{min-width:44px}nav button:last-child{width:auto;padding:0 12px}.tip{m
 <button id="owner" aria-pressed="true" disabled></button><button id="day" aria-pressed="false" disabled></button>
 <select id="arPose" aria-label="AR / Downloads"></select>
 <a id="ar" rel="ar" hidden><img src="7309.png" alt=""></a>
-<a id="usd" download>USDZ ↓</a><a id="glb" download>GLB ↓</a>
+<span class="osFiles"><a id="usd" download>iOS <small>USDZ ↓</small></a><a id="glb" download>Android <small>GLB ↓</small></a></span>
 <p id="ruler"></p><p id="caution"></p>
 </div>
 <div id="fallback"  hidden><p id="notice"></p><img id="still" alt=""></div>
@@ -137,7 +141,9 @@ function language(code){
  for(const [s,k] of Object.entries({'h1':0,'#back':1,'.tip':2,'#reset':3,'#closeBtn':6,'#openBtn':7,'h2':8,'#all':9,'#empty':9,'#plan':10,'.gold':12,'#warning':13,'#status':19,'#notice':20}))document.querySelector(s).textContent=L[k];
  for(const [s,k] of Object.entries({'#minus':21,'#plus':22,'#range':23,'nav':24,'canvas':25}))document.querySelector(s).setAttribute('aria-label',L[k]);
  $('back').href=(location.protocol==='file:'?'https://kunhai.pages.dev':'')+'/review/?lang='+code+'#whale';
- if(new URLSearchParams(location.search).get('from')==='meeting'){
+ if(new URLSearchParams(location.search).get('from')==='downloads'){
+ $('back').href='/downloads/?lang='+code+'#ar-zones';$('back').textContent=({'zh-Hant':'返回下載',en:'Downloads',ja:'ダウンロード',ko:'다운로드'})[code]
+ }else if(new URLSearchParams(location.search).get('from')==='meeting'){
  $('back').href='/meeting/?zone=A&resume=1';$('back').textContent=({'zh-Hant':'A 區會議',en:'Meeting',ja:'A 会議',ko:'A 회의'})[code]
  }
  $('entry').textContent=L[38];$('render').textContent=L[39];$('still').alt=L[0]+' · '+L[16]+' · '+L[12];

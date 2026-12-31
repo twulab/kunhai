@@ -2,6 +2,10 @@
 (() => {
 'use strict';
 const rows = [
+["逐張看圖 · JPG", "View JPG sheets", "図面を表示 · JPG", "도면 보기 · JPG"],
+["圖面預覽 · JPG", "Drawing previews · JPG", "図面プレビュー · JPG", "도면 미리보기 · JPG"],
+["點圖即可放大，無需外掛。預覽內可下載 JPG 或開啟原始 PDF。", "Open a sheet to zoom in, save a JPG or view the original PDF. No plug-in required.", "図面を選ぶと、プラグインなしで拡大、JPG 保存、原本 PDF の表示ができます。", "별도 플러그인 없이 도면을 확대하고 JPG로 저장하거나 원본 PDF를 열 수 있습니다."],
+["看圖 JPG", "View JPG", "図面 JPG", "도면 JPG"],
 ["B 極限冒險場／C 探索教育場｜遊樂與共融設施","B Extreme adventure / C Exploratory learning · Inclusive play facilities","B 冒険エリア／C 探究学習エリア｜遊具とインクルーシブな遊び場","B 모험 활동장 / C 탐구 교육장 · 놀이 및 통합 시설"],
 ["設計預覽","Design preview","デザインプレビュー","디자인 미리보기"],
 ["繁中概念版","Concept in Traditional Chinese","コンセプト版（繁体字中国語）","콘셉트 버전 (번체 중국어)"],
@@ -418,7 +422,7 @@ function start(){
   observer.disconnect();
   select.value=lang;document.documentElement.lang=lang;
   for(const span of body.querySelectorAll('#sheets .group a > span')){
-   const filename=span.firstChild.data;
+   const filename=span.dataset.filename||span.firstChild.data;
    if(!dict.has(filename))continue;
    span.translate=false;
    span.dataset.search=dict.get(filename).join(' ');

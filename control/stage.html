@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--edge);justify-content:center;color:var(--gray)
  #cut .side{top:80px}
 }
 </style>
-</head>
+<style>#heading .tag.kh-glass{display:inline-flex;white-space:nowrap;letter-spacing:.02em;font:650 12px/1.35 system-ui;padding:4px 8px;border-radius:9px;color:#991c2d;border:1px solid rgba(174,45,61,.55);background:linear-gradient(120deg,#fff8f6df,#ffd9d9bd);box-shadow:0 2px 7px #30050112,inset 0 1px 1px #ffffffe0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#heading .tag.kh-glass:before{display:none}@media(max-width:600px){#heading .tag.kh-glass{font-size:10px;padding:2px 5px}}</style></head>
 <body class="rClosed">
 <header>
  <div class="brand"><a id="backToPlan" class="word"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 28V16a12 12 0 0 1 24 0v12M8 28V16a12 12 0 0 1 24 0v12M14 28V16a12 12 0 0 1 24 0v12"/></svg>KUNHAI</a><span class="code">TNN–AN–12D</span><span class="product">INFORMATION SPACE</span></div>
@@ -826,7 +826,7 @@ function updateNav(){
 function updateTools(){
  let a=isA(),inspector=z===3&&a,other=z===3&&!a;
  let opts=z===2?btn('section','cut',cutLabel,false,section):z===4?btn('comparePlan','z1',planTitle,true,!a)+btn('compareTube','z3',tubeTitle,true,a):inspector?btn('persp','z2',perspective,true,!topA)+btn('top','z1',planView,true,topA):btn('pins','pin',markers,false,z===1?vis[5]:marks);
- $('heading').innerHTML='<div><div class="tag">Z'+z+'　/　'+(a&&(z===3||z===4)?tr('早期雙坡比較|EARLIER GABLE|初期切妻案|초기 박공지붕'):sheets[z])+'</div><label class="btn" id="zone"><span class="num">'+zone+'</span><b>'+areaName()+'</b>'+icon('down')+picker('area',selectZone,names,zone)+'</label></div><div class="group glass">'+opts+'</div>';
+ $('heading').innerHTML='<div><div class="tag'+(a?' kh-glass':'')+'">Z'+z+'　/　'+(a&&(z===3||z===4)?tr('V1 舊設計|V1 Earlier design|V1 旧デザイン|V1 이전 디자인'):sheets[z])+'</div><label class="btn" id="zone"><span class="num">'+zone+'</span><b>'+areaName()+'</b>'+icon('down')+picker('area',selectZone,names,zone)+'</label></div><div class="group glass">'+opts+'</div>';
  $('zoom').innerHTML=btn('plus','plus','放大|Zoom in|拡大|확대')+btn('minus','minus','縮小|Zoom out|縮小|축소')+btn('reset','fit',reset);
  $('tools').innerHTML=z===0?btn('locate','target','定位選區|Locate zone|区域を表示|선택 위치',true)+'<i class="sep"></i>'+btn('z1','z1',labels[1],true)
  :z===1?btn('measure','measure',measureTitle,true,measure)+btn('clear','x','清除量測|Clear measurement|計測解除|측정 지우기',false,null,'',points.length?'':'disabled')+'<i class="sep"></i>'+btn('layers','z3','圖層|Layers|レイヤー|레이어',true)+btn('locate','target','定位|Locate|位置|위치')

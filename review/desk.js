@@ -95,7 +95,7 @@ function open(i){
  let [,title,,area,zones,q,code]=data[i];whale=code==='A';markIndex(i);$('#zone-story').hidden=i!==0;source=whale?'06':'03';unit=72/.0254/(whale?200:600);O=whale?[269.237,302.716]:[0,0]
  box=whale?area:paperZone(area);$('h1').textContent=title;$('#stamp').textContent=whale?'A2-01  /  PDF 06 · 115/07/01 · A1 1:200':'A1-02  /  PDF 03 · 115/07/15 · A1 1:600'
  if(data[i][8])$('#stamp').textContent=code+' / '+data[i][8]+'　·　'+$('#stamp').textContent;
- $('#pdf').href='/review/'+source+'.pdf';$('#questions').innerHTML=whale?para(q.slice(0,2))+'<h3>外皮與承重結構</h3>'+para(q.slice(2,7))+para(["結構型冷成型鋼（Structural Cold-Formed Steel Framing）可否與重鋼或 RC 主架搭配？承重樓板、牆架與屋架由技師計算，裝飾型 LGS 另列。","AISI S220 非結構型、S240 結構型，僅供分類參考。臺灣規範、荷重及接點另核。"])+'<h3>尾鰭與使用安全</h3>'+para(q.slice(7)):para(q)
+ $('#pdf').href='/plates/'+source+'.jpg';$('#questions').innerHTML=whale?para(q.slice(0,2))+'<h3>外皮與承重結構</h3>'+para(q.slice(2,7))+para(["結構型冷成型鋼（Structural Cold-Formed Steel Framing）可否與重鋼或 RC 主架搭配？承重樓板、牆架與屋架由技師計算，裝飾型 LGS 另列。","AISI S220 非結構型、S240 結構型，僅供分類參考。臺灣規範、荷重及接點另核。"])+'<h3>尾鰭與使用安全</h3>'+para(q.slice(7)):para(q)
  const refsHtml=(whale?'<h3>案例與技術資料</h3><a href="/review/whale-architecture/">全球鯨魚意象建築</a> <a href="https://www.buildusingsteel.org/build-using-steel/cold-formed-steel-framing/" rel="noreferrer">AISI S220 / S240 ↗</a> <a href="https://framecad.com/blog/cold-formed-steel-trusses" rel="noreferrer">FRAMECAD ↗</a>'+'<p>挪威安德內斯的 The Whale 預定 2027 年 6 月開放。其步行屋頂採鋼梁與混凝土雙曲複合結構，僅供案例比較。</p><a href="https://thewhale.com/about/content-and-concept" rel="noreferrer">The Whale ↗</a> <a href="https://norconsult.no/prosjekter/the-whale/" rel="noreferrer">Norconsult ↗</a> <a href="/review/structures/">全球曲面結構案例庫</a>':'')
  $('#quality').innerHTML=para(whale?['線位依 A2-01 擷取。圖中軸號與 P1–P5 為校核索引，部分圖塊未展開。','DWG ↔ PDF 06　·　65 點最大偏差 0.061 mm，尾鰭 294 點單向抽查最大 1.041 mm。','P1 = (0, 0) m　·　+Y ↑　·　AR 1:200　·　423 × 156 mm','屋頂與高度待同版立剖面確認。']:['PDF 03 原向量圖，北向依圖示。紙面距離換算公尺，未套疊 KML。','03、04 舊預覽四點配準 RMS 0.309 m，並非實測精度。現僅顯示 03，未核現地座標。','尚待同版三維資料。'])
  $('#quality').innerHTML+=refsHtml
@@ -133,7 +133,7 @@ function setMode(m,start=false){
  map.classList.toggle('dark',m===0||m===3);$('#measure').hidden=m===3;$('#north').hidden=whale
  $('#places').hidden=m===3;const layers=$('#layers');layers.replaceChildren()
  if(m===3){
- layers.innerHTML='<p>軸距與外廓分列。展示厚度不代表樓高，尚未核定屋頂。</p><b translate="no">KunHai Restaurant AR</b><small>1:200　·　628 × 260 × 20.5 mm</small><a rel="ar" href="/review/A2-01_tabletop_1-200.usdz"><img width="30" height="18" alt="" src="/review/a2-01.svg"><span>Apple AR</span></a><a download href="/review/A2-01_tabletop_1-200.glb">GLB ↓</a><a download href="/review/A2-01_tabletop_1-200.usdz">USDZ ↓</a>'
+ layers.innerHTML='<p>軸距與外廓分列。展示厚度不代表樓高，尚未核定屋頂。</p><b translate="no">KunHai Restaurant AR</b><small>1:200　·　628 × 260 × 20.5 mm</small><a rel="ar" href="/review/A2-01_tabletop_1-200.usdz"><img width="30" height="18" alt="" src="/review/a2-01.svg"><span>Apple AR</span></a><a download href="/review/A2-01_tabletop_1-200.glb">Android · GLB ↓</a><a download href="/review/A2-01_tabletop_1-200.usdz">iOS · USDZ ↓</a>'
  $('#read').textContent='拖曳旋轉模型';$('#scale').hidden=true
  }else{
  $('#scale').hidden=false
@@ -170,12 +170,25 @@ async function render(tag){
  if(paper.hidden){status.hidden=true;return}
  if(!rendered){status.textContent='載入中';status.hidden=false}
  const n=source
- const p=await (modules[n]??=(async()=>{const lib=await import('./pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='/review/pdf.worker.min.mjs';let doc=await lib.getDocument({url:'/review/'+n+'.pdf',isEvalSupported:false}).promise;return doc.getPage(1)})())
+ const page=()=>modules[n]??=(async()=>{const lib=await import('./pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='/review/pdf.worker.min.mjs';let doc=await lib.getDocument({url:'/review/'+n+'.pdf',isEvalSupported:false}).promise;return doc.getPage(1)})()
+ const photo=()=>modules['jpg'+n]??=(async()=>{const img=new Image();img.src='/plates/'+n+'.jpg';await img.decode();return img})()
+ const p=await page().catch(()=>null)
  if(tag!==ticket)return
  const d=Math.min(2,Math.max(1.5,devicePixelRatio)),raw=document.createElement('canvas');raw.width=Math.round(W*d);raw.height=Math.round(H*d)
- const v=p.getViewport({scale:S*d/unit}),ctx=raw.getContext('2d',{alpha:false})
+ const ctx=raw.getContext('2d',{alpha:false}),factor=S*d/unit
+ try{
+ if(!p)throw Error('Use JPG')
+ const v=p.getViewport({scale:factor})
  task=p.render({canvasContext:ctx,viewport:v,transform:[1,0,0,1,-(L+O[0]/unit)*S*d,-(T+O[1]/unit)*S*d]})
- await task.promise;if(tag!==ticket)return;task=null;paper.width=raw.width;paper.height=raw.height;paper.getContext('2d').drawImage(raw,0,0);paper.style.transform='none';rendered=[L,T,S];paper.dataset.source=n;paper.dataset.s=S;paper.dataset.origin=[L,T].join(',');status.hidden=true
+ await task.promise;paper.dataset.format='PDF'
+ }catch(e){
+  if(tag!==ticket||e.name==='RenderingCancelledException')return
+  const img=await photo();if(tag!==ticket)return
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,raw.width,raw.height)
+  ctx.drawImage(img,-(L+O[0]/unit)*S*d,-(T+O[1]/unit)*S*d,2383.937*factor,1683.78*factor)
+  paper.dataset.format='JPG'
+ }
+ if(tag!==ticket)return;task=null;paper.width=raw.width;paper.height=raw.height;paper.getContext('2d').drawImage(raw,0,0);paper.style.transform='none';rendered=[L,T,S];paper.dataset.source=n;paper.dataset.s=S;paper.dataset.origin=[L,T].join(',');status.hidden=true
  }catch(e){if(tag!==ticket||e.name==='RenderingCancelledException')return;console.error(e);status.hidden=false;status.textContent='請開啟原始 PDF 或下載模型。'}
 }
 function resetTape(){measuring=false;pts=[];$('#measure').setAttribute('aria-pressed',false);map.classList.remove('measuring');$('#read').textContent='拖曳移動，選區放大。尺寸以公尺表示。';tape.replaceChildren()}

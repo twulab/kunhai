@@ -369,7 +369,7 @@ footer{text-align:center;color:#c4d6d0;font-size:13px;margin:0 auto 14px}
 #currentCover button:hover{background:white}
 #stage header .status{letter-spacing:0}
 @media(max-width:680px),(max-height:540px){#currentCover span,#archiveMark{font-size:12px;left:6px;padding:4px 7px}#currentCover span{top:6px}#currentCover button{font-size:14px;bottom:5px;min-height:44px}#archiveMark{bottom:6px}}
-</style><script src="/screening.js"></script></head>
+</style><script src="/screening.js"></script><link rel="stylesheet" href="/v1-glass.css"></head>
 <body>
 <main id="stage">
 <header>
@@ -388,7 +388,7 @@ footer{text-align:center;color:#c4d6d0;font-size:13px;margin:0 auto 14px}
   <div id="marker" aria-hidden="true" hidden><span id="letter"></span></div>
   <button id="flight" type="button" hidden>回到導覽</button>
   <div id="currentCover"><img src="./cover.webp?r2=7309" alt=""><span></span><button type="button" id="begin18" disabled></button></div>
-  <div id="archiveMark" hidden></div>
+  <div id="archiveMark" class="kh-glass" hidden></div>
   <div id="notice" role="status">正在載入園區模型…</div>
   </div>
 </figure>
@@ -425,7 +425,7 @@ footer{text-align:center;color:#c4d6d0;font-size:13px;margin:0 auto 14px}
     <button id="studioClose" autofocus type="button" aria-label="關閉影像室">關閉</button>
   </div>
   <div id="studioMedia">
-    <div id="studioFrame">
+    <div id="studioFrame"><span id="khShortPlate"></span>
       <video id="studioVideo" aria-label="餐廳橫移短片" controls playsinline muted loop
              webkit-playsinline preload="none"></video>
       <img id="studioStill" hidden alt="">
@@ -447,7 +447,7 @@ footer{text-align:center;color:#c4d6d0;font-size:13px;margin:0 auto 14px}
 </dialog>
 <dialog id="film" aria-labelledby="feature">
 <div><h2 id="feature">全區導覽影片</h2><button id="filmClose" autofocus>關閉</button></div>
-<aside id="filmLoading" role="status" hidden><b id="loadingText">影片載入中</b><progress id="loadingBar" max="1" value="0"></progress><span id="loadingPct">0%</span></aside><video id="journey" preload="none" controls playsinline muted aria-label="全區導覽影片"></video>
+<aside id="filmLoading" role="status" hidden><b id="loadingText">影片載入中</b><progress id="loadingBar" max="1" value="0"></progress><span id="loadingPct">0%</span></aside><div id="khFilmBox"><span id="khFilmPlate"></span><video id="journey" preload="none" controls playsinline muted aria-label="全區導覽影片"></video></div>
 <section id="chaptersFilm"><select id="filmStop" aria-label="選擇導覽站點"></select><p id="voice"></p></section><p id="filmInfo">概念示意／待測量。全程 2 分鐘，無聲。</p></dialog>
 </main><nav id="tourLinks"><a href="/">返回首頁</a><a href="/review/">互動圖面</a><a href="/directory/">網站目錄</a></nav><footer>Powered by 昭志工業股份有限公司</footer>
 <script>
@@ -473,17 +473,35 @@ for(const el of document.querySelectorAll('[title],[aria-label]'))for(const attr
 const currentCover=by('currentCover'),archiveMark=by('archiveMark'),begin18=by('begin18')
 const series=['早期導覽 · 18 站','Early tour · 18 stops','初期案 · 18地点','초기안 · 18곳'][pos]
 const historical=['早期方案 · 屋頂與翹尾已變更','Earlier design · Roof and tail since revised','初期案 · 屋根と尾びれは変更済み','초기안 · 지붕과 꼬리 변경 전'][pos]
-const nowView=['現行概念 · 高度待定','Current concept · Height pending','現案 · 高さ未定','현안 · 높이 미정'][pos]
+const nowView=['V2 圓弧屋頂 · 高度待定','V2 Curved roof · Height pending','V2 アーチ屋根 · 高さ未定','V2 아치 지붕 · 높이 미정'][pos]
 const currentNote=["滯洪池、預留空地、親子餐廳、獨立翹尾依序排列。地標高度待定。", "The basin, open ground, family restaurant and freestanding tail appear in sequence. Landmark height is undecided.", "調整池、空地、親子レストラン、独立した尾びれの順です。高さは未定です。", "저류지, 빈터, 가족 레스토랑, 독립된 꼬리 조형물 순입니다. 높이는 미정입니다."][pos]
 currentCover.querySelector('span').textContent=nowView
 currentCover.querySelector('img').alt=currentNote
-archiveMark.textContent=historical
+const markV1=['V1 舊設計','V1 Earlier design','V1 旧デザイン','V1 이전 디자인'][pos]
+for(const badge of [archiveMark,by('khShortPlate'),by('khFilmPlate')]){badge.textContent=markV1;badge.title=historical}
+// Standard inline video keeps the translucent overlay. Offer a native caption for video-only fullscreen.
+for(const media of [by('journey'),by('studioVideo')]){
+ let track
+ function native(on){
+  if(!window.VTTCue||!media.addTextTrack)return
+  try{
+   if(!track&&on){
+    track=media.addTextTrack('captions',markV1,language)
+    const cue=new VTTCue(0,130,markV1);cue.line=1;cue.position=4;cue.align='start';track.addCue(cue)
+   }
+   if(track)track.mode=on?'showing':'disabled'
+  }catch{}
+ }
+ document.addEventListener('fullscreenchange',()=>native(document.fullscreenElement===media))
+ media.addEventListener('webkitbeginfullscreen',()=>native(true))
+ media.addEventListener('webkitendfullscreen',()=>native(false))
+}
 begin18.textContent=['▶　播放早期 18 站','▶　Play earlier tour','▶　初期案を再生','▶　초기 투어 재생'][pos]
 document.querySelector('#stage header .status').textContent=series
-by('filmOpen').querySelector('span').textContent=['前期影片','Early film','初期映像','초기 영상'][pos]
+by('filmOpen').querySelector('span').textContent=['V1 影片','V1 film','V1 映像','V1 영상'][pos]
 by('feature').textContent=series
 by('filmInfo').textContent=historical+' · '+['概念示意，非實測','Concept only','概念図・実測ではありません','개념안 · 실측 아님'][pos]
-by('studioMovie').textContent=['舊短片','Old film','旧映像','이전 영상'][pos]
+by('studioMovie').textContent=['V1 短片','V1 film','V1 映像','V1 영상'][pos]
 by('studioStatus').textContent=nowView
 const film=by('film'),journey=by('journey'),list=by('filmStop')
 function setChapters(stops){
@@ -1353,7 +1371,7 @@ void main(){
     compare.hidden=!pair;
     compare.setAttribute("aria-pressed",String(old));
     compare.textContent=old?tr("查看新版"):tr("查看舊版");
-    get("studioStatus").textContent=(movie||old)?series:nowView;
+    get("khShortPlate").hidden=!(movie||old);get("studioStatus").textContent=(movie||old)?series:nowView;
     if(movie){
       caption.textContent=historical;
       if(!video.hasAttribute("src"))video.src=mediaSet.movie;

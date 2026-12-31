@@ -15,9 +15,9 @@
   "default": "owner",
   "entry": {
     "href": "index.html",
-    "bytes": 804593,
+    "bytes": 805612,
     "type": "text/html",
-    "sha256": "03b8c7251532a38f95633b425b09a466099008e8bbc057c7e774c5d64dc1c2d1"
+    "sha256": "641e81be593f8ae814ca51034f0ef143f60cdcc75c9176a5051b866f4699cde5"
   },
   "qr": {
     "resolve": "https://kunhai.pages.dev/ar/?lang=zh-Hant",

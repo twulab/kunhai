@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>親子餐廳｜鯤海 03 · 結構分解</title>
+<script defer src="/plates/view.js"></script><title>親子餐廳｜鯤海 03 · 結構分解</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5f4e8;background:#092531;font:15px/1.5 "PingFang TC",system-ui,sans-serif}main{margin:auto;max-width:1650px;padding:0 clamp(18px,4vw,80px);min-height:100svh;display:flex;flex-direction:column}
 header,.model-notice,.row,nav,.bar,button,.item,.meta{display:flex;align-items:center}header,.model-notice,.row{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid #ffffff25}header svg{margin-right:14px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:.08em;font-weight:600}h2{font-size:18px;letter-spacing:.08em}small,.eyebrow,output{font-size:12px;font-weight:550;letter-spacing:.13em;color:#9cc3c6}.eyebrow{color:#8fe1d3}.gold{color:#ffcf8f}.meta{gap:12px}.meta strong{font-size:14px;font-weight:500;letter-spacing:.07em}
@@ -43,14 +43,14 @@ nav button{min-width:44px}nav button:last-child{width:auto;padding:0 12px}.tip{m
 .info .item.chosen{background:linear-gradient(90deg,#70d4cd1e,transparent);border-bottom-color:#84c5b9}
 .info .item.chosen b{color:#9ee8dc}
 @media(max-width:850px){.info article{grid-template-rows:clamp(286px,37svh,510px) auto auto}.info .viewer{min-height:0}.spacebar{margin-top:8px}#infoSwitch,#back{font-size:13px;padding:6px 9px}.spacebar>*{flex:auto;justify-content:center}#prompt{display:none}#console{padding:10px}#console .tools,#readout{gap:7px}#console button,#console select{font-size:13px;padding:0 9px}#console select{max-width:100%}#phase{font-size:11px}#limit{font-size:12px}#buildRange{width:30%}#ecoLabel{font-size:12px}.info .status{font-size:11px}}
-</style>
+</style><link rel="stylesheet" href="/v1-glass.css">
 <main>
 <header><div class="meta"><svg width="52" height="43" viewBox="0 0 52 43" fill="none" stroke="#92e9d7" stroke-width="1.75"><path d="M3 10Q20 9 26 22Q32 9 49 10Q46 22 34 24L29 32H23L18 24Q6 22 3 10ZM7 36Q14 32 21 36T35 36T49 36"/></svg><div><div class="eyebrow" id="earlyA">A2　/　早期雙坡比較</div><h1>親子餐廳</h1></div></div><label>Language <select id="lang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></header>
 <a id="currentA" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px" href="/worlds/ad/?zone=A">現行圓弧方案 3D →</a><div class="spacebar"><a id="back" href="/review/#whale">返回 A 親子餐廳討論</a><button id="infoSwitch" disabled aria-pressed="false">Information Space</button></div>
-<div id="fallback" hidden><p id="notice"></p><img id="still" alt=""></div>
+<div id="fallback" hidden><kh-edition role="note" translate="no"></kh-edition><p id="notice"></p><img id="still" alt=""></div>
 <section>
 <article>
-<div class="viewer">
+<div class="viewer"><kh-edition role="note" translate="no"></kh-edition>
 <canvas tabindex="0" aria-label="親子餐廳互動模型，方向鍵旋轉，加減鍵縮放"></canvas><svg id="pin" style="display:none" aria-hidden="true"><line/><circle r="4"/><rect width="40" height="22" rx="4" fill="#092e40" stroke="#9ed5ce"/><text text-anchor="middle"></text></svg><div id="prompt" hidden></div>
 <div class="status" id="status">載入模型</div><div id="error" role="alert"></div>
 <div class="tip">拖曳旋轉 · 雙指或滾輪縮放</div>

@@ -5,8 +5,12 @@
  #scaleNote{font-weight:550;color:#114e50;margin-top:0}
  #tools button,#layers button,nav a,select,button{min-width:44px;min-height:44px}
  @media(max-width:510px){header{gap:3px}header b{font-size:11px}#return{font-size:13px;padding-inline:8px}header select{font-size:14px;padding-inline:5px;max-width:92px}}
-</style><header><a id="return" href="/meeting/?zone=C">← 會議</a><b>KUNHAI　/　C　 ·　AR　1:200</b><select id="lang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
-<h1></h1><nav><a id="ar" class="main" rel="ar" hidden><img src="C.webp" alt=""></a><button id="start" class="main"></button><a id="usd" download href="C.usdz">USDZ ↓</a><a id="glb" href="C.glb" download>GLB ↓</a><label id="pick" hidden><input type="file" accept=".glb" hidden>GLB ↑</label></nav>
+</style><style>.osFiles,#desk .osFiles{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%}
+.osFiles a,#desk .osFiles a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;min-width:112px;padding-inline:11px;white-space:nowrap;letter-spacing:0}
+.osFiles a small,#desk .osFiles a small{display:inline;font:600 11px/1.2 system-ui;opacity:.84;letter-spacing:.02em;color:inherit}
+@media(max-width:520px){.osFiles,#desk .osFiles{display:grid;grid-template-columns:.91fr 1.09fr;width:100%}.osFiles a,#desk .osFiles a{min-width:0;padding:6px 3px;font-size:14px;gap:5px}}
+@media(max-width:352px){.osFiles a,#desk .osFiles a{flex-direction:column;gap:2px}}</style><header><a id="return" href="/meeting/?zone=C">← 會議</a><b>KUNHAI　/　C　 ·　AR　1:200</b><select id="lang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
+<h1></h1><nav><a id="ar" class="main" rel="ar" hidden><img src="C.webp" alt=""></a><button id="start" class="main"></button><span class="osFiles"><a id="usd" download href="C.usdz">iOS <small>USDZ ↓</small></a><a id="glb" download href="C.glb">Android <small>GLB ↓</small></a></span><label id="pick" hidden><input type="file" accept=".glb" hidden>GLB ↑</label></nav>
 <main><section><figure><img id="cover" src="C.webp" alt=""><canvas hidden></canvas></figure><nav id="tools" hidden><button id="home">↺</button><button id="top">⊤</button><button id="pan" aria-pressed="false">✥</button><button id="minus">−</button><button id="plus">＋</button></nav><nav id="layers"></nav><p id="hint"></p></section>
 <aside><p id="scaleNote"></p><small id="state"></small><p id="size"></p><p id="basis"></p><p id="pending"></p><small id="sources"></small></aside></main><footer>KunHai　/　C　 ·　1:200</footer>
 <script>
