@@ -129,6 +129,7 @@
     if (!u.searchParams.has('lang')) {u.searchParams.set('lang',now()); a.href=u.pathname+u.search+u.hash;}
   }, true);
   if (!/^\/park\/(index\.html)?$/.test(location.pathname)) return;
+  const nav3d=document.createElement('script'); nav3d.src='/nav3d.js'; document.head.append(nav3d);
   let saved; try {saved=localStorage.getItem(key);} catch {}
   if (!url.searchParams.has('lang') && all.includes(saved) && saved!=='zh-Hant') {
     url.searchParams.set('lang',saved); location.replace(url); return;
