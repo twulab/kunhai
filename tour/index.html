@@ -3,6 +3,15 @@
 <title>鯤海｜園區 3D 導覽</title><link rel="icon" href="/favicon.svg?v=kh1">
 <style>html,body{height:100%;margin:0;background:#06192c;color:#e9fbfb;font:16px/1.6 system-ui,"PingFang TC","Noto Sans TC",sans-serif}main{min-height:100%;display:grid;place-content:center;justify-items:center;gap:14px}b{letter-spacing:.4em;font-size:20px}progress{width:min(260px,70vw);height:6px;accent-color:#a7ffda}</style></head>
 <body><main><b>KUNHAI</b><progress max="1" value="0" aria-label="載入中"></progress></main>
-<template id="patch"><script src="/nav3d.js"></script></template>
+<template id="patch"><script src="/nav3d.js"></script><style>#instructions #tourLinks{justify-content:flex-start;gap:0 18px;margin:4px 0 0;font-size:14px}#stage.immersive #instructions.open{max-height:100%;overflow-y:auto}</style><script>
+/* In the full-screen layout (phones held sideways) the footer links lay under the 3D. They now sit in the ? panel. */
+(() => {
+  const stage = document.getElementById('stage'), nav = document.getElementById('tourLinks'), tips = document.getElementById('instructions');
+  if (!stage || !nav || !tips) return;
+  const slot = document.createComment('footer links'); nav.before(slot);
+  const place = () => {const on = stage.classList.contains('immersive'); if (on !== tips.contains(nav)) on ? tips.append(nav) : slot.after(nav);};
+  place(); new MutationObserver(place).observe(stage, {attributeFilter: ['class']});
+})();
+</script></template>
 <script src="/stage.js" data-page="stage.html" data-size="8942024"></script>
 </body></html>

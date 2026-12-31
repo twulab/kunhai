@@ -20,6 +20,8 @@
 - **戰情室**：手機打開資訊欄時，不再蓋住 Z0 到 Z4。
 - **全區 3D 圖**（`review/spatial-review/`）：手指或滑鼠從圈號上開始拖，畫面現在會轉；點一下圈號仍會打開該區。這一項 14:25 上線。
 
+- **18 站導覽**（`tour/`）：手機橫式時，頁尾的「返回首頁、互動圖面、網站目錄」原本壓在 3D 畫面底下，看不到也點不到。現在放進「?」說明裡。這一項是第三批。
+
 ## stage.html 是什麼
 `tour/`、`voyage/flight/`、`park/lake/site/`、`review/earth-zoom/`、`review/spatial-review/`、`control/` 這六頁是 0.5 到 13 MB 的單一大檔，我這邊傳不上去。所以原檔一字未改，改名成同資料夾的 `stage.html`；`index.html` 變成小頁，由 `stage.js` 載入原檔、補上 `<template id="patch">` 裡的修正，再用同一個網址顯示。載入失敗時會直接打開原檔。
 能上傳大檔的話，可以把 patch 貼回原檔 `</body>` 前面，再改回 `index.html`，刪掉 `stage.html`。
