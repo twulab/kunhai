@@ -114,3 +114,72 @@
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
 })();
+
+/* Shared fixes, 2.2.0. Runs at every width.
+   1. Links keep the visitor's language. 2. Park: auto tour from ?tour=1, a close button on the map,
+   full screen, level horizon and a language menu. */
+(() => {
+  'use strict';
+  const all = ['zh-Hant','en','ja','ko'], key='kunhai.lang', url=new URL(location.href);
+  const now = () => all.includes(document.documentElement.lang) ? document.documentElement.lang : 'zh-Hant';
+  document.addEventListener('click', e => {
+    const a=e.target.closest?.('a[href]');
+    if (!a || a.hasAttribute('download') || a.origin!==location.origin || /\.[a-z0-9]{2,5}$/i.test(a.pathname) || (a.getAttribute('href')||'').startsWith('#')) return;
+    const u=new URL(a.href);
+    if (!u.searchParams.has('lang')) {u.searchParams.set('lang',now()); a.href=u.pathname+u.search+u.hash;}
+  }, true);
+  if (!/^\/park\/(index\.html)?$/.test(location.pathname)) return;
+  let saved; try {saved=localStorage.getItem(key);} catch {}
+  if (!url.searchParams.has('lang') && all.includes(saved) && saved!=='zh-Hant') {
+    url.searchParams.set('lang',saved); location.replace(url); return;
+  }
+  const words = {close:['關閉配置圖','Close map','地図を閉じる','지도 닫기'],full:['全螢幕','Full screen','全画面','전체 화면'],level:['回正','Level','水平','수평'],hint:['把畫面轉回水平','Level the horizon','画面を水平に戻す','화면을 수평으로'],lang:['語言','Language','言語','언어']};
+  const say = k => words[k][all.indexOf(now())];
+  const $ = id => document.getElementById(id);
+  const button = (text,label) => {const b=document.createElement('button');b.type='button';b.innerHTML=text;b.title=label;b.setAttribute('aria-label',label);b.translate=false;return b;};
+  function park() {
+    const map=$('nav'), over=$('overview'), choices=$('choices'), lift=$('lift'), help=$('help');
+    const css=document.createElement('style');
+    css.textContent=`#nav .kh-x{display:none}#nav.large .kh-x{display:grid;place-items:center;position:absolute;right:6px;top:6px;width:44px;height:44px;border-radius:50%;background:#0b2f33e6;border:1px solid #dffbff80;color:#fff;font:400 22px/1 system-ui;z-index:2}
+    #nav.large small{font-size:14px;min-height:42px;align-items:center;padding-right:50px}#nav.large .legend{font-size:14px;line-height:1.55}
+    #kh-full{display:grid;place-items:center;width:44px;min-width:44px;height:44px;padding:0;border-radius:13px;background:rgb(4 37 52/.79);color:#fff;border:1px solid #eeffff57;pointer-events:auto}#kh-full svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+    #lift #kh-level{font-size:14px;letter-spacing:0;min-width:44px;width:auto;padding:0 6px}
+    #kh-park-lang{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:16px}#kh-park-lang select{min-height:44px;font-size:16px;padding:0 12px}`;
+    document.head.append(css);
+    if (map && over) {
+      const x=button('×',say('close')); x.className='kh-x'; map.append(x);
+      const open=()=>map.classList.contains('large');
+      x.addEventListener('click',e=>{e.stopPropagation();if(open())over.click();});
+      x.addEventListener('keydown',e=>e.stopPropagation());
+      // Any other control closes the map first, so it never stays on top of the park.
+      document.addEventListener('click',e=>{if(e.isTrusted && open() && e.target.closest('header,footer,#choices,#lift') && !e.target.closest('#overview'))over.click();},true);
+      window.addEventListener('keydown',e=>{if(e.key==='Escape' && open()){e.stopImmediatePropagation();over.click();}},true);
+    }
+    if (choices && document.fullscreenEnabled) {
+      const f=button('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',say('full')); f.id='kh-full';
+      f.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+      choices.append(f);
+    }
+    if (lift) {
+      const l=button(say('level'),say('hint')); l.id='kh-level';
+      l.onclick=()=>{const k=window.kunhai;if(k?.ready&&k.eye)k.inspect(k.eye,k.eye.map((v,i)=>v+k.forward[i]*10));};
+      lift.append(l);
+    }
+    if (help) {
+      const row=document.createElement('label'), s=document.createElement('select'); row.id='kh-park-lang'; row.translate=false; row.append(say('lang'),s);
+      ['繁中','English','日本語','한국어'].forEach((t,i)=>s.add(new Option(t,all[i]))); s.value=now();
+      s.onchange=()=>{try{localStorage.setItem(key,s.value);}catch{} const u=new URL(location.href);u.searchParams.set('lang',s.value);u.searchParams.delete('tour');location.assign(u);};
+      help.querySelector('nav')?.after(row);
+    }
+    if (url.searchParams.get('tour')==='1') {
+      const started=Date.now(), wait=setInterval(()=>{
+        const k=window.kunhai;
+        if (k?.error || Date.now()-started>120000) return clearInterval(wait);
+        if (!k?.ready) return;
+        clearInterval(wait); k.play();
+        const u=new URL(location.href);u.searchParams.delete('tour');history.replaceState(history.state,'',u);
+      },250);
+    }
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',park,{once:true}); else park();
+})();

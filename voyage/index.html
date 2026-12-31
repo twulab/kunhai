@@ -56,9 +56,15 @@ section{padding-inline:5px}
  .screen button:hover{background:#1d524c}
  .screen progress{display:block;width:100%;height:6px;margin-top:9px;accent-color:#b2efd7}
  @media(orientation:portrait){.screen{width:100%;aspect-ratio:16/9}}
- @media(max-width:790px){header .grade{display:none}}@media(max-width:540px){header b{display:none}header a{padding:4px 8px}header #parkLink{background:#214141;color:#ddfff4}}</style>
+ @media(max-width:790px){header .grade{display:none}}@media(max-width:540px){header b{display:none}header a{padding:4px 8px}header #parkLink{background:#214141;color:#ddfff4}}
+.hop{display:flex;gap:6px}.hop button{min-width:46px;padding:4px;color:#eafaf4;background:#1f302e;border:1px solid #486159;font-size:22px;line-height:1}.hop button:disabled{opacity:.4;cursor:default}
+header{font-size:14px}p{font-size:16px;line-height:1.65}time{font-size:14px}select{font-size:16px}
+@media(orientation:portrait){footer{grid-template-columns:auto auto 1fr}input[type=range]{grid-column:1/4}time{font-size:14px;justify-self:end}button#toggle{grid-column:1}footer a{grid-row:auto}#fly{grid-column:1/3}footer a:last-child{grid-column:3}footer a{justify-self:stretch!important;justify-content:center}h1{font-size:21px}section>div{min-height:104px}}
+@media(max-width:540px){header #raw{display:none}}
+@media(orientation:landscape) and (max-height:560px){p,select{font-size:15px}.hop button{min-width:44px}footer{gap:8px}footer a{padding:6px 10px}}
+</style>
 <main>
-<header><a id="return" href="/meeting/">← 會議</a><b>KUNHAI　<span>水岸長鏡頭</span></b><span class="grade">概念示意 · 待測量</span><a id="parkLink" href="/park/?from=voyage">全園漫遊</a><a id="raw" href="waterfront.mp4">開啟 MP4 ↗</a></header>
+<header><a id="return" href="/meeting/">← 會議</a><a id="home" href="/">首頁</a><b>KUNHAI　<span>水岸長鏡頭</span></b><span class="grade">概念示意 · 待測量</span><a id="parkLink" href="/park/?from=voyage">全園漫遊</a><a id="raw" href="waterfront.mp4">開啟 MP4 ↗</a></header>
 <div class="screen"><video id="movie" playsinline muted preload="none" poster="cover.jpg" aria-label="無聲會議影片"></video>
  <button id="screenPlay" aria-label="播放四分鐘無聲導覽">▶　播放 04:00</button>
  <div id="fetching" role="status" hidden>準備影片　<span id="percent">0%</span><progress id="buffer" max="24513864" value="0"></progress></div></div>
@@ -66,7 +72,7 @@ section{padding-inline:5px}
 <div aria-live="polite"><h1 id="title"></h1><p id="note"></p></div>
 <select id="menu" aria-label="導覽章節"></select>
 </section>
-<footer><button id="toggle">播放</button><input type="range" id="seek" min="0" max="240" step=".01" value="0" aria-label="播放時間"><time id="clock"></time><a id="fly" href="flight/">進入 3D</a><a href="flight/#t=81&amp;hall=1">主廳淨空</a></footer>
+<footer><button id="toggle">播放</button><span class="hop"><button id="back" aria-label="上一段" title="上一段">‹</button><button id="ahead" aria-label="下一段" title="下一段">›</button><button id="wide" aria-label="全螢幕" title="全螢幕" hidden>⛶</button></span><input type="range" id="seek" min="0" max="240" step=".01" value="0" aria-label="播放時間"><time id="clock"></time><a id="fly" href="flight/">進入 3D</a><a href="flight/#t=81&amp;hall=1">主廳淨空</a></footer>
 <div id="missing" role="alert" hidden>可再按原生播放鍵、開啟 MP4 或選擇 3D。3D 需要 WebGL 2。</div>
 </main>
 <script>
@@ -158,6 +164,18 @@ for(const el of [m,s])el.addEventListener(el===m?'change':'input',()=>cue(Number
 v.onerror=()=>{$('missing').hidden=false}
 window.addEventListener('pagehide',e=>{v.pause();job?.abort();if(clip&&!e.persisted)URL.revokeObjectURL(clip)})
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();act()}})
-ui()
+// Previous and next chapter, full screen, and the visitor's language on every way out.
+const place=()=>{const t=request??v.currentTime;return chapters.reduce((n,c,i)=>t>=c.t-.04?i:n,0)}
+const hop=d=>{const c=chapters[Math.max(0,Math.min(chapters.length-1,place()+d))];if(c)cue(c.t)}
+$('back').onclick=()=>hop(-1);$('ahead').onclick=()=>hop(1)
+const mark=()=>{const i=place();$('back').disabled=!i;$('ahead').disabled=i===chapters.length-1}
+for(const e of ['timeupdate','seeked'])v.addEventListener(e,mark)
+for(const el of [m,s,$('back'),$('ahead')])for(const e of ['input','change','click'])el.addEventListener(e,()=>setTimeout(mark))
+const box=document.querySelector('.screen'),full=()=>document.fullscreenElement?document.exitFullscreen():box.requestFullscreen?box.requestFullscreen():v.webkitEnterFullscreen&&v.webkitEnterFullscreen()
+if(document.fullscreenEnabled||v.webkitEnterFullscreen){$('wide').hidden=false;$('wide').onclick=()=>{if(!document.fullscreenEnabled&&!clip){prepare(true);return}full()}}
+let tongue=args.get('lang');try{tongue=tongue||localStorage.getItem('kunhai.lang')}catch{}
+if(/^(en|ja|ko|zh-Hant)$/.test(tongue||''))document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a)return;const u=new URL(a.href);if(!u.searchParams.has('lang')){u.searchParams.set('lang',tongue);a.href=u.pathname+u.search+u.hash}},true)
+document.addEventListener('keydown',e=>{if(/^(SELECT|INPUT)$/.test(e.target.tagName))return;if(e.key==='ArrowRight')hop(1);if(e.key==='ArrowLeft')hop(-1)})
+ui();mark()
 if(request>0)cue(request)
 </script></html>
