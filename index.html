@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="kh-version" content="3.3.0"><meta name="theme-color" content="#02293d">
-<script src="/read.js"></script>
+<meta name="kh-version" content="3.4.0"><meta name="theme-color" content="#02293d">
+<script src="/read.js"></script><script src="/nav.js"></script>
 <title>鯤海遊憩生態教育園區</title>
 <meta name="description" content="北冥有魚，其名為鯤。 出自《莊子・逍遙遊》 從海洋啟航，以生態與探索教育開啟孩子的無限想像。">
 <link rel="canonical" href="https://kunhai.pages.dev/">
@@ -20,9 +20,9 @@
 <script>if(['#issues','#downloads'].includes(location.hash))location.replace('/directory/'+location.search+location.hash)</script>
 <link rel="preload" as="image" type="image/webp" media="(orientation:portrait)" href="/ocean-portrait.webp">
 <link rel="preload" as="image" type="image/webp" media="(orientation:landscape)" href="/ocean-desktop.webp">
-<link rel="stylesheet" href="/home.css?k=231"><link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/home.css?k=340"><link rel="stylesheet" href="/guide.css">
 <!-- i18n.js adds the old ocean theme unless this link exists. The home page has its own styles. --><link rel="x-own-theme" href="/ocean-theme.css">
-<script defer src="/home.js?k=300"></script><script defer src="/i18n.js?k=300"></script><script defer src="/ocean-232.js"></script>
+<script defer src="/deck.js"></script><script defer src="/home.js?k=300"></script><script defer src="/i18n.js?k=300"></script><script defer src="/ocean-232.js"></script>
 <script>
 window.atlasTerms=window.atlasTerms||[];window.atlasTerms.push(...[["沉浸探索","Immersive Exploration","没入体験","몰입형 탐험"],["專業審查","Design Review","設計レビュー","설계 검토"],["6DoF 空間審查","6DoF spatial review","6DoF 空間レビュー","6DoF 공간 검토"],["18 站導覽","18-stop tour","18 地点ツアー","18개 지점 투어"],["AI 導覽","AI guide","AI ガイド","AI 가이드"],["十幕圖文導覽","10 illustrated stops","10 場面のガイド","10장면 해설"],["開始導覽","Start tour","ガイド開始","가이드 시작"],["建築師會議","Architect meeting","建築設計会議","건축 설계 회의"],["無聲影片 · 3:49","Silent film · 3:49","無声映像 · 3:49","무성 영상 · 3:49"],["早期路線與建築圖集","Early route and gallery","初期ルートと建築図集","초기 경로와 건축 도록"],["3D 步行與飛行","Walk or fly in 3D","3D で歩く・飛ぶ","3D 걷기와 비행"],["從地球飛到基地","Fly from Earth to site","地球から敷地へ","지구에서 부지까지"],["檢視全區空間關係","Inspect the site model","敷地全体の配置を確認","전체 배치 확인"],["會議與延伸參考","Meetings and references","会議と参考資料","회의 및 참고 자료"],["桌上 AR · V3","Tabletop AR · V3","卓上 AR · V3","탁상 AR · V3"],["環池步道與光電","Lake walk and solar (中文)","湖畔の歩道と太陽光（中文）","호숫길과 태양광 (中文)"],["共融遊具","Inclusive play","インクルーシブ遊具","통합 놀이시설"],["神社與分區審閱","Shrine and zone review","神社と区域別レビュー","신사 및 구역 검토"],["水岸長鏡頭","Waterfront film","水辺の長回し","수변 롱테이크"],["全園漫遊","Park walk","園内散策","공원 산책"],["全區與 A–J 分區圖說","Site plan and zones A–J","全体図と A–J の各図面","전체 배치도와 A–J 구역 도면"]]);
 document.addEventListener('kunhai-language',()=>{
@@ -50,34 +50,39 @@ document.addEventListener('kunhai-language',()=>{
 <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
 <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
 <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M3.5 11.6 12 4.2l8.5 7.4M6 9.8v9.4h4.3v-5.1h3.4v5.1H18V9.8"/></symbol>
 <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
 </svg>
 
-<header id="top"><a class="mark" href="#opening" aria-label="回到開場"><svg><use href="#wave"/></svg><b translate="no">鯤海遊憩生態教育園區</b><em>園區外文名</em></a>
-<a class="pill" id="dir" href="/directory/" aria-label="網站目錄"><svg><use href="#menu"/></svg><span>網站目錄</span></a><span id="language-slot"></span></header>
+<header id="top"><nav class="kh-nav" aria-label="頁面導覽"><button type="button" data-nav="back"><svg><use href="#prev"/></svg></button><button type="button" data-nav="home" aria-current="page"><svg><use href="#house"/></svg></button><button type="button" data-nav="next"><svg><use href="#next"/></svg></button></nav>
+<a class="mark" href="#opening" aria-label="回到開場"><svg><use href="#wave"/></svg><b translate="no">鯤海遊憩<wbr>生態教育園區</b><em>園區外文名</em></a>
+<a class="pill kh-tip end" id="dir" href="/directory/" aria-label="網站目錄"><svg><use href="#menu"/></svg></a><span id="language-slot"></span></header>
 
 <section id="opening" aria-label="鯤海遊憩生態教育園區">
 <div id="pelagic"><picture><source media="(orientation:portrait)" srcset="/ocean-portrait.webp"><img src="/ocean-desktop.webp" fetchpriority="high" alt="鯨魚穿過灑入海中的陽光"></picture>
-<canvas id="sun" aria-hidden="true" hidden></canvas><canvas id="gaze" width="168" height="132" aria-hidden="true" hidden></canvas></div><button id="swim" type="button" aria-label="暫停水波與光影" hidden></button>
+<canvas id="sun" aria-hidden="true" hidden></canvas><canvas id="gaze" width="168" height="132" aria-hidden="true" hidden></canvas></div>
 <div class="hero"><h1 translate="no">KUNHAI</h1><p class="verse">北冥有魚，其名為鯤</p>
-<p class="lead">從海洋啟航，以生態與探索教育開啟孩子的無限想像。</p>
-<div class="cta"><button id="play" type="button"><i></i><span>開始導覽</span></button><a class="glass" href="/meeting/"><svg><use href="#talk"/></svg><span>建築師會議</span></a></div></div>
-<div class="deck"><div class="tabs" role="tablist" aria-label="網站入口"><button role="tab" id="t0" aria-controls="g0" aria-selected="true" tabindex="0"><i translate="no">01</i><span>沉浸探索</span></button><button role="tab" id="t1" aria-controls="g1" aria-selected="false" tabindex="-1"><i translate="no">02</i><span>專業審查</span></button></div><div class="group on" id="g0" role="tabpanel" aria-labelledby="t0"><h2><i translate="no">01</i><span>沉浸探索</span></h2>
+<p class="lead">從海洋啟航，以生態與探索教育開啟孩子的無限想像。</p></div>
+<div class="cta"><button id="play" type="button"><i></i><span>開始導覽</span></button><a class="glass" href="/meeting/"><svg><use href="#talk"/></svg><span>建築師會議</span></a></div>
+<nav class="deck" aria-label="網站入口"><button type="button" class="fold" id="t0" aria-expanded="false" aria-controls="g0"><i translate="no">01</i><span>沉浸探索</span><em aria-hidden="true"><svg><use href="#spark"/></svg><svg><use href="#walk"/></svg><svg><use href="#film"/></svg><svg><use href="#wave"/></svg><svg><use href="#globe"/></svg></em><svg class="chev" aria-hidden="true"><use href="#chev"/></svg></button>
+<div class="group" id="g0" role="group" aria-labelledby="t0">
 <a href="/?tour=1" id="guideEntry" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#spark"/></svg><b>AI 導覽</b><small>十幕圖文導覽</small></a>
 <a href="/park/?from=home"><svg aria-hidden="true"><use href="#walk"/></svg><b>全園漫遊</b><small>3D 步行與飛行</small></a>
 <a href="/tour/"><svg aria-hidden="true"><use href="#film"/></svg><b>18 站導覽</b><small>早期路線與建築圖集</small></a>
 <a href="/voyage/"><svg aria-hidden="true"><use href="#wave"/></svg><b>水岸長鏡頭</b><small>無聲影片 · 3:49</small></a>
 <a href="/review/earth-zoom/"><svg aria-hidden="true"><use href="#globe"/></svg><b>地球定位</b><small>從地球飛到基地</small></a>
-</div><div class="group" id="g1" role="tabpanel" aria-labelledby="t1"><h2><i translate="no">02</i><span>專業審查</span></h2>
+</div><button type="button" class="fold" id="t1" aria-expanded="false" aria-controls="g1"><i translate="no">02</i><span>專業審查</span><em aria-hidden="true"><svg><use href="#map"/></svg><svg><use href="#cube"/></svg><svg><use href="#layers"/></svg><svg><use href="#get"/></svg></em><svg class="chev" aria-hidden="true"><use href="#chev"/></svg></button>
+<div class="group" id="g1" role="group" aria-labelledby="t1">
 <a href="/review/"><svg aria-hidden="true"><use href="#map"/></svg><b>互動圖面</b><small>全區與 A–J 分區圖說</small></a>
 <a href="/review/spatial-review/"><svg aria-hidden="true"><use href="#cube"/></svg><b>6DoF 空間審查</b><small>檢視全區空間關係</small></a>
 <a href="/control/?z=3&amp;zone=A"><svg aria-hidden="true"><use href="#layers"/></svg><b>專業控制中心</b><small>拆解 A 棟構件</small></a>
 <a href="/downloads/"><svg aria-hidden="true"><use href="#get"/></svg><b>圖面下載</b><small>DWG、PDF 原檔</small></a>
-</div></div>
-<a class="dive" href="#story"><span>鯤與建築</span><svg><use href="#down"/></svg></a>
+</div></nav>
+<div class="tools"><a class="dive kh-tip up" href="#story" aria-label="鯤與建築"><svg><use href="#down"/></svg></a><button id="swim" type="button" aria-label="暫停水波與光影" hidden></button></div>
 </section>
 
 <main><section id="story" class="wrap"><div class="intro"><p class="eye">從莊子的鯤，到建築的誕生</p><h2>北冥有魚，其名為鯤。</h2><p class="src">出自《莊子・逍遙遊》</p><p id="note" aria-live="polite"></p>
