@@ -13,6 +13,10 @@ const NS='kunhai.meeting.v1'
 try{draft=JSON.parse(sessionStorage.getItem(NS)||'{}')||{};stored=JSON.parse(localStorage.getItem(NS+'.views')||'[]').filter(v=>v&&typeof v.url==='string'&&v.url.startsWith(location.origin+'/meeting/?zone=')).slice(0,20)}catch{}
 const agenda=keys
 const nd=()=>book[s.zone],sheet=()=>sheets[nd()[1]],isA=()=>s.zone==='A',isModel=()=>isA()&&s.model&&!s.low&&s.mode!=='picture',reg=()=>s.mode==='registered',cmp=()=>s.mode==='compare',dual=()=>cmp()&&isA()&&!s.low,photo=()=>s.mode==='picture'||(isA()&&s.low),dotPoint=k=>SITE.zones[k]?.[1]||null
+const serviceLink=()=>{
+ const i=Math.max(0,['zh-Hant','en','ja','ko'].indexOf(new URLSearchParams(location.search).get('lang')||document.documentElement.lang))
+ return '<a id="serviceA" href="/visit-flow/?node=restaurant&amp;lang='+['zh-Hant','en','ja','ko'][i]+'" style="min-height:44px;white-space:normal;height:auto;flex-wrap:wrap;max-width:100%">'+["A 親子餐廳・預約", "A Family restaurant · reservations", "A 親子レストラン・予約", "A 가족 식당 · 예약"][i]+' <small>'+["營運構想／待確認", "Operating concept · pending review", "運営構想・要確認", "운영 구상 · 확인 필요"][i]+'</small></a>'
+}
 const thermalLink=()=>{
  const i=Math.max(0,['zh-Hant','en','ja','ko'].indexOf(new URLSearchParams(location.search).get('lang')||document.documentElement.lang))
  return '<a class="action" id="thermalA" target="_blank" rel="noopener noreferrer" href="https://kunhai-bipv-thermal.pages.dev/?lang='+['zh-Hant','en','ja','ko'][i]+'" style="min-height:44px;white-space:normal;height:auto;flex-wrap:wrap;max-width:100%">'+["BIPV 屋頂熱分析 ↗", "BIPV roof heat ↗", "BIPV 屋根熱解析 ↗", "BIPV 지붕 열 분석 ↗"][i]+' <small>'+["情境試算，非現場實測", "Scenario, not site data", "試算・実測値ではありません", "시나리오 계산 · 실측 아님"][i]+'</small></a>'
@@ -508,7 +512,7 @@ dialog.addEventListener('close',()=>dialog.classList.remove('palette'))
 on('layers',layers)
 function more(){
  const aux=nd()[7],links=aux?'<a id="also" target="_blank" rel="noopener" href="/plates/'+aux+'.jpg">'+s.zone+'　'+nd()[8]+' JPG '+aux+' ↗</a>':''
- modal('圖面、模型與操作','<div class="actions">'+(isA()?thermalLink()+f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">桌上 AR · V3</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
+ modal('圖面、模型與操作','<div class="actions">'+(isA()?thermalLink()+serviceLink()+f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">桌上 AR · V3</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
  '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。'+boundary+'</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–J 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 以分區審閱頁的驗收清單為準。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
  on('table',openAR);on('qa',()=>showList(0));on('picture',()=>{close();select('A');changeMode('picture')});on('lite',()=>{close();toggleLow()})
 }
