@@ -158,29 +158,3 @@ dialog{color:var(--ink);border:0;padding:0}
 @media(max-width:360px){.home .fold i{display:none}.home .fold{padding-left:13px;font-size:15px}.glass,.home #play{font-size:15px;gap:7px}.cta .glass svg{display:none}.group a{column-gap:7px;padding:7px 8px}.mark :is(b,em){font-size:18px}}
 html:not(:lang(zh)) .home .fold,html:not(:lang(zh)) .cta>*{letter-spacing:0}@media(max-width:600px){html:not(:lang(zh)) .home .fold{font-size:14px}html:not(:lang(zh)) .mark em{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel img.cam{animation-duration:1ms!important}.reel img{transition:none}#pelagic{transform:none!important}.home .chev{animation:none!important}.group,.group.open{transition:none;transform:none}}
-
-/* DESKTOP ONLY, 3.5.0 (phones, tablets, portrait and low screens still look like 3.4.0 until TONY has confirmed this one).
-   Metal title, two lines that ride the swell at two depths (deck.js splits them), a glass start button, and the architect meeting that only shows when someone comes near the start button. */
-@media(orientation:landscape) and (min-width:1141px) and (min-height:700px) and (hover:hover){
-.hero{max-width:none}
-.hero h1{width:fit-content;padding:.03em .12em .1em 0;letter-spacing:.12em;color:transparent;text-shadow:none;
-background:linear-gradient(104deg,#fff0 43%,#ffffffe6 48.5%,#f2fffb 50%,#ffffffb3 51.5%,#fff0 57%) 100% 0/260% 100% no-repeat,linear-gradient(177deg,#fff 20%,#dbeaef 34%,#a3c0cc 48%,#7c9fb0 53%,#eefafb 57%,#c3d9e0 70%,#86a9b8 84%);-webkit-background-clip:text;background-clip:text;
-filter:drop-shadow(0 -.6px 0 #ffffffa6) drop-shadow(0 1.6px 0 #06364d) drop-shadow(0 5px 16px #00192ba6);animation:sheen 10s 1s infinite cubic-bezier(.45,.1,.4,1) backwards}
-.hero h1 span{margin-left:.17em}
-.afloat>:is(.verse,.lead){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.swell{display:block!important}.swell p{width:fit-content;animation:drift 13s infinite alternate ease-in-out}.swell i{display:inline-block;font-style:normal;white-space:pre;animation:bob 6.4s infinite ease-in-out;animation-delay:calc(var(--i)*-.34s)}
-.swell .near{--a:.13em;--d:8px;font-size:clamp(22px,2vw,27px);font-weight:560;letter-spacing:.15em;line-height:1.5;margin-top:10px;color:#fff;text-shadow:0 1px 4px #001626cc,0 4px 16px #001f32b8}
-.swell .far{--a:.15em;--d:-5px;max-width:34em;font-size:16px;line-height:1.7;letter-spacing:.05em;margin:3px 0 0 4.6em;color:#bfdfe7;opacity:.88;text-shadow:0 1px 8px #001a2c;animation-duration:17s}.swell .far i{animation-duration:8.2s;animation-delay:calc(var(--i)*-.3s - 2s)}
-#opening:has(#swim.paused) :is(h1,.swell p,.swell i){animation-play-state:paused}
-.cta{position:relative;z-index:1;gap:12px;margin:4px 0 0 -14px;padding:14px 22px 22px 14px}
-.home #play{gap:14px;min-height:58px;padding:6px 30px 6px 9px;font-size:19px;color:#fff;text-shadow:0 1px 3px #00182bb3;background:linear-gradient(155deg,#ffffff66,#c9fbee2b 46%,#ffffff47);border-color:#ffffffcc;-webkit-backdrop-filter:var(--kh-blur);backdrop-filter:var(--kh-blur);box-shadow:var(--kh-shade),0 0 0 5px #d3fff11a,0 0 36px #a8f4e247}
-#play i{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:linear-gradient(150deg,#fff,#a8f4e2);box-shadow:inset 0 -6px 10px -6px #2fb9a9,0 2px 10px #0018274d}#play i:before{content:"";border:8px solid transparent;border-left:13px solid #04405a;border-right:0;translate:2px}
-.home #play:hover{background:linear-gradient(155deg,#ffffff8f,#d9fff54d 46%,#ffffff6b)}
-.cta .glass{min-height:58px;opacity:0;transform:translateX(-18px);pointer-events:none;transition:opacity .9s 1.3s,transform .9s 1.3s,background .25s,border-color .25s}
-.cta:is(:hover,:has(:focus-visible)) .glass{opacity:1;transform:none;pointer-events:auto;transition-delay:.1s,.1s,0s,0s}
-}
-.swell{display:none}
-@keyframes sheen{0%,8%{background-position:100% 0,0 0}58%,to{background-position:0 0,0 0}}
-@keyframes drift{from{transform:translateX(calc(var(--d)*-1))}to{transform:translateX(var(--d))}}
-@keyframes bob{0%,to{transform:translateY(var(--a)) rotate(-1.2deg)}50%{transform:translateY(calc(var(--a)*-1)) rotate(1.2deg)}}
-@media(prefers-reduced-motion:reduce){.hero h1,.swell p,.swell i{animation:none!important}.cta .glass{transform:none!important}}
