@@ -13,6 +13,10 @@ const NS='kunhai.meeting.v1'
 try{draft=JSON.parse(sessionStorage.getItem(NS)||'{}')||{};stored=JSON.parse(localStorage.getItem(NS+'.views')||'[]').filter(v=>v&&typeof v.url==='string'&&v.url.startsWith(location.origin+'/meeting/?zone=')).slice(0,20)}catch{}
 const agenda=keys
 const nd=()=>book[s.zone],sheet=()=>sheets[nd()[1]],isA=()=>s.zone==='A',isModel=()=>isA()&&s.model&&!s.low&&s.mode!=='picture',reg=()=>s.mode==='registered',cmp=()=>s.mode==='compare',dual=()=>cmp()&&isA()&&!s.low,photo=()=>s.mode==='picture'||(isA()&&s.low),dotPoint=k=>SITE.zones[k]?.[1]||null
+const thermalLink=()=>{
+ const i=Math.max(0,['zh-Hant','en','ja','ko'].indexOf(new URLSearchParams(location.search).get('lang')||document.documentElement.lang))
+ return '<a class="action" id="thermalA" target="_blank" rel="noopener noreferrer" href="https://kunhai-bipv-thermal.pages.dev/?lang='+['zh-Hant','en','ja','ko'][i]+'" style="min-height:44px;white-space:normal;height:auto;flex-wrap:wrap;max-width:100%">'+["BIPV 屋頂熱分析 ↗", "BIPV roof heat ↗", "BIPV 屋根熱解析 ↗", "BIPV 지붕 열 분석 ↗"][i]+' <small>'+["情境試算，非現場實測", "Scenario, not site data", "試算・実測値ではありません", "시나리오 계산 · 실측 아님"][i]+'</small></a>'
+}
 const f06='<a data-f06 class="action" hreflang="zh-Hant" href="/meeting/v3/?variant=pair&amp;view=close">V3 · 第六榀材質對照（繁中） ↗</a>'
 const f06Detail='<div class="actions">'+f06+'</div><p class="hint">KH-A-STR-003/F06 為本次審閱子件。白色為原案，銅色僅供試樣討論。</p>'
 const views=['連續圓拱與半透明光電玻璃','入口前庭','餐廳室內','池岸與留空','獨立鯨尾','入口平視・分枝拱架與採光屋面','水岸日景・步道與入口','同視角夕照・水岸與餐廳','鳥瞰・留空、餐廳與獨立翹尾']
@@ -39,7 +43,7 @@ function remember(){
 // A previously cached meeting shell can still request the current module.
 if($('field'))on('field',remember);
 on('longTake',remember);on('road',remember);on('sceneDoor',remember);on('priority',remember)
-$('priority').onclick=()=>{remember();modal('A 區・優先參考','<p>連續圓弧、白色分枝拱架、兩側落地玻璃與無中柱空間為首要意向。中央接合構件截面待技師確認。</p><h3>York University Station</h3><p>雙曲次架、分片編碼與安裝公差</p><h3>Gosford Gate</h3><p>冷成型鋼分片與弧面接縫</p><h3>Angelo Caputo’s Fresh Markets</h3><p>鋼主梁、雙曲次架與接頭</p><h3>The Whale</h3><p>觀景動線與可步行屋頂的構造差異</p><div class="actions"><a class="action" id="sourceCases" href="/review/structures/?lang=zh-Hant#priority">開啟案例與原圖來源</a></div>');return false}
+$('priority').onclick=()=>{remember();modal('A 區・優先參考','<div class="actions">'+thermalLink()+'</div><p>連續圓弧、白色分枝拱架、兩側落地玻璃與無中柱空間為首要意向。中央接合構件截面待技師確認。</p><h3>York University Station</h3><p>雙曲次架、分片編碼與安裝公差</p><h3>Gosford Gate</h3><p>冷成型鋼分片與弧面接縫</p><h3>Angelo Caputo’s Fresh Markets</h3><p>鋼主梁、雙曲次架與接頭</p><h3>The Whale</h3><p>觀景動線與可步行屋頂的構造差異</p><div class="actions"><a class="action" id="sourceCases" href="/review/structures/?lang=zh-Hant#priority">開啟案例與原圖來源</a></div>');return false}
 on('visual',()=>{if(photo()&&s.low&&isA()){toggleLow();changeMode('paired')}else {if(photo()&&isA())s.model=true;changeMode(photo()?'paired':'picture')}})
 on('photo',()=>{s.focus=s.focus?'':'right';sync()})
 on('nextPic',()=>shiftPhoto(1));on('prevPic',()=>shiftPhoto(-1))
@@ -504,7 +508,7 @@ dialog.addEventListener('close',()=>dialog.classList.remove('palette'))
 on('layers',layers)
 function more(){
  const aux=nd()[7],links=aux?'<a id="also" target="_blank" rel="noopener" href="/plates/'+aux+'.jpg">'+s.zone+'　'+nd()[8]+' JPG '+aux+' ↗</a>':''
- modal('圖面、模型與操作','<div class="actions">'+(isA()?f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">桌上 AR · V3</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
+ modal('圖面、模型與操作','<div class="actions">'+(isA()?thermalLink()+f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">桌上 AR · V3</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
  '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。'+boundary+'</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–J 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 以分區審閱頁的驗收清單為準。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
  on('table',openAR);on('qa',()=>showList(0));on('picture',()=>{close();select('A');changeMode('picture')});on('lite',()=>{close();toggleLow()})
 }

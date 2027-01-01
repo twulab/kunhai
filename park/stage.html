@@ -152,7 +152,7 @@ body.failed #loading{gap:10px;overflow:auto}
 <button id="sun">日景</button><button id="reset" aria-label="返回餐廳" title="返回餐廳"><svg viewBox="0 0 24 24"><path d="M4 5V11H10M4 11A8 8 0 1 1 6 18"/></svg></button></footer>
 <dialog id="help" aria-labelledby="head">
 <div class="cover"><h2 id="head">全園漫遊</h2><button id="close" aria-label="回到園區">×</button></div>
-<nav class="links"><a id="zoneDoor" href="/worlds/ad/"><b id="zoneId">A</b><span>開啟分區 3D</span></a><a id="studyDoor" hreflang="zh-Hant" href="/park/lake/">環池步道與光電</a><a id="meeting" href="/meeting/">建築師會議</a>
+<nav class="links"><a id="zoneDoor" href="/worlds/ad/"><b id="zoneId">A</b><span>開啟分區 3D</span></a><a id="thermalA" target="_blank" rel="noopener noreferrer" href="https://kunhai-bipv-thermal.pages.dev/?lang=zh-Hant" hidden style="grid-column:1/-1;flex-direction:column;text-align:center"><b></b><small></small></a><a id="studyDoor" hreflang="zh-Hant" href="/park/lake/">環池步道與光電</a><a id="meeting" href="/meeting/">建築師會議</a>
 <button id="watch"><span>巡遊片段</span> · 27″</button><a id="film" href="/voyage/">水岸長鏡頭</a><a id="stops" href="/tour/">全區導覽</a><a id="front" href="/">首頁</a></nav>
 <p>按巡遊沿環線前進。拖曳轉向，左側搖桿移動。飛行可雙指張合、平移、升降及旋轉，也能用右側升降鍵。</p><p>WASD 移動，Q／E 升降，Z／X 傾側。空白鍵巡遊，Esc 復位。飛行可穿越物件，環線含草地，不代表通行安全。</p><p id="zoneBoundary">K 區｜不納入本期公共遊憩與停車規劃，界線待確認。</p><p class="caveat">V2 A1-02 局部座標僅供概念對照。手繪界線差異待測量，東西計畫道路未開闢。北簷與停車帶重疊。E、I 鋪面局部接觸，I 展示位置略調。J 雙圈號待核，K 未定位。</p></dialog>
 <dialog id="movie" aria-label="巡遊片段"><div class="cover"><b><span>原線</span> · A → G → D　<small>靜音 · 概念示意</small></b><button id="dismiss" aria-label="關閉">×</button></div>
@@ -758,6 +758,8 @@ function studyLink(z){
 }
 studyLink(originZone)
 function point(z){
+ const lab=$('thermalA');lab.hidden=z!=='A';lab.style.display=lab.hidden?'none':'flex'
+ lab.href='https://kunhai-bipv-thermal.pages.dev/?lang='+lang;lab.firstChild.textContent=["A 親子餐廳 · BIPV 屋頂熱分析 ↗", "A Family restaurant · BIPV roof heat ↗", "A 親子レストラン · BIPV 屋根熱解析 ↗", "A 가족 식당 · BIPV 지붕 열 분석 ↗"][locale];lab.lastChild.textContent=["情境試算，非現場實測", "Scenario, not site data", "試算・実測値ではありません", "시나리오 계산 · 실측 아님"][locale]
  studyLink(z)
  $('zoneDoor').href=zoneURL(z);$('zoneId').textContent=z+' · '
  $('film').href='/voyage/?zone='+z;$('meeting').href=meetingURL(z)

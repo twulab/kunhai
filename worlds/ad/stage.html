@@ -17,7 +17,7 @@
 <option value="zh-Hant">繁中</option><option value="en">EN</option><option value="ja">日本語</option><option value="ko">한국어</option>
 </select>
 </header>
-<div id="heading"><div id="edition"></div><h1></h1><p id="status" data-t="short"></p><div id="viewStudy"></div></div>
+<div id="heading"><div id="edition"></div><h1></h1><p id="status" data-t="short"></p><div id="viewStudy"></div><a id="thermalA" target="_blank" rel="noopener noreferrer" href="https://kunhai-bipv-thermal.pages.dev/?lang=zh-Hant" hidden style="display:none;align-items:start;justify-content:center;flex-direction:column;pointer-events:auto;background:#0a2e35dc;color:#ecfffc;border:1px solid #cefff578;text-shadow:none;text-align:left;line-height:1.32;min-height:44px;max-width:60vw;padding:5px 12px;border-radius:14px;margin-top:6px;text-decoration:none;font-size:14px"><b></b><small style="color:#c3e9e4"></small></a></div>
 <section id="tools" class="glass">
 <button id="layers" data-label="layers"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button>
 <button id="photo" data-label="photo"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="8.5" r="1"/></svg></button>
@@ -62,6 +62,9 @@
  const u=new URL(location.href),l=document.documentElement.lang,z=u.searchParams.get('zone')||'A';
  const key=/^[A-K]$/.test(z)?z:'A'
  a.textContent=({en:'Walk',ja:'散策',ko:'산책'})[l]||'漫遊'
+ const t=document.getElementById('thermalA'),i=Math.max(0,['zh-Hant','en','ja','ko'].indexOf(l))
+ t.hidden=key!=='A';t.style.display=t.hidden?'none':'inline-flex'
+ t.href='https://kunhai-bipv-thermal.pages.dev/?lang='+l;t.firstChild.textContent=["BIPV 屋頂熱分析 ↗", "BIPV roof heat ↗", "BIPV 屋根熱解析 ↗", "BIPV 지붕 열 분석 ↗"][i];t.lastChild.textContent=["情境試算，非現場實測", "Scenario, not site data", "試算・実測値ではありません", "시나리오 계산 · 실측 아님"][i]
  a.title=({en:'Park walk',ja:'園内散策',ko:'공원 산책'})[l]||'全園漫遊'
  a.href='/park/?from=ad&lang='+encodeURIComponent(l)+'&entry='+key+'#zone='+key
 }update();new MutationObserver(update).observe(document.documentElement,{attributeFilter:['lang']});window.addEventListener('load',update);a.addEventListener('click',update)})()
