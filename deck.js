@@ -32,7 +32,7 @@ addEventListener('pagehide', () => set(-1));
 })();
 
 /* Desktop: the two lines under the title ride the swell. A moving copy is made letter by letter (word by word in English and Korean);
-   the real lines stay for screen readers, translation and every other layout. The comma in the first line becomes a space. */
+   the real lines stay for screen readers, translation and every other layout. The comma in the first line becomes a narrow space. */
 (() => {
 'use strict';
 const hero = document.querySelector('.hero'), copy = document.createElement('div'), lines = [['.verse', 'near'], ['.lead', 'far']];
@@ -40,7 +40,7 @@ copy.className = 'swell'; copy.translate = false; copy.setAttribute('aria-hidden
 function float() {
   const words = /^(en|ko)/.test(document.documentElement.lang);
   copy.replaceChildren(...lines.map(([from, name], n) => {
-    const p = document.createElement('p'), text = hero.querySelector(from).textContent.trim(), t = n ? text : text.replace(/\s*[，、]\s*/g, '\u3000');
+    const p = document.createElement('p'), text = hero.querySelector(from).textContent.trim(), t = n ? text : text.replace(/\s*[，、]\s*/g, '\u2005');
     p.className = name;
     (t.match(words ? /\S+\s*/g : /\S[，。、！？」』]*\s*/gu) || []).forEach((s, i) => {const c = document.createElement('i'); c.textContent = s; c.style.setProperty('--i', words ? i * 3 : i); p.append(c);});
     return p;
