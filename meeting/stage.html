@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="/mobile-wayfinding.css"><script defer src="/plates/view.js"></script><script defer src="/mobile-wayfinding.js?k=233"></script>
+<meta name="referrer" content="same-origin"><meta name="theme-color" content="#111b21">
+<title>建築師會議｜鯤海遊憩生態教育園區</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./desk.css"><script type="module" src="./room.js?k=233"></script>
+<style>
+.mast #field{border:1px solid #b3f0df77;color:#bfece0;padding:0 12px;gap:0}
+#field svg{margin-right:7px}
+@media(max-width:1460px){.mast .identity span{display:none}}
+@media(max-width:1180px){.mast .long,.mast #field span{display:none}.mast #field{padding-inline:8px}.mast nav{gap:4px}}
+@media(max-width:1020px){.mast #field svg{display:none}.mast #field{padding-inline:5px;font-size:15px}.mast .identity{display:none}}
+@media(max-width:550px){.mast #field{width:44px;padding:0}.mast .mark{font-size:0;letter-spacing:0;min-width:44px}.mast .mark span[data-i]{display:inline-flex}.mast nav{gap:3px}}
+@media(max-width:389px){.mast nav{gap:0}.mast{padding-inline:2px;gap:0}}
+@media(max-width:359px){.mast nav{overflow-x:auto}.mast nav>*{flex-shrink:0}}
+#room #compareF06{position:absolute;left:10px;bottom:9px;min-width:44px;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:#0c3235e8;color:#f6fff9;box-shadow:0 2px 12px #11242225;border:1px solid #ffffff88;font:600 14px/1.3 system-ui;text-decoration:none;backdrop-filter:blur(8px)}
+#room #compareF06[hidden]{display:none}
+#room #compareF06:hover{background:#07554e}
+#room #compareF06 b{font:600 13px ui-monospace,monospace;color:#baf4df;letter-spacing:.04em}
+@media(max-width:700px),(max-height:540px){#room #compareF06{left:6px;bottom:6px;padding:0 9px;font-size:13px;gap:5px}#compareF06 .extra{display:none}}
+</style><style>@media(max-width:550px){.mast #longTake span:first-child{display:none}.mast #longTake strong{font-size:14px}}</style></head>
+<body>
+<main id="room">
+<header class="mast">
+<a href="/" class="mark" aria-label="鯤海遊憩生態教育園區，返回首頁"><span data-i="back"></span>KUNHAI</a>
+<div class="identity"><strong>建築師會議</strong><span>鯤海遊憩生態教育園區</span></div>
+<nav aria-label="會議工具">
+<a id="field" title="全園連續漫遊 · 6DoF" aria-label="全園連續漫遊" href="/park/?from=meeting&entry=A#zone=A"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg><span>全園</span>漫遊</a>
+<a id="longTake" title="水岸長鏡頭・3 分 49 秒" aria-label="水岸長鏡頭，3 分 49 秒" href="/voyage/?zone=A"><span data-i="play"></span><span>長鏡頭</span><strong>影片</strong></a>
+<button id="host" class="primary" title="開始主持議程"><span data-i="play"></span><b>主持<span class="long">議程</span></b></button>
+<button id="notes" aria-label="議程、Q&A 與會議紀錄" title="議程、Q&A 與會議紀錄 (N)"><span data-i="note"></span><b>紀錄與 Q&A</b></button>
+<button id="share" aria-label="空間書籤" title="儲存或複製空間書籤 (S)"><span data-i="bookmark"></span><b>空間書籤</b></button>
+<button id="full" aria-label="投影全螢幕" title="投影全螢幕 (Enter)"><span data-i="full"></span><b>投影</b></button>
+<button id="more" aria-label="更多工具與使用說明" title="更多工具與使用說明"><span data-i="more"></span></button>
+</nav>
+</header>
+<div class="rail">
+<div class="railTitle"><span>分區索引</span><span> A — J </span></div>
+<nav id="zones" aria-label="固定分區目錄"></nav>
+<div class="railEnd"><a href="/review/?lang=zh-Hant" id="review">開啟互動圖面 <span data-i="out"></span></a></div>
+</div>
+<section id="current" aria-label="當前分區與圖面">
+<div class="focus">
+<em id="key">A</em>
+<div><h1 id="place" aria-live="polite">親子餐廳</h1><p id="stamp"></p></div>
+</div>
+<div class="status"><b id="state"></b><span id="scope"></span></div>
+<div class="docs">
+<button id="modelAR" class="glass">AR</button><a id="sceneDoor" aria-label="3D 場景">3D<span>場景 ↗</span></a><a id="extra" target="_blank" rel="noopener" hidden></a>
+<a id="pdf" target="_blank" rel="noopener" class="glass"><span data-i="pdf"></span><b>看圖 JPG</b><span class="tail" data-i="out"></span></a>
+</div>
+</section>
+<div class="stage" id="stage">
+<section class="panel" id="left" aria-label="平面定位">
+<div class="cap"><h2><small id="n1">01</small><span id="caption1">全區平面</span></h2><div class="paneChoice"><button class="minor" id="visual">效果圖</button><a id="road" class="minor" href="/worlds/ad/?zone=A&amp;view=7&amp;lang=zh-Hant&amp;from=meeting" hidden>餐廳道路 ↗</a><a id="priority" class="minor" href="/review/structures/?lang=zh-Hant#priority">優先參考</a><button id="planMode" class="minor">原圖底圖</button><button aria-label="放大檢視左圖" class="fitLeft" data-i="expand"></button></div></div>
+<div id="flat" class="viewport">
+<canvas tabindex="0" id="plan" aria-label="全區平面圖，可拖曳縮放，點選圈號定位"></canvas>
+<canvas tabindex="0" id="twin" hidden aria-label="有中央圓管的拱架示意"></canvas>
+<div id="planPins" class="pins"></div>
+<div id="meter"></div>
+<div class="zoom"><button data-zoom="1.3" aria-label="放大左圖" data-i="plus"></button><button data-zoom=".76923" aria-label="縮小左圖" data-i="minus"></button></div>
+</div>
+<div class="caption" id="foot1"></div>
+</section>
+<section class="panel" id="right" aria-label="立體檢視">
+<div class="cap"><h2><small id="n2">02</small><span id="caption2">立體檢視</span></h2><div class="paneChoice"><button class="minor" id="prevPic" aria-label="上一張效果圖">←</button><button class="minor" id="describe">圖說</button><button class="minor" id="nextPic" aria-label="下一張效果圖">→</button><button class="minor" id="align" class="minor">疊圖</button><button id="basis" class="minor" hidden>回基地</button><button id="layers" aria-label="圖層與模型視角" title="圖層與模型視角" data-i="layers"></button><button aria-label="放大檢視右圖" class="fitRight" data-i="expand"></button></div></div>
+<div id="space" class="viewport">
+<canvas id="volume" tabindex="0" aria-label="基地 3D，拖曳轉向，選擇圈號即可同步平面" hidden></canvas>
+<canvas id="owner" tabindex="0" aria-label="分枝拱方案 3D，拖曳轉向，點構件辨識分層"></canvas>
+<canvas id="still" tabindex="0" aria-label="低運算平面參照" hidden></canvas>
+<img id="photo" draggable="false" alt="業主偏好外觀的概念示意圖" hidden>
+<a hidden id="compareF06" href="/meeting/v3/?variant=pair&amp;view=close" hreflang="zh-Hant" aria-label="V3 繁中，第六榀材質對照，白色與試色銅，僅供討論" title="繁中 · KH-A-STR-003/F06 · 白色原案與銅色試樣"><b>V3</b><span>第六榀<span class="extra">材質</span>對照</span> ↗</a>
+<canvas id="registered" aria-label="A2 底層正投影" hidden></canvas><canvas id="overlay" hidden></canvas><div id="volumePins" class="pins"></div>
+<div id="loader" role="status">載入立體模型…</div>
+<div id="modelTools" class="zoom"><button data-zoom="1.23" aria-label="放大右圖" data-i="plus"></button><button data-zoom=".813008" aria-label="縮小右圖" data-i="minus"></button></div>
+<div id="cross" hidden></div><button id="layerName" hidden></button>
+</div>
+<div id="foot2" class="caption"></div>
+</section>
+</div>
+<section id="prompt"><div><b id="phase">本區討論</b><strong id="count"></strong></div><p id="question"></p><button class="glass" id="record"><span data-i="note"></span>紀錄與 Q&A</button></section>
+<nav class="dock" aria-label="主持與視角操作">
+<div>
+<button id="prev" aria-label="上一區" title="上一區 (←)"><span data-i="back"></span><b>上一區</b></button>
+<button id="overview" title="回全區 (Home)"><span data-i="site"></span>全區</button>
+<button id="next" aria-label="下一區" title="下一區 (→)"><b>下一區</b><span data-i="next"></span></button>
+</div>
+<div class="secondary">
+<button id="reset" title="重設視角 (R)" aria-label="重設視角"><span data-i="reset"></span><b>重設<span class="long">視角</span></b></button>
+<button id="compare" title="方案並排 (V)" aria-pressed="false"><span data-i="pair"></span><b>並排<span class="long">比較</span></b></button>
+<button id="eco" title="低運算模式 (L)" aria-pressed="false"><span data-i="leaf"></span><b>低運算</b></button>
+</div>
+<button id="advance" class="nextTopic" hidden>下一題</button>
+</nav>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="hd"><h2 id="panelTitle"></h2><button class="cancel" data-i="x" aria-label="關閉"></button></div><div id="body"></div></dialog>
+<output id="toast" hidden role="status"></output>
+<section id="print" hidden></section>
+<noscript>請啟用 JavaScript，或直接開啟 <a href="/plates/03.jpg">A1-02 全區圖面</a>。</noscript>
+</body></html>
