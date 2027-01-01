@@ -31,11 +31,11 @@ body.home{margin:0;color:var(--ink);background:var(--deep);font:400 17px/1.7 sys
 /* opening. The picture is placed so that the whole whale, tail to fin, stands between the top bar and the lowest row.
    The whale fills 14% to 98.3% of the wide picture's width and 23% to 85.7% of its height; 2% to 98% and 28% to 69% of the tall one. --low is the room kept below it. */
 #opening{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;display:grid;grid-template:"hero hero" auto "cta cta" auto ". ." 1fr "deck tools" auto/minmax(0,1fr) auto;column-gap:16px;
---low:92px;--tip:66px;--H:min(calc((100*var(--sh) - var(--low) - var(--tip))/.63),calc((100*var(--sw) - 30px)/1.5));--W:calc(var(--H)*1.7768);--T:min(-8px,calc(100*var(--sh) - var(--low) - .857*var(--H)));
-padding:calc(var(--bar) + env(safe-area-inset-top)) var(--r) max(24px,env(safe-area-inset-bottom)) var(--l);background:linear-gradient(#012e5a,#01315d 52%,#012740 80%,var(--deep))}
+--low:92px;--tip:66px;--H:min(calc((100*var(--sh) - var(--low) - var(--tip))/.63),calc((100*var(--sw) - 120px)/1.5));--W:calc(var(--H)*1.7768);--T:min(-8px,calc(100*var(--sh) - var(--low) - .857*var(--H)));
+padding:calc(var(--bar) + env(safe-area-inset-top)) var(--r) max(24px,env(safe-area-inset-bottom)) var(--l);background:linear-gradient(#012e5a,#01315d 50%,#01305c)}
 #pelagic{position:absolute;z-index:-2;top:var(--T);right:-10px;width:var(--W);height:var(--H);pointer-events:none;transform:translate3d(var(--mx,0),var(--my,0),0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 #pelagic.still{transition:none;transform:none}#pelagic picture,#sun{position:absolute;inset:0;width:100%;height:100%}#pelagic img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}#gaze{position:absolute;pointer-events:none}
-#pelagic:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#01305c,#01305c00 9%),linear-gradient(0deg,#01223a,#01223a00 12%)}
+#pelagic:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#01305c,#01305c00 9%),linear-gradient(0deg,#01305c,#01305c00 12%)}
 #opening:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 52% 58% at 0 12%,#011b2e9e,transparent),linear-gradient(0deg,#011a2abf,transparent 15%)}
 .hero{grid-area:hero;padding-top:clamp(6px,3.4svh,34px);max-width:600px}
 .hero h1{font:400 clamp(42px,5vw,72px)/1.05 var(--serif);letter-spacing:.11em;margin-left:-.03em;text-shadow:0 3px 24px #00192b80}
@@ -137,7 +137,7 @@ dialog{color:var(--ink);border:0;padding:0}
 /* portrait: words above, whole whale in the middle, buttons below */
 @media(orientation:portrait){
 #opening{grid-template:"hero" auto "." 1fr "cta" auto "deck" auto "tools" auto/minmax(0,1fr);row-gap:10px;--low:204px;--H:calc(177.68*var(--sw));--W:calc(100*var(--sw));--T:min(0px,calc(100*var(--sh) - var(--low) - .69*var(--H)));padding-bottom:max(12px,env(safe-area-inset-bottom));background:linear-gradient(#013157,#014a5a 60%,#01303f 82%,var(--deep))}
-#pelagic{right:0;transform:none!important}#pelagic:after{background:linear-gradient(0deg,#013848,#01384800 20%)}
+#pelagic{right:0;width:100%;height:auto;aspect-ratio:941/1672;transform:none!important}#pelagic:after{background:linear-gradient(0deg,#013848,#01384800 20%)}
 #opening:after{background:linear-gradient(180deg,#011b2e99,transparent 26%),linear-gradient(0deg,#011a2ad9,transparent 30%)}
 .cta{justify-self:stretch;margin:0}.cta>*{flex:1}.deck{gap:10px}.tools{justify-self:center}
 .picking .cta{opacity:0;visibility:hidden}#g0,#g1{left:0;right:0;width:auto}
