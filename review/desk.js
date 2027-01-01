@@ -133,7 +133,7 @@ function setMode(m,start=false){
  map.classList.toggle('dark',m===0||m===3);$('#measure').hidden=m===3;$('#north').hidden=whale
  $('#places').hidden=m===3;const layers=$('#layers');layers.replaceChildren()
  if(m===3){
- layers.innerHTML='<p>軸距與外廓分列。展示厚度不代表樓高，尚未核定屋頂。</p><b translate="no">A2-01 · CAD</b><small>1:200　·　628 × 260 × 20.5 mm</small><a href="/ar/?zone=A&amp;from=review&amp;lang='+document.documentElement.lang+'#zones">AR · V3.0</a>'
+ layers.innerHTML='<p>軸距與外廓分列。展示厚度不代表樓高，尚未核定屋頂。</p><b translate="no">A2-01 · CAD</b><small>1:200　·　628 × 260 × 20.5 mm</small><a href="/ar/?zone=A&amp;from=review&amp;lang='+document.documentElement.lang+'#zones">AR · V3.1</a>'
  $('#read').textContent='拖曳旋轉模型';$('#scale').hidden=true
  }else{
  $('#scale').hidden=false

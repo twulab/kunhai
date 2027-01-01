@@ -1,5 +1,5 @@
 {
- "version": "3.0",
+ "version": "3.1",
  "workflow": "Design Run",
  "source": "Blender",
  "review": [
@@ -31,7 +31,8 @@
    "url": "/ar/shrine-codex/Kunhai-Shrine.glb?v=3-b0007858de",
    "sha256": "b0007858deac6325c10c13022592cfc0da82e0809ff8b88885484ea4bcbb630a",
    "bytes": 5388808
-  }
+  },
+  "version": "3.0"
  },
  "zones": {
   "A": {
@@ -89,8 +90,8 @@
     "ja": "生態学習棟",
     "ko": "생태 교육관"
    },
-   "ar": "pending",
-   "ownerConfirmation": "pending",
+   "ar": "eco",
+   "ownerConfirmation": "foundation direction only",
    "professionalReview": "pending",
    "drawing": "/review/?lang={lang}#D",
    "orbit": "/worlds/ad/?zone=D&lang={lang}&from=meeting",
@@ -215,15 +216,73 @@
   "professionalReview": "pending",
   "triangleHouse": {
    "foundationIntent": "screw-pile",
-   "placement": "pending",
-   "ar": "pending",
-   "structuralReview": "pending"
+   "placement": "illustrative west arc unit 5, counting from south",
+   "ar": "eco",
+   "structuralReview": "pending",
+   "ownerConfirmation": "foundation direction only"
   }
  },
  "changes": [
+  "D V3.1 / A-frame study and two tabletop pairs, displayed on the west arc for discussion",
   "Single verified tabletop pair for the standalone shrine",
   "Roof valley, panel seams, ridge fittings and hidden cross ties corrected",
   "Zone AR under review; registered park navigation retained",
   "Lakeside concept review updated"
- ]
+ ],
+ "eco": {
+  "version": "3.1",
+  "title": {
+   "zh-Hant": "生態教育屋・螺旋樁",
+   "en": "Ecology Center · Helical piles",
+   "ja": "生態学習館・スクリュー杭",
+   "ko": "생태 교육관 · 스크루 말뚝"
+  },
+  "page": "/worlds/eco/",
+  "state": "review-ready",
+  "zone": "D",
+  "designIntent": "A-frame study on helical piles",
+  "ownerConfirmation": "foundation direction only",
+  "cad": "floor elevation and unit count unresolved",
+  "professionalReview": "pending",
+  "placement": "unverified",
+  "surveyed": false,
+  "fly": null,
+  "triangles": 44703,
+  "variants": {
+   "whole": {
+    "tabletopMM": [
+     330.04857,
+     154.70929,
+     340.0
+    ],
+    "ios": {
+     "url": "/worlds/eco/Eco.usdz",
+     "sha256": "50a45c2e2bef96d8db8fefe40ef437732f8a1fafe7b087acd32521b0739554e7",
+     "bytes": 3202623
+    },
+    "android": {
+     "url": "/worlds/eco/Eco.glb",
+     "sha256": "651681ab23a9dc51f45e1352fac304cc922456b9d9ed2eb64b3a02cfa2bdc217",
+     "bytes": 3424132
+    }
+   },
+   "parts": {
+    "tabletopMM": [
+     323.7238,
+     237.07551,
+     570.71306
+    ],
+    "ios": {
+     "url": "/worlds/eco/Eco-parts.usdz",
+     "sha256": "b6fdd6e0b52480cfa0af696c364773b04051ff717012fbbde043c0814f09d1b8",
+     "bytes": 3202623
+    },
+    "android": {
+     "url": "/worlds/eco/Eco-parts.glb",
+     "sha256": "fb8e38f8c8dcf5639759fb37d13c785913aeb1049f8c9deb042d1d5dc4191bc9",
+     "bytes": 3424112
+    }
+   }
+  }
+ }
 }

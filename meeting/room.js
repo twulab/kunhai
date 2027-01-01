@@ -505,14 +505,15 @@ on('layers',layers)
 function more(){
  const aux=nd()[7],links=aux?'<a id="also" target="_blank" rel="noopener" href="/plates/'+aux+'.jpg">'+s.zone+'　'+nd()[8]+' JPG '+aux+' ↗</a>':''
  modal('圖面、模型與操作','<div class="actions">'+(isA()?f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">桌上 AR · V3</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
- '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。'+boundary+'</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–J 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。本區桌上 AR 待更新，請先以圖面與 3D 場景審閱。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
+ '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。'+boundary+'</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–J 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 以分區審閱頁的驗收清單為準。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
  on('table',openAR);on('qa',()=>showList(0));on('picture',()=>{close();select('A');changeMode('picture')});on('lite',()=>{close();toggleLow()})
 }
 on('more',more)
 function openAR(){
  remember()
  const k=/^[A-J]$/.test(s.zone)?s.zone:'A';
- modal(k+' 區 · V3.0','<p>本區桌上 AR 待更新。可先查看分區圖面與立體場景，或切換至已驗證的獨立模型。</p><div class="actions"><a class="action" id="arSite" href="/ar/?from=meeting&lang=zh-Hant&zone='+k+'#zones">分區審閱</a><a class="action" href="/ar/shrine-codex/?lang=zh-Hant&from=ar">神社 AR · 32 cm</a></div><p>神社為獨立造型提案，未定基地位置與實際尺寸。視覺確認後，仍需深化 CAD 及專業審查。</p>')
+ if(k==='D')return modal('D 區 · V3.1','<p>生態教育屋 · 螺旋樁。西弧南起第 5 間為示範。棟別、地坪標高與基礎設計待核。</p><div class="actions"><a class="action" id="dEco" href="/worlds/eco/?lang=zh-Hant&view=0">教育屋 3D · AR</a><a class="action" id="arSite" href="/ar/?from=meeting&lang=zh-Hant&zone=D#zones">分區審閱</a></div>')
+ modal(k+' 區 · V3.1','<p>本區桌上 AR 待更新。可先查看分區圖面與立體場景，或切換至已驗證的獨立模型。</p><div class="actions"><a class="action" id="arSite" href="/ar/?from=meeting&lang=zh-Hant&zone='+k+'#zones">分區審閱</a><a class="action" href="/ar/shrine-codex/?lang=zh-Hant&from=ar">神社 AR · 32 cm</a></div><p>神社為獨立造型提案，未定基地位置與實際尺寸。視覺確認後，仍需深化 CAD 及專業審查。</p>')
 }
 on('modelAR',openAR)
 async function fullscreen(){

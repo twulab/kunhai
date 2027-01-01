@@ -6,3 +6,9 @@
   Cache-Control: public, max-age=0, must-revalidate
 /ar/manifest.json
   Cache-Control: no-cache
+/worlds/eco/*.usdz
+  Content-Type: model/vnd.usdz+zip
+  Cache-Control: public, max-age=0, must-revalidate
+/worlds/eco/*.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: public, max-age=0, must-revalidate

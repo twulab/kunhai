@@ -15,15 +15,27 @@
 <p class="preface">依圖號核對版本，再取用原始圖檔。圖面供討論，施工前須確認核定版本。</p><style>
 #ar-zones{display:grid;grid-template-columns:154px minmax(0,1fr);gap:18px;border:1px solid #b3c8c8;background:#ffffffbc;border-radius:18px;align-items:center;padding:14px;margin:18px 0 24px;scroll-margin:84px;color:#133847}#ar-zones img{width:100%;height:auto;display:block;border-radius:12px}#ar-zones h2{margin:0 0 4px;font-size:20px}#ar-zones>div{min-width:0}#ar-zones small{display:block;white-space:normal;overflow-wrap:anywhere;font-size:15px;line-height:1.5;color:#345968}#ar-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#ar-links a{border-radius:11px;text-decoration:none;min-height:46px;display:flex;align-items:center;justify-content:center;background:#e2f0ed;color:#124a4d;font-weight:620;padding:7px 12px;font-size:15px}#ar-links a:first-child{background:#114a53;color:white}#ar-links a:hover{background:#216764;color:white}@media(max-width:690px){#ar-zones{grid-template-columns:minmax(0,1fr);padding:11px;gap:10px}#ar-zones img{display:none}#ar-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#ar-links a{padding-inline:4px;font-size:14px}#ar-links a:first-child,#ar-links a:last-child{grid-column:1/-1}}</style>
 <div id="ar-zones" translate="no"><img src="/ar/shrine-codex/hero.png" loading="lazy" alt="Shrine"><div><h2>AR　/　V3.0</h2><small></small><div id="ar-links"><a href="/ar/shrine-codex/">神社 3D · AR</a></div></div></div>
-<script>(()=>{const wrap=document.querySelector('#ar-zones')
-fetch('/ar/manifest.json?v=300').then(r=>r.json()).then(info=>{
+<style>#eco-files{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px;gap:8px;background:#fff9;color:#123843;border:1px solid #b3c8c8;border-radius:18px;margin:0 0 24px}#eco-files h2,#eco-files small,#eco-files a:first-of-type,#eco-files b{grid-column:1/-1;display:block;margin:0;white-space:normal;line-height:1.45;overflow-wrap:anywhere;color:#123843}#eco-files h2{font-size:20px}#eco-files a,#eco-files a:first-of-type{display:flex;min-height:46px;justify-content:center;align-items:center;text-align:center;border-radius:10px;padding:6px 3px;background:#e2f0ed;font:620 15px/1.35 system-ui;color:#124a4d;text-decoration:none}#eco-files a:first-of-type{background:#124a4d;color:white}#eco-files a:hover{color:white;background:#216764}#eco-files[hidden]{display:none}</style><div translate="no" id="eco-files" hidden></div><script>(()=>{const wrap=document.querySelector('#ar-zones')
+fetch('/ar/manifest.json?v=310').then(r=>r.json()).then(info=>{
  const m=info.shrine;
  function draw(){
   const code=document.documentElement.lang,i=Math.max(0,['zh-Hant','en','ja','ko'].indexOf(code))
-  wrap.querySelector('small').textContent=['神社 · 32 公分桌上模型，實地位置待確認。分區 AR 待更新。','Shrine · 32 cm model, location to be confirmed. Zone AR updates pending.','神社 · 幅 32 cm の模型、位置は確認待ち。区域 AR は更新待ちです。','신사 · 폭 32cm 모형, 위치 확인 대기 중. 구역별 AR 업데이트 예정.'][i]
+  wrap.querySelector('small').textContent=['神社 · 32 公分桌上模型，實地位置待確認。','Shrine · 32 cm model, location to be confirmed. ','神社 · 幅 32 cm の模型、位置は確認待ち。','신사 · 폭 32cm 모형, 위치 확인 대기 중. '][i]
   const links=wrap.querySelector('#ar-links');links.replaceChildren()
   for(const [href,title,file] of [[m.page+'?lang='+code,['神社 3D 與 AR','Shrine 3D & AR','神社 3D・AR','신사 3D 및 AR'][i]],[m.ios.url,'iOS · USDZ ↓','usdz'],[m.android.url,'Android · GLB ↓','glb'],['/ar/?from=downloads&lang='+code+'#zones',['分區審閱 ↗','Zone review ↗','区域別レビュー ↗','구역별 검토 ↗'][i]]]){
    const link=document.createElement('a');link.href=href;link.textContent=title;if(file)link.download='Kunhai-Shrine-03.'+file;links.append(link)
+  }
+  const e=info.eco,area=document.getElementById('eco-files')
+  if(!e||e.state!=='review-ready')return
+  const add=(tag,text)=>{let a=document.createElement(tag);a.textContent=text;area.append(a);return a}
+  area.hidden=false;area.replaceChildren()
+  add('h2','D　/　V'+e.version+'　'+e.title[code])
+  add('small',['三角屋示範。螺旋樁為方案方向，棟別與標高待核。實機 AR 擺放待測。','A-frame study. Unit and elevation pending. Device placement untested.','三角屋の例。対象棟と高さは要確認。実機配置は未検証。','시범 모형. 동 선정과 표고 검토 중. 실기기 배치 미검증.'][i])
+  add('a',['開啟教育屋 3D 與 AR','Open 3D & AR','3D・AR を開く','3D 및 AR 열기'][i]).href=e.page+'?lang='+code+'&view=0'
+  for (const key of ['whole','parts']){
+   const title=(key==='whole'?['整體模型','Assembled','全体模型','조립 모형']:['拆解模型','Exploded','分解模型','분해 모형'])[i]
+   add('b',title)
+   for(const [os,label] of [['ios','iOS · USDZ ↓'],['android','Android · GLB ↓']]){let a=add('a',label);a.download='';a.href=e.variants[key][os].url;a.setAttribute('aria-label',title+' '+label)}
   }
  }
  draw();document.addEventListener('kunhai-language',draw)

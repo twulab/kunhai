@@ -76,6 +76,12 @@ function shore(i){
   ix=next
   nodes.forEach((node,j)=>node.setAttribute('aria-pressed',''+(j===ix)))
   $('khHeading').textContent=stations[ix][2];$('khDetail').textContent=stations[ix][3]
+  if(ix===stations.length-1){
+   const link=document.createElement('a');link.id='khEco';link.href='/worlds/eco/?lang='+['zh-Hant','en','ja','ko'][i]+'&view=0'
+   link.style.cssText='display:flex;min-height:44px;align-items:center;text-decoration:underline;color:inherit;font-weight:650'
+   link.textContent=t('三角屋與螺旋樁 · 3D / AR ↗|A-frame & piles · 3D / AR ↗|三角屋と杭 · 3D / AR ↗|삼각형 주택과 말뚝 · 3D / AR ↗')
+   $('khDetail').append(link)
+  }
  }
  function stop(){running=false;cancelAnimationFrame(raf);$('khRun').setAttribute('aria-pressed','false');$('khRun').textContent=reduced.matches?t('下一站|Next stop|次の地点|다음 지점'):run}
  function tick(now){

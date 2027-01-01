@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f9f5">
+<title>KUNHAI · D / 生態教育屋</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="world.css">
+</head>
+<body>
+<header>
+  <a id="home" href="/" aria-label="KUNHAI">
+    <svg viewBox="0 0 42 28" aria-hidden="true"><path d="M1 4C13 3 16 6 21 13C26 6 29 3 41 4C38 11 33 15 26 15L23 25H19L16 15C9 15 4 11 1 4Z" fill="#0c4b50"/><circle cx="21" cy="4" r="3" fill="#da5339"/></svg><span>KUNHAI</span>
+  </a>
+  <nav data-a="documents">
+    <button id="location" data-media="location" data-a="location"><i data-icon="pin"></i><span data-t="location"></span></button>
+    <button id="compare" data-a="gallery"><i data-icon="photo"></i><span data-t="gallery"></span></button>
+    <button id="ar" data-a="ar" aria-controls="panel"><i data-icon="cube"></i><span>AR</span></button>
+  </nav>
+  <div class="links">
+    <a id="world" href="/worlds/ad/?zone=D" data-a="world"><i data-icon="tour"></i><span data-t="world"></span><b>D</b></a>
+    <a id="park" href="/park/#zone=D" data-a="park"><i data-icon="plan"></i><span data-t="park"></span></a>
+    <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">EN</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+  </div>
+</header>
+<main id="stage">
+  <img alt="" id="still" src="day.jpg" fetchpriority="high">
+  <canvas tabindex="0" id="view" aria-describedby="guidance"></canvas>
+  <div id="shade"></div>
+  <div id="study">
+    <div id="tag"><b></b><span id="status" data-t="proposal"></span></div>
+    <div id="tools">
+      <button id="sliceMode" data-icon="slice" data-a="slice"><span data-t="slice"></span></button>
+      <button id="explodeMode" data-icon="layers" data-a="explode"><span data-t="explode"></span></button>
+    </div>
+    <div id="adjust" hidden>
+      <div><label for="amount" id="dimension"></label><output id="value" for="amount"></output></div>
+      <input id="amount" type="range" min="0" max="100" step="1" value="50">
+    </div>
+  </div>
+  <div id="message" role="status" data-t="loading"></div>
+  <div id="actions">
+    <button id="sun" data-a="light"></button>
+    <button id="plus" data-icon="plus" data-a="plus"></button>
+    <button id="minus" data-icon="minus" data-a="minus"></button>
+    <button id="reset" data-icon="reset" data-a="reset"></button>
+    <button id="help" data-icon="help" data-a="help" aria-controls="panel"></button>
+  </div>
+  <div id="caption">
+    <div class="index"><i></i>D &nbsp;/&nbsp; <span id="scope"></span></div>
+    <h1 data-t="title"></h1>
+    <div id="pose" aria-live="polite"></div>
+  </div>
+  <button id="walk" data-icon="walk" data-a="explore"><span data-t="explore"></span></button>
+  <div id="stick" role="group" hidden><i></i></div>
+  <div id="track"></div>
+</main>
+<footer>
+  <button id="play"><i></i><span></span></button>
+  <div id="shots" role="group" data-a="shots"></div>
+  <button id="info" data-a="info" aria-controls="panel"><i data-icon="layers"></i><span data-t="info"></span></button>
+</footer>
+<aside id="panel" hidden aria-labelledby="heading">
+  <div class="bar"><h2 id="heading"></h2><button id="close" data-icon="close" data-a="close"></button></div>
+  <div id="paper">
+    <section id="methods">
+      <h3 data-t="layers"></h3>
+      <div id="layers"></div>
+      <p id="auto" class="note" data-t="auto"></p>
+      <h3 data-t="intent"></h3><p data-t="intentCopy"></p>
+      <h3 data-t="support"></h3><p data-t="supportCopy"></p>
+      <h3 data-t="pending"></h3><p data-t="pendingCopy"></p><p class="note" data-t="fittingsCopy"></p>
+      <h3 data-t="basis"></h3><p data-t="basisCopy"></p>
+      <div id="sources">03 · A1-02 · 115/07/15
+11 · A2-05 · 115/02/26
+19 · A3-04 · 115/05/21
+31 · A4-03 · 115/03/13</div>
+      <p data-t="conflict"></p>
+      <button id="seePlan" data-media="location" data-icon="pin"><span data-t="location"></span></button>
+    </section>
+    <section id="instructions" hidden>
+      <h3 data-t="shots"></h3><p id="guidance" data-t="guidance"></p>
+      <h3 data-t="explore"></h3><p data-t="walktip"></p>
+      <h3 data-t="layers"></h3><p data-t="studyHelp"></p>
+      <p class="note" data-t="lightNote"></p>
+    </section>
+    <section id="tabletop" hidden>
+      <p data-t="arHelp"></p>
+      <h3 data-t="whole"></h3>
+      <a id="apple" rel="ar" href="Eco.usdz#allowsContentScaling=0"><img loading="lazy" alt="" src="day.jpg"></a>
+      <div class="models"><a id="android" href="Eco.glb" data-icon="out">Android AR</a><a id="glb" href="Eco.glb" download data-icon="download">Android · GLB</a></div>
+      <h3 data-t="parts"></h3>
+      <a id="appleParts" rel="ar" href="Eco-parts.usdz#allowsContentScaling=0"><img loading="eager" alt="" src="exploded.jpg"></a>
+      <div class="models"><a id="androidParts" href="Eco-parts.glb" data-icon="out">Android AR</a><a id="glbParts" href="Eco-parts.glb" download data-icon="download">Android · GLB</a></div>
+      <p class="note" data-t="arNote"></p>
+    </section>
+  </div>
+</aside>
+<dialog id="viewer" aria-labelledby="mediaName">
+  <div class="sheetTitle">
+    <div><h2 id="mediaName"></h2><span data-t="proposal"></span></div>
+    <button id="exit" data-icon="close" data-a="close" autofocus></button>
+  </div>
+  <div id="plate" tabindex="0">
+    <img id="sheet" alt="" draggable="false">
+    <span id="sheetState" role="status"></span>
+  </div>
+  <div class="sheetBar">
+    <div class="sequence">
+      <button id="prev" data-icon="prev" data-a="prev"></button>
+      <span id="page"></span>
+      <button id="next" data-icon="next" data-a="next"></button>
+    </div>
+    <span id="sheetHelp" data-t="sheetHelp"></span>
+    <div class="magnify">
+      <button id="sheetMinus" data-icon="minus" data-a="minus"></button>
+      <button id="sheetReset" data-a="reset"></button>
+      <button id="sheetPlus" data-icon="plus" data-a="plus"></button>
+    </div>
+  </div>
+</dialog>
+<noscript>KUNHAI · JavaScript / WebGL 2</noscript>
+<script type="module" src="visit.js"></script>
+</body></html>

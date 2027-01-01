@@ -1,0 +1,298 @@
+{
+ "version": "KUNHAI-D-ECO-V3.1",
+ "zone": "D",
+ "title": {
+  "zh-Hant": "生態教育屋・螺旋樁",
+  "en": "Ecology Center · Helical piles",
+  "ja": "生態学習館・スクリュー杭",
+  "ko": "생태 교육관 · 스크루 말뚝"
+ },
+ "status": "概念提案／待建築師核定。先審閱 Blender 空間與桌上 AR，再由建築師、結構技師及地工團隊整合 CAD 與正式圖說。",
+ "ownerDirection": "環湖步道左側三角屋採螺旋樁為基礎方向。未指定單棟、樁數、尺寸或接合做法。",
+ "entry": "/worlds/eco/?lang=zh-Hant&view=0",
+ "queries": {
+  "lang": [
+   "zh-Hant",
+   "en",
+   "ja",
+   "ko"
+  ],
+  "view": [
+   "外觀",
+   "東側入口",
+   "教室",
+   "樁頭",
+   "葉片",
+   "露台"
+  ]
+ },
+ "links": {
+  "park": "/park/?lang=zh-Hant&from=ad&entry=D#zone=D",
+  "world": "/worlds/ad/?zone=D&lang=zh-Hant",
+  "optionalBridge": "bridge.js"
+ },
+ "hero": "day.jpg",
+ "stills": {
+  "day": {
+   "src": "day.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "projection": "PERSP",
+   "channelsStdDev": [
+    57.86,
+    46.79,
+    50.42
+   ]
+  },
+  "night": {
+   "src": "night.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "projection": "PERSP",
+   "channelsStdDev": [
+    47.02,
+    34.66,
+    29.82
+   ]
+  },
+  "room": {
+   "src": "room.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "projection": "PERSP",
+   "channelsStdDev": [
+    66.5,
+    49.14,
+    48.33
+   ]
+  },
+  "detail": {
+   "src": "detail.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "projection": "PERSP",
+   "channelsStdDev": [
+    31.74,
+    35.07,
+    46.37
+   ]
+  },
+  "helix": {
+   "src": "helix.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "projection": "PERSP",
+   "channelsStdDev": [
+    20.08,
+    18.02,
+    18.62
+   ]
+  },
+  "exploded": {
+   "src": "exploded.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "projection": "ORTHO",
+   "channelsStdDev": [
+    32.9,
+    35.59,
+    41.55
+   ]
+  },
+  "section": {
+   "src": "section.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "projection": "ORTHO",
+   "channelsStdDev": [
+    28.11,
+    33.99,
+    41.34
+   ]
+  }
+ },
+ "location": {
+  "src": "location.svg",
+  "language": "zh-Hant",
+  "size": [
+   1800,
+   1200
+  ]
+ },
+ "references": [
+  {
+   "sheet": "A1-02",
+   "page": 3,
+   "date": "115/07/15"
+  },
+  {
+   "sheet": "A2-05",
+   "page": 11,
+   "date": "115/02/26"
+  },
+  {
+   "sheet": "A3-04",
+   "page": 19,
+   "date": "115/05/21"
+  },
+  {
+   "sheet": "A4-03",
+   "page": 31,
+   "date": "115/03/13"
+  }
+ ],
+ "capabilities": [
+  "WebGL2",
+  "orbit",
+  "pinch",
+  "pan",
+  "walk",
+  "six-camera-tour",
+  "same-camera-day-night",
+  "Y-section",
+  "explode",
+  "layers",
+  "gallery-zoom",
+  "tabletop-AR"
+ ],
+ "layers": {
+  "pile": "樁身、連續螺旋葉片、套筒、尖端",
+  "head": "樁頭、加勁板、帽板、隔離墊、托座與螺栓",
+  "beam": "托梁、樓承擱柵、固定件",
+  "floor": "架高地坪、東階、折返梯與露台地坪",
+  "frame": "斜構架、內襯、端牆與入口側壁",
+  "roof": "木色豎縫屋面與屋脊收邊",
+  "insulation": "坡屋面隔熱層",
+  "membrane": "坡屋面防水層",
+  "drain": "簷槽、露台集水格柵與落水管",
+  "window": "端部菱格、門窗與露台護欄",
+  "vent": "高位百葉及入口側通風口",
+  "fit": "潮汐展桌、標本、輔助衛生空間",
+  "light": "照明器具與踏階燈"
+ },
+ "context": [
+  "site",
+  "plant"
+ ],
+ "lighting": {
+  "offline": "Blender Cycles 5.3.1, matched camera and lens. Conceptual lighting only.",
+  "web": "time 0 day / 2 night. Art-directed illumination, no solar analysis."
+ },
+ "tabletop": {
+  "catalog": "/ar/manifest.json",
+  "key": "eco"
+ },
+ "build": {
+  "modelTriangles": 71029,
+  "arTriangles": 44703,
+  "assets": {
+   "Eco-parts.glb": {
+    "sha256": "fb8e38f8c8dcf5639759fb37d13c785913aeb1049f8c9deb042d1d5dc4191bc9",
+    "bytes": 3424112
+   },
+   "Eco-parts.usdz": {
+    "sha256": "b6fdd6e0b52480cfa0af696c364773b04051ff717012fbbde043c0814f09d1b8",
+    "bytes": 3202623
+   },
+   "Eco.bin": {
+    "sha256": "36f46241632ab00788dc0ea445e7f762419c66eaf1fb2a95e469e3b9cd0b81a0",
+    "bytes": 490867
+   },
+   "Eco.glb": {
+    "sha256": "651681ab23a9dc51f45e1352fac304cc922456b9d9ed2eb64b3a02cfa2bdc217",
+    "bytes": 3424132
+   },
+   "Eco.json": {
+    "sha256": "3401415e24aee7fa9cfd3dc513d3986833b8546b7b5aba454f4cd1255b4d4f81",
+    "bytes": 40420
+   },
+   "Eco.usdz": {
+    "sha256": "50a45c2e2bef96d8db8fefe40ef437732f8a1fafe7b087acd32521b0739554e7",
+    "bytes": 3202623
+   },
+   "bridge.js": {
+    "sha256": "4e270461260ff86729a5877b22c67570a57ed3da12a2cb1de44088d62a00a1ae",
+    "bytes": 2506
+   },
+   "day.jpg": {
+    "sha256": "045209ececa3d8449baa1677885cb773f173ee5ad047032b74cc3c1f1b54d86e",
+    "bytes": 913517
+   },
+   "detail.jpg": {
+    "sha256": "30d1c9b145be65d660b67533a4b36be1e7784528ee56c067950f2bcba665154b",
+    "bytes": 223336
+   },
+   "engine.js": {
+    "sha256": "0fe0a69b5e0c89d43573f279b9f21e4d59ee5801689c1c75e58258efc09376a0",
+    "bytes": 12243
+   },
+   "exploded.jpg": {
+    "sha256": "9e917dcb74da261c0d65ebe589f9fd6f1b3935d68a669a5048409b667e02a7f7",
+    "bytes": 236329
+   },
+   "grove.bin": {
+    "sha256": "bbf6b2abb6fd14a65f6ee7b022a9c226c4674540f5af3c8f7869ff6fb8a38283",
+    "bytes": 296840
+   },
+   "helix.jpg": {
+    "sha256": "5c213e218c58d75923d9e242943547e7dc533911f07ce2cfab4f5623b830b369",
+    "bytes": 127067
+   },
+   "index.html": {
+    "sha256": "52f7ee3f1c0c3242249e721cd438c4b297d92bda5d982a3eafa8d8d1c8a79a8b",
+    "bytes": 6206
+   },
+   "location.svg": {
+    "sha256": "a774319bf02f1381fd94b1d0c1bc191d6a21d75cb55318c25458b2a4e0cf1dfe",
+    "bytes": 69214
+   },
+   "night.jpg": {
+    "sha256": "14fb5d4d37bdb016995494034dc29311b8f1affc6d0f40b93ac30af980512be4",
+    "bytes": 695106
+   },
+   "room.jpg": {
+    "sha256": "4c183068a1ebfcc756b9951af334a95d561dc6faafbd51c4557aa9df23f6ea76",
+    "bytes": 636636
+   },
+   "section.jpg": {
+    "sha256": "d46dbd29448ff17df18702c8f51eacd0fd7551739c7c3fb0867270bfce9f60f5",
+    "bytes": 229648
+   },
+   "visit.js": {
+    "sha256": "d1f19bb7a1e12151947fca261bf8e37c20f2f662197e16cba5acbbba7e6dc4c4",
+    "bytes": 21575
+   },
+   "words.js": {
+    "sha256": "4f56e309de6f31ef81e8bb9b382a0b5a687023c5f64ff5745dbaa1e4cef3be89",
+    "bytes": 16188
+   },
+   "world.css": {
+    "sha256": "345c1e68a33021e0bb6915102c410761d365aa4c37a58ebae063d56b2d20edb8",
+    "bytes": 13733
+   }
+  }
+ },
+ "pending": [
+  "展示棟別、架高量、構件尺寸、材料、接合、組拆及維護方式",
+  "地工勘察、地下管線、樁數與樁長、承載與抗拔、腐蝕、颱風及洪水標高",
+  "與步道銜接、無障礙、樓梯淨高、露台防墜、衛生、避難、防火與排水",
+  "台灣建築師與結構技師核定後再出正式工程圖",
+  "實機 iOS 及 Android AR、部署後 MIME 及 CDN"
+ ],
+ "catalog": "/ar/manifest.json",
+ "basis": "A1-02 · D 西弧南起第 5 間作為展示選點，棟別及地坪標高待確認。"
+}
