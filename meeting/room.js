@@ -504,29 +504,18 @@ dialog.addEventListener('close',()=>dialog.classList.remove('palette'))
 on('layers',layers)
 function more(){
  const aux=nd()[7],links=aux?'<a id="also" target="_blank" rel="noopener" href="/plates/'+aux+'.jpg">'+s.zone+'　'+nd()[8]+' JPG '+aux+' ↗</a>':''
- modal('圖面、模型與操作','<div class="actions">'+(isA()?f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">A2-01 平面模型</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
- '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。'+boundary+'</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–J 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 使用同源圓拱模組，請在相容裝置確認擺放尺寸。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
- on('table',drawingTable);on('qa',()=>showList(0));on('picture',()=>{close();select('A');changeMode('picture')});on('lite',()=>{close();toggleLow()})
+ modal('圖面、模型與操作','<div class="actions">'+(isA()?f06:'')+links+'<button id="qa" class="action">地主與建築師 Q&A</button><button id="table">桌上 AR · V3</button><a href="/review/structures/?lang=zh-Hant#priority">優先參考</a><a href="/control/?lang=zh-Hant">Z0–Z4 控制中心</a><a href="/review/?lang=zh-Hant">互動圖面</a><a href="/voyage/?zone='+s.zone+'">4 分鐘長鏡頭</a><a href="/tour/?lang=zh-Hant">18 站導覽</a><a href="/directory/?lang=zh-Hant">全站目錄</a><button id="picture">A 區圓拱示意</button><button id="lite">切換低運算</button></div>'+
+ '<h3>從分區開始</h3><p>選擇圈號，兩邊會切到相同分區。A 區的「3D 場景」是新屋頂方案，按「疊圖」核對 A2 底層。構件模型使用與 3D 場景相同的餐廳幾何。B–J 的基地浮雕依原圖繪製，場景中的道路、建物和植栽為提案。'+boundary+'</p><p>拖曳旋轉，雙指或滾輪縮放。Shift 加拖曳可平移餐廳。並排模式在 A 區比較圓管，在其餘區對照原用途與待核議題。</p><p>鍵盤 A–J 選區，← → 換區，Home 回全區，R 重設，V 並排，S 書籤，N 紀錄，L 低運算，Enter 投影，Esc 關閉。</p><p class="hint">A 區構件模型限研究使用。新版白色分枝拱架、無中柱、連續半透明屋面請看 3D 場景。桌上 AR 以分區審閱頁的驗收清單為準。現場網路不穩時可事先從控制中心下載獨立版。會議連結及圖面需連網。</p>')
+ on('table',openAR);on('qa',()=>showList(0));on('picture',()=>{close();select('A');changeMode('picture')});on('lite',()=>{close();toggleLow()})
 }
 on('more',more)
 function openAR(){
  remember()
- if(!isA()){
-  const k=s.zone
-  if(!/^[B-J]$/.test(k))return
-  const u='/ar/'+k+'/'
-  modal(k+'　'+nd()[0]+' · 1:200','<div class="actions"><a class="action" id="arSite" href="'+u+'?lang=zh-Hant&from=meeting">3D 與桌上 AR</a><a download href="'+u+k+'.glb">Android · GLB ↓</a><a download href="'+u+k+'.usdz">iOS · USDZ ↓</a></div><p>'+labels[k]+'</p><img id="qr" src="'+u+'qr.png" alt="手機掃描開啟 '+k+' 區桌上概念模型"><p>按開啟 3D 才載入模型。實機擺放尚待驗證，請在相容裝置核對毫米尺寸。此為桌上討論模型，未做現地 1:1 校準。</p>')
-  return
- }
- modal('圓拱餐廳　·　桌上 AR 1:200','<div class="actions"><a id="arSite" class="action" href="/ar/?lang=zh-Hant&from=meeting">3D 與桌上 AR</a><a id="arZip" download href="/ar/KunHai-Restaurant-AR-offline.zip">離線包</a></div><p>手機請掃描正式站網址，選擇整體或六層拆解。白色分枝拱、圓弧光電屋面與 3D 場景採用同一來源模組。上部結構和接頭待核。</p><img id="qr" src="./tabletop-qr.png" alt="手機開啟圓拱餐廳 AR 的網址 QR 碼"><p>相容的 iPhone、iPad 或 Android 裝置可嘗試 AR。實機擺放和透明度尚待驗證。請先核對模型上 10 m 的標尺是否為 5 cm。</p><div class="actions"><a href="/ar/7309-owner-200.glb" download>Android · GLB ↓</a><a href="/ar/7309-owner-200.usdz" download>iOS · USDZ ↓</a><button id="flatAr">原 A2-01 平面</button></div><p class="hint">離線包解壓後可開啟 index.html 觀看 3D。原生 AR 及外部圖面需連網。</p>')
- on('flatAr',drawingTable)
+ const k=/^[A-J]$/.test(s.zone)?s.zone:'A';
+ if(k==='D')return modal('D 區 · V3.1','<p>生態教育屋 · 螺旋樁。西弧南起第 5 間為示範。棟別、地坪標高與基礎設計待核。</p><div class="actions"><a class="action" id="dEco" href="/worlds/eco/?lang=zh-Hant&view=0">教育屋 3D · AR</a><a class="action" id="arSite" href="/ar/?from=meeting&lang=zh-Hant&zone=D#zones">分區審閱</a></div>')
+ modal(k+' 區 · V3.1','<p>本區桌上 AR 待更新。可先查看分區圖面與立體場景，或切換至已驗證的獨立模型。</p><div class="actions"><a class="action" id="arSite" href="/ar/?from=meeting&lang=zh-Hant&zone='+k+'#zones">分區審閱</a><a class="action" href="/ar/shrine-codex/?lang=zh-Hant&from=ar">神社 AR · 32 cm</a></div><p>神社為獨立造型提案，未定基地位置與實際尺寸。視覺確認後，仍需深化 CAD 及專業審查。</p>')
 }
 on('modelAR',openAR)
-function drawingTable(){
- modal('A2-01 平面桌模　1:200','<p>依餐廳壹層圖製作的平面桌模。供核對輪廓與軸線，沒有新屋頂或立體拱架。實機 AR 擺放與比例尚待確認。</p><div class="actions"><a class="action" id="quickLook" rel="ar" href="/review/A2-01_tabletop_1-200.usdz#allowsContentScaling=0"><img width="24" height="24" src="/apple-touch-icon.png" alt="">iOS 快速查看</a><a id="glbLink" download href="/review/A2-01_tabletop_1-200.glb">Android · GLB ↓</a><a id="usdLink" download href="/review/A2-01_tabletop_1-200.usdz">iOS · USDZ ↓</a><a href="/plates/06.jpg" target="_blank" rel="noopener">JPG 06</a></div><p class="hint">請在相容的 iPhone 或 iPad 開啟快速查看。無法使用 AR 時，可回到 A 區進入 3D 場景或檢視原圖。</p><div class="actions"><button id="toA">A 區會議</button></div>')
- on('toA',()=>{close();select('A')})
-}
-
 async function fullscreen(){
  try{
   if(document.fullscreenElement)await document.exitFullscreen()

@@ -1,6 +1,6 @@
 // Read the validated, uncompressed tabletop GLB directly. Static frames only.
 export async function board(canvas){
- const res=await fetch('/review/A2-01_tabletop_1-200.glb'),buf=await res.arrayBuffer(),view=new DataView(buf)
+ const res=await fetch('/review/reference/a2-plan.bin'),buf=await res.arrayBuffer(),view=new DataView(buf)
  if(view.getUint32(0,true)!==0x46546c67)throw Error('GLB')
  const len=view.getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,len)))
  const gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:true})

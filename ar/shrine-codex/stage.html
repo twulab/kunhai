@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102229"><title>神社・V3.0 | 鯤海遊憩生態教育園區</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f1f3f1;color:#152e3a;font:16px/1.6 system-ui,-apple-system,sans-serif}main,header{max-width:1190px;margin:auto;padding:0 clamp(12px,3vw,36px)}header{display:flex;align-items:center;gap:10px;justify-content:space-between;padding-block:16px}nav,.controls,.ar{display:flex;align-items:center;flex-wrap:wrap;gap:6px}a,button,select{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b3c4ca;background:#fff9;color:inherit;min-height:46px;min-width:46px;border-radius:14px;font:600 15px/1.32 system-ui;text-decoration:none;padding:9px 13px;cursor:pointer}button[aria-pressed=true],.ar a{background:#102f3f;color:white;border-color:#102f3f}button:focus-visible,a:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #159490;outline-offset:2px}.brand{font:600 16px Georgia;letter-spacing:.11em}.shell{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,28vw,370px);gap:clamp(16px,3vw,37px);align-items:start}.stage{border-radius:21px;position:relative;background:linear-gradient(148deg,#acc4d4,#dfebf4 65%,#ebebe9);overflow:hidden;isolation:isolate}canvas{display:block;width:100%;height:min(68svh,710px);min-height:370px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.tools{position:absolute;bottom:10px;right:10px;display:flex;gap:5px}.tools button{font-size:19px;background:#ffffffe8}.tools button:last-child{font-size:14px}.flag{position:absolute;top:12px;left:12px;padding:5px 10px;pointer-events:none;color:#173343;background:#ffffffc7;border-radius:8px;font:650 12px/1.35 system-ui;letter-spacing:.035em}.controls{margin-top:12px;justify-content:center}.controls button{flex:1;padding:9px 6px}.lead{margin:14px 0 24px;line-height:1.27;letter-spacing:.024em}.eyebrow{font:600 12px/1.5 system-ui;color:#76551a;letter-spacing:.14em}h1{font:500 clamp(28px,3.3vw,42px)/1.24 Georgia,"Songti TC",serif;margin:8px 0 12px}h2{font:650 17px/1.5 system-ui;margin:18px 0 10px}p{margin:9px 0 14px;color:#385363}small{display:block;color:#465a65;font:14px/1.64 system-ui;margin:12px 0}.ar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ar a{padding:12px 6px;white-space:nowrap}.ar a:nth-child(2){background:#14544f;border-color:#14544f}.ar a[rel=ar]{background:white;color:#183a47;grid-column:1/-1;border-color:#abbfc4}.ar img{width:17px;height:17px;margin-right:7px}.note{border-top:1px solid #b7c6c6;margin-top:22px;padding-top:3px}.offline{position:absolute;inset:0;display:grid;place-content:center;color:#17394c;text-align:center;padding:18px}.offline[hidden]{display:none}.offline img{width:100%;max-height:48svh;object-fit:contain;border-radius:10px}.offline strong{font-size:14px;display:block;padding:8px}footer{border-top:1px solid #c6d0d1;margin:26px 0 0;padding:18px 0 30px;font-size:13px;color:#465d68}#choose{max-width:100%}@media(max-width:830px){.shell{display:flex;flex-direction:column;gap:12px}.shell>*{width:100%}canvas{height:49svh;min-height:298px}header{padding-block:10px}.brand{font-size:12px}.controls button{font-size:14px}.lead{margin:0 0 15px}h1{font-size:28px;margin:4px 0 6px}aside{display:flex;flex-direction:column}.note{margin-top:10px}.ar a{min-height:49px}h2{margin:5px 0}small{margin:6px 0 0}.tools button{min-height:44px;min-width:44px}.controls{margin-top:7px}}@media(max-width:440px){nav{gap:4px}nav>*{font-size:14px;padding:8px 9px}header .brand{letter-spacing:.05em}.stage{border-radius:15px}.flag{top:8px;left:8px}.controls button{font-size:13px}.ar a{font-size:14px}}@media(max-height:485px) and (min-width:650px){header{padding-block:4px}.shell{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:12px}canvas{height:calc(100svh - 120px);min-height:202px}aside{font-size:14px}.lead{margin:3px 0}h1{font-size:22px}.controls{margin-top:5px}.tools{bottom:4px;right:4px}.controls button{font-size:13px}.ar a{font-size:13px}small{font-size:13px}}
+select#lang,select#language,select#zoneChoice{appearance:none;-webkit-appearance:none;height:48px;box-sizing:border-box;display:block;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-size:6px 6px,6px 6px;background-position:calc(100% - 16px) 53%,calc(100% - 10px) 53%}</style>
+<header id="top"><span class="brand">KUNHAI</span><nav><a href="/downloads/#ar-zones" id="back">← 下載區</a><select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">EN</option><option value="ja">日本語</option><option value="ko">한국어</option></select></nav></header>
+<main><div class="shell"><div><div class="stage"><canvas id="view" tabindex="0" aria-label="3D"></canvas><div class="offline" id="status"><img alt="" id="still" hidden><strong id="msg">3D …</strong></div><span class="flag">SHRINE　/　V3.0</span><div class="tools"><button id="out" aria-label="Zoom out">−</button><button id="zoom" aria-label="Zoom in">+</button><button id="reset">復位</button></div></div>
+<div class="controls"><button data-c="0">全景</button><button data-c="1">01 近正面</button><button data-c="2">02 右前方</button></div><small id="hint"></small></div>
+<aside><div class="lead"><div class="eyebrow">KUNHAI　 /　 TABLETOP 03</div><h1 id="title">神社</h1><p id="desc"></p></div><h2 id="take">桌上模型</h2><div class="ar"><a download="Kunhai-Shrine-03.usdz" id="apple" href="/ar/shrine-codex/Kunhai-Shrine.usdz?v=3-0616e10e23">iOS · USDZ ↓</a><a download="Kunhai-Shrine-03.glb" id="android" href="/ar/shrine-codex/Kunhai-Shrine.glb?v=3-b0007858de">Android · GLB ↓</a><a id="quick" rel="ar" href="/ar/shrine-codex/Kunhai-Shrine.usdz?v=3-0616e10e23" hidden style="display:none"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173848' stroke-width='2'%3E%3Cpath d='M12 2L2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10'/%3E%3C/svg%3E"><span id="qt"></span></a></div><small id="compat"></small><div class="note"><h2 id="scope"></h2><p id="info"></p></div></aside></div><footer>Powered by 昭志工業股份有限公司</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),qs=new URLSearchParams(location.search),codes=['zh-Hant','en','ja','ko'],cn=document.querySelectorAll('[data-c]'),canvas=$('view'),local=location.protocol==='file:',cameras=[[14.927918791098495,4.992264352761425,10.50060162915734,2.841590784464787,1.15902312146686,1243.8821111352577],[48.48334344821882,1.0946842002309844,15.197709624891733,3.166070148172948,2.51874756307257,1584.6362682900742]];
+let sel=Math.max(0,codes.indexOf(qs.get('lang'))),mode=0,yaw=32,tilt=14,scale=1,failed=false,frame=0,render=null,model=null,drag=new Map(),pinch=0;
+const word={
+title:['神社','Shrine','神社','신사'],back:['← 下載區','← Downloads','← ダウンロード','← 다운로드'],reset:['復位','Reset','リセット','초기화'],desc:['雙視角校正 · 入口唐破風、金色脊飾與石紋迴廊','Two-view study of the curved entrance canopy, gilt ridge and stone gallery.','2 視点から再構成した唐破風、金色の棟飾りと石の回廊。','두 시점으로 재구성한 곡선 처마와 금빛 용마루, 석재 회랑.'],take:['桌上模型 · 底座寬 32 公分','Tabletop · 32 cm base width','卓上模型 · 台座幅 32 cm','탁상 모형 · 받침 폭 32 cm'],compat:['iOS 可用快速查看。Android 需支援 GLB 的檢視器。AR 擺放依裝置而定，尚未實機驗證。','Use Quick Look on iOS or a GLB viewer on Android. AR placement depends on the device and has not been field-tested.','iOS はクイックルック、Android は GLB 対応ビューアを使用。実機の AR 配置は未検証です。','iOS는 훑어보기, Android는 GLB 뷰어를 사용하세요. 실제 기기의 AR 배치는 미검증 상태입니다.'],qt:['在 iOS 快速查看','iOS Quick Look','iOS クイックルック','iOS 훑어보기'],scope:['比對範圍','How to read this model','再構成の範囲','모형의 기준'],info:['依同一座神社兩張透視圖推估。01、02 可切換近似原圖的視角。背面及遮蔽處為推估，未核定實際尺寸、基地或施工做法。','Both views show one shrine. Views 01 and 02 approximate the two perspectives. The rear and obscured areas are inferred. Dimensions, site and construction details are unconfirmed.','同じ神社の透視図 2 枚を基に再構成。01・02 は原図に近い視点です。背面と死角は推定で、実寸・敷地・工法は未確認です。','같은 신사의 투시도 두 장을 바탕으로 재구성했습니다. 01과 02는 원본과 비슷한 시점입니다. 후면과 가려진 부분은 추정이며 실측 치수, 부지, 시공법은 미확정입니다.'],hint:['拖曳旋轉，雙指或滾輪縮放。方向鍵可轉動視角。','Drag or press arrow keys to orbit. Pinch or scroll to zoom.','ドラッグまたは矢印キーで回転、ピンチやホイールで拡大縮小。','드래그 또는 방향키로 회전하고 핀치나 스크롤로 확대하세요.'],fail:['目前無法載入互動 3D，可直接下載模型。','Interactive 3D unavailable. You can download the models below.','3D を読み込めません。下の模型をダウンロードできます。','3D를 불러올 수 없습니다. 아래에서 모형을 다운로드하세요.']};
+function language(i){sel=i;$('lang').selectedIndex=i;document.documentElement.lang=codes[i];for(let k in word)if($(k))$(k).textContent=word[k][i];[['全景','Orbit','全景','전체'],['01 近正面','01 Front','01 正面','01 정면'],['02 右前方','02 Oblique','02 右斜め','02 우측']].forEach((v,j)=>cn[j].textContent=v[i]);$('back').href='/downloads/?lang='+codes[i]+'#ar-zones';if(failed)$('msg').textContent=word.fail[i];if(qs.get('from')==='ar'){$('back').href='/ar/?lang='+codes[i];$('back').textContent='← AR'}}
+language(sel);$('lang').onchange=e=>language(e.target.selectedIndex);
+function repaint(){if(!frame&&render&&!document.hidden)frame=requestAnimationFrame(()=>{frame=0;render()})}
+function move(m){mode=m;cn.forEach((b,j)=>b.setAttribute('aria-pressed',String(m===j)));if(failed){$('still').src=m===1?'01.png':'02.png';$('still').hidden=false}repaint()}
+function reset(){yaw=32;tilt=14;scale=1;move(0)}
+function orbit(dx,dy){yaw-=dx*.35;tilt=Math.max(-3,Math.min(78,tilt+dy*.28));move(0)}
+function zoom(s){scale=Math.min(3.1,Math.max(.56,scale*s));move(0)}
+cn.forEach((b,i)=>b.onclick=()=>{if(i===0)reset();else{yaw=cameras[i-1][0];tilt=5;scale=1;move(i)}});
+$('out').onclick=()=>zoom(.82);$('zoom').onclick=()=>zoom(1.22);$('reset').onclick=reset;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag.set(e.pointerId,[e.clientX,e.clientY]);pinch=0};
+canvas.onpointermove=e=>{let old=drag.get(e.pointerId);if(!old)return;drag.set(e.pointerId,[e.clientX,e.clientY]);if(drag.size===1)orbit(e.clientX-old[0],e.clientY-old[1]);else if(drag.size===2){let [a,b]=drag.values(),d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>1)zoom(d/pinch);pinch=d}};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{drag.delete(e.pointerId);pinch=0};
+canvas.onkeydown=e=>{const f={ArrowLeft:()=>orbit(20,0),ArrowRight:()=>orbit(-20,0),ArrowUp:()=>orbit(0,20),ArrowDown:()=>orbit(0,-20),'+':()=>zoom(1.2),'-':()=>zoom(.83),Home:reset}[e.key];if(f){f();e.preventDefault()}};
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-.0015*e.deltaY))},{passive:false});
+document.addEventListener('visibilitychange',repaint);window.addEventListener('resize',repaint);if(window.ResizeObserver)new ResizeObserver(repaint).observe(canvas);
+function fail(){failed=true;render=null;$('msg').textContent=word.fail[sel];$('status').hidden=false;move(mode)}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});canvas.addEventListener('webglcontextrestored',()=>{if(model)show(model).catch(fail)});
+async function show(bytes){
+const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});if(!gl)throw Error('WebGL2');
+const dv=new DataView(bytes),j=dv.getUint32(12,true),info=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,j))),start=28+j;
+function shader(stage,src){const s=gl.createShader(stage);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+const prog=gl.createProgram();
+gl.attachShader(prog,shader(gl.VERTEX_SHADER,`#version 300 es
+precision highp float;
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec2 uv;
+uniform vec3 rightDir;
+uniform vec3 upDir;
+uniform vec3 aim;
+uniform vec3 eye;
+uniform vec2 factor;
+out vec3 N;
+out vec2 coord;
+out vec3 eyeVector;
+void main(){
+ vec3 p=vec3(position.x*24.0,2.77-position.z*24.0,position.y*24.0-.378);
+ N=vec3(normal.x,-normal.z,normal.y);
+ coord=uv;
+ eyeVector=eye-p;
+ vec3 v=p-eye;
+ float z=dot(v,aim);
+ gl_Position=vec4(dot(v,rightDir)*factor.x,dot(v,upDir)*factor.y,z*1.004008-.4008016,z);
+}`));
+gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+in vec3 N;
+in vec3 eyeVector;
+in vec2 coord;
+uniform vec3 albedo;
+uniform float metal;
+uniform float rough;
+uniform bool isStone;
+uniform sampler2D vein;
+out vec4 result;
+void main(){
+ vec3 v=normalize(eyeVector),n=normalize(N);
+ if(dot(n,v)<0.)n=-n;
+ vec3 base=albedo;
+ if(isStone)base*=pow(texture(vein,coord).rgb,vec3(2.2));
+ vec3 light=normalize(vec3(.57,-.50,.87));
+ float diffuse=max(0.,dot(n,light));
+ float hemi=.405+.178*n.z+.06*n.x;
+ float back=max(dot(n,normalize(vec3(-.82,.44,.77))),0.);
+ float sh=pow(max(dot(normalize(v+light),n),0.),max(7.,2.0/(rough*rough)-1.0));
+ vec3 c=base*(vec3(.93,.98,1.095)*hemi+vec3(1.,.974,.91)*diffuse*.75+.12*back);
+ c+=sh*mix(vec3(.046),base*1.78,metal); c+=base*metal*.09;
+ c+=pow(1.-clamp(dot(n,v),0.,1.),3.)*(.043+metal*.075);
+ result=vec4(pow(max(c,vec3(0.)),vec3(.45454545)),1.);
+}`));
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+const U=Object.fromEntries('rightDir upDir aim eye factor albedo metal rough isStone vein'.split(' ').map(k=>[k,gl.getUniformLocation(prog,k)]));
+const lookup=i=>{const o=info.bufferViews[i];return new Uint8Array(bytes,start+o.byteOffset,o.byteLength)};
+function write(i,k,n){const o=info.accessors[i],dest=k<0?gl.ELEMENT_ARRAY_BUFFER:gl.ARRAY_BUFFER;gl.bindBuffer(dest,gl.createBuffer());gl.bufferData(dest,lookup(o.bufferView),gl.STATIC_DRAW);
+ if(k>=0){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,n,gl.FLOAT,false,0,0)}return o.count}
+const draw=[];for(let mesh of info.meshes)for(let ob of mesh.primitives){const vao=gl.createVertexArray();gl.bindVertexArray(vao);write(ob.attributes.POSITION,0,3);write(ob.attributes.NORMAL,1,3);if(ob.attributes.TEXCOORD_0!=null)write(ob.attributes.TEXCOORD_0,2,2);const count=write(ob.indices,-1);draw.push({vao,count,m:info.materials[ob.material].pbrMetallicRoughness})}
+const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.uniform1i(U.vein,0);
+const pic=new Image();pic.src=URL.createObjectURL(new Blob([lookup(info.images[0].bufferView)],{type:'image/png'}));await pic.decode();URL.revokeObjectURL(pic.src);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pic);gl.generateMipmap(gl.TEXTURE_2D);
+render=function(){
+ const dpr=Math.min(2,Math.max(1.4,window.devicePixelRatio||1),Math.sqrt(1700000/Math.max(1,canvas.clientWidth*canvas.clientHeight)));
+ const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ let W=w,H=h;gl.disable(gl.SCISSOR_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ if(mode){W=Math.min(w,Math.round(h*1682/946));H=Math.min(h,Math.round(w*946/1682));gl.enable(gl.SCISSOR_TEST);gl.scissor(Math.floor((w-W)/2),Math.floor((h-H)/2),W,H)}
+ gl.viewport(Math.floor((w-W)/2),Math.floor((h-H)/2),W,H);
+ const {sin,cos,PI}=Math,rad=PI/180;
+ let [a,b,D,Z,O,F]=mode?cameras[mode-1]:[yaw,-tilt,0,0,0,0],s=sin(a*rad),c=cos(a*rad),t=sin(b*rad),q=cos(b*rad),E;
+ if(!mode){const R=19;E=[s*R*q,2.62-c*R*q,3.32-t*R];F=Math.min(W,H)*1.515*scale}
+ else{E=[s*D+O*c,-c*D+O*s,Z];F*=W/1682}
+ gl.uniform3fv(U.eye,E);gl.uniform3f(U.aim,-s*q,c*q,t);gl.uniform3f(U.rightDir,c,s,0);gl.uniform3f(U.upDir,s*t,-c*t,q);gl.uniform2f(U.factor,2*F/W,2*F/H);
+ for(let item of draw){let m=item.m;gl.bindVertexArray(item.vao);gl.uniform3fv(U.albedo,m.baseColorFactor.slice(0,3));gl.uniform1f(U.rough,m.roughnessFactor);gl.uniform1f(U.metal,m.metallicFactor);gl.uniform1i(U.isStone,m.baseColorTexture?1:0);gl.drawElements(gl.TRIANGLES,item.count,gl.UNSIGNED_SHORT,0)}
+};
+failed=false;$('status').hidden=true;move(mode)
+}
+
+async function init(){
+ if($('quick').relList&&$('quick').relList.supports('ar')){$('quick').hidden=false;$('quick').style.display='inline-flex'}
+ let r=await fetch($('android').href);if(!r.ok)throw Error('model');
+ model=await r.arrayBuffer();if(model.byteLength!==5388808)throw Error('asset');
+ await show(model)
+}
+init().catch(fail);
+</script></html>
