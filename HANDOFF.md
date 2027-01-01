@@ -11,7 +11,7 @@
 - 大螢幕：視窗大於 1344×788 就整頁放大，倍率＝高÷750 和寬÷1280 取小的。1920×1080 放大 1.44 倍，2560×1440 放大 1.92 倍。媒體查詢、vw／vh、滑鼠位置、畫布清晰度都跟著換算，不用另外寫電視版。
 - 單頁的小修正集中在 `read.js` 最後的 `FIX`。
 - 另外 27 頁也改成「小入口頁 `index.html` ＋ 原檔 `stage.html`」，原檔一字未改。要改內容請改 `stage.html`。
-- `ar/shrine-codex/` 在 GitHub，還沒有上線。
+- `ar/`、`ar/shrine-codex/`、`worlds/eco/`（V3.0、V3.1 的新頁）也接上了：原檔改名 `ar/page.html`、`ar/shrine-codex/stage.html`、`worlds/eco/stage.html`，內容一字未改。
 
 ### 汽車與 3D 場景（首頁 3.2.0，接在 GPT 的 V3.1 之後）
 - 原本的頁面 `stage.html` 一字未改。入口頁先載入 `cars.js`、`surface.js`、`scene.js`，再由 `stage.js` 把改好的內容顯示出來。用在 `/park/`、`/park/lake/site/`、`/tour/`、`/voyage/flight/`、`/worlds/ad/`。
@@ -58,7 +58,9 @@
 - 英、日、韓新句子沒有請母語者看過。
 
 ## 上線方式
-目前線上：部署 `b763b27f`（2027-01-01 17:10 台北），內容等於提交 `d705c85`（不含 `ar/shrine-codex/`）。改之前的線上版：分支 `live-backup-20261231-196887a`。這份說明檔不在網站裡。
+目前線上：部署 `582b671f`（2027-01-01 18:27 台北），首頁 3.2.0，內容等於提交 `a9240d2`（GPT 的 V3.1 `7a1d832` 加上汽車與 3D 場景）。再前一版：部署 `79a52f26`。這份說明檔不在網站裡。
+
+`_headers`、`_redirects` 直接上傳時要用表單欄位另外附上，不放進檔案清單，不然舊 AR 檔案的轉址會失效。
 
 Cloudflare Pages 專案 `kunhai` 是直接上傳，不會因為 push 自動更新。上線前先看有沒有更新的部署，從線上那一版往下改。
 改首頁時，請把 `index.html` 的 `kh-version` 往上加，開著舊頁的人切回來時會自動換新版。
