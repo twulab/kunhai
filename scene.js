@@ -98,22 +98,46 @@ const decode=str=>{
     };
     const put=raw=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,raw,gl.STATIC_DRAW);bytes+=raw.byteLength;return b;};
     const shape=b=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);attrib(0,3,gl.FLOAT,false,16,0);attrib(1,3,gl.UNSIGNED_BYTE,true,16,12);};
+    // Triangles that meet share their corners: the card works out each corner once, and the model takes less memory.
+    const weld=(raw,extra)=>{
+      const words=r=>new Uint32Array(r.buffer,r.byteOffset,r.byteLength>>2),n=raw.byteLength/16;
+      if(raw.byteOffset&3)raw=raw.slice();
+      const a=words(raw),x=extra?words(extra):null,w=x?x.length/n:0,ix=new Uint32Array(n);let size=64,k=0;while(size<n*1.5)size*=2;
+      const seen=new Uint32Array(size);
+      for(let i=0;i<n;i++){
+        const p=i*4;let h=Math.imul(a[p],0x9E3779B1)^Math.imul(a[p+1],0x85EBCA77)^Math.imul(a[p+2],0xC2B2AE3D)^Math.imul(a[p+3],0x27D4EB2F);
+        h=Math.imul(h^h>>>15,0x2C1B3C6D);h=(h^h>>>13)&size-1;
+        for(;;h=h+1&size-1){
+          const s=seen[h];
+          if(!s){seen[h]=k+1;for(let j=0;j<4;j++)a[k*4+j]=a[p+j];for(let j=0;j<w;j++)x[k*w+j]=x[i*w+j];ix[i]=k++;break;}
+          const q=(s-1)*4;
+          if(a[q]!==a[p]||a[q+1]!==a[p+1]||a[q+2]!==a[p+2]||a[q+3]!==a[p+3])continue;
+          let same=true;for(let j=0;j<w&&same;j++)same=x[(s-1)*w+j]===x[i*w+j];
+          if(same){ix[i]=s-1;break;}
+        }
+      }
+      const list=k<65536?new Uint16Array(ix):ix,index=gl.createBuffer();
+      gl.bindVertexArray(null);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,list,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);bytes+=list.byteLength;
+      return {raw:a.subarray(0,k*4),extra:x&&x.subarray(0,k*w),index,type:k<65536?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT};
+    };
+    const link=(vao,q)=>{gl.bindVertexArray(vao);if(q){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,q.index);vao.type=q.type;}return vao;};
+    const tri=(vao,count,copies)=>vao.type?gl.drawElementsInstanced(gl.TRIANGLES,count,vao.type,0,copies):gl.drawArraysInstanced(gl.TRIANGLES,0,count,copies);
     const seat=(b,first=0)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);attrib(2,3,gl.FLOAT,false,20,20*first,1);attrib(3,2,gl.FLOAT,false,20,20*first+12,1);};
 */});
 const FLEET = text(() => {/*
 const clearFirst=()=>{const i=meshes.findIndex(m=>m.kind===5||m.kind===6||m.kind===16);return i<0?meshes.length:i;};
     for(const c of kh.fleet()){
       // one car (or the sheet of shade under all of them): near, middle and far shape
-      const bind=(d,x)=>{
-        const vao=gl.createVertexArray();gl.bindVertexArray(vao);shape(d);
+      const bind=(d,x,q)=>{
+        const vao=link(gl.createVertexArray(),q);shape(d);
         if(x){gl.bindBuffer(gl.ARRAY_BUFFER,x);attrib(4,3,gl.FLOAT,false,20,0);attrib(5,2,gl.FLOAT,false,20,12);}
         return vao;
       };
-      c.shapes.forEach(q=>{q.d??=put(q.data);if(q.extra)q.x??=put(q.extra);});
+      c.shapes.forEach(q=>{if(q.d)return;q.n=q.data.length/16;q.w=weld(q.data,q.extra);q.d=put(q.w.raw);if(q.extra)q.x=put(q.w.extra);});
       const seats=put(c.seats),levels=c.shapes.map(q=>{
-        const vao=bind(q.d,q.x);gl.bindBuffer(gl.ARRAY_BUFFER,seats);
+        const vao=bind(q.d,q.x,q.w);gl.bindBuffer(gl.ARRAY_BUFFER,seats);
         attrib(2,3,gl.FLOAT,false,36,0,1);attrib(3,2,gl.FLOAT,false,36,12,1);attrib(6,4,gl.FLOAT,false,36,20,1);
-        return [vao,q.data.length/16];
+        return [vao,q.n];
       });
       gl.bindVertexArray(null);
       const copies=c.seats.length/9,[vao,count]=levels.at(-1);triangles+=copies*count/3;
@@ -136,10 +160,10 @@ const GROW = text(() => {/*
       gl.readPixels(0,0,size,size,gl.RGBA,gl.UNSIGNED_BYTE,px);
       gl.deleteFramebuffer(f);gl.deleteRenderbuffer(z);gl.deleteTexture(tex);gl.activeTexture(gl.TEXTURE1);
       const lawn=kh.lawn(px,size);if(!lawn)return;
-      const vertices=put(lawn.data),buffer=put(lawn.seats);
-      for(const tile of lawn.tiles){const own=gl.createVertexArray();gl.bindVertexArray(own);shape(vertices);seat(buffer,tile[0]);tile[4]=own;}
+      const count=lawn.data.length/16,w=weld(lawn.data),vertices=put(w.raw),buffer=put(lawn.seats);
+      for(const tile of lawn.tiles){const own=link(gl.createVertexArray(),w);shape(vertices);seat(buffer,tile[0]);tile[4]=own;}
       gl.bindVertexArray(null);
-      meshes.splice(clearFirst(),0,{vao:lawn.tiles[0][4],count:lawn.data.length/16,far:lawn.data.length/16,copies:0,tiles:lawn.tiles,blades:true,reach:lawn.reach,crown:lawn.reach,kind:19,instanced:true});
+      meshes.splice(clearFirst(),0,{vao:lawn.tiles[0][4],count,far:count,copies:0,tiles:lawn.tiles,blades:true,reach:lawn.reach,crown:lawn.reach,kind:19,instanced:true});
     }
 */});
 // Meshes: trees sorted so that distant ones skip their twigs, culling data for pages that had none, cars and their contact shade.
@@ -148,15 +172,13 @@ groups.sort((a,b)=>Number(["glass","pv"].includes(a.kind))-Number(["glass","pv"]
     const kh=window.khScene,ground=program("ground");
 @TOOLS@
     const meshes=groups.filter(g=>g.data&&g.instances!=="").map(g=>{
-      const vao=gl.createVertexArray();
-      gl.bindVertexArray(vao);
       let raw=decode(g.data),far=0;
       if(raw.length%48)throw Error("Invalid triangle count");
       if(!g.instances)raw=kh.clear(raw,g.kind);
       else if(g.kind==="tree")[raw,far]=kh.twigs(raw);
-      if(g.kind==="fin")finNormals(raw);
-      const box=kh.extent(raw),vertices=put(raw),count=raw.length/16;
-      shape(vertices);
+      const box=kh.extent(raw),count=raw.length/16,w=g.kind==="fin"?null:weld(raw),vao=gl.createVertexArray();
+      link(vao,w);const vertices=put(w?w.raw:raw);
+      shape(vertices);if(!w)finNormals(raw);
       let copies=1,buffer=null,tiles=null;
       if(g.instances){
         let seeds=decode(g.instances);
@@ -164,7 +186,7 @@ groups.sort((a,b)=>Number(["glass","pv"].includes(a.kind))-Number(["glass","pv"]
         [seeds,tiles]=g.tiles?[seeds,g.tiles]:kh.tiles(seeds,32);
         copies=seeds.length/20;buffer=put(seeds);seat(buffer);
         for(const tile of tiles){
-          const own=gl.createVertexArray();gl.bindVertexArray(own);
+          const own=link(gl.createVertexArray(),w);
           shape(vertices);seat(buffer,tile[0]);tile[4]=own;
         }
       }
@@ -197,36 +219,36 @@ let view,submitted=0;
         if((p===atlas||p===ground) && m.kind===5)continue;
         if(p===ground && (m.kind===2||m.kind===18))continue;
         if(skyPending && (m.kind===5||m.kind===6)){horizon();skyPending=false;}
-        if(p!==depth)gl.uniform1i(p.material,m.kind);
+        if(p===lit)hue.turn(m.kind);else if(p!==depth)gl.uniform1i(p.material,m.kind);
         const blend=m.kind===5||m.kind===20||(p===lit&&m.kind===6);
         if(blend){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);}
         gl.bindVertexArray(m.vao);
         if(m.rows){
-          let n=m.count;
-          if(p===lit&&m.at){const q=kept(p,m.at.slice(0,3),m.at[3])&&carFor(m,view.eye);if(!q){if(blend){gl.depthMask(true);gl.disable(gl.BLEND);}continue;}gl.bindVertexArray(q[0]);n=q[1];}
-          gl.drawArraysInstanced(gl.TRIANGLES,0,n,m.copies);submitted+=n*m.copies/3;
+          let n=m.count,v=m.vao;
+          if(p===lit&&m.at){const q=kept(p,m.at.slice(0,3),m.at[3])&&carFor(m,view.eye);if(!q){if(blend){gl.depthMask(true);gl.disable(gl.BLEND);}continue;}[v,n]=q;gl.bindVertexArray(v);}
+          tri(v,n,m.copies);submitted+=n*m.copies/3;
         }else if(m.instanced){
           gl.vertexAttrib4f(6,m.crown,0,0,0);
-          if(p!==lit)gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,m.copies);
+          if(p!==lit)tri(m.vao,m.count,m.copies);
           else for(const [first,n,x,y,tile] of m.tiles){
             if(!kept(p,[x,y,m.blades?0:4],m.blades?7:45))continue;
             const away=Math.hypot(view.eye[0]-x,view.eye[1]-y),high=m.blades?view.eye[2]:0;
             if(Math.hypot(away,high)>(m.blades?m.reach+6:m.reach+view.eye[2]*1.1))continue;
             const count=away+view.eye[2]>95?m.far:m.count;
             gl.bindVertexArray(tile);
-            gl.drawArraysInstanced(gl.TRIANGLES,0,count,n);
+            tri(tile,count,n);
             submitted+=count*n/3;
           }
         }else{
           const f=m.delta?api.pvPosition||0:0,d=m.delta||[0,0,0];
           gl.vertexAttrib3f(2,f*d[0],f*d[1],f*d[2]);
           gl.vertexAttrib2f(3,0,1);gl.vertexAttrib4f(6,0,0,0,0);
-          gl.drawArrays(gl.TRIANGLES,0,m.count);submitted+=m.count/3;
+          tri(m.vao,m.count,1);submitted+=m.count/3;
         }
         if(blend){gl.depthMask(true);gl.disable(gl.BLEND);}
       }
       if(skyPending)horizon();
-      gl.bindVertexArray(null);
+      hue.back();gl.bindVertexArray(null);
     }
 @GROW@
 */});
@@ -258,6 +280,37 @@ const KH = {high, near: high ? [20, 58] : [0, 26],
     }
     if (hit) KH.found = (KH.found || 0) + hit;
     return hit ? out.slice(0, n) : raw;
+  },
+  // One small program per family of materials, so that a wall never works through the sums for water, leaves or car paint.
+  // The page keeps setting its light and camera on `lit`; turn() hands them on to the program that draws next.
+  suit(gl, vertex, text, names, sets) {
+    const last = {}, real = {}; let ver = 0, now;
+    const make = (kinds, most) => {
+      const has = n => most ? !kinds.includes(n) : kinds.includes(n), sh = gl.createShader(gl.FRAGMENT_SHADER), prog = gl.createProgram();
+      gl.shaderSource(sh, text.replace(/\bmaterial==(-?\d+)\b/g, (m, n) => has(+n) ? kinds.length === 1 && !most ? 'true' : m : 'false').replace(/material>=10 *&& *material<=12/g, m => has(10) || has(11) || has(12) ? m : 'false'));
+      gl.compileShader(sh); gl.attachShader(prog, vertex); gl.attachShader(prog, sh); gl.linkProgram(prog);
+      return {prog, sh, seen: {}};
+    };
+    const lit = make(sets.flat(), true), all = sets.map(k => make(k)), which = {};
+    for (const p of [lit, ...all]) {
+      if (!gl.getProgramParameter(p.prog, gl.LINK_STATUS)) throw Error('surface ' + gl.getShaderInfoLog(p.sh) + gl.getProgramInfoLog(p.prog));
+      for (const k of names) p[k] = gl.getUniformLocation(p.prog, k);
+    }
+    for (const k of names) if (k !== 'material') {lit[k] ??= {off: true}; lit[k].kh = k;}
+    sets.forEach((k, i) => k.forEach(n => which[n] = all[i]));
+    for (const n of ['uniform1i', 'uniform1f', 'uniform2fv', 'uniform3fv', 'uniform3f', 'uniform4f', 'uniform4fv', 'uniformMatrix3fv']) {
+      real[n] = gl[n].bind(gl);
+      gl[n] = (at, ...a) => {if (at && at.kh) {last[at.kh] = [n, a.map(v => v.slice ? v.slice() : v), ++ver]; if (at.off) return;} real[n](at, ...a);};
+    }
+    now = lit;
+    return {lit,
+      turn(kind) {
+        const p = which[kind] || lit;
+        if (p !== now) gl.useProgram((now = p).prog);
+        if (p !== lit) for (const k in last) {const [n, a, v] = last[k]; if (p.seen[k] !== v) {p.seen[k] = v; if (p[k]) real[n](p[k], ...a);}}
+        if (p.material) real.uniform1i(p.material, kind);
+      },
+      back() {if (now !== lit) gl.useProgram((now = lit).prog);}};
   },
   // Leaves, then trunk, then twigs. The second number is how many vertices a distant tree needs.
   twigs(raw) {
@@ -321,7 +374,7 @@ window.khScene = KH;
 
 window.khEdit = (html, path) => {
   const off = new URLSearchParams(location.search).has('plain');
-  if (!off && /^\/worlds\/ad\/(index\.html)?$/.test(path)) return html.replace('<script src="renderer.js" defer></' + 'script>', m => '<script src="/cars.js" defer></' + 'script><script src="/surface.js" defer></' + 'script>' + m + '<script src="/scene.js" defer></' + 'script>');
+  if (!off && /^\/worlds\/ad\/(index\.html)?$/.test(path)) return html.replace('<script src="renderer.js" defer></' + 'script>', m => '<script src="/cars.js" defer></' + 'script><script src="/surface.js" defer></' + 'script><script src="/camera.js" defer></' + 'script>' + m + '<script src="/scene.js" defer></' + 'script>');
   if (off || !/^\/(park|park\/lake\/site|tour|voyage\/flight)\/(index\.html)?$/.test(path)) return html;
   if (!SURFACE) return html;
   const page = html; let lost = '';
@@ -341,6 +394,8 @@ window.khEdit = (html, path) => {
   if (html.includes('let view,submitted=0;')) put('let view,submitted=0;', draw, 'const size=2048;'); else put('function draw(p){', draw, 'const size=2048;');
   put('const size=2048;', 'const size=' + (high ? 'gl.getParameter(gl.MAX_TEXTURE_SIZE)>=8192?4096:2048' : '2048') + ';');
   put('draw(atlas);', 'draw(atlas);\n    grow(1536);gl.bindFramebuffer(gl.FRAMEBUFFER,topFB);');
+  put('const lit=program("surface"), ', 'const hue=window.khScene.suit(gl,vertex,$("surface").textContent,' + (/for\(const key of (\["shadowPass"[^\]]*\])/.exec(html) || [])[1] + ',[[-2],[1],[2,19],[18,20],[0,3,10,11,12]]),lit=hue.lit, ');
+  put('gl.uniform1i(lit.material,-2);', 'hue.turn(-2);');
   put('return (cam,t)=>{', 'return (cam,t)=>{\n      view=cam;submitted=0;');
   // films that run in the page: full HD on a big screen, every frame the machine can give, and a step down when it cannot keep up
   if (/tour|flight/.test(path)) {
@@ -392,8 +447,15 @@ function worlds() {
   f = f.split('(m.kind===5||m.kind===16||m.kind===6)){gl.enable').join('(m.kind===5||m.kind===16||m.kind===6||m.kind===20)){gl.enable').split('(m.kind===5||m.kind===16||m.kind===6)){gl.depthMask(true)').join('(m.kind===5||m.kind===16||m.kind===6||m.kind===20)){gl.depthMask(true)');
   f = swap(f, 'const instances=m.instanced?', 'const instances=m.rows?m.copies:m.blades?1:m.instanced?');
   f = swap(f, 'const st=api.study,active=m.zone===zone;', 'const st=api.study,active=m.zone===zone;gl.vertexAttrib4f(6,m.crown||0,0,0,0);');
-  f = swap(f, 'if(m.instanced)gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,instances);', 'if(m.rows){const q=p===lit&&m.at?inFrame(m.at[0]-cam.eye[0],m.at[1]-cam.eye[1],1-cam.eye[2],m.at[3],cam)&&carFor(m,cam.eye):[m.vao,m.count];if(q){gl.bindVertexArray(q[0]);gl.drawArraysInstanced(gl.TRIANGLES,0,q[1],m.copies);}}\n        else if(m.blades){for(const [,n,x,y,tile] of m.tiles){\n          const a=x-cam.eye[0],b=y-cam.eye[1];if(Math.hypot(a,b,cam.eye[2])>m.reach+6||!inFrame(a,b,-cam.eye[2],7,cam))continue;\n          gl.bindVertexArray(tile);gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,n);rendered+=m.count*n/3;\n        }}\n        else if(m.instanced)gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,instances);');
+  f = swap(f, 'if(m.instanced)gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,instances);', 'if(m.rows){const q=p===lit&&m.at?inFrame(m.at[0]-cam.eye[0],m.at[1]-cam.eye[1],1-cam.eye[2],m.at[3],cam)&&carFor(m,cam.eye):[m.vao,m.count];if(q){gl.bindVertexArray(q[0]);tri(q[0],q[1],m.copies);}}\n        else if(m.blades){for(const [,n,x,y,tile] of m.tiles){\n          const a=x-cam.eye[0],b=y-cam.eye[1];if(Math.hypot(a,b,cam.eye[2])>m.reach+6||!inFrame(a,b,-cam.eye[2],7,cam))continue;\n          gl.bindVertexArray(tile);tri(tile,m.count,n);rendered+=m.count*n/3;\n        }}\n        else if(m.instanced)tri(m.vao,m.count,instances);');
+  f = swap(f, 'gl.drawArrays(gl.TRIANGLES,0,m.count);', 'tri(m.vao,m.count,1);');
+  f = swap(f, 'const count=upload(g.data,16,g.kind==="fin");', 'let count,w=null;if(g.kind==="fin")count=upload(g.data,16,true);else{const raw=decodeAll(g.data);count=raw.length/16;w=weld(raw);link(vao,w);put(w.raw);}');
   f = swap(f, 'canopy();\n    gl.activeTexture(gl.TEXTURE0);', 'canopy();grow(1536);gl.bindFramebuffer(gl.FRAMEBUFFER,null);\n    gl.activeTexture(gl.TEXTURE0);');
+  f = swap(f, 'const lit=program("surface"), ', 'const hue=window.khScene.suit(gl,vertex,shaderSource.surface,' + /for\(const key of (\["slicePlane"[^\]]*\])/.exec(f)[1] + ',[[-2],[1],[2,12,19],[18,20],[0,3]]),lit=hue.lit, ');
+  f = swap(f, 'gl.uniform1i(lit.material,-2);', 'hue.turn(-2);');
+  f = swap(f, 'gl.uniform1f(p.lift,lift);', 'if(p===lit)hue.back();gl.uniform1f(p.lift,lift);');
+  f = swap(f, 'if(p!==depth)gl.uniform1i(p.material,m.kind);', 'if(p===lit)hue.turn(m.kind);else if(p!==depth)gl.uniform1i(p.material,m.kind);');
+  f = swap(f, 'if(skyPending)horizon();', 'if(skyPending)horizon();\n      hue.back();');
   const made = (0, eval)('(' + f + ')');
   P.surface = s; P.vertex = v; P.ground = GROUND;
   window.makeRenderer = (groups, ...rest) => {

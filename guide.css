@@ -1,0 +1,17 @@
+/* AI 導覽 on the home page: five camera moves in turn (closer, sideways, back, up, sideways the other way). Loaded after home.css.
+   The next picture comes in over the last one, which keeps moving underneath. */
+.reel{isolation:isolate}
+.reel img{transition:opacity .4s 1.3s}
+.reel img.on{z-index:1;transition:opacity 1.3s cubic-bezier(.45,0,.35,1)}
+.reel img.cam{animation:kh-push 10.5s cubic-bezier(.3,.12,.55,.94) forwards}
+.reel img:is([src*="/aerial."],[src*="C."]){animation-name:kh-truck}
+.reel img:is([src*="/entrance."],[src*="D."]){animation-name:kh-back}
+.reel img:is([src*="A-inside"],[src*="/G."]){animation-name:kh-crane}
+.reel img:is([src*="A-tail"],[src*="/sunset."]){animation-name:kh-truck;animation-direction:reverse}
+@keyframes kh-push{from{transform:scale(1.02)}to{transform:scale(1.17)}}
+@keyframes kh-truck{from{transform:translateX(2.6%) scale(1.11)}to{transform:translateX(-2.6%) scale(1.15)}}
+@keyframes kh-back{from{transform:scale(1.2)}to{transform:scale(1.03)}}
+@keyframes kh-crane{from{transform:translateY(-2.8%) scale(1.15)}to{transform:translateY(2.8%) scale(1.12)}}
+@keyframes kh-pan{from{transform:translateX(calc((100vw - 100%)*var(--a))) scale(1)}to{transform:translateX(calc((100vw - 100%)*var(--b))) scale(1.07)}}
+@media(orientation:portrait){.reel img.cam.cam{animation-name:kh-pan;animation-duration:11s;animation-timing-function:cubic-bezier(.35,.05,.5,.95);animation-direction:normal}.reel img.cam.cam.back{animation-direction:reverse}}
+@media(prefers-reduced-motion:reduce){.reel img.cam{animation-duration:1ms!important}.reel img,.reel img.on{transition:none}}

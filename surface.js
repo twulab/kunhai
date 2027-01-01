@@ -45,6 +45,7 @@ float lightAt(vec3 p, float ndl){
   float lit=texture(shadowMap,q+vec3(o*.55,0.))+texture(shadowMap,q-vec3(o*.55,0.))+
             texture(shadowMap,q+vec3(w*1.15,0.))+texture(shadowMap,q-vec3(w*1.15,0.));
 #if HIGH
+  if(lit<.01||lit>3.99)return lit*.25;   // fully in the sun or in the shade: no edge to soften
   vec2 e=(o+w)*1.25,g=(o-w)*1.25;
   lit+=texture(shadowMap,q+vec3(e,0.))+texture(shadowMap,q-vec3(e,0.))+
        texture(shadowMap,q+vec3(g,0.))+texture(shadowMap,q-vec3(g,0.));
@@ -151,10 +152,11 @@ vec3 skyView(vec3 d){
 vec3 around(vec3 r){
   vec3 sky=skyRadiance(normalize(vec3(r.xy,max(r.z,.015))));
   vec2 h=r.xy/max(length(r.xy),.001);
-  float top=.045+.085*noise(h*9.+5.)+.04*noise(h*31.);
+  float far=fwidth(r.x)+fwidth(r.y);   // where the picture is squeezed by a curve, the line of trees turns into a soft band
+  float top=.045+.085*mix(noise(h*9.+5.),.5,smoothstep(.03,.14,far))+.04*mix(noise(h*31.),.5,smoothstep(.01,.045,far));
   vec3 light=khMix(vec3(1.),vec3(.95,.55,.33),vec3(.12,.17,.30),vec3(.03,.05,.10));
   vec3 low=mix(vec3(.15,.155,.145),vec3(.030,.052,.024),smoothstep(-.10,-.005,r.z))*light;
-  return mix(low,sky,smoothstep(top-.02,top+.02,r.z));
+  return mix(low,sky,smoothstep(top-.02-far,top+.02+far,r.z));
 }
 
 const vec3 khAmber=vec3(1.,.472,.162);
@@ -313,6 +315,7 @@ void main(){
     fragColor=vec4(.006,.008,.010,.80*smoothstep(.34,-.42,d));
     return;
   }
+  if(material==18&&khCar.y<-9.&&khCar.x<(khCar.x<-.5?-1.:0.))discard;   // rounded corners of thin parts
   vec3 dp=eye-pos;
   float dist=max(length(dp),.001);
   vec3 v=dp/dist;
@@ -420,11 +423,14 @@ void main(){
     gloss=.014+.044*wet;
   }else if(material==4){
     vec2 plane=vec2(xy.x+xy.y*.61,pos.z+.06*xy.y);
-    float grain=noise(vec2(plane.x*.5,plane.y*39.)+.29*noise(plane*1.3));
-    float wood=smoothstep(.037,.21,albedo.r-albedo.b);
-    float fleck=.044*noise(plane*57.)+.072*noise(plane*4.2);
+    float wood=smoothstep(.037,.21,albedo.r-albedo.b),grain=.55,dots=.5;
+    if(fine>.01){   // only where a pixel is small enough to show them
+      if(wood>.01)grain=noise(vec2(plane.x*.5,plane.y*39.)+.29*noise(plane*1.3));
+      dots=mix(.5,noise(plane*57.),fine);
+    }
+    float fleck=.044*dots+.072*noise(plane*4.2);
     base*=.91+fleck+.085*noise(.44*xy+pos.z*.59)+wood*fine*(grain-.55)*.34;
-    if(HIGH==1&&fine>.01)n=relief(n,dX,dY,(wood>.5?.0016*grain:.0010*noise(plane*57.))*fine);
+    if(HIGH==1&&fine>.01)n=relief(n,dX,dY,(wood>.5?.0016*grain:.0010*dots)*fine);
     base*=.86+.14*smoothstep(-.05,.9,pos.z+.25*noise(xy*1.9));
     gloss=.014+.058*wood;power=46.;
 
@@ -465,8 +471,9 @@ void main(){
   }else if(material==18){
     float aa=max(fwidth(khCar.x),.0008);
     float pane=smoothstep(-aa,aa,khCar.x);
-    float trim=smoothstep(-.020-aa,-.020+aa,khCar.x)*(1.-pane);
-    float painted=smoothstep(.25,.75,khCar.y)*(1.-pane)*(1.-trim);
+    float rim=smoothstep(-.020-aa,-.020+aa,khCar.x),trim=rim*(1.-pane);
+    float edge=max(.25,fwidth(khCar.y));
+    float painted=smoothstep(.5-edge,.5+edge,khCar.y)*(1.-rim);
     vec3 plain=base,coatColour;
     float code=floor(khCar.z+.5),on=step(65536.,code);code=mod(code,65536.);
     coatColour=pow(vec3(floor(code/2048.)/31.,mod(floor(code/32.),64.)/63.,mod(code,32.)/31.),vec3(2.2));

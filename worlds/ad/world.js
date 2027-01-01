@@ -103,10 +103,11 @@ function caption(){
  label($("play"),tr(playing?"pause":"play"));
  $("play").setAttribute("aria-pressed",String(playing));
 }
+let keen=1,late=0;
 function size(){
  const w=canvas.clientWidth,h=canvas.clientHeight;
  const ratio=Math.min(2,devicePixelRatio||1,1920/Math.max(w,h),Math.sqrt((w>=1850?2073600:1950000)/(w*h)));
- canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);api.resolution=[canvas.width,canvas.height];
+ canvas.width=Math.round(w*ratio*keen);canvas.height=Math.round(h*ratio*keen);api.resolution=[canvas.width,canvas.height];
  request();
 }
 let cleanRoom;
@@ -123,17 +124,28 @@ function aim(){
  cam={eye:v.eye.slice(),forward:norm(sub(v.aim,v.eye)),mm:v.lens};
  focus=v.aim.slice();dist=Math.hypot(...sub(focus,cam.eye));manual=false;roll=0;orbit=zone==="A"?idx===6:idx===0;
 }
-function advance(t){
- // A separate short tracking shot at each station avoids crossing obstructions on cuts.
- const v=stations[idx],q=.5-.5*Math.cos(Math.PI*t),direction=norm(sub(v.aim,v.eye)),side=norm(cross(direction,Z));
- const wide=zone==="A"?idx===6:idx===0;
- const track={A:[0,.35,-.55,.22,.36,-3.4,-3.2,.83,1.05],B:[5.6,-.50,.39,.15,.14,-.55],C:[-3.8,.39,.23,-.30,.41,.12],D:[-.52,-.26,.19,-.11,.08,.10]}[zone][idx];
- const step=Math.min(Math.hypot(...sub(v.aim,v.eye))*(wide?.06:.068),wide?5:.82);
- cam.eye=add(v.eye,add(scale(side,track*q),scale(direction,step*q)));
- cam.forward=norm(sub(add(v.aim,scale(side,.35*q*track)),cam.eye));cam.mm=v.lens;
- if(reduced){cam.eye=v.eye.slice();cam.forward=direction}
- $("fade").style.opacity=reduced?"0":String(clamp(Math.max(0,(t-.94)/.06,idx?1-t/.06:0),0,1));
+// One short camera move per stop. Outside: [degrees round the subject, metres closer, metres up]. Inside: {side, closer, up, pan (degrees)}.
+// The sizes keep the camera clear of walls, furniture and people in the model (least distance measured per stop, see HANDOFF.md).
+const shots={
+ A:[{closer:2.6,up:.45},{side:1.2,closer:1.6},{side:-1.2,closer:1.2},{side:.8,closer:1.9},{side:.8,closer:1.6,up:.3},[-13,3,2],[-12,9,-6],[11,2,.8],[8,2,.6]],
+ B:[[13,5,-2],{side:-.9,closer:1.6},{side:.9,closer:1.2},{side:.12,closer:1.5},{side:.35,closer:1.2},{side:-1.2,closer:1.5}],
+ C:[[-13,4,-1.5],{side:-.6,closer:.9},{side:.8,closer:1},{side:-.9,closer:.9},{side:1.2,closer:1.6},{side:.1,closer:1.3}],
+ D:[[-9,1,.3],{side:-.5,closer:.8},{side:.08,closer:.5},{side:-.1,closer:.1,pan:7},{side:.06,closer:.1,pan:-7},{side:.08,closer:.15,pan:7}]}[zone];
+const seconds=i=>Array.isArray(shots[i])?8.6:shots[i].pan?6.6:7.4;
+function pose(i,t){
+ // constant speed in the middle, eased at both ends
+ const u=clamp(t,0,1),e=.24,q=reduced?0:(u<e?u*u/(2*e):u>1-e?1-e-(1-u)*(1-u)/(2*e):u-e/2)/(1-e),v=stations[i],m=shots[i];
+ if(Array.isArray(m)){
+  const a=m[0]*Math.PI/180*q,d=sub(v.eye,v.aim),k=1-m[1]*q/Math.hypot(...d),c=Math.cos(a)*k,s=Math.sin(a)*k,eye=add(v.aim,[d[0]*c-d[1]*s,d[0]*s+d[1]*c,d[2]*k+m[2]*q]);
+  return {eye,forward:norm(sub(v.aim,eye)),mm:v.lens};
+ }
+ const direction=norm(sub(v.aim,v.eye)),side=norm(cross(direction,Z)),w=(m.side||0)*q,a=(m.pan||0)*Math.PI/180*q;
+ const eye=add(v.eye,add(add(scale(side,w),scale(direction,m.closer*q)),[0,0,(m.up||0)*q])),[x,y,z]=norm(sub(add(v.aim,scale(side,.35*w)),eye));
+ return {eye,forward:[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a),z],mm:v.lens*(1+.035*q)};
 }
+function advance(t){Object.assign(cam,pose(idx,t))}
+api.pose=pose;api.at=()=>[idx,snap/seconds(idx)];
+const melt=ms=>{if(api.ready&&!reduced)window.khCam?.dissolve(canvas,ms)};
 function draw(){
  if(!render)return;
  cam.right=norm(cross(cam.forward,Z));
@@ -180,11 +192,16 @@ function frame(ts){
  const dt=Math.min(.095,Math.max(.001,(ts-last)/1000));last=ts;
  if(playing){
   elapsed+=dt*1000;snap+=dt;
-  if(snap>=6.4){
+  // the next stop comes in over the last picture of this one
+  if(snap>=seconds(idx)){
+   melt(1200);
    if(idx===count-1){pause();snap=0;aim();caption();saveURL()}
    else{idx++;snap=0;aim();caption();saveURL()}
   }
-  if(playing)advance(snap/6.4);
+  if(playing)advance(snap/seconds(idx));
+  // a device that cannot keep up gets fewer pixels, so the move stays even
+  late=dt>.05?late+1:Math.max(0,late-2);
+  if(late>14&&keen>.6){keen*=.82;late=0;size()}
  }
  if(held.size||moving){
   const dir=(a,b)=>Number(held.has(a))-Number(held.has(b));
@@ -205,12 +222,12 @@ function pause(){
 }
 function go(j){
  if(!Number.isFinite(j))return;
- pause();snap=0;idx=((Math.floor(j)%count)+count)%count;aim();caption();saveURL();request();
+ pause();melt(620);snap=0;idx=((Math.floor(j)%count)+count)%count;aim();caption();saveURL();request();
 }
 function toggle(){
  if(!api.ready)return;
  if(playing){pause();return}
- if(api.study.plan||manual||snap>=6.4)go(idx);
+ if(api.study.plan||manual||snap>=seconds(idx))go(idx);
  playing=true;roll=0;manual=false;caption();request();
 }
 function free(flight=false){

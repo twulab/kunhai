@@ -1,3 +1,4 @@
+import '/camera.js';
 import {Gallery,loadPacket,V,basis} from './engine.js';
 import {langs,words} from './words.js';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
@@ -202,19 +203,24 @@ $('#plus').onclick=()=>edit(c=>orbit(c,0,0,.79));
 $('#minus').onclick=()=>edit(c=>orbit(c,0,0,1.265));
 $('#reset').onclick=()=>{stopStudy();settings.clear();world.time=0;go(0,true)};
 $('#compare').onclick=()=>openMedia(study==='slice'?'section':study==='explode'?'exploded':detail(shot)?(shot===4?'helix':'detail'):shot===2?'room':world?.time===2?'night':'day');
+// one stop of the tour: an even, eased turn round the subject while coming closer. The next stop comes in over the last picture.
+function onShot(i,p){
+ const base=preset(i),q=khCam.glide(p);
+ return reduced.matches?base:orbit(base,i===0?.12*q-.15:(q-.5)*(i===4?.6:.1),0,1.03-.09*q);
+}
+function melt(c){if(!reduced.matches){world.render(c);khCam.dissolve(canvas,1100)}}
 $('#play').onclick=()=>{
  if(playing){resume=sequence;stop();return}
  if(!world)return;stop();stopStudy();finishWalk();free=false;playing=true;
- const len=5200,n=6;
+ const len=6600,n=6;
  const start=performance.now()-(resume||shot*len);resume=0;update();
  const tick=now=>{
   if(!playing)return;
   sequence=Math.max(0,now-start);
-  if(sequence>=len*n){stop();go(0);return}
+  if(sequence>=len*n){melt(cam);stop();go(0,true);return}
   const i=Math.floor(sequence/len),p=sequence/len-i;
-  if(i!==shot){shot=i;selectView(i);update()}
-  const base=preset(i);
-  cam=reduced.matches?base:orbit(base,(p-.5)*(i===4?.54:i===0?.22:.079),0,1.04-.09*p);
+  if(i!==shot){melt(cam);shot=i;selectView(i);update()}
+  cam=onShot(i,p);
 
   world.render(cam);$('#track').style.width=(100*sequence/len/n)+'%';
   motion=requestAnimationFrame(tick)

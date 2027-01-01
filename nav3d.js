@@ -86,57 +86,63 @@
 
   /* park: 巡遊 pressed while flying now flies the whole site instead of dropping back to walking */
   const tour = $('#tour'), zones = $('#zones');
-  if (tour && zones && $('#pad') && $('#lift')) {
-    // zone, camera, what it looks at (site metres; height z)
-    const path = [
-      ['A',[-12,34,38],[62,84,5]],['A',[150,18,40],[86,84,6]],['E',[66,166,36],[20,110,1]],['G',[-28,108,24],[10,72,3]],['H',[-96,116,28],[-54,97,2]],
-      ['I',[-132,-4,30],[-84,2,2]],['B',[-78,-76,30],[-50,-20,3]],['C',[2,-98,28],[20,-46,2]],['J',[80,-34,30],[44,10,2]],['D',[40,18,20],[-4,38,2]],['D',[42,-150,140],[20,40,0]]];
-    const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), secs = [0];
-    for (let i = 1; i < path.length; i++) secs.push(secs[i - 1] + Math.max(5, gap(path[i][1], path[i - 1][1]) / 17));
-    const total = secs.at(-1);
-    const curve = (n, t) => {
-      let i = 1; while (i < secs.length - 1 && secs[i] < t) i++;
-      const u = (t - secs[i - 1]) / (secs[i] - secs[i - 1]), p = k => path[Math.max(0, Math.min(path.length - 1, k))][n], [a, b, c, d] = [p(i - 2), p(i - 1), p(i), p(i + 1)];
-      return b.map((v, k) => .5 * (2 * v + (c[k] - a[k]) * u + (2 * a[k] - 5 * v + 4 * c[k] - d[k]) * u * u + (3 * v - a[k] - 3 * c[k] + d[k]) * u * u * u));
-    };
-    let on = false, at = 0, raf = 0, before = 0, ease = 0, slow = 3, from;
+  const aerial = () => {
+    // place, camera, what it looks at (site metres; height z), speed in m/s. camera.js turns the list into one even curve.
+    // Low over the lawn to the restaurant, along the cars, over the trees, round the climbing wall, down over the pond to the torii, up to the whole site.
+    const flight = khCam.fly([
+      ['A',[-12,6,44],[66,80,4],12.2], ['A',[44,26,19],[86,82,7],14.9], ['A',[108,32,14],[92,80,8],10.8], ['A',[152,58,20],[112,84,8],13.5], ['A',[152,110,25],[98,104,3],14.9],
+      ['E',[106,140,18],[62,112,1],12.2], ['E',[52,142,18],[16,114,2],13.5], ['H',[-10,122,21],[-48,97,2],14.9], ['H',[-54,122,20],[-54,94,2],10.8], ['H',[-96,100,22],[-46,62,1],16.2],
+      ['I',[-124,36,23],[-88,4,2],16.2], ['I',[-120,-14,21],[-82,0,3],12.2], ['B',[-96,-58,25],[-58,-22,8],14.9], ['B',[-40,-64,21],[-54,-20,8],10.8], ['C',[2,-86,17],[18,-48,2],12.2],
+      ['J',[60,-70,19],[44,-18,2],16.2], ['J',[88,-12,17],[46,10,2],13.5], ['J',[46,40,15],[6,44,2],14.9], ['D',[14,10,14],[-8,42,2],10.8], ['D',[-26,0,10.5],[-16,50,3],10.8],
+      ['G',[-36,38,6.5],[-8,72,5],8.8], ['G',[-32,66,8],[6,76,6],9.5], ['G',[-52,96,30],[36,74,4],14.9], ['S',[-112,48,78],[14,50,0],21.6], ['S',[-122,-62,112],[12,34,0],18.9]]);
+    const gap = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+    const total = flight.total;
+    let on = false, at = 0, raf = 0, before = 0, ease = 0, slow = 3, coast = 0, from;
     const mix = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
     const label = text => {tour.textContent = text; tour.setAttribute('aria-pressed', String(on));};
     const halt = again => {
       if (!on) return;
-      on = false; cancelAnimationFrame(raf); if (at >= total) at = 0;
+      on = false; if (!again) {cancelAnimationFrame(raf); coast = 0;} if (at >= total) at = 0;
       label(again ? say('繼續','Resume','再開','계속') : say('巡遊','Tour','巡回','둘러보기'));
     };
+    const still = () => {coast = 0; cancelAnimationFrame(raf);};   // a hand on the controls stops the glide at once
     const step = now => {
-      const k = window.kunhai; if (!on || !k?.ready) return halt();
-      const dt = Math.min(.07, (now - before) / 1000); before = now; ease = Math.min(1, ease + dt / slow);
-      if (ease > .35) at = Math.min(total, at + dt);
-      const u = ease * ease * (3 - 2 * ease);
-      k.inspect(mix(from[0], curve(1, at), u), mix(from[1], curve(2, at), u));
-      let z = 0; while (z < path.length - 1 && at > (secs[z] + secs[z + 1]) / 2) z++;
-      const name = [...zones.options].find(o => o.value === path[z][0])?.text.replace(/^\S+\s+/, '');
-      zones.value = path[z][0]; $('#title').textContent = name || ''; $('#kind').textContent = path[z][0] + '  /  ' + say('空中巡遊','Aerial tour','空から巡る','공중 투어');
+      const k = window.kunhai; if (!k?.ready) return halt();
+      const dt = Math.min(.07, (now - before) / 1000); before = now;
+      // the speed itself is eased, both when the tour starts and when it is paused
+      coast = on ? Math.min(1, coast + dt * .55) : Math.max(0, coast - dt * 1.7);
+      if (on || coast > 0) at = Math.min(total, at + dt * coast * coast * (3 - 2 * coast));
+      ease = Math.min(1, ease + dt / slow * (on ? 1 : coast * coast));
+      const u = khCam.ease(ease), q = flight.at(at);
+      k.inspect(mix(from[0], q.eye, u), mix(from[1], q.aim, u), q.roll * u);
+      const name = q.stop === 'S' ? say('全區總覽','Site overview','全体図','전체 배치도') : [...zones.options].find(o => o.value === q.stop)?.text.replace(/^\S+\s+/, '');
+      if (q.stop !== 'S') zones.value = q.stop; $('#title').textContent = name || ''; $('#kind').textContent = (q.stop === 'S' ? 'A–J' : q.stop) + '  /  ' + say('空中巡遊','Aerial tour','空から巡る','공중 투어');
       $('#note').textContent = Math.round(at / total * 100) + '%';
-      label(say('暫停','Pause','一時停止','일시 정지'));
-      if (at >= total) {halt(); return;}
-      raf = requestAnimationFrame(step);
+      if (on) label(say('暫停','Pause','一時停止','일시 정지'));
+      if (on && at >= total) {halt(); return;}
+      if (on || coast > 0) raf = requestAnimationFrame(step); else label(say('繼續','Resume','再開','계속'));
     };
     const go = () => {
-      const k = window.kunhai; from = [[...k.eye], k.eye.map((v, i) => v + k.forward[i] * 60)];
-      const to = curve(1, at), aim = curve(2, at), v = aim.map((x, i) => x - to[i]), l = Math.hypot(...v), turn = Math.acos(Math.max(-1, Math.min(1, v.reduce((n, x, i) => n + x / l * k.forward[i], 0))));
-      slow = Math.max(2.4, Math.min(8, Math.max(gap(from[0], to) / 26, turn / .5)));
-      on = true; ease = 0; before = performance.now(); raf = requestAnimationFrame(step);
+      const k = window.kunhai, q = flight.at(at), aim = q.aim, v = aim.map((x, i) => x - q.eye[i]), l = Math.hypot(...v);
+      from = [[...k.eye], k.eye.map((x, i) => x + k.forward[i] * l)];
+      const away = gap(from[0], q.eye), turn = Math.acos(Math.max(-1, Math.min(1, v.reduce((n, x, i) => n + x / l * k.forward[i], 0))));
+      if (away > 90) {khCam.dissolve($('#scene'), 1100); from = [q.eye, aim];}   // from far away: a soft cut instead of a rush across the site
+      slow = away > 90 ? .1 : Math.max(2.2, Math.min(7, Math.max(away / 14, turn / .42)));
+      on = true; ease = 0; coast = 0; cancelAnimationFrame(raf); before = performance.now(); raf = requestAnimationFrame(step);
     };
     document.addEventListener('click', e => {
       const k = window.kunhai, b = e.target.closest?.('button,#nav');
       if (b === tour && k?.ready && (on || (k.mode === 'fly' && !k.playing))) {e.preventDefault(); e.stopImmediatePropagation(); on ? halt(true) : go(); return;}
-      if (b && on && !['sun','layers','kh-full'].includes(b.id)) halt(true);
+      if (b && (on || coast > 0) && !['sun','layers','kh-full'].includes(b.id)) {halt(true); still();}
       if (b && ['walk','reset'].includes(b.id)) at = 0;
     }, true);
-    for (const t of ['pointerdown','wheel']) document.addEventListener(t, e => {if (on && e.target.closest?.('#scene,#pad,#lift')) halt(true);}, true);
-    addEventListener('keydown', e => {if (on && /^(Key[WASDQEZX]|Escape)$/.test(e.code)) halt(true);}, true);
-    zones.addEventListener('change', () => {halt(); at = 0;}, true);
+    for (const t of ['pointerdown','wheel']) document.addEventListener(t, e => {if ((on || coast > 0) && e.target.closest?.('#scene,#pad,#lift')) {halt(true); still();}}, true);
+    addEventListener('keydown', e => {if ((on || coast > 0) && /^(Arrow\w+|Key[WASDQEZX]|Escape)$/.test(e.code)) {halt(true); still();}}, true);
+    zones.addEventListener('change', () => {halt(); still(); at = 0;}, true);
     document.addEventListener('visibilitychange', () => {if (document.hidden) halt(true);});
-    window.khAir = {get on() {return on;}, get at() {return at;}, total, path, curve};
+    window.khAir = {get on() {return on;}, get at() {return at;}, set at(t) {at = Math.max(0, Math.min(total, t));}, total, flight};
+  };
+  if (tour && zones && $('#pad') && $('#lift')) {
+    if (window.khCam) aerial(); else document.head.append(Object.assign(document.createElement('script'), {src: '/camera.js', onload: aerial}));
   }
 })();

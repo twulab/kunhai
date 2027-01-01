@@ -34,7 +34,7 @@ window.khCars = level => {
       if (closeU) for (let i = 0; i < R; i++) for (let k = 0; k < 3; k++) N[i][0][k] = N[i][C - 1][k] = N[i][0][k] + N[i][C - 1][k];
       for (const t of quad) for (const [i, j] of t) {
         const v = rows[i][j], n = N[i][j], l = Math.hypot(...n) || 1;
-        pos.push(...v.p); col.push(...v.c); nor.push(n[0] / l, n[1] / l, n[2] / l); msk.push(v.m ?? -.1, v.w ?? 0);
+        pos.push(...v.p); col.push(...v.c); nor.push(n[0] / l, n[1] / l, n[2] / l); msk.push(v.m ?? -.1, v.w ?? -3.5);
       }
     }
     const C = {}; for (const k in s.c) C[k] = curve(s.c[k]);
@@ -48,11 +48,12 @@ window.khCars = level => {
       const n = by(14, 10, 6); for (let i = 0; i <= n; i++) xs.push({x: a - arch * Math.cos(PI * i / n), a});
       xs.push({x: a - arch - 1e-4}, {x: a + arch + 1e-4});
     }
+    for (const e of [...s.screen.flat(), ...s.pillars.flatMap(b => [b - .035, b + .035])]) if (!xs.some(q => q.a === undefined && Math.abs(q.x - e) < .006)) xs.push({x: e});
     if (level < 2) for (const d of s.doors) xs.push({x: d - .009}, {x: d, cut: 1}, {x: d + .009});
     const X = xs.filter(q => q.a !== undefined || !axles.some(a => Math.abs(q.x - a) < arch)).sort((p, q) => p.x - q.x);
 
     const rows = X.map(({x, a, cut}) => {
-      const v = k => C[k](x), flare = Math.max(...axles.map(q => Math.exp(-(((x - q) / (arch * 1.05)) ** 4)))) * .018;
+      const v = k => C[k](x), flare = Math.max(...axles.map(q => Math.exp(-(((x - q) / (arch * 1.05)) ** 4)))) * (s.flare ?? .012);
       let zb = v('zb'); if (a !== undefined) zb = Math.max(zb, r + .01 + Math.sqrt(Math.max(0, arch * arch - (x - a) ** 2)));
       const end = Math.min(F - x, x - B), q = Math.max(0, 1 - end / s.nose) ** s.pow, keep = 1 - s.taper * (.55 * q + .45 * (1 - Math.sqrt(1 - q * q)));
       const zm = Math.max(v('zm'), zb + .05), ym = (v('ym') + flare) * keep, K = [
@@ -64,7 +65,10 @@ window.khCars = level => {
         const p = K[i - 1], q = K[i], d = dir(p, q);
         let to = q, next;
         if (i < 5) {const e = dir(q, K[i + 1]), m = Math.min(rad[i], d[2] * .42, e[2] * .42); to = [q[0] - d[0] * m, q[1] - d[1] * m]; next = [q[0] + e[0] * m, q[1] + e[1] * m];}
-        for (let j = 0; j < seg[i - 1]; j++) {const u = j / seg[i - 1], b = s.bulge[i - 1] * 4 * u * (1 - u); out.push([mix(from[0], to[0], u) + d[1] * b, mix(from[1], to[1], u) - d[0] * b, i]);}
+        const n = seg[i - 1], on = Array.from({length: n}, (_, j) => j / n), put = (j, u) => {if (j > 0 && j < n) on[j] = Math.max(on[j - 1] + .01, Math.min(.98, u));};
+        if (i === 4 && n > 2) {const h = to[1] - from[1] || 1, a = (K[3][1] + .035 - from[1]) / h, e = (K[4][1] - .045 - from[1]) / h; put(1, a); for (let j = 2; j < n; j++) put(j, a + (e - a) * (j - 1) / (n - 2));}
+        if (i === 5 && n > 2) {const a = (from[0] - v('yr') * keep + .05) / (from[0] || 1); put(1, a); for (let j = 2; j < n; j++) put(j, a + (1 - a) * (j - 1) / (n - 1));}
+        for (let j = 0; j < n; j++) {const u = on[j], b = s.bulge[i - 1] * 4 * u * (1 - u); out.push([mix(from[0], to[0], u) + d[1] * b, mix(from[1], to[1], u) - d[0] * b, i]);}
         if (i < 5) {const c = by(4, 2, 1); for (let j = 0; j < c; j++) {const u = j / c; out.push([mix(mix(to[0], q[0], u), mix(q[0], next[0], u), u), mix(mix(to[1], q[1], u), mix(q[1], next[1], u), u), i + .5]);} from = next;} else out.push([...to, 5]);
       }
       const zs = K[3][1], zr = K[4][1], yr = v('yr') * keep;
@@ -72,8 +76,8 @@ window.khCars = level => {
     });
     // colour, glass and lamps of one point of the body. m is the distance to the edge of a window or lamp, above 0 inside.
     const look = ([y, z, part], x, t, cap) => {
-      let c = GLASS, w = 1, m = -.1;
-      w = part <= 1.2 ? 0 : Math.max(0, Math.min(1, (z - t.low) / .05 + .5)); if (w < 1) c = DARK;
+      let c = GLASS, w, m = -.1;
+      w = part <= 1.2 ? -3.5 : .5 + Math.max(-4, Math.min(4, (z - t.low) / .05)); if (w < 1) c = DARK;
       if (!cap && part >= 3 && part <= 4.6 && x < s.cowl + .3 && x > s.tail - .12 && t.zr - t.zs > .05) {       // side windows, cut by the pillars
         let d = Math.min(z - t.zs - .035, (t.zr - .045 - z) * .9);
         for (const b of s.pillars) d = Math.min(d, Math.abs(x - b) - .035);
@@ -85,28 +89,36 @@ window.khCars = level => {
         const d = Math.min((x - l.x[0]), (l.x[1] - x), z - l.z[0] - l.k * (x - l.x[1]), l.z[1] + l.k * (x - l.x[1]) - z, y - l.y - l.t * (z - l.z[0]));
         if (d > m && part > 1.5 && part < 5) {m = d; if (d > -.03) c = l.c;}
       }
-      if (t.cut && !cap && part >= 1.9 && part <= 3.6) {y -= .010; w = 0; c = [8, 8, 9]; m = -.1;}
+      if (t.cut && !cap && part >= 1.9 && part <= 3.6) {y -= .008; w = -3.5; c = [8, 8, 9]; m = -.1;}
       return {p: [x, y, z], c, w, m: Math.max(-.1, Math.min(m, .4))};
     };
     const both = h => h.concat(h.slice(0, -1).reverse().map(q => ({...q, p: [q.p[0], -q.p[1], q.p[2]]})));
     const body = rows.map(t => both(t.pts.map(q => look(q, t.x, t))));
     // round the two ends off in rings that close on the middle
+    const skin = {};
     for (const [t, d] of [[rows[0], -1], [rows.at(-1), 1]]) {
       const z = t.pts.map(q => q[1]), mid = (Math.min(...z) + Math.max(...z)) / 2, hz = Math.max(...z) - mid, hy = Math.max(...t.pts.map(q => q[0]));
+      const dome = d < 0 ? s.dome : s.bow ?? s.dome;
+      skin[d] = (y, q) => t.x + d * dome * Math.max(0, 1 - (y / hy) ** 2) * Math.max(0, 1 - ((q - mid) / hz) ** 2);
       for (const k of by([.93, .82, .66, .45, .22, .001], [.88, .6, .001], [.7, .001])) {
-        const ring = both(t.pts.map(([y, q, part]) => look([y * k, mid + (q - mid) * k, part === 5 ? 4.9 : Math.max(part, 1.6)], t.x + d * s.dome * (1 - (y * k / hy) ** 2) * (1 - ((q - mid) * k / hz) ** 2), t, 1)));
+        const ring = both(t.pts.map(([y, q, part]) => look([y * k, mid + (q - mid) * k, part === 5 ? 4.9 : Math.max(part, 1.6)], skin[d](y * k, mid + (q - mid) * k), t, 1)));
         d < 0 ? body.unshift(ring) : body.push(ring);
       }
     }
     grid(body);
-    // flat panels on the two ends: grille, intake, plate, lamps, bus windows. x, centre y/z, size, corner radius
-    const panel = (x, y, z, w, h, c, r = .02, glass = 0, bend = 0) => {
-      const g = []; const I = by(6, 4, 2), J = by(10, 6, 4); for (let i = 0; i <= I; i++) {const a = []; for (let j = 0; j <= J; j++) {
-        const u = (j / J * 2 - 1) * w / 2, v = (i / I * 2 - 1) * h / 2, d = [Math.abs(u) - w / 2 + r, Math.abs(v) - h / 2 + r];
-        a.push({p: [x - Math.sign(x) * bend * (u / w * 2) ** 2, y + u, z + v], c, w: 0, m: glass ? .03 - Math.max(0, Math.hypot(Math.max(d[0], 0), Math.max(d[1], 0)) - r + .03) : -.1});} g.push(a);} grid(g);
+    // thin parts that lie on the front (1) or the back (-1): grille, intake, plate, lamps, bus windows. centre y/z, size, corner radius
+    let lift = .003;
+    const panel = (d, y, z, w, h, c, r = .02, glass = 0) => {
+      lift += .0008; r = Math.min(r, w / 2, h / 2);
+      const line = s => {const e = by([0, .12, .35, .65, 1], [0, .3, 1], [0, 1]).map(v => v * r), m = by(6, 4, 3), o = [...e]; for (let i = 1; i < m; i++) o.push(mix(r, s - r, i / m)); return o.concat(e.map(v => s - v).reverse());};
+      const g = line(h).map(v => line(w).map(u => {
+        const a = Math.max(0, r - Math.min(u, w - u)), b = Math.max(0, r - Math.min(v, h - v)), Y = y + u - w / 2, Z = z + v - h / 2;
+        return {p: [skin[d](Y, Z) + d * lift, Y, Z], c, w: -10, m: (glass ? 0 : -1) + Math.max(-.03, Math.min(.03, r - Math.hypot(a, b)))};
+      }));
+      grid(d > 0 ? g : g.map(q => q.reverse()));
     };
     const box = (x, y, z, a, b, c, colour, w = 0) => {
-      const P = (i, j, k) => ({p: [x + i * a / 2, y + j * b / 2, z + k * c / 2], c: colour, w});
+      const P = (i, j, k) => ({p: [x + i * a / 2, y + j * b / 2, z + k * c / 2], c: colour, w: w ? 4.5 : -3.5});
       for (const f of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
         const k = f.findIndex(Boolean), q = (u, v) => {const t = [u, v]; t.splice(k, 0, f[k]); return P(...t);}; grid([[q(-1, -1), q(1, -1)], [q(-1, 1), q(1, 1)]]);
       }
@@ -133,7 +145,7 @@ window.khCars = level => {
     // mirrors
     if (s.mirror) for (const side of [1, -1]) {
       const [mx, my, mz, a, b, c] = s.mirror, g = [];
-      const R = by(8, 5, 3), C = by(12, 8, 6); for (let i = 0; i <= R; i++) g.push(Array.from({length: C + 1}, (_, j) => {const t = PI * i / R, f = 2 * PI * j / C, e = v => Math.sign(v) * Math.abs(v) ** .7; return {p: [mx + a * e(Math.sin(t) * Math.cos(f)), side * (my + b * e(Math.sin(t) * Math.sin(f))), mz + c * e(Math.cos(t))], c: DARK, w: s.twin || s.spokes < 8 ? 1 : 0};}));
+      const R = by(8, 5, 3), C = by(12, 8, 6); for (let i = 0; i <= R; i++) g.push(Array.from({length: C + 1}, (_, j) => {const t = PI * i / R, f = 2 * PI * j / C, e = v => Math.sign(v) * Math.abs(v) ** .7; return {p: [mx + a * e(Math.sin(t) * Math.cos(f)), side * (my + b * e(Math.sin(t) * Math.sin(f))), mz + c * e(Math.cos(t))], c: DARK, w: s.twin || s.spokes < 8 ? 4.5 : -3.5};}));
       grid(g, 1); box(mx, side * (my - b - .02), mz - c * .55, .05, .1, .03, DARK);
     }
     const n = pos.length / 3, data = new Uint8Array(n * 16), f = new Float32Array(data.buffer), ex = new Float32Array(n * 5);
@@ -151,9 +163,9 @@ window.khCars = level => {
       zt: [[-2.3, .93], [-2.18, 1.045], [-1.7, 1.065], [-1, 1.4], [-.3, 1.45], [.26, 1.405], [.95, .985], [1.6, .9], [2.1, .775], [2.3, .61]]},
     lamps: [head(1.86, 2.4, .6, .69, .42), rear(-2.5, -1.98, .8, .9, .46)], mirror: [.6, .985, .955, .085, .085, .058],
     parts(panel, box) {
-      panel(2.346, 0, .535, .72, .075, [10, 10, 11], .03, 0, .018); panel(2.346, 0, .36, .98, .12, [10, 10, 11], .04, 0, .035); panel(2.352, 0, .45, .38, .1, [225, 226, 222], .012);
-      for (const z of [.515, .535, .555]) box(2.349, 0, z, .008, .68, .006, [70, 72, 74]);
-      box(-2.338, 0, .855, .012, .74, .03, TAIL); panel(-2.35, 0, .68, .4, .12, [225, 226, 222], .012); panel(-2.335, 0, .42, 1.06, .1, [14, 14, 15], .03, 0, .035);
+      panel(1, 0, .535, .74, .085, [10, 10, 11], .035); panel(1, 0, .36, 1, .12, [10, 10, 11], .045); panel(1, 0, .45, .38, .1, [225, 226, 222], .012);
+      for (const z of [.515, .535, .555]) panel(1, 0, z, .68, .006, [70, 72, 74], .003);
+      panel(-1, 0, .855, .8, .024, TAIL, .012); panel(-1, 0, .68, .4, .12, [225, 226, 222], .012); panel(-1, 0, .42, 1.06, .1, [14, 14, 15], .04);
       for (const y of [.93, -.93]) {box(.02, y, .84, .18, .02, .024, DARK, 1); box(-.84, y, .85, .18, .02, .024, DARK, 1);}
       box(-1.1, 0, 1.42, .18, .035, .05, DARK, 1);
     }};
@@ -165,9 +177,9 @@ window.khCars = level => {
       zt: [[-2.25, 1.08], [-2.15, 1.2], [-1.94, 1.57], [-1.3, 1.635], [-.2, 1.66], [.4, 1.615], [1, 1.11], [1.6, 1.035], [2.05, .945], [2.25, .775]]},
     lamps: [head(1.84, 2.35, .76, .84, .4, .12), rear(-2.45, -1.96, .9, 1.02, .5)], mirror: [.64, 1.01, 1.085, .09, .09, .075],
     parts(panel, box) {
-      panel(2.296, 0, .64, .9, .14, [11, 11, 12], .05, 0, .028); panel(2.296, 0, .45, 1.1, .11, [12, 12, 13], .03, 0, .04); panel(2.302, 0, .545, .38, .1, [225, 226, 222], .012);
-      for (const z of [.6, .625, .65, .675]) box(2.299, 0, z, .008, .84, .007, [78, 80, 82]);
-      box(-2.288, 0, .985, .012, .84, .03, TAIL); panel(-2.3, 0, .8, .4, .12, [225, 226, 222], .012); panel(-2.285, 0, .53, 1.16, .13, [14, 14, 15], .03, 0, .035); box(2.15, 0, .33, .16, .9, .03, [120, 122, 124]);
+      panel(1, 0, .64, .92, .15, [11, 11, 12], .06); panel(1, 0, .45, 1.1, .11, [12, 12, 13], .04); panel(1, 0, .545, .38, .1, [225, 226, 222], .012);
+      for (const z of [.6, .625, .65, .675]) panel(1, 0, z, .84, .007, [78, 80, 82], .003);
+      panel(-1, 0, .985, .9, .026, TAIL, .013); panel(-1, 0, .8, .4, .12, [225, 226, 222], .012); panel(-1, 0, .55, 1.1, .11, [14, 14, 15], .045); box(2.15, 0, .33, .16, .9, .03, [120, 122, 124]);
       for (const y of [.95, -.95]) {box(.02, y, .95, .18, .02, .026, DARK, 1); box(-.86, y, .96, .18, .02, .026, DARK, 1);}
       box(-1.95, 0, 1.56, .16, .98, .022, DARK, 1);
     }};
@@ -179,20 +191,20 @@ window.khCars = level => {
       zt: [[-1.98, .98], [-1.91, 1.08], [-1.64, 1.41], [-1, 1.475], [-.3, 1.5], [.26, 1.455], [.92, .99], [1.45, .905], [1.88, .785], [2.08, .62]]},
     lamps: [head(1.66, 2.2, .61, .715, .4), rear(-2.2, -1.72, .8, .97, .52, -.2)], mirror: [.56, .955, .965, .08, .085, .06],
     parts(panel, box) {
-      panel(2.126, 0, .54, .62, .06, [10, 10, 11], .025, 0, .014); panel(2.126, 0, .37, .96, .13, [10, 10, 11], .04, 0, .035); panel(2.132, 0, .46, .38, .1, [225, 226, 222], .012);
-      panel(-2.03, 0, .74, .4, .12, [225, 226, 222], .012); panel(-2.014, 0, .45, 1, .11, [14, 14, 15], .03, 0, .035);
+      panel(1, 0, .54, .62, .06, [10, 10, 11], .03); panel(1, 0, .37, .96, .13, [10, 10, 11], .045); panel(1, 0, .46, .38, .1, [225, 226, 222], .012);
+      panel(-1, 0, .74, .4, .12, [225, 226, 222], .012); panel(-1, 0, .45, 1, .11, [14, 14, 15], .045);
       for (const y of [.905, -.905]) {box(0, y, .85, .17, .02, .024, DARK, 1); box(-.82, y, .86, .17, .02, .024, DARK, 1);}
       box(-1.66, 0, 1.385, .15, .84, .02, DARK, 1);
     }};
-  const bus = {...base, front: 3.9, back: -3.9, wheel: .42, axles: [2.35, -2.25], track: 1.1, cowl: 4, tail: -3.72, nose: .42, pow: 2.6, taper: .13, tuck: .05, edge: .05, bulge: [0, .004, .01, .01, .03], skirt: .1, twin: 0, spokes: 8, dome: .004,
+  const bus = {...base, front: 3.9, back: -3.9, wheel: .42, axles: [2.35, -2.25], track: 1.1, cowl: 4, tail: -3.72, nose: .42, pow: 2.6, taper: .13, tuck: .05, edge: .05, bulge: [0, .004, .01, .01, .03], skirt: .1, twin: 0, spokes: 8, dome: .012, bow: .07, flare: 0,
     doors: [3.62, 2.86, -2.9], pillars: [2.84, 1.62, .4, -.82, -2.04, -3.1], glassBack: -3.7, screen: [],
     c: {zb: [[-3.9, .42], [-3.4, .32], [3.4, .3], [3.9, .36]], zm: [[-3.9, 1], [3.9, 1]], ym: [[-3.9, 1.2], [3.9, 1.2]], zs: [[-3.9, 1.32], [3.9, 1.32]], ys: [[-3.9, 1.19], [3.9, 1.19]],
       zr: [[-3.9, 2.5], [-3.7, 2.62], [3.5, 2.62], [3.9, 2.45]], yr: [[-3.9, 1.06], [3.9, 1.06]], zt: [[-3.9, 2.56], [-3.7, 2.74], [3.5, 2.74], [3.9, 2.52]]},
     lamps: [], mirror: [3.86, 1.3, 2.0, .05, .08, .17],
     parts(panel, box) {
-      panel(3.905, 0, 1.78, 1.98, 1.16, GLASS, .1, 1, .05); panel(-3.905, 0, 2.05, 1.7, .68, GLASS, .1, 1, .04);
-      for (const y of [.78, -.78]) {panel(3.906, y, .82, .34, .15, LAMP, .05, 1, .01); panel(-3.906, y, 1.12, .14, .5, TAIL, .04, 1, .005);}
-      panel(3.906, 0, .8, .9, .12, [12, 12, 13], .04); panel(3.91, 0, .58, .4, .13, [225, 226, 222], .012); panel(-3.908, 0, .72, .4, .13, [225, 226, 222], .012); panel(-3.906, 0, 1.35, .9, .26, [24, 25, 26], .04);
+      panel(1, 0, 1.79, 1.76, 1.2, GLASS, .12, 1); panel(-1, 0, 2.05, 1.6, .66, GLASS, .1, 1);
+      for (const y of [.74, -.74]) {panel(1, y, .82, .34, .15, LAMP, .05, 1); panel(-1, y, 1.12, .14, .5, TAIL, .05, 1);}
+      panel(1, 0, .8, .9, .12, [12, 12, 13], .05); panel(1, 0, .58, .4, .13, [225, 226, 222], .012); panel(-1, 0, .72, .4, .13, [225, 226, 222], .012); panel(-1, 0, 1.35, .9, .26, [24, 25, 26], .05);
       box(-.6, 0, 2.79, 2.3, 1.3, .15, [205, 206, 204]); box(0, 0, 2.43, 1, .1, .1, DARK);
     }};
   return {sedan: build(sedan), suv: build(suv), hatch: build(hatch), bus: build(bus)};
