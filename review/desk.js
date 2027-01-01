@@ -97,7 +97,7 @@ function open(i){
  if(data[i][8])$('#stamp').textContent=code+' / '+data[i][8]+'　·　'+$('#stamp').textContent;
  $('#pdf').href='/plates/'+source+'.jpg';$('#questions').innerHTML=whale?para(q.slice(0,2))+'<h3>外皮與承重結構</h3>'+para(q.slice(2,7))+para(["結構型冷成型鋼（Structural Cold-Formed Steel Framing）可否與重鋼或 RC 主架搭配？承重樓板、牆架與屋架由技師計算，裝飾型 LGS 另列。","AISI S220 非結構型、S240 結構型，僅供分類參考。臺灣規範、荷重及接點另核。"])+'<h3>尾鰭與使用安全</h3>'+para(q.slice(7)):para(q)
  const refsHtml=(whale?'<h3>案例與技術資料</h3><a href="/review/whale-architecture/">全球鯨魚意象建築</a> <a href="https://www.buildusingsteel.org/build-using-steel/cold-formed-steel-framing/" rel="noreferrer">AISI S220 / S240 ↗</a> <a href="https://framecad.com/blog/cold-formed-steel-trusses" rel="noreferrer">FRAMECAD ↗</a>'+'<p>挪威安德內斯的 The Whale 預定 2027 年 6 月開放。其步行屋頂採鋼梁與混凝土雙曲複合結構，僅供案例比較。</p><a href="https://thewhale.com/about/content-and-concept" rel="noreferrer">The Whale ↗</a> <a href="https://norconsult.no/prosjekter/the-whale/" rel="noreferrer">Norconsult ↗</a> <a href="/review/structures/">全球曲面結構案例庫</a>':'')
- $('#quality').innerHTML=para(whale?['線位依 A2-01 擷取。圖中軸號與 P1–P5 為校核索引，部分圖塊未展開。','DWG ↔ PDF 06　·　65 點最大偏差 0.061 mm，尾鰭 294 點單向抽查最大 1.041 mm。','P1 = (0, 0) m　·　+Y ↑　·　AR 1:200　·　423 × 156 mm','屋頂與高度待同版立剖面確認。']:['PDF 03 原向量圖，北向依圖示。紙面距離換算公尺，未套疊 KML。','03、04 舊預覽四點配準 RMS 0.309 m，並非實測精度。現僅顯示 03，未核現地座標。','尚待同版三維資料。'])
+ $('#quality').innerHTML=para(whale?['線位依 A2-01 擷取。圖中軸號與 P1–P5 為校核索引，部分圖塊未展開。','DWG ↔ PDF 06　·　65 點最大偏差 0.061 mm，尾鰭 294 點單向抽查最大 1.041 mm。','P1 = (0, 0) m　·　+Y ↑　·　CAD 1:200　·　423 × 156 mm','屋頂與高度待同版立剖面確認。']:['PDF 03 原向量圖，北向依圖示。紙面距離換算公尺，未套疊 KML。','03、04 舊預覽四點配準 RMS 0.309 m，並非實測精度。現僅顯示 03，未核現地座標。','尚待同版三維資料。'])
  $('#quality').innerHTML+=refsHtml
  if(whale){
   const go=document.createElement('button')
@@ -133,7 +133,7 @@ function setMode(m,start=false){
  map.classList.toggle('dark',m===0||m===3);$('#measure').hidden=m===3;$('#north').hidden=whale
  $('#places').hidden=m===3;const layers=$('#layers');layers.replaceChildren()
  if(m===3){
- layers.innerHTML='<p>軸距與外廓分列。展示厚度不代表樓高，尚未核定屋頂。</p><b translate="no">KunHai Restaurant AR</b><small>1:200　·　628 × 260 × 20.5 mm</small><a rel="ar" href="/review/A2-01_tabletop_1-200.usdz"><img width="30" height="18" alt="" src="/review/a2-01.svg"><span>Apple AR</span></a><a download href="/review/A2-01_tabletop_1-200.glb">Android · GLB ↓</a><a download href="/review/A2-01_tabletop_1-200.usdz">iOS · USDZ ↓</a>'
+ layers.innerHTML='<p>軸距與外廓分列。展示厚度不代表樓高，尚未核定屋頂。</p><b translate="no">A2-01 · CAD</b><small>1:200　·　628 × 260 × 20.5 mm</small><a href="/ar/?zone=A&amp;from=review&amp;lang='+document.documentElement.lang+'#zones">AR · V3.0</a>'
  $('#read').textContent='拖曳旋轉模型';$('#scale').hidden=true
  }else{
  $('#scale').hidden=false
@@ -164,7 +164,7 @@ async function render(tag){
  try{
  if(!cad.hidden&&!svg){const s=await fetch('/review/a2-01.svg').then(r=>r.text());if(tag!==ticket)return;cad.innerHTML=s;svg=$('#drawing');draw();return}
  if(mode===3){
- if(!gl){status.hidden=false;status.textContent='載入中';const {board}=await import('./board.js');if(tag!==ticket)return;gl=await (modules.gl??=board(rel));if(tag!==ticket)return}
+ if(!gl){status.hidden=false;status.textContent='載入中';const {board}=await import('./board.js?v=300');if(tag!==ticket)return;gl=await (modules.gl??=board(rel));if(tag!==ticket)return}
  gl.paint();status.hidden=true;return
  }
  if(paper.hidden){status.hidden=true;return}

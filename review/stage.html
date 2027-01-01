@@ -139,7 +139,7 @@ html body.editorial .station-route a.tourLink[href]{margin-block:6px}
 <div class="sta-nav" aria-label="圖面索引"></div>
 </div></div>
 <section class="station" hidden>
-<div class="station-route"><a href="/ar/?lang=zh-Hant" id="activeAr" translate="no">AR 1:200</a><a id="tabletop" href="/meeting/?zone=S"><b translate="no"></b> <span>建築師會議</span></a><a class="tourLink" href="/tour/?from=review" data-tour><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>全區導覽・18 站</span></a><a class="goto-control" id="zone-control" href="/control/"><b translate="no">Z0–Z4</b><span>專業控制中心</span><em></em><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><div class="rail"><h1></h1><small id="stamp" translate="no"></small><a id="pdf" target="_blank" rel="noopener">看圖 JPG</a></div>
+<div class="station-route"><a href="/ar/?lang=zh-Hant" id="activeAr" translate="no">AR V3.0</a><a id="tabletop" href="/meeting/?zone=S"><b translate="no"></b> <span>建築師會議</span></a><a class="tourLink" href="/tour/?from=review" data-tour><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>全區導覽・18 站</span></a><a class="goto-control" id="zone-control" href="/control/"><b translate="no">Z0–Z4</b><span>專業控制中心</span><em></em><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><div class="rail"><h1></h1><small id="stamp" translate="no"></small><a id="pdf" target="_blank" rel="noopener">看圖 JPG</a></div>
 <section id="zone-story" hidden>
 <figure>
 <div id="tail-tabs"><button type="button" aria-pressed="true">翹尾鳥瞰</button><button type="button" aria-pressed="false">側面草圖</button></div>
@@ -213,13 +213,13 @@ html body.editorial .station-route a.tourLink[href]{margin-block:6px}
   const k=/^[A-J]$/.test(key)?key:''
   anchor.querySelector('em').textContent=k
   const ar=document.getElementById('activeAr');if(k)ar.dataset.zone=k;else delete ar.dataset.zone
- ar.href='/ar/'+(k&&k!=='A'?k+'/?from=review&':'?')+'lang='+document.documentElement.lang;ar.textContent=(k?k+' · ':'')+'AR 1:200';const room=document.getElementById('tabletop');room.href='/meeting/?zone='+(k||'S');room.querySelector('b').textContent=k?k+'　':''
+ ar.href='/ar/?zone='+(k||'A')+'&from=review&lang='+document.documentElement.lang+'#zones';ar.textContent=(k?k+' · ':'')+'AR V3.0';const room=document.getElementById('tabletop');room.href='/meeting/?zone='+(k||'S');room.querySelector('b').textContent=k?k+'　':''
   anchor.href='/control/?lang='+document.documentElement.lang+'&z='+(k==='A'?3:k?1:0)+'&zone='+(k||'P')
  }
  new MutationObserver(update).observe(document.getElementById('zone-index'),{subtree:true,attributes:true,attributeFilter:['aria-current']})
  document.addEventListener('kunhai-language',update)
 })()
-</script><script type="module" src="/review/desk.js?k=233"></script><script type="module">
+</script><script type="module" src="/review/desk.js?k=300"></script><script type="module">
 const familyIcon=document.querySelector('#whale > summary > svg > path')
 if(familyIcon){
  familyIcon.setAttribute('d','M10 9a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 25v-4.5a5.5 5.5 0 0 1 9.2-4.1M16.5 15.5a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 1 1 5.2 0ZM9.7 26v-1.2a4.2 4.2 0 0 1 8.4 0V26M20 6v6a2.3 2.3 0 0 0 4.6 0V6M22.3 6v20M31.2 10.4a2.2 4.5 0 1 1-4.4 0 2.2 4.5 0 1 1 4.4 0ZM29 15v11')

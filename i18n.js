@@ -402,7 +402,7 @@ function start(){
   if(root.matches('a[href]:not([download])')&&!root.getAttribute('href').startsWith('#')){
    let u;
    try{u=new URL(root.href,document.baseURI)}catch{return}
-   if(u.origin===location.origin&&/^\/(?:control\/|review\/spatial-review\/|review\/earth-zoom\/|legacy\/|review\/|review\/issues\/v2-001\/|downloads\/|preview\/|directory\/|review\/structures\/|review\/play-facilities\/|review\/whale-architecture\/)?(?:index\.html)?$/.test(u.pathname)){
+   if(u.origin===location.origin&&/^\/(?:ar\/|control\/|review\/spatial-review\/|review\/earth-zoom\/|legacy\/|review\/|review\/issues\/v2-001\/|downloads\/|preview\/|directory\/|review\/structures\/|review\/play-facilities\/|review\/whale-architecture\/)?(?:index\.html)?$/.test(u.pathname)){
     u.searchParams.set('lang',lang);
     root.setAttribute('href',u.pathname+u.search+u.hash);
    }

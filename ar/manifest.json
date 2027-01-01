@@ -1,94 +1,229 @@
 {
-  "name": "KunHai Restaurant AR",
-  "version": "7309-tabletop-1.0",
-  "source": "115A004 A2-01 115/07/01 (plan XY only) + A2 lower concept + IMG_7309 curved module (concept)",
-  "scale": "1:200",
-  "metresPerUnit": 1,
-  "up": "Y",
-  "floor": "Y=0",
-  "axes_mm": [
-    423,
-    156
-  ],
-  "scaleReference_mm": 50,
-  "realScaleReference_m": 10,
-  "default": "owner",
-  "entry": {
-    "href": "index.html",
-    "bytes": 805612,
-    "type": "text/html",
-    "sha256": "641e81be593f8ae814ca51034f0ef143f60cdcc75c9176a5051b866f4699cde5"
+ "version": "3.0",
+ "workflow": "Design Run",
+ "source": "Blender",
+ "review": [
+  "design-intent",
+  "owner-confirmation",
+  "CAD-development",
+  "professional-review"
+ ],
+ "constructionApproval": false,
+ "shrine": {
+  "state": "review-ready",
+  "page": "/ar/shrine-codex/",
+  "baseWidthCm": 32,
+  "ownerConfirmation": "pending",
+  "cad": "pending",
+  "professionalReview": "pending",
+  "placement": "unverified",
+  "surveyed": false,
+  "fly": null,
+  "sharedGeometry": true,
+  "triangles": 120258,
+  "textureSHA256": "2e9e0dc506bee7911b405b1dfc8dcd25ab6c50f4be5af1d901baebd2f9c86103",
+  "ios": {
+   "url": "/ar/shrine-codex/Kunhai-Shrine.usdz?v=3-0616e10e23",
+   "sha256": "0616e10e23fde33485365fcb080ea905795c2c37e3203293d588329923541bcc",
+   "bytes": 4635583
   },
-  "qr": {
-    "resolve": "https://kunhai.pages.dev/ar/?lang=zh-Hant",
-    "relativeTo": "manifest.json",
-    "requiresHttps": true,
-    "published": true
-  },
-  "langs": [
-    "zh-Hant",
-    "en",
-    "ja",
-    "ko"
-  ],
-  "poster": {
-    "href": "7309.png",
-    "bytes": 392289,
-    "type": "image/png",
-    "sha256": "dcfe26ac76c69ff77944cea86c8ad157a9e9685cb8fdb49bfd1e8f9cf35bde05"
-  },
-  "variants": {
-    "owner": {
-      "widthHeightDepth_mm": [
-        628.0,
-        90.225,
-        260.0
-      ],
-      "glb": {
-        "href": "7309-owner-200.glb",
-        "bytes": 7632176,
-        "type": "model/gltf-binary",
-        "sha256": "942fb2903322908161e1ca30d868f51ccad7ca519044ac36f24fa6cfb270ce3b"
-      },
-      "usdz": {
-        "href": "7309-owner-200.usdz",
-        "bytes": 6722027,
-        "type": "model/vnd.usdz+zip",
-        "sha256": "cfaa03b0a49243343ca6a4b4b47aa91e85822ef86c0f0cdab478a8ff04cefeca"
-      }
-    },
-    "layers": {
-      "widthHeightDepth_mm": [
-        628.0,
-        389.225,
-        260.0
-      ],
-      "glb": {
-        "href": "7309-layers-200.glb",
-        "bytes": 7632136,
-        "type": "model/gltf-binary",
-        "sha256": "203776dfaea7b19cf95899f27bf25f1c1e196f340891986559a3ae8dc4b3b89d"
-      },
-      "usdz": {
-        "href": "7309-layers-200.usdz",
-        "bytes": 6722027,
-        "type": "model/vnd.usdz+zip",
-        "sha256": "cf00bed9c6347aed6161192fa7d3e8b264a8a24f51b0a42106613da269631400"
-      }
-    }
-  },
-  "comparison": "A owner white branching arches + curved translucent PV. B hides PV cells in browser only. No light transmittance, energy or structural analysis.",
-  "limits": "Only plan XY checked. Placement, dimensions of superstructure, joints, water, loads and roof unapproved. Display separations are not floors. Verify bar after placement. No real device test.",
-  "mobile": {
-    "ios": "AR Quick Look, rel=ar, #allowsContentScaling=0",
-    "android": "Scene Viewer intent, resizable=false",
-    "fallback": "Embedded offline WebGL 2 / PNG / GLB downloads",
-    "webxr": false
-  },
-  "components": {
-    "href": "components.json",
-    "bytes": 3806,
-    "type": "application/json",
-    "sha256": "0870146898121ab8ebd208e20cf54a03e6c1e08afbe884b22c20407642c1fd4d"
+  "android": {
+   "url": "/ar/shrine-codex/Kunhai-Shrine.glb?v=3-b0007858de",
+   "sha256": "b0007858deac6325c10c13022592cfc0da82e0809ff8b88885484ea4bcbb630a",
+   "bytes": 5388808
   }
+ },
+ "zones": {
+  "A": {
+   "label": {
+    "zh-Hant": "親子餐廳",
+    "en": "Family restaurant",
+    "ja": "ファミリーレストラン",
+    "ko": "가족 식당"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#A",
+   "orbit": "/worlds/ad/?zone=A&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=A&lang={lang}#zone=A&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "B": {
+   "label": {
+    "zh-Hant": "極限冒險場",
+    "en": "Adventure course",
+    "ja": "冒険広場",
+    "ko": "모험 체험장"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#B",
+   "orbit": "/worlds/ad/?zone=B&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=B&lang={lang}#zone=B&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "C": {
+   "label": {
+    "zh-Hant": "探索教育場",
+    "en": "Discovery field",
+    "ja": "探究学習広場",
+    "ko": "탐구 학습장"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#C",
+   "orbit": "/worlds/ad/?zone=C&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=C&lang={lang}#zone=C&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "D": {
+   "label": {
+    "zh-Hant": "生態教育屋",
+    "en": "Ecology house",
+    "ja": "生態学習棟",
+    "ko": "생태 교육관"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#D",
+   "orbit": "/worlds/ad/?zone=D&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=D&lang={lang}#zone=D&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "E": {
+   "label": {
+    "zh-Hant": "園區管理室",
+    "en": "Park office",
+    "ja": "園内管理室",
+    "ko": "공원 관리실"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#E",
+   "orbit": "/worlds/ek/?zone=E&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=E&lang={lang}#zone=E&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "F": {
+   "label": {
+    "zh-Hant": "紀念品販賣部",
+    "en": "Gift shop",
+    "ja": "土産売店",
+    "ko": "기념품 판매점"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#F",
+   "orbit": "/worlds/ek/?zone=F&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=F&lang={lang}#zone=F&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "G": {
+   "label": {
+    "zh-Hant": "牌坊",
+    "en": "Entrance gate",
+    "ja": "入口の門",
+    "ko": "입구 기념문"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#G",
+   "orbit": "/worlds/ek/?zone=G&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=G&lang={lang}#zone=G&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "H": {
+   "label": {
+    "zh-Hant": "廁所1",
+    "en": "Restroom 1",
+    "ja": "トイレ1",
+    "ko": "화장실 1"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#H",
+   "orbit": "/worlds/ek/?zone=H&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=H&lang={lang}#zone=H&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "I": {
+   "label": {
+    "zh-Hant": "廁所2",
+    "en": "Restroom 2",
+    "ja": "トイレ2",
+    "ko": "화장실 2"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#I",
+   "orbit": "/worlds/ek/?zone=I&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=I&lang={lang}#zone=I&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "J": {
+   "label": {
+    "zh-Hant": "團康活動區",
+    "en": "Group activity area",
+    "ja": "団体活動広場",
+    "ko": "단체 활동 구역"
+   },
+   "ar": "pending",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": "/review/?lang={lang}#J",
+   "orbit": "/worlds/ek/?zone=J&lang={lang}&from=meeting",
+   "fly": "/park/?from=meeting&entry=J&lang={lang}#zone=J&mode=fly",
+   "registration": "A1-02 zone marker only",
+   "cad": "site-reference-only"
+  },
+  "K": {
+   "label": {
+    "zh-Hant": "界線待確認",
+    "en": "Boundary pending",
+    "ja": "境界確認待ち",
+    "ko": "경계 확인 중"
+   },
+   "ar": "excluded",
+   "ownerConfirmation": "pending",
+   "professionalReview": "pending",
+   "drawing": null,
+   "orbit": null,
+   "fly": null
+  }
+ },
+ "lake": {
+  "page": "/park/lake/",
+  "design": "concept",
+  "professionalReview": "pending",
+  "triangleHouse": {
+   "foundationIntent": "screw-pile",
+   "placement": "pending",
+   "ar": "pending",
+   "structuralReview": "pending"
+  }
+ },
+ "changes": [
+  "Single verified tabletop pair for the standalone shrine",
+  "Roof valley, panel seams, ridge fittings and hidden cross ties corrected",
+  "Zone AR under review; registered park navigation retained",
+  "Lakeside concept review updated"
+ ]
 }
