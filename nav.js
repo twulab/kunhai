@@ -160,7 +160,7 @@ function language() {
   if (menu || P.one) return;
   let m = P.lang ? d.querySelector(P.lang) : d.querySelector('#kh-language select'), old = m?.closest('#kh-language');
   if (!m && !P.lang && !d.querySelector('script[src*="i18n.js"]')) {       // pages that read ?lang= but have no menu of their own in the bar
-    m = d.createElement('select'); m.innerHTML = ['繁中', 'English', '日本語', '한국어'].map((t, i) => `<option value="${L[i]}">${t}</option>`).join(''); m.value = L[li()];
+    m = d.createElement('select'); m.autocomplete = 'off'; m.innerHTML = ['繁中', 'English', '日本語', '한국어'].map((t, i) => `<option value="${L[i]}">${t}</option>`).join(''); m.value = L[li()];
     m.onchange = () => {said.put(m.value); location.replace(with_(m.value));};
   }
   if (!m) return;
