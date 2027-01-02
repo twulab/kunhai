@@ -7,7 +7,7 @@
    To change the tail, change TAIL: its size, its two joints, its curves. stage.js loads this file. See WHALE.md and HANDOFF.md. */
 (() => {
   'use strict';
-  if (window.khWhale) return;
+  /* stage.js loads this twice: once to edit the page, once inside the page it writes, where every listener starts afresh. So there is no early return. */
   const SITE = 'https://kunhai-kinetic-tail.pages.dev/';
   const TAIL = {
     at: [141, 82], foot: 21, half: 24, a: 7.5, b: 19.6,                      // metres: where it stands, height of the stem, half its span, joints A and B

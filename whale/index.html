@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04222f">
+<script src="/read.js"></script><script src="/nav.js"></script><script src="/mark.js"></script><script src="/whale.js"></script>
+<title>整座園區是一隻鯨魚｜鯤海</title><meta name="description" content="湖是鯨頭，接著是兩座鳥居、神社和圓弧餐廳，最後是會動的鯨尾。"><link rel="icon" href="/favicon.svg?v=kh1">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:calc(var(--kh-bar,68px) + 16px)}body{margin:0;min-height:100vh;color:#effaf9;background:linear-gradient(168deg,#0b4f60,#07384a 42%,#04222f);font:16px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:26px max(20px,env(safe-area-inset-right)) 70px max(20px,env(safe-area-inset-left))}[hidden]{display:none!important}
+h1{margin:0 0 4px;font-size:clamp(24px,2.5vw,34px);font-weight:600;letter-spacing:.05em;line-height:1.35}h2{margin:0;font-size:20px;letter-spacing:.03em;line-height:1.4}p{margin:0;color:#cfe9ea}.lead{max-width:44em;margin-bottom:18px}
+figure{margin:0}.pic{position:relative;display:block;overflow:hidden;border-radius:20px;background:#06303f;border:1px solid #d8fbff2e}.pic>img{display:block;width:100%;height:100%;object-fit:cover}
+#map svg{display:block;width:100%;height:auto}#map .tag[data-i]{cursor:pointer;outline:none}#map .tag[data-i]:is(:hover,:focus-visible) rect{fill:#0d6073}#map .tag[data-i]:focus-visible rect{stroke:#fff;stroke-width:2.5}#map .tag[data-i]:is(:hover,:focus-visible) circle{fill:#ffd27a}
+#now{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px;align-items:center;margin-bottom:38px;padding:18px;border-radius:28px;border:1.5px solid #f2564c;background:linear-gradient(155deg,#ffffff24,#ffffff0a 46%,#ffffff17)}#now .pic{aspect-ratio:16/9}#now .was{color:#ffc4bd;font-weight:600;margin-bottom:10px}#now h2{font-size:clamp(21px,2vw,28px);margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.glass{display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;border-radius:999px;border:1px solid var(--kh-edge,#ffffff6b);background:var(--kh-glass,#ffffff24);box-shadow:var(--kh-shade);color:#fff;font:600 15px/1.35 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.glass:hover{background:#ffffff40}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px;margin:30px 0 44px;padding:0;list-style:none}#list li{display:flex;flex-direction:column;padding:12px 12px 18px;border-radius:26px;border:1px solid #d8fbff2e;background:#ffffff0d;transition:border-color .4s,background .4s}#list li:target{border-color:#9ff4ee;background:#ffffff1c}#list .pic{aspect-ratio:16/10;margin-bottom:14px}#list .text{padding:0 8px}#list h2 i{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:9px;border-radius:50%;background:#eafcfb;color:#04303f;font:700 15px/1 system-ui;vertical-align:3px}#list .row{margin-top:auto;padding:14px 8px 0}#list p{margin-top:6px}
+#key{border-top:1px solid #d8fbff2e;padding-top:26px}#key ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 30px;margin:18px 0 0;padding:0;list-style:none}#key li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}#key .kh-mark{position:relative;max-width:none}#key .box{display:grid;place-items:center;min-width:84px;min-height:84px}
+@media(max-width:820px){#now{grid-template-columns:1fr;gap:16px;padding:12px 12px 20px;border-radius:24px}#now .say{padding:0 8px}}@media(max-width:600px){main{padding-top:18px}}
+@media(orientation:landscape) and (max-height:540px){#now{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+</style></head><body><main>
+<section id="now" hidden><div class="pic"></div><div class="say"><p class="was"></p><h2></h2><p class="d"></p><div class="row"></div></div></section>
+<h1 id="h"></h1><p class="lead" id="lead"></p>
+<figure class="pic" id="map"><img src="/whale.svg" alt="" width="1200" height="675"></figure>
+<ol id="list"></ol>
+<section id="key"><h2></h2><p></p><ul></ul></section>
+</main><script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), L = ['zh-Hant', 'en', 'ja', 'ko'], q = new URLSearchParams(location.search), i = Math.max(0, L.indexOf(q.get('lang') || (() => {try {return localStorage.getItem('kunhai.lang');} catch {}})())), P = khWhale.PLACES; document.documentElement.lang = L[i];
+const T = [
+  ['整座園區是一隻鯨魚', 'The whole park is one whale', '園全体が一頭のクジラです', '공원 전체가 한 마리 고래입니다'],
+  ['湖是鯨頭，往東依序是第二座鳥居、神社、第一座鳥居和洗手台、圓弧餐廳，最後是會動的鯨尾。參拜從第一座鳥居開始，往湖的方向走。', 'The lake is the head. To the east come the second torii, the shrine, the first torii with its wash basin, the curved restaurant and last the moving tail. Worship starts at the first torii and leads towards the lake.', '湖が頭です。東へ順に、第二の鳥居、神社、第一の鳥居と手水舎、アーチ屋根のレストラン、最後に動く尾びれ。参拝は第一の鳥居から湖へ向かいます。', '호수가 머리입니다. 동쪽으로 두 번째 도리이, 신사, 첫 번째 도리이와 손 씻는 곳, 아치 지붕 레스토랑, 마지막에 움직이는 꼬리가 이어집니다. 참배는 첫 번째 도리이에서 호수 쪽으로 걷습니다.'],
+  ['你剛才看的是過去的版本，現在長這樣。', 'What you just saw is an earlier version. It looks like this now.', '先ほどの図は過去の版です。現在はこの姿です。', '방금 본 것은 이전 버전입니다. 지금은 이런 모습입니다.'],
+  ['回到剛才那一頁', 'Back to that page', '前のページへ戻る', '이전 페이지로'],
+  ['在園區 3D 裡看', 'See it in the 3D park', '3D の園内で見る', '3D 공원에서 보기'],
+  ['你剛才看的是建築師的原始圖。位置和造型以這張新構圖為準。', 'What you just saw is the architect’s original drawing. This layout decides where things stand and how they look.', '先ほどの図は建築家の原図です。位置と形はこの構図が基準です。', '방금 본 것은 건축가의 원본 도면입니다. 위치와 모양은 이 구도가 기준입니다.'],
+  ['你剛才那張圖少了這一處，新圖畫好會補上。先看它的位置和說明。', 'That picture lacks this place. A new picture will follow. Here is where it stands.', '先ほどの図にはここが描かれていません。新しい図を準備中です。', '방금 그림에는 이곳이 빠져 있습니다. 새 그림을 준비하고 있습니다.'],
+  ['圖上的三種標籤', 'Three labels on the pictures', '図につく三種類のラベル', '그림에 붙는 세 가지 표시'],
+  ['點標籤就會來到這一頁，看那一處現在的樣子。', 'Tap a label to come here and see what that place looks like now.', 'ラベルを押すとこのページに来て、現在の姿が見られます。', '표시를 누르면 이 페이지로 와서 현재 모습을 볼 수 있습니다.'],
+  ['圓角長方形：過程中的舊圖，或建築師的原始圖。留著參考，以新構圖為準。', 'Rounded rectangle: an earlier picture, or an architect’s original. Kept for reference.', '角丸の長方形：途中の図、または建築家の原図。参考として残しています。', '둥근 직사각형: 이전 그림 또는 건축가의 원본. 참고용입니다.'],
+  ['圓形：圖裡少了東西，之後補上。', 'Circle: something is missing and will be added.', '円：足りないものがあり、後で補います。', '원: 빠진 것이 있어 나중에 보완합니다.'],
+  ['菱形：還沒有定案，等確認。', 'Diamond: not decided yet.', 'ひし形：未確定です。', '마름모: 아직 확정되지 않았습니다.']].map(t => t[i]);
+/* pictures that are right today: [address, where to look, closer] */
+const SHOT = {lake: ['/whale.svg', '18% 78%', 2.3], gate2: ['/worlds/ek/G.jpg', '50% 50%'], shrine: ['/worlds/ek/F.jpg', '50% 50%'], gate1: ['/whale.svg', '40% 46%', 3.1], wash: ['/worlds/ek/F.jpg', '100% 88%', 1.9], rest: ['/park/entrance.webp', '50% 50%'], tail: ['/tail.svg', '50% 50%'], '': ['/whale.svg', '50% 50%']};
+const go = u => u.startsWith('http') ? u : u + (u.includes('?') ? '&' : '?') + 'lang=' + L[i];
+const pic = (id, name) => {const [src, at, k] = SHOT[id], m = document.createElement('img'); m.src = src; m.alt = name; m.loading = 'lazy'; m.style.objectPosition = at; if (k) {m.style.transformOrigin = at; m.style.transform = 'scale(' + k + ')';} return m;};
+const btn = (t, u) => {const a = document.createElement('a'); a.className = 'glass'; a.textContent = t; a.href = u; return a;};
+document.title = T[0] + '｜KUNHAI'; $('#h').textContent = T[0]; $('#lead').textContent = T[1]; $('#map img').alt = T[1];
+P.forEach((p, n) => {
+  const li = document.createElement('li'); li.id = p.id; li.innerHTML = '<div class="pic"></div><div class="text"><h2><i>' + (n + 1) + '</i></h2><p></p></div><div class="row"></div>';
+  li.querySelector('.pic').append(pic(p.id, p.n[i])); li.querySelector('h2').append(p.n[i]); li.querySelector('p').textContent = p.d[i];
+  li.querySelector('.row').append(btn(T[4], go('/park/?at=' + p.id))); if (!p.link.startsWith('/whale/')) li.querySelector('.row').append(btn(p.go[i], go(p.link))); $('#list').append(li);
+});
+function now() {
+  const id = location.hash.slice(1), p = P.find(x => x.id === id), box = $('#now'); box.hidden = !q.has('was'); if (box.hidden) return;
+  box.querySelector('.pic').replaceChildren(pic(p ? id : '', p ? p.n[i] : T[0])); box.querySelector('.was').textContent = q.get('kind') === 'raw' ? T[5] : q.get('kind') === 'gap' ? T[6] : T[2];
+  box.querySelector('h2').textContent = p ? p.n[i] : T[0]; box.querySelector('.d').textContent = p ? p.d[i] : T[1];
+  const back = document.createElement('button'); back.className = 'glass'; back.textContent = '← ' + T[3]; back.onclick = () => khNav.can.back() ? history.back() : location.assign(go('/directory/'));
+  box.querySelector('.row').replaceChildren(back, btn(T[4], go(p ? '/park/?at=' + id : '/park/?overview=1')), ...(p && !p.link.startsWith('/whale/') ? [btn(p.go[i], go(p.link))] : [])); scrollTo(0, 0);
+}
+now(); if (q.has('was')) {addEventListener('load', () => scrollTo(0, 0)); history.scrollRestoration = 'auto';} addEventListener('hashchange', () => {if (!location.hash) now();});
+/* the drawing itself goes into the page, so that its seven names can be pressed */
+fetch('/whale.svg').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+  const s = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; if (s.nodeName !== 'svg') return; $('#map').replaceChildren(document.importNode(s, true));
+  for (const g of document.querySelectorAll('#map .tag[data-i]')) {
+    const p = P.find(x => x.id === g.dataset.i); g.setAttribute('role', 'link'); g.setAttribute('tabindex', 0); g.setAttribute('aria-label', p.n[i]); if (i) g.querySelector('.t').textContent = [0, {lake: 'Lake · head', gate2: 'Second torii', shrine: 'Shrine', gate1: 'First torii', wash: 'Basin', rest: 'Restaurant', tail: 'Tail'}, {lake: '湖・頭', gate2: '第二の鳥居', shrine: '神社', gate1: '第一の鳥居', wash: '手水舎', rest: 'レストラン', tail: '尾びれ'}, {lake: '호수·머리', gate2: '두 번째 문', shrine: '신사', gate1: '첫 번째 문', wash: '손 씻기', rest: '식당', tail: '꼬리'}][i][p.id];
+    if (i) {const w = g.querySelector('.t').getBBox().width + 56; g.querySelector('.e').textContent = ''; const r = g.querySelector('rect'); if (w > +r.getAttribute('width')) r.setAttribute('width', w); g.querySelector('.t').setAttribute('y', +g.querySelector('.t').getAttribute('y') + 5);}
+    const open = () => {location.hash = ''; location.hash = p.id;}; g.addEventListener('click', open); g.addEventListener('keydown', e => {if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); open();}});
+  }
+  if (i) {document.querySelector('#map .cap').textContent = T[0]; document.querySelector('#map .sub').textContent = ['', 'A concept, not to scale', '概念図。縮尺は正確ではありません', '개념도이며 축척이 정확하지 않습니다'][i];}
+}).catch(() => {});
+$('#key h2').textContent = T[7]; $('#key p').textContent = T[8]; const css = document.createElement('style'); css.textContent = khMark.CSS; document.head.append(css);
+[['was', 9], ['gap', 10], ['ask', 11]].forEach(([k, n]) => {const li = document.createElement('li'), box = document.createElement('div'), m = khMark.label(k, ''), s = document.createElement('span'); box.className = 'box'; s.textContent = T[n]; m.addEventListener('click', e => {e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'});}); box.append(m); li.append(box, s); $('#key ul').append(li);});
+})();
+</script></body></html>
