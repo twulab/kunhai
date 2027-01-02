@@ -9,7 +9,7 @@
 .home .kukuDot{position:absolute;z-index:2;left:0;top:0;width:44px;height:44px;border-radius:50%;animation:dot .6s backwards}.kukuDot[hidden]{display:none!important}@keyframes dot{from{opacity:0}}
 .kukuDot i{position:absolute;inset:17px;border-radius:50%;background:#e6fffa;box-shadow:0 0 0 1px #ffffff66,0 0 14px 3px #8ff5e6b3;transition:inset .3s,box-shadow .3s}.kukuDot i:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid #d6fff599;animation:halo 2.8s infinite ease-out}@keyframes halo{from{scale:.5;opacity:1}to{scale:1.7;opacity:0}}
 .kukuDot.on i{inset:15px;box-shadow:0 0 0 1px #fff,0 0 22px 7px #a8f9ec}
-#kukuGuide{position:absolute;z-index:5;right:var(--r);bottom:max(22px,env(safe-area-inset-bottom));width:min(410px,calc(100% - var(--l) - var(--r)))}
+#kukuGuide{position:absolute;z-index:5;left:var(--l);bottom:max(26px,env(safe-area-inset-bottom));width:min(410px,calc(100% - var(--l) - var(--r)))}
 .guiding :is(.cta,.deck,.tools){opacity:0;visibility:hidden}:is(.deck,.tools){transition:opacity .35s,visibility .35s}
 .guiding .swell{opacity:.45}.swell{transition:opacity .5s}
 #opening:has(#swim.paused) .kukuDot i:after{animation-play-state:paused}@media(prefers-reduced-motion:reduce){#pelagic,#opening:before,.home .kukuDot{transition:none!important}.kukuDot,.kukuDot i:after{animation:none}}
