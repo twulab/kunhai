@@ -5,6 +5,17 @@ from PIL import Image
 OUT='/home/user/work/site/data/'
 import os; os.makedirs(OUT,exist_ok=True)
 enc=lambda v:np.clip(np.sqrt(np.clip(v,0,None)/2.)*255+.5,0,255).astype(np.uint8)   # 0..2 as the root, 8 bit
+def planes(v):
+    """differences from one corner to the next, low bytes and high bytes apart: packs to about half"""
+    v=np.asarray(v); w=v.dtype.itemsize; out=[]
+    for c in range(v.shape[1]):
+        x=v[:,c].astype(np.int64); d=np.diff(x,prepend=0)%(1<<(8*w)); out+=[((d>>(8*i))&255).astype(np.uint8).tobytes() for i in range(w)]
+    return b''.join(out)
+def marks(t):
+    """corners are numbered in the order of first use, so most entries say 'the next new one' (0)"""
+    t=t.ravel().astype(np.int64); top=np.concatenate([[-1],np.maximum.accumulate(t)[:-1]])+1; d=top-t; assert d.min()>=0; return b''.join(((d>>(8*i))&255).astype(np.uint8).tobytes() for i in range(3))
+def joints():
+    from elementsT import A,B,V; return {'jt':[[round(float(x),4) for x in v] for v in(A,B,V)]}
 def run(k):
     S,R,O=pickle.load(open(f'bake{k}.pkl','rb')); from assets import get; E,off,_,zg,idx=get(k)
     use=sorted({int(e) for s in S.values() for e in np.unique(s['E'])}); new={e:i for i,e in enumerate(use)}
@@ -28,10 +39,10 @@ def run(k):
         # order vertices by first use, so that the file packs well and the card reads in order
         tri=inv.reshape(-1,3); seen=np.full(n,-1); order=np.argsort(first); seen[order]=np.arange(n); tri=seen[tri]; f=first[order]
         pos=np.zeros((n,4),np.int16); pos[:,:3]=P[f]; pos[:,3]=el[f].astype(np.int16); nor=np.zeros((n,4),np.int8); nor[:,:3]=N[f]; b0=np.zeros((n,4),np.uint8); b1=b0.copy(); b0[:,:3]=enc(bk[0][order]); b1[:,:3]=enc(bk[1][order])
-        parts=dict(pos=pos.tobytes(),nor=nor.tobytes(),b0=b0.tobytes(),b1=b1.tobytes(),idx=(tri.astype(np.uint16) if n<65536 else tri.astype(np.uint32)).tobytes())
-        if uv is not None: parts['uv']=s['uv'][f].astype(np.float32).tobytes()
+        parts=dict(pos=planes(pos),nor=planes(nor[:,:3]),b0=planes(b0[:,:3]),b1=planes(((b1[:,:3].astype(np.int16)-b0[:,:3])%256).astype(np.uint8)),idx=marks(tri))
+        if uv is not None: uu=s['uv'][f].astype(np.float32).view(np.uint8).reshape(n,8); parts['uv']=b''.join(uu[:,i].tobytes() for i in range(8))
         o={}
-        for a,d in parts.items(): blob+=b'\0'*(-len(blob)%4); o[a]=[len(blob),len(d)]; blob+=d
+        for a,d in parts.items(): o[a]=[len(blob),len(d)]; blob+=d
         B.append(dict(m=m,n=int(n),t=len(tri),w=2 if n<65536 else 4,o=o)); print(k,m,len(tri),n)
     els=[]; mv=[]
     items=sorted({E[e]['item'] for e in use}); tags=sorted({E[e]['tag'] for e in use})
@@ -47,8 +58,8 @@ def run(k):
             if os.path.exists(p):
                 a=np.load(p); 
                 from scipy.ndimage import gaussian_filter
-                a=gaussian_filter(a,(1.1 if nm=='ground' else .7,)*2+(0,)); Image.fromarray(enc(a)).save(OUT+f'{nm}{k}{t}.webp',quality=90 if nm+k!='floorG' else 84,method=6)
+                a=gaussian_filter(a,(1.1 if nm=='ground' else .7 if k=='A' else 1.1,)*2+(0,)); Image.fromarray(enc(a)).save(OUT+f'{nm}{k}{t}.webp',quality=90 if nm+k!='floorG' else 84,method=6)
     gz=gzip.compress(blob,9); open(OUT+k+'.bin.gz','wb').write(gz)
-    json.dump(dict(scale=sc,origin=[round(float(x),4) for x in O],items=items,tags=tags,batches=B,els=els,z=zg,**({'mv':mv} if mv else {})),open(OUT+k+'.json','w'),separators=(',',':'),ensure_ascii=False)
+    json.dump(dict(scale=sc,origin=[round(float(x),4) for x in O],items=items,tags=tags,batches=B,els=els,z=zg,**({'mv':mv} if mv else {}),**(joints() if k=='T' else {})),open(OUT+k+'.json','w'),separators=(',',':'),ensure_ascii=False)
     print(k,'raw',len(blob)/1e6,'gz',len(gz)/1e6,'json',os.path.getsize(OUT+k+'.json')/1e3,'elements',len(els))
 for k in sys.argv[1:]: run(k)

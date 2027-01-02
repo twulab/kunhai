@@ -83,8 +83,11 @@ def trees():
             else:
                 v=sm*(1+.2*rng.normal(size=len(sm)))[:,None]*[1.0*s,1.0*s,.62*s]+p+[0,0,.35*s]; add('S.reed','foliage',v,smt,rgb=(.12,.175,.12))
     print('trees',len(big))
+def under():
+    """one plain sheet of grass below everything, so that no dark slit shows between the pieces of lawn. Always the last element."""
+    n=len(EDGE); V=np.concatenate([[[0,0,-.47]],np.c_[EDGE*.9985,np.full(n,-.47)]]); i=np.arange(n); add('S.grass','grass',V,np.stack([np.zeros(n,int),i+1,(i+1)%n+1],1))
 def build():
-    E.clear(); site(); zones(); trees(); return E,OG
+    E.clear(); site(); zones(); trees(); under(); return E,OG
 if __name__=='__main__':
     build(); from collections import Counter; c=Counter()
     for e in E: c[(e['item'],e['mat'])]+=len(e['T'])

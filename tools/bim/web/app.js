@@ -36,17 +36,23 @@ function boundsOf(k, test = () => true) {
   const A = en.assets[k], lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], O = A.js.origin;
   for (const e of A.els) if (test(e)) {const m = e.i * 4; for (let i = 0; i < 3; i++) {const c = O[i] + e.c[i] + A.move[m + i]; lo[i] = Math.min(lo[i], c - e.s[i] / 2); hi[i] = Math.max(hi[i], c + e.s[i] / 2);}} return lo[0] > hi[0] ? null : [lo, hi];
 }
-const WHALE = [[-92, -30, 0], [-84, 30, 14], [-72, 92, 0], [20, -52, 0], [60, -54, 6], [33, 68, 17], [128, 66, 17], [128, 100, 17], [134, 66, 19], [145, 88, 19], [156, 78, 0], [60, 118, 0]];
+const WHALE = [[-92, -30, 0], [-84, 30, 14], [-72, 92, 0], [24, -18, 0], [96, 16, 0], [33, 68, 17], [128, 66, 17], [128, 100, 17], [136, 63.5, 22], [147, 89.5, 22], [156, 78, 0], [60, 118, 0]];
 const tall = () => W / Math.max(H, 1) < .8;
-const VIEWS = {space: () => tall() ? [-152, 36] : [-76, 27], A: () => tall() ? [-132, 21] : [-118, 17], S: () => tall() ? [-24, 17] : [-38, 16], T: () => tall() ? [-46, 7] : [-50, 6]};
+const VIEWS = {space: () => tall() ? [-13, 40] : [-50, 23], A: () => tall() ? [-132, 21] : [-118, 17], S: () => tall() ? [-24, 17] : [-38, 16], T: () => tall() ? [-46, 7] : [-50, 6]};
 const ends = {};
 /* the corners that stand furthest out in 26 directions: a much closer hull than one big box */
 const DIR = []; for (let x = -1; x < 2; x++) for (let y = -1; y < 2; y++) for (let z = -1; z < 2; z++) if (x || y || z) DIR.push([x, y, z]);
 function hull(k) {
-  const A = en.assets[k], O = A.js.origin, best = DIR.map(() => [-1e9, null]); for (const e of A.els) {if (k === 'T' && /SITE|SAF|PAD|SWG|BIK|LED-1$/.test(e.item)) continue; const m = e.i * 4, c = [O[0] + e.c[0] + A.move[m], O[1] + e.c[1] + A.move[m + 1], O[2] + e.c[2] + A.move[m + 2]]; DIR.forEach((d, i) => {const p = c.map((v, j) => v + e.s[j] / 2 * (d[j] || 0)), v = dot(p, d) / Math.hypot(...d); if (v > best[i][0]) best[i] = [v, p];});} if (k === 'T') for (const [x, y] of [[-9, 0], [9, 0], [0, 9], [0, -9]]) best.push([0, [O[0] + x, O[1] + y, O[2]]]); return best.map(b => b[1]);
+  const A = en.assets[k], O = A.js.origin, best = DIR.map(() => [-1e9, null]); for (const e of A.els) {if (k === 'T' && /SITE|SAF|PAD|SWG|BIK|LED-1$/.test(e.item)) continue; const m = e.i * 4, c = [O[0] + e.c[0] + A.move[m], O[1] + e.c[1] + A.move[m + 1], O[2] + e.c[2] + A.move[m + 2]]; DIR.forEach((d, i) => {const p = c.map((v, j) => v + e.s[j] / 2 * (d[j] || 0)), v = dot(p, d) / Math.hypot(...d); if (v > best[i][0]) best[i] = [v, p];});} if (k === 'T') for (const [x, y] of [[-10, 0], [10, 0], [0, 10], [0, -10]]) best.push([0, [O[0] + x, O[1] + y, O[2]]]); const P = best.map(b => b[1]); if (S.m === 'bim' && S.cut && k === S.k) {const c = en.u.uCut.value, i = c.x ? 0 : 1, s = c.x || c.y; for (const p of P) if (p[i] * s > c.w) p[i] = c.w / s;} return P;      // cut open: the picture is framed for what is left
 }
 /* both ends of the explosion are measured once, so that the picture follows the slider without jumping */
-function frameOf(k) {const key = [k, goal.az.toFixed(0), goal.el.toFixed(0), W, H, inset.t, inset.b, inset.l, inset.r, en.stretch].join(); if (ends.key !== key) {const now = en.assets[k].open; en.open(k, 0); const a = hull(k); en.open(k, 1); const b = hull(k); en.open(k, now); ends.key = key; ends.a = fit(a, goal.az, goal.el, 1.12); ends.b = fit(b, goal.az, goal.el, W > 900 ? 1.16 : 1.06);} const e = clamp(S.open * 1.15); const s = e * e * (3 - 2 * e), o = {}; for (const i of 'xyzd') o[i] = ends.a[i] + (ends.b[i] - ends.a[i]) * s; return o;}
+/* how far apart the layers go: as far as the screen has room for, without making the model smaller (an upright phone has more height to use) */
+let spreadKey = '';
+function spread(k) {
+  const key = [k, W, H, inset.t, inset.b, inset.l, inset.r].join(); if (key === spreadKey || !en.assets[k]) return; spreadKey = key; const A = en.assets[k], now = A.open, [az, el] = VIEWS[k](); let d0 = 0, best = 1;
+  for (const s of [1, 1.2, 1.45, 1.75, 2.1, 2.5]) {en.stretch = s; en.open(k, 1); const d = fit(hull(k), az, el, 1.1).d; if (!d0) d0 = d; if (d <= d0 * 1.07) best = s;} en.stretch = best; en.open(k, now); ends.key = '';
+}
+function frameOf(k) {if (S.m === 'explode') spread(k); const key = [k, goal.az.toFixed(0), goal.el.toFixed(0), W, H, inset.t, inset.b, inset.l, inset.r, en.stretch, S.cut || '', S.cut ? Math.round(S.cutv * 5) : 0].join(); if (ends.key !== key) {const now = en.assets[k].open; en.open(k, 0); const a = hull(k); en.open(k, 1); const b = hull(k); en.open(k, now); ends.key = key; ends.a = fit(a, goal.az, goal.el, 1.12); ends.b = fit(b, goal.az, goal.el, W > 900 ? 1.1 : 1.05);} const e = clamp(S.open * 1.15); const s = e * e * (3 - 2 * e), o = {}; for (const i of 'xyzd') o[i] = ends.a[i] + (ends.b[i] - ends.a[i]) * s; return o;}
 let follow = true, zoom = 1;
 function aim(why) {
   if (!ready) return; if (why === 'new') {follow = true; zoom = 1;}
@@ -54,7 +60,7 @@ function aim(why) {
   const P = S.place && PLACES.find(p => p.id === S.place), I = S.issue && ISSUES.find(p => p.id === S.issue);
   if (S.m === 'space') {
     if (P) {if (why === 'new') Object.assign(goal, turn(P.az, P.el)); const c = [P.at[0], P.at[1], P.at[2] * .45]; f = fit(ball(c, P.r), goal.az, goal.el);}
-    else if (I) {if (why === 'new') Object.assign(goal, turn({A: -112, S: -140, T: -136}[I.k], 16)); f = fit(ball([I.at[0], I.at[1], I.at[2] * .7], I.k === 'A' ? 34 : I.k === 'T' ? 17 : 13), goal.az, goal.el);}
+    else if (I) {if (why === 'new') Object.assign(goal, turn({A: -112, S: -140, T: -136}[I.k], 16)); f = fit(ball([I.at[0], I.at[1], I.at[2] * .7], I.k === 'A' ? 34 : I.k === 'T' ? 19 : 13), goal.az, goal.el);}
     else {if (why === 'new') Object.assign(goal, turn(...VIEWS.space())); f = fit(WHALE, goal.az, goal.el, 1.0);}
   } else {
     if (why === 'new' && !S.part) Object.assign(goal, turn(...VIEWS[S.k]()));
@@ -98,14 +104,17 @@ let fades = [], run = null;
 const show = {G: 0, A: 0, S: 0, T: 0};
 async function enter(was = {}) {
   const need = S.m === 'space' ? ALL.space : [S.k], fresh = S.m !== was.m || S.k !== was.k; controls(); panel();
-  if (need.some(k => !have[k])) {await Promise.all(need.map(load)); if (need.some(k => !have[k])) return;}
+  /* the site opens as soon as the ground and the restaurant are here; the shrine and the tail join a moment later */
+  const first = S.m === 'space' ? ['G', 'A'] : need; if (first.some(k => have[k] !== true)) {const m = S.m, k0 = S.k; await Promise.all(first.map(k => load(k))); if (first.some(k => have[k] !== true)) return; if (S.m !== m || S.k !== k0) return;}
+  for (const k of need) if (have[k] !== true) load(k, true).then(() => join(k));
   if (S.want) {S.part = find(S.k, S.want); S.want = null; panel();}
   const on = S.m === 'space' ? ALL.space : [S.k]; if (fresh) {if (was.m !== 'explode' || S.m !== 'explode' || was.k !== S.k) {stop(); if (S.m !== 'explode') slideTo(0, was.m === 'explode' && was.k === S.k ? .9 : 0); else if (!S.part) {S.open = 0; en.open(S.k, 0); slideTo(1, calm.matches ? 0 : 5.2, 700);} else {S.open = 1; en.open(S.k, 1);}} for (const k of MODELS) if (k !== S.k || S.m === 'space') en.open(k, 0); sunFor();}
   fades = Object.keys(show).map(k => [k, show[k], on.includes(k) ? 1 : 0]).filter(f => f[1] !== f[2] && en.assets[f[0]]); fadeT = 0; for (const f of fades) if (f[2]) en.show(f[0], Math.max(.01, f[1]));
   en.u.uTech.value = S.m === 'bim' ? en.u.uTech.value : 0; paint(); measure(); stiff = 2.6; aim('new'); reveal(); dirty = true;
 }
+function join(k) {if (S.m !== 'space' || !en.assets[k] || show[k] > 0) return; for (const f of fades) {show[f[0]] = f[2]; en.show(f[0], f[2]);} fades = [[k, 0, 1]]; fadeT = 0; en.open(k, 0); en.show(k, .01); paint(); sunFor(); dirty = true;}
 let fadeT = 1;
-function sunFor() {if (S.m === 'space') en.light([38, 42, 0], 158); else {const A = en.assets[S.k], O = A.js.origin; en.light([O[0], O[1], O[2] + {A: 16, S: 6, T: 15}[S.k]], {A: 78, S: 27, T: 34}[S.k]);}}
+function sunFor() {if (S.m === 'space') en.light([38, 42, 0], 158); else {const A = en.assets[S.k], O = A.js.origin; en.light([O[0], O[1], O[2] + {A: 16, S: 6, T: 17}[S.k]], {A: 78, S: 27, T: 38}[S.k]);}}
 const cutNow = () => {const on = S.m === 'bim' && S.cut, A = en.assets[S.k]; en.u.uCutOn.value = on ? 1 : 0; if (!on || !A) {en.shade(); return;} const b = boundsOf(S.k), i = S.cut === 'x' ? 0 : 1, sg = S.cut === 'x' ? 1 : -1, a = b[0][i], z = b[1][i], v = a + (z - a) * S.cutv, w = sg > 0 ? v : a + z - v; en.u.uCut.value.set(i ? 0 : sg, i ? sg : 0, 0, sg * w); en.shade(); dirty = true;};
 /* which parts are solid, see-through, tinted or picked */
 function paint() {
@@ -211,7 +220,7 @@ function measure() {
   if (c) {if (c.width < W * .6) right = Math.max(right, W - c.left + 10); else bot = Math.max(bot, H - c.top + 10);}
   inset = {t: top, r: right, b: Math.min(bot, H * .62), l: left}; if (was !== JSON.stringify(inset)) aim('same');
 }
-function size() {const r = $('#c').getBoundingClientRect(); W = Math.round($('#c').clientWidth || r.width); H = Math.round($('#c').clientHeight || r.height); en.cam.fov = tall() ? 34 : 26; en.stretch = tall() ? 1.5 : .84; en.size(W, H, dpr); for (const p of pins) p.w = 0; for (const m of marks) m.w = 0; measure(); aim('same'); if (S.m === 'explode' && en.assets[S.k]) en.open(S.k, S.open); dirty = true;}
+function size() {const r = $('#c').getBoundingClientRect(); W = Math.round($('#c').clientWidth || r.width); H = Math.round($('#c').clientHeight || r.height); en.cam.fov = tall() ? 34 : 26; en.stretch = en.stretch || .84; en.size(W, H, dpr); for (const p of pins) p.w = 0; for (const m of marks) m.w = 0; measure(); aim('same'); if (S.m === 'explode' && en.assets[S.k]) en.open(S.k, S.open); dirty = true;}
 let dpr = Math.min(devicePixelRatio || 1, 2);
 
 /* ---------- fingers, mouse, keys ---------- */
@@ -245,7 +254,7 @@ function still(i) {si = (i + STILLS.length) % STILLS.length; const [f, n] = STIL
 {const b = dlg.querySelectorAll('button'); [['prev', UI.prev, () => still(si - 1)], ['next', UI.next, () => still(si + 1)], ['close', UI.close, () => dlg.close()]].forEach(([i, n, f], k) => {b[k].innerHTML = ic(i); b[k].setAttribute('aria-label', t(n)); b[k].onclick = f;}); dlg.onclick = e => {if (e.target === dlg) dlg.close();}; dlg.onkeydown = e => {if (e.key === 'ArrowLeft') still(si - 1); if (e.key === 'ArrowRight') still(si + 1);}; let x0 = null; dlg.addEventListener('pointerdown', e => {x0 = e.clientX;}); dlg.addEventListener('pointerup', e => {if (x0 !== null && Math.abs(e.clientX - x0) > 50) still(si + (e.clientX < x0 ? 1 : -1)); x0 = null;});}
 
 /* ---------- loading ---------- */
-const BYTES = (window.khBim && window.khBim.bytes) || {A: 4e6, S: 2e6, T: .4e6, G: 3e6}, got = {};
+const BYTES = (window.khBim && window.khBim.bytes) || {A: 1.75e6, S: 1.05e6, T: .95e6, G: 2.87e6}, got = {};
 function bar() {const ks = Object.keys(got), all = ks.reduce((a, k) => a + BYTES[k], 0), n = ks.reduce((a, k) => a + Math.min(got[k], BYTES[k]), 0), p = all ? n / all : 0; const b = $('#load'); b.hidden = !ks.length || gone; b.style.setProperty('--p', p); if (!b.classList.contains('bad')) b.querySelector('span').textContent = t(UI.loading) + ' ' + Math.round(p * 100) + '%';}
 /* quiet: fetched ahead, nobody waits for it, so a failure is not shown; it is tried again when the model is asked for */
 let asked = '';
@@ -269,6 +278,7 @@ function frame(now) {
   if (!still_ && tail) {const w = en.time * Math.PI / 4, k = (1 - S.open) * (S.m === 'bim' ? 0 : .8); en.bend(.122 * k * Math.sin(w), .279 * k * Math.sin(w - 1.309));      /* 7 and 16 degrees in 8 seconds, the flukes 75 degrees later: the figures of the tail's design */} else en.bend(0, 0);
   const m = step(dt); if (!still_ && (tail || S.m === 'space')) {ambient += dt; if (ambient > (low ? .045 : .024)) {ambient = 0; dirty = true;}}
   if (!dirty) return; dirty = false; if (m > .0004 || run) dirty = true; if (en.r.shadowMap.needsUpdate && (run || fadeT < 1) && now - shadeAt < (low ? 110 : 45)) en.r.shadowMap.needsUpdate = false; else if (en.r.shadowMap.needsUpdate) shadeAt = now; if (!run && fadeT >= 1 && shadeAt && now - shadeAt < 400 && !en.settled) {en.shade(); en.settled = true;} if (run) en.settled = false;
+  for (const k in en.assets) if (en.assets[k].floor) en.assets[k].floor.visible = k === 'G' || S.m !== 'space';      // on the site the models stand on its ground, not on their own studio floor
   en.draw(); if (S.m === 'space') placePins(); layerMarks(); for (const a of axN) {const q = put(a.at); a.n.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%)`;}
   /* a slow device gets fewer pixels, not fewer parts */
   if (raw > 4 && raw < 250) {slow += raw; if (++count >= 24) {const avg = slow / count; slow = count = 0; if ((m > .002 || run) && avg > 34 && dpr > 1) {dpr = Math.max(1, dpr * .82); en.size(W, H, dpr);}}}

@@ -44,6 +44,15 @@ const bytes = async (res, got) => {
   if (!res.ok) throw Error(res.url + ' ' + res.status); if (!res.body) return new Uint8Array(await res.arrayBuffer());
   const rd = res.body.getReader(), all = []; let n = 0; for (;;) {const {done, value} = await rd.read(); if (done) break; all.push(value); n += value.length; got(n);} const out = new Uint8Array(n); let i = 0; for (const a of all) {out.set(a, i); i += a.length;} return out;
 };
+/* the file keeps differences, low and high bytes apart (tools/bim/web.py); here they become corners and triangles again */
+function unpack(b, B) {
+  const n = b.n, o = b.o, col = (at, w, out, c, step) => {let v = 0; for (let i = 0; i < n; i++) {v = v + B[at + i] + (w > 1 ? B[at + n + i] << 8 : 0) & (w > 1 ? 65535 : 255); out[i * step + c] = v;}};
+  const pos = new Int16Array(n * 4), nor = new Int8Array(n * 4), b0 = new Uint8Array(n * 4), b1 = new Uint8Array(n * 4), idx = new (b.w === 2 ? Uint16Array : Uint32Array)(b.t * 3), m = b.t * 3, q = o.idx[0]; let uv = null;
+  for (let c = 0; c < 4; c++) col(o.pos[0] + c * n * 2, 2, pos, c, 4); for (let c = 0; c < 3; c++) {col(o.nor[0] + c * n, 1, nor, c, 4); col(o.b0[0] + c * n, 1, b0, c, 4); col(o.b1[0] + c * n, 1, b1, c, 4);} for (let i = 0; i < n * 4; i++) b1[i] += b0[i];
+  for (let i = 0, top = 0; i < m; i++) {const d = B[q + i] | B[q + m + i] << 8 | B[q + 2 * m + i] << 16; idx[i] = top - d; if (!d) top++;}
+  if (o.uv) {const u = new Uint8Array(n * 8); for (let c = 0; c < 8; c++) for (let i = 0; i < n; i++) u[i * 8 + c] = B[o.uv[0] + c * n + i]; uv = new Float32Array(u.buffer);}
+  return {pos, nor, b0, b1, idx, uv};
+}
 const GROUND = {A: [220, 160], S: [72, 54], T: [80, 80], G: [520, 420]};      // metres covered by the picture of the light on the ground (tools/bim/bake.py)
 const CAP = {steel: 1, frame: 1, cap: 1, plate: 1, basalt: 1, floor: 1, granite: 1, cream: 1, fin: 1};      // solids: where the section cuts them, the inside is drawn red, as on a drawing
 const FLAT = {A: {floor: [-48.5, -24, 101, 40, .2]}, G: Object.fromEntries(['grass', 'pave', 'asphalt', 'mark'].map(m => [m, [-151, -114, 302, 228, 1.3]]))};      // surfaces whose light comes as one picture seen from above: corner, size, up to which height
@@ -64,7 +73,7 @@ function studio() {
 }
 
 const GL_VERT = `
-attribute vec4 aP; attribute vec4 aB0; attribute vec4 aB1; uniform highp sampler2D uMove; uniform sampler2D uLook; uniform float uUnit, uOpen, uTime; uniform vec4 uBend; uniform float uGhost;
+attribute vec4 aP; attribute vec4 aB0; attribute vec4 aB1; uniform highp sampler2D uMove; uniform sampler2D uLook; uniform float uUnit, uOpen, uTime; uniform vec4 uBend; uniform vec3 uJA,uJB,uJV; uniform float uGhost;
 varying vec3 vBake; varying vec3 vObj; flat varying vec4 vLook; flat varying vec4 vTint; varying vec3 vSite;
 #ifdef PV
 attribute vec2 aUv; varying vec2 vPv;
@@ -72,7 +81,7 @@ attribute vec2 aUv; varying vec2 vPv;
 vec4 khMove; vec4 khLook;
 void khRead(){int i=int(aP.w+(aP.w<0.?-.5:.5)); if(i<0)i+=65536; khMove=texelFetch(uMove,ivec2(i%256,i/256),0); khLook=texelFetch(uLook,ivec2(i%256,(i/256)*2),0); vTint=texelFetch(uLook,ivec2(i%256,(i/256)*2+1),0);}
 vec3 khTurn(vec3 p,vec3 v,float a){float c=cos(a),s=sin(a);return p*c+cross(v,p)*s+v*dot(v,p)*(1.-c);}
-vec3 khBend(vec3 p,bool dir){ if(uBend.w<.5)return p; float g=khMove.w; if(g<.5)return p; vec3 A=vec3(-.51,.20,5.4),B=vec3(1.26,-.49,12.4),v=vec3(.366,.930,0.); float a=uBend.x,b=uBend.x+uBend.y;
+vec3 khBend(vec3 p,bool dir){ if(uBend.w<.5)return p; float g=khMove.w; if(g<.5)return p; vec3 A=uJA,B=uJB,v=uJV; float a=uBend.x,b=uBend.x+uBend.y;
  if(dir)return khTurn(p,v,g>1.5?b:a); if(g<1.5)return A+khTurn(p-A,v,a); if(g<2.5)return A+khTurn(B-A,v,a)+khTurn(p-B,v,b); return A+khTurn(p-A,v,b);}
 `;
 const GL_POS = `vec3 transformed=khBend(aP.xyz*uUnit,false)+khMove.xyz; vObj=aP.xyz*uUnit; float khOff=step(.5,khLook.a)*(1.-khMove.w); `;
@@ -164,7 +173,7 @@ export class Engine {
     const b = await (await GET(url)).blob(), im = await createImageBitmap(b, {imageOrientation: 'flipY'}).catch(() => createImageBitmap(b)), t = new T.Texture(im); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t;
   }
   async load(key, base, got = () => {}) {
-    const pics = Promise.all([...[0, 1].map(t => this.picture(base + 'ground' + key + t + '.webp')), ...(FLAT[key] ? (key === 'A' ? [0, 1] : [0]).map(t => this.picture(base + 'floor' + key + t + '.webp')) : [])]);
+    const pics = Promise.all([...[0, key === 'G' ? 0 : 1].map(t => this.picture(base + 'ground' + key + t + '.webp')), ...(FLAT[key] ? (key === 'A' ? [0, 1] : [0]).map(t => this.picture(base + 'floor' + key + t + '.webp')) : [])]);
     const js = await (await GET(base + key + '.json')).json(), res = await GET(base + key + '.bin.gz'); let raw;
     const body = await bytes(res, got); raw = body[0] === 31 && body[1] === 139 ? await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : body.buffer; return this.add(key, js, raw, await pics);
   }
@@ -172,9 +181,9 @@ export class Engine {
     const n = js.els.length, rows = Math.ceil(n / 256), move = new Float32Array(256 * rows * 4), look = new Uint8Array(256 * rows * 2 * 4), A = {key, js, n, open: 0, group: new T.Group(), els: [], meshes: [], move, look};
     A.els = js.els.map((e, i) => {const item = js.items[e[0]], o = {i, asset: key, item, sys: key === 'A' ? item.slice(5, 8) : item.split('.')[0], tag: js.tags[e[1]], c: [e[2], e[3], e[4]], s: [e[5], e[6], e[7]], tint: e[8]}; if (js.mv) {o.mv = js.mv[i]; o.g = o.mv[0];} const k = ((i / 256 | 0) * 2 * 256 + i % 256) * 4, q = k + 1024; look[k + 3] = 255; if (o.tint !== undefined) {look[q] = o.tint >> 16; look[q + 1] = o.tint >> 8 & 255; look[q + 2] = o.tint & 255;} return o;});
     A.moveTex = new T.DataTexture(move, 256, rows, T.RGBAFormat, T.FloatType); A.lookTex = new T.DataTexture(look, 256, rows * 2, T.RGBAFormat, T.UnsignedByteType); A.moveTex.needsUpdate = A.lookTex.needsUpdate = true;
-    A.u = {uMove: {value: A.moveTex}, uLook: {value: A.lookTex}, uUnit: {value: js.scale}, uOpen: {value: 0}, uShow: {value: 1}, uF0: {value: pics[2] || null}, uF1: {value: pics[3] || pics[2] || null}, uFR: {value: new T.Vector4(...(FLAT[key] ? Object.values(FLAT[key])[0].slice(0, 4) : [0, 0, 1, 1]))}, uBend: {value: new T.Vector4(0, 0, 0, key === 'T' ? 1 : 0)}}; const depth = new Map();
+    A.u = {uMove: {value: A.moveTex}, uLook: {value: A.lookTex}, uUnit: {value: js.scale}, uOpen: {value: 0}, uShow: {value: 1}, uF0: {value: pics[2] || null}, uF1: {value: pics[3] || pics[2] || null}, uFR: {value: new T.Vector4(...(FLAT[key] ? Object.values(FLAT[key])[0].slice(0, 4) : [0, 0, 1, 1]))}, uBend: {value: new T.Vector4(0, 0, 0, js.jt ? 1 : 0)}, ...Object.fromEntries(['uJA', 'uJB', 'uJV'].map((n, i) => [n, {value: new T.Vector3(...(js.jt ? js.jt[i] : [0, 0, 1]))}]))}; const depth = new Map();
     for (const b of js.batches) {
-      const g = new T.BufferGeometry(), at = (o, C) => new C(raw, o[0], o[1] / C.BYTES_PER_ELEMENT); g.setAttribute('position', new T.BufferAttribute(at(b.o.pos, Int16Array), 4)); g.setAttribute('aP', g.attributes.position); g.setAttribute('normal', new T.BufferAttribute(at(b.o.nor, Int8Array), 4, true)); g.setAttribute('aB0', new T.BufferAttribute(at(b.o.b0, Uint8Array), 4, true)); g.setAttribute('aB1', new T.BufferAttribute(at(b.o.b1, Uint8Array), 4, true)); if (b.o.uv) g.setAttribute('aUv', new T.BufferAttribute(at(b.o.uv, Float32Array), 2)); g.setIndex(new T.BufferAttribute(at(b.o.idx, b.w === 2 ? Uint16Array : Uint32Array), 1)); g.boundingSphere = new T.Sphere(V(), 1e5);
+      const g = new T.BufferGeometry(), d = unpack(b, new Uint8Array(raw)); g.setAttribute('position', new T.BufferAttribute(d.pos, 4)); g.setAttribute('aP', g.attributes.position); g.setAttribute('normal', new T.BufferAttribute(d.nor, 4, true)); g.setAttribute('aB0', new T.BufferAttribute(d.b0, 4, true)); g.setAttribute('aB1', new T.BufferAttribute(d.b1, 4, true)); if (b.o.uv) g.setAttribute('aUv', new T.BufferAttribute(d.uv, 2)); g.setIndex(new T.BufferAttribute(d.idx, 1)); g.boundingSphere = new T.Sphere(V(), 1e5);
       const mesh = new T.Mesh(g, this.material(A, b.m, 'solid')); mesh.name = b.m; mesh.frustumCulled = false; mesh.castShadow = !SEE[b.m] && b.m !== 'light' && b.m !== 'led' && b.m !== 'water'; mesh.receiveShadow = !SEE[b.m]; mesh.customDepthMaterial = this.material(A, b.m, 'depth'); mesh.renderOrder = {glass: 4, carrier: 5, skin: 4, pv: 6}[b.m] || 1; mesh.userData = {solid: mesh.material, ghost: null, id: null, mat: b.m}; A.group.add(mesh); A.meshes.push(mesh);
       const gh = new T.Mesh(g, this.material(A, b.m, 'ghost')); gh.frustumCulled = false; gh.renderOrder = 9; gh.visible = false; gh.userData.ghost = true; A.group.add(gh); mesh.userData.gh = gh;
     }
@@ -198,10 +207,10 @@ export class Engine {
   ground(A, [p0, p1]) {
     const [w, h] = GROUND[A.key], m = new T.MeshStandardMaterial({color: new T.Color().setRGB(.020, .027, .031, T.LinearSRGBColorSpace), roughness: .42, transparent: true, depthWrite: false});
     m.onBeforeCompile = sh => {
-      Object.assign(sh.uniforms, {uOpen: A.u.uOpen, uShow: A.u.uShow, uG0: {value: p0}, uG1: {value: p1}, uGs: {value: new T.Vector2(w, h)}});
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG; uniform vec2 uGs;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vG=position.xy/uGs+.5;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG; uniform sampler2D uG0,uG1; uniform float uOpen,uShow;').replace('#include <lights_fragment_maps>', `
-  {vec3 a=texture2D(uG0,clamp(vG,0.002,.998)).rgb,b=texture2D(uG1,clamp(vG,0.002,.998)).rgb;vec3 l=mix(a*a,b*b,uOpen)*2.;irradiance+=l*PI;radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*clamp(dot(l,vec3(.5)),0.,1.)*.20;}`)
+      Object.assign(sh.uniforms, {uOpen: A.u.uOpen, uShow: A.u.uShow, uG0: {value: p0}, uG1: {value: p1}, uGs: {value: new T.Vector2(w, h)}, uCut: this.u.uCut, uCutOn: this.u.uCutOn});
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG; varying vec3 vS; uniform vec2 uGs;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vG=position.xy/uGs+.5; vS=(modelMatrix*vec4(position,1.)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG; varying vec3 vS; uniform sampler2D uG0,uG1; uniform float uOpen,uShow,uCutOn; uniform vec4 uCut;').replace('#include <lights_fragment_maps>', `
+  {vec3 a=texture2D(uG0,clamp(vG,0.002,.998)).rgb,b=texture2D(uG1,clamp(vG,0.002,.998)).rgb;if(uCutOn>.5){vec3 c=texture2D(uG0,vec2(.10)).rgb;a=mix(a,c,smoothstep(0.,7.,dot(uCut.xyz,vS)-uCut.w));}vec3 l=mix(a*a,b*b,uOpen)*2.;irradiance+=l*PI;radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*clamp(dot(l,vec3(.5)),0.,1.)*.20;}`)
         .replace('#include <opaque_fragment>', 'float gr=length((vG-.5)*2.);diffuseColor.a=(1.-smoothstep(.30,1.,gr))*uShow;\n#include <opaque_fragment>');
     };
     const g = new T.Mesh(new T.PlaneGeometry(w, h), m); g.receiveShadow = true; g.renderOrder = -1; g.frustumCulled = false; A.group.add(g); A.floor = g;
