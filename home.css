@@ -158,3 +158,13 @@ dialog{color:var(--ink);border:0;padding:0}
 @media(max-width:360px){.home .fold i{display:none}.home .fold{padding-left:13px;font-size:15px}.glass,.home #play{font-size:15px;gap:7px}.cta .glass svg{display:none}.group a{column-gap:7px;padding:7px 8px}.mark :is(b,em){font-size:18px}}
 html:not(:lang(zh)) .home .fold,html:not(:lang(zh)) .cta>*{letter-spacing:0}@media(max-width:600px){html:not(:lang(zh)) .home .fold{font-size:14px}html:not(:lang(zh)) .mark em{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel img.cam{animation-duration:1ms!important}.reel img{transition:none}#pelagic{transform:none!important}.home .chev{animation:none!important}.group,.group.open{transition:none;transform:none}}
+
+@media (orientation:portrait) and (max-width:480px){
+ html:lang(ja) .home #t1{gap:4px;padding-inline:7px 4px}
+ html:lang(ja) .home #t1 i{flex:none;white-space:nowrap}
+ html:lang(ja) .home #t1 span{white-space:nowrap;letter-spacing:0}
+}
+@media (orientation:portrait) and (max-width:375px){
+ html:lang(ja) .home #t1 i{display:none}
+ html:lang(ja) .home #t1 .chev{width:26px;height:26px;padding:5px}
+}
