@@ -31,8 +31,8 @@ $('#guideEntry').addEventListener('click', () => set(-1));
 addEventListener('pagehide', () => set(-1));
 })();
 
-/* Desktop: the two lines under the title ride the swell. A moving copy is made letter by letter (word by word in English and Korean);
-   the real lines stay for screen readers, translation and every other layout. The comma in the first line becomes a narrow space. */
+/* The two lines under the title ride the swell. A moving copy is made letter by letter (word by word in English and Korean);
+   the real lines stay for screen readers and translation. The comma in the first line becomes a narrow space. On phones held upright the second line breaks after its first comma. */
 (() => {
 'use strict';
 const hero = document.querySelector('.hero'), copy = document.createElement('div'), lines = [['.verse', 'near'], ['.lead', 'far']];
@@ -41,11 +41,24 @@ function float() {
   const words = /^(en|ko)/.test(document.documentElement.lang);
   copy.replaceChildren(...lines.map(([from, name], n) => {
     const p = document.createElement('p'), text = hero.querySelector(from).textContent.trim(), t = n ? text : text.replace(/\s*[，、]\s*/g, '\u2005');
-    p.className = name;
-    (t.match(words ? /\S+\s*/g : /\S[，。、！？」』]*\s*/gu) || []).forEach((s, i) => {const c = document.createElement('i'); c.textContent = s; c.style.setProperty('--i', words ? i * 3 : i); p.append(c);});
+    let cut = !n || words; p.className = name;
+    (t.match(words ? /\S+\s*/g : /\S[，。、！？」』]*\s*/gu) || []).forEach((s, i) => {
+      const c = document.createElement('i'); c.textContent = s; c.style.setProperty('--i', words ? i * 3 : i); p.append(c);
+      if (!cut && /[，。、]$/.test(s)) {cut = true; p.append(document.createElement('br'));}
+    });
     return p;
   }));
 }
 float(); hero.append(copy); hero.classList.add('afloat');
 document.addEventListener('kunhai-language', float);
+
+/* Architect meeting on touch screens: the first touch on or beside the symbol opens its name, the next one goes there. It folds again after 7 seconds. */
+const cta = document.querySelector('.cta'), meet = cta.querySelector('.glass');
+let touch = false, was = false, timer;
+cta.addEventListener('pointerdown', e => {
+  touch = e.pointerType !== 'mouse'; was = cta.classList.contains('near');
+  if (!touch || e.target.closest('#play')) return;
+  cta.classList.add('near'); clearTimeout(timer); timer = setTimeout(() => cta.classList.remove('near'), 7000);
+});
+meet.addEventListener('click', e => {if (touch && !was && e.detail) e.preventDefault(); touch = false;});
 })();

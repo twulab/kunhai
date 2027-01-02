@@ -1,0 +1,44 @@
+/* The upper left of the home page on every screen, 3.6.0: metal title, two lines that ride the swell at two depths (deck.js splits them), a glass start button, and the architect meeting.
+   Desktop with a mouse: the meeting button is hidden and comes up when the mouse is near the start button.
+   Phones, tablets, portrait and low windows: it rests as a small round symbol beside the start button; a touch opens its name, a second touch goes there. */
+.hero{max-width:none}
+.hero h1{width:fit-content;padding:.03em .12em .1em 0;letter-spacing:.12em;color:transparent;text-shadow:none;
+background:linear-gradient(104deg,#fff0 43%,#ffffffe6 48.5%,#f2fffb 50%,#ffffffb3 51.5%,#fff0 57%) 100% 0/260% 100% no-repeat,linear-gradient(177deg,#fff 20%,#dbeaef 34%,#a3c0cc 48%,#7c9fb0 53%,#eefafb 57%,#c3d9e0 70%,#86a9b8 84%);-webkit-background-clip:text;background-clip:text;
+filter:drop-shadow(0 -.6px 0 #ffffffa6) drop-shadow(0 1.6px 0 #06364d) drop-shadow(0 5px 16px #00192ba6);animation:sheen 10s 1s infinite cubic-bezier(.45,.1,.4,1) backwards}
+.hero h1 span{margin-left:.17em}
+.afloat>:is(.verse,.lead){display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.swell p{width:fit-content;animation:drift 13s infinite alternate ease-in-out}.swell i{display:inline-block;text-indent:0;font-style:normal;white-space:pre;animation:bob 6.4s infinite ease-in-out;animation-delay:calc(var(--i)*-.34s)}
+.swell .near{--a:.13em;--d:8px;font-size:clamp(22px,2vw,27px);font-weight:560;letter-spacing:.15em;line-height:1.5;margin-top:10px;color:#fff;text-shadow:0 1px 4px #001626cc,0 4px 16px #001f32b8}
+.swell .far{--a:.15em;--d:-5px;max-width:34em;font-size:16px;line-height:1.7;letter-spacing:.05em;margin:3px 0 0 4.6em;color:#bfdfe7;opacity:.88;text-shadow:0 1px 8px #001a2c;animation-duration:17s}.swell .far i{animation-duration:8.2s;animation-delay:calc(var(--i)*-.3s - 2s)}
+@media(min-width:601px),(orientation:landscape){.swell br{display:none}}
+#opening:has(#swim.paused) :is(h1,.swell p,.swell i){animation-play-state:paused}
+
+/* start button: --c height, --o the bright disc with the triangle */
+.cta{--c:58px;--o:42px;position:relative;z-index:1}
+.home #play{gap:12px;min-height:var(--c);padding:0 calc(var(--c)*.5) 0 calc((var(--c) - var(--o))/2 - 1px);color:#fff;text-shadow:0 1px 3px #00182bb3;background:linear-gradient(155deg,#ffffff66,#c9fbee2b 46%,#ffffff47);border-color:#ffffffcc;-webkit-backdrop-filter:var(--kh-blur);backdrop-filter:var(--kh-blur);box-shadow:var(--kh-shade),0 0 0 5px #d3fff11a,0 0 36px #a8f4e247}
+#play i{display:grid;place-items:center;flex:none;width:var(--o);height:var(--o);border:0;border-radius:50%;background:linear-gradient(150deg,#fff,#a8f4e2);box-shadow:inset 0 -6px 10px -6px #2fb9a9,0 2px 10px #0018274d}#play i:before{content:"";border:8px solid transparent;border-left:13px solid #04405a;border-right:0;translate:2px}
+/* meeting button at rest: a round symbol */
+.home .cta .glass{flex:none;gap:0;min-height:var(--c);padding:0 calc((var(--c) - 24px)/2);opacity:.72;transition:opacity .6s,background .25s,border-color .25s}
+.home .cta .glass svg{display:block}.cta .glass span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .8s cubic-bezier(.3,.7,.2,1),margin .8s cubic-bezier(.3,.7,.2,1),opacity .6s}
+.home .cta:is(.near,:has(:focus-visible)) .glass{opacity:1}.cta:is(.near,:has(:focus-visible)) .glass span{max-width:11em;margin-left:10px;opacity:1}
+
+/* low landscape windows: one row of buttons at the bottom, a smaller title */
+@media(orientation:landscape) and (max-height:699px){.cta{--c:54px;--o:38px}.hero h1{font-size:clamp(40px,4vw,54px)}.swell .near{font-size:20px;margin-top:6px}.swell .far{font-size:15px;line-height:1.6;margin:0 0 0 3.6em}html:not(:lang(zh)) .swell .far{display:none}}
+@media(orientation:landscape) and (max-height:540px){.cta{--c:46px;--o:32px}.home #play{gap:9px}#play i:before{border-width:6px;border-left-width:10px}.hero h1{font-size:32px}.swell .near{--d:5px;font-size:16px;line-height:1.35;margin-top:1px}.swell .far{--d:-3px;font-size:min(1.62vw,12px);line-height:1.5;letter-spacing:.02em;margin-left:2em}}
+@media(orientation:landscape) and (max-height:540px) and (max-width:700px){.swell .far{display:none}}
+/* portrait: start button in the middle, its symbol beside it */
+@media(orientation:portrait){.cta{justify-content:center;margin:0}.cta>*{flex:none}.home #play{min-width:200px}}
+@media(max-width:600px) and (orientation:portrait){.cta{--c:52px;--o:38px}.hero{padding-top:52px}
+.swell .near{--d:4px;font-size:20px;letter-spacing:.12em;margin-top:5px}.swell .far{--d:-3px;max-width:68vw;font-size:min(3.65vw,12px);line-height:1.62;letter-spacing:0;text-indent:2em;margin:1px 0 0 .6em}}
+@media(max-width:360px){.home #play{min-width:0}}
+
+@media(hover:hover){.home #play:hover{background:linear-gradient(155deg,#ffffff8f,#d9fff54d 46%,#ffffff6b)}.home .cta:hover .glass{opacity:1}.cta:hover .glass span{max-width:11em;margin-left:10px;opacity:1}}
+@media(orientation:landscape) and (min-width:1141px) and (min-height:700px) and (hover:hover){
+.cta{gap:12px;margin:4px 0 0 -14px;padding:14px 22px 22px 14px}.home #play{gap:14px;font-size:19px}
+.home .cta .glass{gap:10px;padding:0 24px;opacity:0;transform:translateX(-18px);pointer-events:none;transition:opacity .9s 1.3s,transform .9s 1.3s,background .25s,border-color .25s}.cta .glass span,.cta:is(.near,:hover,:has(:focus-visible)) .glass span{max-width:none;margin:0;opacity:1}
+.home .cta:is(.near,:hover,:has(:focus-visible)) .glass{opacity:1;transform:none;pointer-events:auto;transition-delay:.1s,.1s,0s,0s}
+}
+@keyframes sheen{0%,8%{background-position:100% 0,0 0}58%,to{background-position:0 0,0 0}}
+@keyframes drift{from{transform:translateX(calc(var(--d)*-1))}to{transform:translateX(var(--d))}}
+@keyframes bob{0%,to{transform:translateY(var(--a)) rotate(-1.2deg)}50%{transform:translateY(calc(var(--a)*-1)) rotate(1.2deg)}}
+@media(prefers-reduced-motion:reduce){.hero h1,.swell p,.swell i{animation:none!important}.cta .glass,.cta .glass span{transition:none!important}.cta .glass{transform:none!important}}
