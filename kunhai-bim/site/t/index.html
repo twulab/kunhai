@@ -54,8 +54,8 @@ input[type=range]{--v:0%;-webkit-appearance:none;appearance:none;flex:1;min-widt
  .corner{top:auto;bottom:66px;width:44px;height:44px}#stills{right:var(--sider)}#home{right:calc(var(--sider) + 52px);top:auto}[data-m=explode] #stills,[data-m=bim] #stills,[data-m=explode] #home,[data-m=bim] #home{top:auto}.card .corner{display:none}#foot{display:none}.mark span{font-size:12.5px;padding:2px 9px}
 }
 /* the credit is the lowest line on every screen; the bars stand above it */
-@media(max-width:1500px){:root{--low:max(28px,calc(env(safe-area-inset-bottom) + 12px))}#foot,[data-m] #foot{display:block;left:0;right:0;bottom:max(6px,calc(env(safe-area-inset-bottom) - 8px));max-width:none;font-size:11px;line-height:1.3;text-align:center}#foot b{display:inline;margin-right:8px}}
-@media(orientation:landscape) and (max-height:540px){#foot,[data-m] #foot{left:var(--side);bottom:3px;text-align:left;font-size:10.5px}#modes,#dock,#info{bottom:20px}#legend{bottom:74px}.corner{bottom:74px}}
+@media(max-width:1500px){:root{--low:max(28px,calc(env(safe-area-inset-bottom) + 12px))}#foot,[data-m] #foot{display:block;left:0;right:0;bottom:max(6px,calc(env(safe-area-inset-bottom) - 8px));max-width:none;font-size:12.5px;line-height:1.3;text-align:center;white-space:nowrap}#foot b{display:inline;margin-right:8px}}@media(max-width:600px){:root:not([lang^=zh]) #foot b{display:none}}@media(max-width:359px){#foot b{display:none}}
+@media(orientation:landscape) and (max-height:540px){#foot,[data-m] #foot{left:var(--side);bottom:3px;text-align:left}#modes,#dock,#info{bottom:20px}#legend{bottom:74px}.corner{bottom:74px}}
 .nogl #stills,.nogl[data-m] #stills{top:auto;bottom:calc(var(--low) + 14px)}
 @media(max-width:380px){#modes button{font-size:14px;gap:4px}#modes svg{display:none}.pill{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
