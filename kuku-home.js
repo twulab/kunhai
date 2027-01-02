@@ -1,5 +1,5 @@
 /* KŪKŪ (KŪᴬᴵ, 小酷) on the home page: the big whale's calf, who shows people around. Needs /kuku.js. How it works and how to change it: KUKU.md.
-   - It swims beside its mother, comes to where you touch the sea, and sometimes forgets that there is glass in front of it.
+   - It swims beside its mother, comes to where you touch the sea, and ten seconds after the page opens it forgets that there is glass in front of it.
    - Touch KŪKŪ and a small glass window opens at the lower edge: eight stops, told along the mother's body, from the head (the lake) to the tail. The sea and the whale stay in view.
    - Words and links are in STOPS below, four languages each. A live AI can be plugged in later: see window.KUKU.brain at the end. */
 (() => {
@@ -46,16 +46,29 @@ const call = document.createElement('button'); call.type = 'button'; call.id = '
 const host = document.createElement('div'); host.id = 'kukuGuide'; host.hidden = true; sea.append(host);
 /* when nobody asks for anything: now and then one of these */
 const orbit = () => tall() ? [at3(640, 560, -40), at3(820, 760, -210), at3(560, 980, -230), at3(250, 1190, -60), at3(60, 960, 110)] : [at3(1330, 300, -40), at3(1420, 520, -230), at3(1000, 640, -250), at3(420, 720, -70), at3(330, 420, 120)];
-const seenBump = () => {try {if (sessionStorage.khKukuBump) return true; sessionStorage.khKukuBump = 1;} catch {} return false;};
-const WHIMS = [() => 'wave', () => seenBump() ? 'loop' : ['bump', {at: bumpAt()}], () => ['orbit', {path: orbit()}], () => 'roll', () => ['nuzzle', {at: tall() ? at3(330, 800, 30) : at3(820, 372, 30), yaw: 150}], () => 'ring', () => 'nap', () => 'loop', () => 'dive'];
+const WHIMS = [() => 'wave', () => ['orbit', {path: orbit()}], () => 'roll', () => ['nuzzle', {at: tall() ? at3(330, 800, 30) : at3(820, 372, 30), yaw: 150}], () => 'ring', () => 'nap', () => 'loop', () => 'dive'];
 const bumpAt = () => {const [x, y] = tall() ? px(480, 880) : px(960, 430); return [x - box.W / 2, box.H / 2 - Math.min(y, box.H * .62)];};
 const busy = () => sea.classList.contains('picking') || !!$('dialog[open]');
 function home(q) {const s = spot(); q.rest = open > 0 && STOPS[open].at ? beside(STOPS[open]) : open >= 0 ? {at: tall() ? at3(300, 640, 50) : at3(1090, 262, 50), yaw: 138, pitch: 4, roll: 0} : {at: at3(...s, 30), yaw: 156, pitch: -9, roll: 0};}
 const beside = s => {const [x, y] = s.at[tall() ? 0 : 1], p = at3(x, y), L = k.size, right = px(x, y)[0] < box.W * .62; return {at: [p[0] + (right ? .62 : -.62) * L, p[1] + .62 * L, .42 * L], yaw: right ? 146 : 38, pitch: -14, roll: 0};};
 
+/* The first thing it does: about ten seconds after KŪKŪ is on the page it bumps into the screen, once each time the page is opened. From setting off to the glass it needs 4.1 to 4.5 s, so it sets off after SETOFF.
+   A visitor who is busy (menu, pictures, guide window, pause, a finger on the page, scrolled on, KŪKŪ on its way to a touch) is not disturbed: then it comes at the next quiet moment. Less motion asked for: never. */
+const SETOFF = 5700, QUIET = 1200; let waiting = 0, met = false, inside = false, mood = 0, calmAt = 0, finger = false;
+function first() {
+  clearInterval(waiting); met = false; let was = performance.now(), here = 0;
+  waiting = setInterval(() => {
+    const now = performance.now(); if (!k) return clearInterval(waiting); if (!document.hidden) here += Math.min(now - was, 1000); was = now;
+    if (document.hidden || finger || busy() || open >= 0 || calm.matches || k.screen.still || !k.screen.inView || scrollY > box.H * .4 || inside && k.act) calmAt = now + QUIET;
+    else if (here >= SETOFF && now >= calmAt) k.play('bump', {at: bumpAt()});
+  }, 100);
+}
+addEventListener('pointerdown', () => {finger = true;}, {capture: true, passive: true}); for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => {finger = false; calmAt = performance.now() + QUIET;}, {capture: true, passive: true});
+addEventListener('pageshow', e => {if (e.persisted && k && !calm.matches) first();});      // came back with the browser's own back: opened again
+
 function start() {
-  try {k = KUKU.mount(layer, {size, sea: paint, veil, calm: calm.matches, whims: n => busy() || open >= 0 ? null : WHIMS[n % WHIMS.length](), fit: q => {measure(); home(q); dots();}, lost: still});} catch (e) {console.warn(String(e)); return still();}
-  layer.classList.add('live'); const s = spot(); if (!calm.matches) {k.p = at3(tall() ? 560 : 1250, tall() ? 860 : 470, -190); k.h = KUKU.facing(150, 20); k.play('go', {to: k.rest.at, speed: 1.1});} else {k.p = k.rest.at.slice(); k.h = KUKU.facing(k.rest.yaw, k.rest.pitch);}      // it comes out from behind its mother
+  try {k = KUKU.mount(layer, {size, sea: paint, veil, calm: calm.matches, whims: () => !met || busy() || open >= 0 ? null : WHIMS[mood++ % WHIMS.length](), fit: q => {measure(); home(q); dots();}, lost: still});} catch (e) {console.warn(String(e)); return still();}
+  layer.classList.add('live'); const s = spot(); if (!calm.matches) {k.p = at3(tall() ? 560 : 1250, tall() ? 860 : 470, -190); k.h = KUKU.facing(150, 20); k.play('go', {to: k.rest.at, speed: 1.1}).then(() => {inside = true;}); k.on('bump', () => {met = true; clearInterval(waiting);}); first();} else {k.p = k.rest.at.slice(); k.h = KUKU.facing(k.rest.yaw, k.rest.pitch);}      // it comes out from behind its mother
   k.on('frame', q => {const s = q.spot(); layer.classList.toggle('front', q.p[2] > q.cam * .2); const w = Math.max(64, Math.min(s.r * 1.9, 220)), h = Math.max(48, Math.min(s.r * 1.05, 130)); call.style.cssText = `width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;transform:translate(${(s.x - w / 2).toFixed(1)}px,${(s.y - h / 2).toFixed(1)}px)`; call.classList.toggle('far', q.p[2] > q.cam * .2 || q.p[2] < -90);});
   const freeze = () => k.freeze(!!(swim && swim.classList.contains('paused')) || !!$('dialog[open]')); if (swim) new MutationObserver(freeze).observe(swim, {attributes: true, attributeFilter: ['class']}); const g = $('#guide'); if (g) new MutationObserver(freeze).observe(g, {attributes: true, attributeFilter: ['open']});
   img.addEventListener('load', () => k.repaint());
