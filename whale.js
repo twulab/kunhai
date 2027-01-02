@@ -232,6 +232,7 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;touc
     key.onclick = () => {open = !open; all.classList.toggle('on', open); key.setAttribute('aria-pressed', open); if (!open) tell(null); words(); place();};
     for (const d of root.querySelectorAll('.dot')) d.onclick = () => tell(shown === +d.dataset.i ? null : +d.dataset.i);
     root.querySelector('.x').onclick = () => tell(null);
+    document.addEventListener('kh-back', e => {if (shown !== null) tell(null); else if (open) key.click(); else return; e.preventDefault();});   // nav.js: back closes the note first
     root.querySelector('.fly').onclick = () => fly(PLACES[shown].id);
     const fit = () => {const r = canvas.getBoundingClientRect(); Object.assign(host.style, {left: r.left + 'px', top: r.top + 'px', right: 'auto', bottom: 'auto', width: r.width + 'px', height: r.height + 'px'}); place();};
     new ResizeObserver(fit).observe(canvas); addEventListener('resize', fit); addEventListener('scroll', fit, {passive: true}); fit(); words();
