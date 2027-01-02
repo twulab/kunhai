@@ -84,7 +84,7 @@ for (const m of ['space', 'explode', 'bim']) {const b = el('button', '', ic(m) +
 for (const k of MODELS) {const b = el('button', 'pill', t(UI.models[k])); b.type = 'button'; b.dataset.k = k; b.onclick = () => go({k}); models.append(b);}
 $('#stills').innerHTML = ic('pic'); $('#stills').setAttribute('aria-label', t(UI.stills)); $('#stills').onclick = () => still(0);
 $('#home').innerHTML = ic('home'); $('#home').setAttribute('aria-label', t(UI.far)); $('#home').onclick = () => {S.near = false; if (S.m === 'space') go({place: null, issue: null, zone: null}); else {set({part: null}); aim('new');}};
-$('#note').textContent = t(UI.note);
+$('#note').innerHTML = t(UI.note).replace(/[，,、].*/, '<i>$&</i>');
 
 /* ---------- state changes: the address keeps the step, so the browser's back leads one step back ---------- */
 const url = () => {const p = new URLSearchParams(); if (q0.get('lang')) p.set('lang', q0.get('lang')); if (S.m !== 'space') {p.set('m', S.m); p.set('k', S.k); if (S.iso) p.set('only', S.iso); if (S.part) p.set('part', S.part.id);} else {if (S.place) p.set('place', S.place); if (S.issue) p.set('open', S.issue);} const s = p.toString(); return location.pathname + (s ? '?' + s : '');};

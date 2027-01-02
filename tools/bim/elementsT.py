@@ -1,4 +1,4 @@
-"""The kinetic tail, from the design model of the tail (鯨尾_模型.glb, one node for every part). TONY chose 28 m on 2027-01-02. The model is drawn 24 m wide;
+"""The kinetic tail, from the design model of the tail (鯨尾_模型.glb, one node for every part). 28 m was decided on 2027-01-02. The model is drawn 24 m wide;
 another size: change SPAN, then run bake.py T and web.py T (and bake.py G, web.py G for its shade on the whole site)."""
 import sys; sys.path.insert(0,'/home/user/work/b')
 import os,re,numpy as np

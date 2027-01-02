@@ -20,7 +20,7 @@
 `/bim/?m=space|explode|bim&k=A|S|T`，另有 `part`（構件編號）、`place`（地點）、`open`（展開 0–1）、`only`（只看一種）、`lang`。
 
 ## 換鯨尾的大小
-`elementsT.py` 的 `SPAN`（現在 28，TONY 2027-01-02 決定），再跑 `bake.py T`、`web.py T`，全園的影子要準就再跑 `G`。單車和鞦韆不會跟著放大。
+`elementsT.py` 的 `SPAN`（現在 28，2027-01-02 決定），再跑 `bake.py T`、`web.py T`，全園的影子要準就再跑 `G`。單車和鞦韆不會跟著放大。
 
 ## 規則
 - 構件資料只寫有依據的，標「已知、假設、待核」；沒有依據的尺寸不寫。

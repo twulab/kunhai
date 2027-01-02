@@ -1,5 +1,5 @@
 """The whole site as a pale model on a cut plate: ground, lake, roads, the other zones as clay, trees as soft shapes. Site metres, origin OG."""
-import json,sys; sys.path.insert(0,'/home/user/work/b')
+import os, json,sys; sys.path.insert(0,'/home/user/work/b')
 import numpy as np, bpy
 from glbcol import load
 from comps import weld,comps
@@ -39,6 +39,8 @@ def site():
         P=P[np.abs(P.mean(1)[:,:2]).max(1)<2000]; P=clip(P)
         if k=='grass':                                                     # side walls between two lawns only show as dark hairlines
             fn=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]); fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-12; P=P[(np.abs(fn[:,2])>.35)|~inside(P.mean(1),.985)]
+            if os.environ.get('SEAMS'):                                    # big picture only: the lawn once more, a hand lower and a little to every side, closes the seams between two lawns
+                fn=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]); Q=P[fn[:,2]>0]; P=np.concatenate([P,clip(np.concatenate([Q+np.array([dx*.35,dy*.35,-.03-.006*(dx*3+dy+4)]) for dx in(-1,0,1) for dy in(-1,0,1) if dx or dy]))])
         soupadd({'grass':'S.grass','gravel':'S.path','water':'S.lake','asphalt':'S.road','mark':'S.road','curb':'S.road'}[k],{'gravel':'pave'}.get(k,k),P)
     for q in load(R+'restaurant.glb'):
         P=q['P'][q['I']]-OG; k=q['mat']
