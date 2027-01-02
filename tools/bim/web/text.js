@@ -1,7 +1,7 @@
 /* Words in four languages: Traditional Chinese, English, Japanese, Korean. Nothing here is a fact that the drawings or the model do not show. */
 export const L = ['zh-Hant', 'en', 'ja', 'ko'];
 export const UI = {
-  title: ['爆炸圖與 BIM', 'Exploded view and BIM', '分解図と BIM', '분해도와 BIM'],
+  title: ['爆炸圖與 BIM', 'Exploded view, BIM', '分解図と BIM', '분해도와 BIM'],
   modes: {space: ['資訊空間', 'Site', '情報空間', '정보 공간'], explode: ['爆炸圖', 'Exploded', '分解図', '분해도'], bim: ['BIM', 'BIM', 'BIM', 'BIM']},
   models: {A: ['圓弧餐廳', 'Restaurant', 'レストラン', '레스토랑'], S: ['神社與鳥居', 'Shrine and torii', '神社と鳥居', '신사와 도리이'], T: ['鯨尾', 'The tail', 'クジラの尾', '고래 꼬리']},
   loading: ['模型載入中', 'Loading the model', 'モデルを読み込み中', '모델 불러오는 중'], play: ['展開', 'Open', '分解する', '펼치기'], back: ['合起來', 'Close up', '組み立てる', '조립하기'], amount: ['展開程度', 'How far open', '分解の度合い', '펼침 정도'],

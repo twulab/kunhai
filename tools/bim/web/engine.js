@@ -46,6 +46,7 @@ const bytes = async (res, got) => {
 };
 const GROUND = {A: [220, 160], S: [72, 54], T: [80, 80], G: [520, 420]};      // metres covered by the picture of the light on the ground (tools/bim/bake.py)
 const CAP = {steel: 1, frame: 1, cap: 1, plate: 1, basalt: 1, floor: 1, granite: 1, cream: 1, fin: 1};      // solids: where the section cuts them, the inside is drawn red, as on a drawing
+const FLAT = {A: {floor: [-48.5, -24, 101, 40, .2]}, G: Object.fromEntries(['grass', 'pave', 'asphalt', 'mark'].map(m => [m, [-151, -114, 302, 228, 1.3]]))};      // surfaces whose light comes as one picture seen from above: corner, size, up to which height
 const SEE = {glass: 1, carrier: 1, skin: 1};
 
 /* the studio: one wide soft panel above, strips at the sides (the same as in Blender, tools/bim/studio.py) */
@@ -106,7 +107,7 @@ export class Engine {
     else if (name === 'pv' || name === 'porcelain' || name === 'tile') m = new T.MeshPhysicalMaterial({clearcoat: name === 'pv' ? 1 : .6, clearcoatRoughness: name === 'pv' ? .03 : .12}); else m = new T.MeshStandardMaterial();
     if (kind === 'solid') {m.color.setRGB(r, g, b, T.LinearSRGBColorSpace); m.roughness = rough; m.metalness = metal; if (pat === 8) m.toneMapped = true;}
     m.side = T.DoubleSide; if (depth) m.side = T.DoubleSide; if (see && kind === 'solid') Object.assign(m, {transparent: true, depthWrite: false, opacity: name === 'skin' ? .46 : .10}); if (name === 'pv' && kind === 'solid') Object.assign(m, {transparent: true, opacity: .80, depthWrite: true}); if (ghost) Object.assign(m, {transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, toneMapped: false}); if (id) {m.toneMapped = false; m.blending = T.NoBlending;}
-    m.defines = {...(m.defines || {}), ...(name === 'pv' ? {PV: 1} : {}), ...(name === 'floor' && asset.u.uF0.value ? {FLOORMAP: 1} : {})}; const kindN = ghost ? 1 : id ? 2 : 0;
+    m.defines = {...(m.defines || {}), ...(name === 'pv' ? {PV: 1} : {}), ...(FLAT[asset.key]?.[name] && asset.u.uF0.value ? {FLOORMAP: FLAT[asset.key][name][4].toFixed(2)} : {})}; const kindN = ghost ? 1 : id ? 2 : 0;
     m.onBeforeCompile = sh => {
       Object.assign(sh.uniforms, u, asset.u, {uPat: {value: pat}, uGhost: {value: kindN}});
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + GL_VERT).replace('void main() {', 'void main() { khRead();')
@@ -139,7 +140,7 @@ export class Engine {
         .replace('#include <lights_fragment_maps>', `
   vec3 kB=vBake;
   #ifdef FLOORMAP
-  if(vObj.z<.2){vec2 fuv=(vObj.xy-uFR.xy)/uFR.zw;vec3 f0=texture2D(uF0,fuv).rgb,f1=texture2D(uF1,fuv).rgb;kB=mix(f0*f0,f1*f1,uOpen)*2.;}
+  if(vObj.z<FLOORMAP){vec2 fuv=(vObj.xy-uFR.xy)/uFR.zw;vec3 f0=texture2D(uF0,fuv).rgb,f1=texture2D(uF1,fuv).rgb;kB=mix(f0*f0,f1*f1,uOpen)*2.;}
   #endif
   float kLum=dot(kB,vec3(.33)); float kAo=clamp(kLum*1.9,.10,1.);
   irradiance+=kB*PI*${see ? '0.' : '1.'};
@@ -163,7 +164,7 @@ export class Engine {
     const b = await (await GET(url)).blob(), im = await createImageBitmap(b, {imageOrientation: 'flipY'}).catch(() => createImageBitmap(b)), t = new T.Texture(im); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t;
   }
   async load(key, base, got = () => {}) {
-    const pics = Promise.all([...[0, 1].map(t => this.picture(base + 'ground' + key + t + '.webp')), ...(key === 'A' ? [0, 1].map(t => this.picture(base + 'floorA' + t + '.webp')) : [])]);
+    const pics = Promise.all([...[0, 1].map(t => this.picture(base + 'ground' + key + t + '.webp')), ...(FLAT[key] ? (key === 'A' ? [0, 1] : [0]).map(t => this.picture(base + 'floor' + key + t + '.webp')) : [])]);
     const js = await (await GET(base + key + '.json')).json(), res = await GET(base + key + '.bin.gz'); let raw;
     const body = await bytes(res, got); raw = body[0] === 31 && body[1] === 139 ? await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : body.buffer; return this.add(key, js, raw, await pics);
   }
@@ -171,13 +172,27 @@ export class Engine {
     const n = js.els.length, rows = Math.ceil(n / 256), move = new Float32Array(256 * rows * 4), look = new Uint8Array(256 * rows * 2 * 4), A = {key, js, n, open: 0, group: new T.Group(), els: [], meshes: [], move, look};
     A.els = js.els.map((e, i) => {const item = js.items[e[0]], o = {i, asset: key, item, sys: key === 'A' ? item.slice(5, 8) : item.split('.')[0], tag: js.tags[e[1]], c: [e[2], e[3], e[4]], s: [e[5], e[6], e[7]], tint: e[8]}; if (js.mv) {o.mv = js.mv[i]; o.g = o.mv[0];} const k = ((i / 256 | 0) * 2 * 256 + i % 256) * 4, q = k + 1024; look[k + 3] = 255; if (o.tint !== undefined) {look[q] = o.tint >> 16; look[q + 1] = o.tint >> 8 & 255; look[q + 2] = o.tint & 255;} return o;});
     A.moveTex = new T.DataTexture(move, 256, rows, T.RGBAFormat, T.FloatType); A.lookTex = new T.DataTexture(look, 256, rows * 2, T.RGBAFormat, T.UnsignedByteType); A.moveTex.needsUpdate = A.lookTex.needsUpdate = true;
-    A.u = {uMove: {value: A.moveTex}, uLook: {value: A.lookTex}, uUnit: {value: js.scale}, uOpen: {value: 0}, uShow: {value: 1}, uF0: {value: pics[2] || null}, uF1: {value: pics[3] || null}, uFR: {value: new T.Vector4(-48.5, -24, 101, 40)}, uBend: {value: new T.Vector4(0, 0, 0, key === 'T' ? 1 : 0)}}; const depth = new Map();
+    A.u = {uMove: {value: A.moveTex}, uLook: {value: A.lookTex}, uUnit: {value: js.scale}, uOpen: {value: 0}, uShow: {value: 1}, uF0: {value: pics[2] || null}, uF1: {value: pics[3] || pics[2] || null}, uFR: {value: new T.Vector4(...(FLAT[key] ? Object.values(FLAT[key])[0].slice(0, 4) : [0, 0, 1, 1]))}, uBend: {value: new T.Vector4(0, 0, 0, key === 'T' ? 1 : 0)}}; const depth = new Map();
     for (const b of js.batches) {
       const g = new T.BufferGeometry(), at = (o, C) => new C(raw, o[0], o[1] / C.BYTES_PER_ELEMENT); g.setAttribute('position', new T.BufferAttribute(at(b.o.pos, Int16Array), 4)); g.setAttribute('aP', g.attributes.position); g.setAttribute('normal', new T.BufferAttribute(at(b.o.nor, Int8Array), 4, true)); g.setAttribute('aB0', new T.BufferAttribute(at(b.o.b0, Uint8Array), 4, true)); g.setAttribute('aB1', new T.BufferAttribute(at(b.o.b1, Uint8Array), 4, true)); if (b.o.uv) g.setAttribute('aUv', new T.BufferAttribute(at(b.o.uv, Float32Array), 2)); g.setIndex(new T.BufferAttribute(at(b.o.idx, b.w === 2 ? Uint16Array : Uint32Array), 1)); g.boundingSphere = new T.Sphere(V(), 1e5);
       const mesh = new T.Mesh(g, this.material(A, b.m, 'solid')); mesh.name = b.m; mesh.frustumCulled = false; mesh.castShadow = !SEE[b.m] && b.m !== 'light' && b.m !== 'led' && b.m !== 'water'; mesh.receiveShadow = !SEE[b.m]; mesh.customDepthMaterial = this.material(A, b.m, 'depth'); mesh.renderOrder = {glass: 4, carrier: 5, skin: 4, pv: 6}[b.m] || 1; mesh.userData = {solid: mesh.material, ghost: null, id: null, mat: b.m}; A.group.add(mesh); A.meshes.push(mesh);
       const gh = new T.Mesh(g, this.material(A, b.m, 'ghost')); gh.frustumCulled = false; gh.renderOrder = 9; gh.visible = false; gh.userData.ghost = true; A.group.add(gh); mesh.userData.gh = gh;
     }
+    const led = A.meshes.find(m => m.name === 'led'); if (led && typeof this.r.compile === 'function') A.group.add(this.glow(A, led.geometry));
     A.group.position.set(...js.origin); this.scene.add(A.group); if (pics[0]) this.ground(A, pics); this.assets[key] = A; this.open(key, 0); return A;
+  }
+  /* every small lamp on the tail's weave also gets a soft shine around it, on the same joints and moves as the lamp itself */
+  glow(A, g) {
+    const P = g.attributes.position.array, I = g.index.array, n = P.length / 4, up = new Int32Array(n).map((_, i) => i), top = i => {while (up[i] !== i) i = up[i] = up[up[i]]; return i;}, at = new Map();
+    for (let i = 0; i < n; i++) {const k = P[i * 4] + ',' + P[i * 4 + 1] + ',' + P[i * 4 + 2]; if (at.has(k)) up[i] = at.get(k); else at.set(k, i);} for (let i = 0; i < I.length; i += 3) {const a = top(I[i]); up[top(I[i + 1])] = a; up[top(I[i + 2])] = a;}
+    const sum = new Map(); for (let i = 0; i < n; i++) {const e = P[i * 4 + 3] & 65535; if (A.els[e].item === 'T.LED-1') continue; const t = top(i), s = sum.get(t) || sum.set(t, [0, 0, 0, 0, e]).get(t); s[0] += P[i * 4]; s[1] += P[i * 4 + 1]; s[2] += P[i * 4 + 2]; s[3]++;}
+    const d = new Float32Array(sum.size * 4); let k = 0; for (const s of sum.values()) {d[k++] = s[0] / s[3]; d[k++] = s[1] / s[3]; d[k++] = s[2] / s[3]; d[k++] = s[4];}
+    const q = new T.BufferGeometry(); q.setAttribute('aP', new T.BufferAttribute(d, 4)); q.setAttribute('position', q.attributes.aP); this.u.uPx = this.u.uPx || {value: this.px || 1000};
+    const m = new T.ShaderMaterial({transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, toneMapped: false, uniforms: {...this.u, ...A.u, uGhost: {value: 0}},
+      vertexShader: '#include <common>\nuniform float uPx,uShow; varying float vI;' + GL_VERT + `void main(){khRead(); vec3 p=khBend(aP.xyz*uUnit,false)+khMove.xyz; vec4 s=modelMatrix*vec4(p,1.),v=viewMatrix*s; v.z+=.35; gl_Position=projectionMatrix*v; float w=-v.z,size=uPx*.62/w; gl_PointSize=clamp(size,3.,60.);
+  vI=(.55+.45*sin(uTime*.8-s.z*.55))*uShow*min(1.,size/5.); if(khLook.a<.5||khLook.g>.5)gl_Position=vec4(2.,2.,2.,1.); vBake=vObj=vSite=vec3(0.); vLook=khLook;}`,
+      fragmentShader: 'varying float vI; void main(){float r=length(gl_PointCoord-.5)*2.; float a=pow(max(0.,1.-r),2.6); gl_FragColor=vec4(vec3(.16,.50,.62)*a*vI,0.);}'});
+    const o = new T.Points(q, m); o.frustumCulled = false; o.renderOrder = 8; return o;
   }
   /* the dark studio floor under a model. It melts into the backdrop, so there is no horizon line. */
   ground(A, [p0, p1]) {
@@ -227,6 +242,6 @@ export class Engine {
   }
   /* thin bars are hard to touch: look around the finger too */
   pick(x, y, keys, wide = 0) {let h = this.hit(this.ray(x, y), keys); if (h || !wide) return h && h.e; for (const r of [wide * .5, wide]) {let b = null; for (let i = 0; i < 8; i++) {const q = this.hit(this.ray(x + r * Math.cos(i * .785), y + r * Math.sin(i * .785)), keys); if (q && (!b || q.t < b.t)) b = q;} if (b) return b.e;} return null;}
-  size(w, h, dpr) {this.w = w; this.h = h; this.r.setPixelRatio(dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();}
+  size(w, h, dpr) {this.w = w; this.h = h; this.r.setPixelRatio(dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); if (this.u.uPx) this.u.uPx.value = h * dpr / 2 / Math.tan(this.cam.fov * Math.PI / 360); this.px = h * dpr / 2 / Math.tan(this.cam.fov * Math.PI / 360);}
   draw() {this.u.uTime.value = this.time; this.r.info.reset(); this.r.render(this.scene, this.cam);}
 }

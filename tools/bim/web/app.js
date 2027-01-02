@@ -20,7 +20,7 @@ for (const k of KEYS) vel[k] = 0;
 const rad = a => a * Math.PI / 180;
 function axesOf(az, e) {const a = rad(az), b = rad(e), ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b); return {f: [-cb * ca, -cb * sa, -sb], r: [-sa, ca, 0], u: [-sb * ca, -sb * sa, cb]};}
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-let inset = {t: 90, r: 20, b: 120, l: 20};
+let inset = {t: 90, r: 20, b: 120, l: 20}, solid = [];      // solid: what the names beside the model must not cover
 /* the distance and the middle at which every point is just inside the free part of the screen */
 function fit(pts, az, e, pad = 1.06) {
   const {f, r, u} = axesOf(az, e), F = H / 2 / Math.tan(rad(en.cam.fov / 2)), tx = (W - inset.l - inset.r) / 2 / F / pad, ty = (H - inset.t - inset.b) / 2 / F / pad; let c = [0, 0, 0]; for (const p of pts) for (let i = 0; i < 3; i++) c[i] += p[i] / pts.length; let d = 10;
@@ -38,12 +38,12 @@ function boundsOf(k, test = () => true) {
 }
 const WHALE = [[-92, -30, 0], [-84, 30, 14], [-72, 92, 0], [20, -52, 0], [60, -54, 6], [33, 68, 17], [128, 66, 17], [128, 100, 17], [134, 66, 19], [145, 88, 19], [156, 78, 0], [60, 118, 0]];
 const tall = () => W / Math.max(H, 1) < .8;
-const VIEWS = {space: () => tall() ? [-152, 36] : [-76, 27], A: () => tall() ? [-132, 21] : [-118, 17], S: () => tall() ? [-24, 17] : [-38, 16], T: () => [-128, 9]};
+const VIEWS = {space: () => tall() ? [-152, 36] : [-76, 27], A: () => tall() ? [-132, 21] : [-118, 17], S: () => tall() ? [-24, 17] : [-38, 16], T: () => tall() ? [-46, 7] : [-50, 6]};
 const ends = {};
 /* the corners that stand furthest out in 26 directions: a much closer hull than one big box */
 const DIR = []; for (let x = -1; x < 2; x++) for (let y = -1; y < 2; y++) for (let z = -1; z < 2; z++) if (x || y || z) DIR.push([x, y, z]);
 function hull(k) {
-  const A = en.assets[k], O = A.js.origin, best = DIR.map(() => [-1e9, null]); for (const e of A.els) {const m = e.i * 4, c = [O[0] + e.c[0] + A.move[m], O[1] + e.c[1] + A.move[m + 1], O[2] + e.c[2] + A.move[m + 2]]; DIR.forEach((d, i) => {const p = c.map((v, j) => v + e.s[j] / 2 * (d[j] || 0)), v = dot(p, d) / Math.hypot(...d); if (v > best[i][0]) best[i] = [v, p];});} return best.map(b => b[1]);
+  const A = en.assets[k], O = A.js.origin, best = DIR.map(() => [-1e9, null]); for (const e of A.els) {if (k === 'T' && /SITE|SAF|PAD|SWG|BIK|LED-1$/.test(e.item)) continue; const m = e.i * 4, c = [O[0] + e.c[0] + A.move[m], O[1] + e.c[1] + A.move[m + 1], O[2] + e.c[2] + A.move[m + 2]]; DIR.forEach((d, i) => {const p = c.map((v, j) => v + e.s[j] / 2 * (d[j] || 0)), v = dot(p, d) / Math.hypot(...d); if (v > best[i][0]) best[i] = [v, p];});} if (k === 'T') for (const [x, y] of [[-9, 0], [9, 0], [0, 9], [0, -9]]) best.push([0, [O[0] + x, O[1] + y, O[2]]]); return best.map(b => b[1]);
 }
 /* both ends of the explosion are measured once, so that the picture follows the slider without jumping */
 function frameOf(k) {const key = [k, goal.az.toFixed(0), goal.el.toFixed(0), W, H, inset.t, inset.b, inset.l, inset.r, en.stretch].join(); if (ends.key !== key) {const now = en.assets[k].open; en.open(k, 0); const a = hull(k); en.open(k, 1); const b = hull(k); en.open(k, now); ends.key = key; ends.a = fit(a, goal.az, goal.el, 1.12); ends.b = fit(b, goal.az, goal.el, W > 900 ? 1.16 : 1.06);} const e = clamp(S.open * 1.15); const s = e * e * (3 - 2 * e), o = {}; for (const i of 'xyzd') o[i] = ends.a[i] + (ends.b[i] - ends.a[i]) * s; return o;}
@@ -85,11 +85,13 @@ const url = () => {const p = new URLSearchParams(); if (q0.get('lang')) p.set('l
 function read() {const p = new URLSearchParams(location.search), m = p.get('m'); return {m: UI.modes[m] ? m : 'space', k: MODELS.includes(p.get('k')) ? p.get('k') : 'A', place: PLACES.some(x => x.id === p.get('place')) ? p.get('place') : null, issue: ISSUES.some(x => x.id === p.get('open')) ? p.get('open') : null, iso: p.get('only'), want: p.get('part')};}
 function go(n, push = true) {
   const was = {m: S.m, k: S.k}; if (n.m && n.m !== S.m || n.k && n.k !== S.k) Object.assign(S, {part: null, near: false, iso: null, cut: '', cutv: 1, zone: null}, n.m && n.m !== 'space' ? {place: null, issue: null} : {}); Object.assign(S, n); if (S.issue) S.pins = 'issues'; else if (S.place) S.pins = 'places';
-  if (push) history.pushState({}, '', url()); enter(was);
+  if (push) history.pushState({n: (history.state?.n || 0) + 1}, '', url()); enter(was);
 }
+/* back in the site's frame first undoes the steps taken on this page */
+document.addEventListener('kh-back', e => {if (history.state?.n > 0) {e.preventDefault(); history.back();}});
 addEventListener('popstate', () => {const r = read(), was = {m: S.m, k: S.k}; Object.assign(S, {part: null, near: false, zone: null}, r); if (r.want) S.part = find(S.k, r.want); enter(was);});
 /* small changes inside a step do not need a step of their own */
-function set(n, keep = true) {Object.assign(S, n); if (keep) history.replaceState({}, '', url()); paint(); panel(); dirty = true;}
+function set(n, keep = true) {Object.assign(S, n); if (keep) history.replaceState(history.state?.n ? history.state : {n: 0}, '', url()); paint(); panel(); dirty = true;}
 const find = (k, id) => en.assets[k] && en.assets[k].els.find(e => e.id === id) || null;
 
 let fades = [], run = null;
@@ -185,11 +187,13 @@ function layerMarks() {
     /* the far left and far right ends of every layer, from a few parts that stand furthest out */
     if (!m.pts) {const pk = new Set(); for (const s of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {let b = null, v = -1e9; for (const e of m.els) {const q = e.c[0] * s[0] + e.c[1] * s[1] + (Math.abs(s[0]) * e.s[0] + Math.abs(s[1]) * e.s[1]) / 2; if (q > v) {v = q; b = e;}} if (b) pk.add(b);} m.pts = [...pk];}
     let lx = 1e9, rx = -1e9, lp, rp; for (const e of m.pts) {const k = e.i * 4; for (const sx of [-.5, .5]) for (const sy of [-.5, .5]) {const q = put([O[0] + e.c[0] + A.move[k] + e.s[0] * sx, O[1] + e.c[1] + A.move[k + 1] + e.s[1] * sy, O[2] + e.c[2] + A.move[k + 2]]); if (q[0] < lx) {lx = q[0]; lp = q;} if (q[0] > rx) {rx = q[0]; rp = q;}}}
-    m.w ||= m.n.offsetWidth || 80; m.right = m.y[0] === 'wash' || m.i % 2 === 1; m.at = m.right ? rp : lp; (m.right ? R0 : L0).push(m); const dim = S.iso && S.iso !== m.y[0]; m.n.style.opacity = m.p.style.opacity = see * (dim ? .35 : 1); m.n.style.pointerEvents = see > .5 ? '' : 'none'; m.n.classList.toggle('on', S.iso === m.y[0]);
+    m.w ||= m.n.offsetWidth || 80; m.right = S.k === 'T' ? /glow|jb|weave2|cw|leg|swing/.test(m.y[0]) : m.y[0] === 'wash' || m.i % 2 === 1; m.at = m.right ? rp : lp; if (S.k === 'T') {const hi = Math.max(...m.els.map(e => e.c[2])), e = m.top ||= m.els.filter(e => e.c[2] > hi - 1).map(e => [put([O[0] + e.c[0], O[1] + e.c[1], O[2] + e.c[2]])[0], e]).sort((a, b) => m.right ? b[0] - a[0] : a[0] - b[0])[0][1], k = e.i * 4, q = put([O[0] + e.c[0] + A.move[k], O[1] + e.c[1] + A.move[k + 1], O[2] + e.c[2] + A.move[k + 2]]), px = H / 2 / Math.tan(rad(en.cam.fov / 2)) / cur.d, hw = Math.min(Math.hypot(e.s[0], e.s[1]) / 2, 12) * px * .75; m.at = [q[0] + (m.right ? 1 : -1) * hw * .5, q[1]]; m.edge = q[0] + (m.right ? hw : -hw);} else m.edge = m.at[0]; /* the tail's layers are one or two big woven parts: the line goes into them */ (m.right ? R0 : L0).push(m); const dim = S.iso && S.iso !== m.y[0]; m.n.style.opacity = m.p.style.opacity = see * (dim ? .35 : 1); m.n.style.pointerEvents = see > .5 ? '' : 'none'; m.n.classList.toggle('on', S.iso === m.y[0]);
   }
+  /* the tail's parts stand side by side when it is open: their outlines on the screen, so that no name covers one */
+  const room = S.k !== 'T' ? [] : A.els.filter(e => !/SITE|SAF|PAD|LED-1$|FND/.test(e.item)).map(e => {const k = e.i * 4, q = put([O[0] + e.c[0] + A.move[k], O[1] + e.c[1] + A.move[k + 1], O[2] + e.c[2] + A.move[k + 2]]), px = H / 2 / Math.tan(rad(en.cam.fov / 2)) / cur.d, w = Math.hypot(e.s[0], e.s[1]) * px * .36, h = e.s[2] * px / 2; return [q[0] - w, q[0] + w, q[1] - h, q[1] + h];});
   for (const [list, right] of [[L0, 0], [R0, 1]]) {
-    const gap = two ? 42 : 38, top = inset.t + 22, bot = H - inset.b - 16; list.sort((a, b) => a.at[1] - b.at[1]); list.forEach((m, i) => {m.ty = Math.max(m.at[1] - 6, top + i * gap, i ? list[i - 1].ty + gap : 0);}); for (let i = list.length - 1, lim = bot; i >= 0; i--) {if (list[i].ty > lim) list[i].ty = lim; lim = Math.min(lim, list[i].ty) - gap;}
-    for (const m of list) {const off = two ? 46 : 12; let x = right ? Math.min(W - inset.r - m.w - 4, m.at[0] + off) : Math.max(inset.l + 2, m.at[0] - off - m.w); m.n.style.transform = `translate(${x.toFixed(1)}px,${(m.ty - 18).toFixed(1)}px)`; const a = right ? x : x + m.w, k = right ? -1 : 1, in_ = right ? m.at[0] > a : m.at[0] < a; m.p.setAttribute('d', in_ ? `M${(x + m.w / 2).toFixed(1)} ${(m.ty + (m.at[1] > m.ty ? 15 : -15)).toFixed(1)}L${m.at[0].toFixed(1)} ${m.at[1].toFixed(1)}` : `M${a.toFixed(1)} ${m.ty.toFixed(1)}h${10 * k}L${m.at[0].toFixed(1)} ${m.at[1].toFixed(1)}`);}
+    const gap = two ? 42 : 38, top = inset.t + 22, bot = H - inset.b - 16; list.sort((a, b) => a.at[1] - b.at[1]); list.forEach((m, i) => {const off = two ? 46 : 12; m.x = right ? Math.min(W - inset.r - m.w - 4, m.edge + off) : Math.max(inset.l + 2, m.edge - off - m.w); m.ty = Math.max(m.at[1] - 6, i ? list[i - 1].ty + gap : top); const b = solid[0]; if (b && m.x < b.right + 6 && m.x + m.w > b.left - 6 && m.ty - 18 < b.bottom + 4) m.ty = b.bottom + 22;}); for (let i = list.length - 1, lim = bot; i >= 0; i--) {if (list[i].ty > lim) list[i].ty = lim; lim = Math.min(lim, list[i].ty) - gap;}
+    for (const m of list) {let x = m.x; for (let n = 0; n < 6; n++) {const b = room.find(b => x < b[1] + 5 && x + m.w > b[0] - 5 && m.ty - 14 < b[3] && m.ty + 14 > b[2]); if (!b) break; x = right ? Math.min(W - inset.r - m.w - 4, b[1] + 12) : Math.max(inset.l + 2, b[0] - 12 - m.w);} for (const b of solid.slice(1)) if (b && x < b.right + 6 && x + m.w > b.left - 6 && m.ty - 17 < b.bottom + 2 && m.ty + 17 > b.top - 2) x = b.left - m.w - 7; m.n.style.transform = `translate(${x.toFixed(1)}px,${(m.ty - 18).toFixed(1)}px)`; const a = right ? x : x + m.w, k = right ? -1 : 1, in_ = right ? m.at[0] > a : m.at[0] < a; m.p.setAttribute('d', in_ ? `M${(x + m.w / 2).toFixed(1)} ${(m.ty + (m.at[1] > m.ty ? 15 : -15)).toFixed(1)}L${m.at[0].toFixed(1)} ${m.at[1].toFixed(1)}` : `M${a.toFixed(1)} ${m.ty.toFixed(1)}h${10 * k}L${m.at[0].toFixed(1)} ${m.at[1].toFixed(1)}`);}
   }
 }
 /* ---------- the axes of sheet A2-01, in the site's metres ---------- */
@@ -201,7 +205,7 @@ function grid() {
 
 /* ---------- where the free part of the screen is ---------- */
 function measure() {
-  if (!W) return; const was = JSON.stringify(inset), B = n => {const e = $(n); return e && !e.hidden && e.getClientRects().length ? e.getBoundingClientRect() : null;}, d = B('#dock'), lg = B('#legend'), c = B('#info'), mo = B('#modes'), ms = B('#models'); wide = W > 820; let top = Math.max(60, parseFloat(getComputedStyle(root).getPropertyValue('--kh-bar')) || 64) + 6, bot = 16, left = 14, right = 14;
+  if (!W) return; const was = JSON.stringify(inset), B = n => {const e = $(n); return e && !e.hidden && e.getClientRects().length ? e.getBoundingClientRect() : null;}, d = B('#dock'), lg = B('#legend'), c = B('#info'), mo = B('#modes'), ms = B('#models'); solid = [ms, B('#home'), B('#stills')]; wide = W > 820; let top = Math.max(60, parseFloat(getComputedStyle(root).getPropertyValue('--kh-bar')) || 64) + 6, bot = 16, left = 14, right = 14;
   for (const r of [mo, W > 1140 ? null : ms]) if (r && r.top < H * .4) top = Math.max(top, r.bottom + 8); for (const r of [d, mo]) if (r && r.top > H * .5) bot = Math.max(bot, H - r.top + 8);
   if (lg) {if (lg.width < W * .5 && lg.height > 90) left = Math.max(left, lg.right + 10); else if (lg.top > H * .4) bot = Math.max(bot, H - lg.top + 6); else top = Math.max(top, lg.bottom + 6);}
   if (c) {if (c.width < W * .6) right = Math.max(right, W - c.left + 10); else bot = Math.max(bot, H - c.top + 10);}
@@ -232,7 +236,7 @@ function touchAt([x, y]) {
     if (!h) return; if (h.asset === 'G') {const z = h.item[0] === 'Z' && h.item.slice(2); if (z && ZONES[z]) {if (S.place || S.issue) go({place: null, issue: null}); set({zone: z}, false);} else if (S.zone) set({zone: null}, false); return;}
     const id = h.asset === 'A' ? 'rest' : h.asset === 'T' ? 'tail' : {gate1: 'gate1', gate2: 'gate2', wash: 'wash'}[h.sy] || 'shrine'; if (S.place !== id) go({place: id, issue: null, zone: null}); return;
   }
-  if (!h) {if (S.part) set({part: null}); return;} const first = !S.part; S.part = h === S.part ? null : h; if (S.near) follow = false; if (first && S.part) history.pushState({}, '', url()); else history.replaceState({}, '', url()); paint(); panel(); dirty = true;
+  if (!h) {if (S.part) set({part: null}); return;} const first = !S.part; S.part = h === S.part ? null : h; if (S.near) follow = false; if (first && S.part) history.pushState({n: (history.state?.n || 0) + 1}, '', url()); else history.replaceState(history.state?.n ? history.state : {n: 0}, '', url()); paint(); panel(); dirty = true;
 }
 
 /* ---------- still pictures ---------- */
@@ -242,10 +246,12 @@ function still(i) {si = (i + STILLS.length) % STILLS.length; const [f, n] = STIL
 
 /* ---------- loading ---------- */
 const BYTES = (window.khBim && window.khBim.bytes) || {A: 4e6, S: 2e6, T: .4e6, G: 3e6}, got = {};
-function bar() {const ks = Object.keys(got), all = ks.reduce((a, k) => a + BYTES[k], 0), n = ks.reduce((a, k) => a + Math.min(got[k], BYTES[k]), 0), p = all ? n / all : 0; const b = $('#load'); b.hidden = !ks.length || gone; b.style.setProperty('--p', p); b.querySelector('span').textContent = t(UI.loading) + ' ' + Math.round(p * 100) + '%';}
-async function load(k) {
-  if (have[k] === true) return; if (have[k]) return have[k]; got[k] = 0; $('#load').hidden = false; bar();
-  have[k] = en.load(k, 'data/', n => {got[k] = n; bar();}).then(A => {const seen = {}; for (const e of A.els) {if (k !== 'G') {e.sy = sysOf(k, e.item); const y = layerOf(k, e.item); e.la = y && y[0];} const b = (k === 'A' ? e.item : 'KH-' + e.item.replace('.', '-').toUpperCase()) + (e.tag ? '/' + e.tag : ''), n = seen[b] = (seen[b] || 0) + 1; e.id = b; e.n = n;} for (const e of A.els) if (seen[e.id] > 1) e.id += '-' + String(e.n).padStart(3, '0'); en.show(k, 0); show[k] = 0; have[k] = true; delete got[k]; bar(); if (!Object.keys(got).length) $('#load').hidden = true; ready = true;}).catch(e => {console.error(e); delete got[k]; delete have[k]; const b = $('#load'); b.hidden = false; b.classList.add('bad'); b.querySelector('span').textContent = t(UI.fail);});
+function bar() {const ks = Object.keys(got), all = ks.reduce((a, k) => a + BYTES[k], 0), n = ks.reduce((a, k) => a + Math.min(got[k], BYTES[k]), 0), p = all ? n / all : 0; const b = $('#load'); b.hidden = !ks.length || gone; b.style.setProperty('--p', p); if (!b.classList.contains('bad')) b.querySelector('span').textContent = t(UI.loading) + ' ' + Math.round(p * 100) + '%';}
+/* quiet: fetched ahead, nobody waits for it, so a failure is not shown; it is tried again when the model is asked for */
+let asked = '';
+async function load(k, quiet) {
+  if (have[k] === true) return; if (!quiet) {asked = k; $('#load').classList.remove('bad'); $('#load').classList.add('wait');} if (have[k]) return have[k]; got[k] = 0; $('#load').hidden = false; bar();
+  have[k] = en.load(k, 'data/', n => {got[k] = n; bar();}).then(A => {const seen = {}; for (const e of A.els) {if (k !== 'G') {e.sy = sysOf(k, e.item); const y = layerOf(k, e.item); e.la = y && y[0];} const b = (k === 'A' ? e.item : 'KH-' + e.item.replace('.', '-').toUpperCase()) + (e.tag ? '/' + e.tag : ''), n = seen[b] = (seen[b] || 0) + 1; e.id = b; e.n = n;} for (const e of A.els) if (seen[e.id] > 1) e.id += '-' + String(e.n).padStart(3, '0'); en.show(k, 0); show[k] = 0; have[k] = true; delete got[k]; bar(); if (k === asked) $('#load').classList.remove('wait'); if (!Object.keys(got).length) $('#load').hidden = true; ready = true;}).catch(e => {console.error(e); delete got[k]; delete have[k]; if (k !== asked) return; const b = $('#load'); b.hidden = false; b.classList.add('bad'); b.querySelector('span').textContent = t(UI.fail);});
   return have[k];
 }
 let shown = false;
@@ -277,6 +283,6 @@ function frame(now) {
   size(); new ResizeObserver(size).observe(C); addEventListener('orientationchange', () => setTimeout(size, 250)); requestAnimationFrame(frame); await enter({}); lastTouch = performance.now(); window.khBimReady = true;
   if (S.m === 'bim') legendNow();
   /* the other models come quietly afterwards, so that changing is instant */
-  if (!navigator.connection?.saveData) setTimeout(async () => {for (const k of ['A', 'S', 'T', 'G']) await load(k);}, 2500);
+  if (!navigator.connection?.saveData) setTimeout(async () => {for (const k of ['A', 'S', 'T', 'G']) await load(k, true);}, 2500);
 })();
 window.khBimState = S; window.khBimEngine = () => en;

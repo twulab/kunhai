@@ -6,6 +6,11 @@
 <template id="patch"><style>
 /* On phones the open info panel lay over the Z0–Z4 tabs; it now ends above them. */
 @media(max-width:660px){aside{bottom:64px}}
-</style></template>
+.brand .kh-new{margin-left:18px;padding:5px 14px;border:1px solid #ffffff59;border-radius:999px;color:#fff;font:600 14px/1.5 system-ui,"PingFang TC","Noto Sans TC",sans-serif;text-decoration:none;white-space:nowrap}.brand .kh-new:hover{background:#ffffff26}@media(max-width:1100px){.brand .kh-new{display:none}}
+</style><script>/* the newer exploded view */(() => {
+const box = document.querySelector('header .brand'); if (!box) return; const b = document.createElement('a'); b.className = 'kh-new'; b.translate = false; box.append(b);
+const say = () => {const i = Math.max(0, ['zh-Hant', 'en', 'ja', 'ko'].indexOf(document.documentElement.lang)); b.textContent = ['新版爆炸圖與 BIM', 'New exploded view, BIM', '新しい分解図と BIM', '새 분해도와 BIM'][i]; b.href = '/bim/?m=bim&k=A&lang=' + document.documentElement.lang;};
+say(); new MutationObserver(say).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+})();</script></template>
 <script src="/stage.js" data-page="stage.html?k=233" data-size="3640531"></script>
 </body></html>

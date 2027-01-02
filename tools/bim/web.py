@@ -47,7 +47,7 @@ def run(k):
             if os.path.exists(p):
                 a=np.load(p); 
                 from scipy.ndimage import gaussian_filter
-                a=gaussian_filter(a,(1.1 if nm=='ground' else .7,)*2+(0,)); Image.fromarray(enc(a)).save(OUT+f'{nm}{k}{t}.webp',quality=90,method=6)
+                a=gaussian_filter(a,(1.1 if nm=='ground' else .7,)*2+(0,)); Image.fromarray(enc(a)).save(OUT+f'{nm}{k}{t}.webp',quality=90 if nm+k!='floorG' else 84,method=6)
     gz=gzip.compress(blob,9); open(OUT+k+'.bin.gz','wb').write(gz)
     json.dump(dict(scale=sc,origin=[round(float(x),4) for x in O],items=items,tags=tags,batches=B,els=els,z=zg,**({'mv':mv} if mv else {})),open(OUT+k+'.json','w'),separators=(',',':'),ensure_ascii=False)
     print(k,'raw',len(blob)/1e6,'gz',len(gz)/1e6,'json',os.path.getsize(OUT+k+'.json')/1e3,'elements',len(els))

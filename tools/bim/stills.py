@@ -4,7 +4,7 @@ from studio import *; from assets import *; import bmesh
 n,spp,W,H=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])
 def sph(az,el,d,aim,lens): a,e=math.radians(az),math.radians(el); return (aim[0]+d*math.cos(e)*math.cos(a),aim[1]+d*math.cos(e)*math.sin(a),aim[2]+d*math.sin(e)),aim,lens
 V={'a-closed':('A',0,sph(-118,15,158,(0,0,5.5),50)),'a-open':('A',1,sph(-118,17,236,(0,0,23.5),50)),'a-section':('A',0,sph(-24,12,84,(-17,-.5,5.6),50)),'a-inside':('A',0,((-30.8,4.9,1.7),(18,-3.4,4.7),22)),'a-roof':('A',0,sph(-62,24,26,(-30,-9,12.2),60)),
-   's-closed':('S',0,sph(-34,15,54,(-2.6,0,2.6),60)),'s-open':('S',1,sph(-36,15,66,(-2.6,0,8.2),60)),'t-closed':('T',0,sph(-128,8,118,(0,0,17.5),62)),'t-open':('T',1,sph(-128,9,142,(0,0,23.5),62))}
+   's-closed':('S',0,sph(-34,15,54,(-2.6,0,2.6),60)),'s-open':('S',1,sph(-36,15,66,(-2.6,0,8.2),60)),'t-closed':('T',0,sph(-50,5,64,(0,0,8.6),50)),'t-open':('T',1,sph(-50,8,112,(1,1,18.4),50))}
 def red():
     k=N('cutred').set(Base_Color=(.52,.012,.016),Roughness=.6); return k.m
 def section(x):

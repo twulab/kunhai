@@ -20,6 +20,7 @@ const mast = '#mast>a,#mast>strong', walk = {css: 'body>header{top:0!important}#
   '/': {n: ['首頁', 'Home', 'ホーム', '홈']},
   '/directory/': {n: ['網站目錄', 'Directory', 'サイト一覧', '사이트 목록'], hide: mast + ',#mast .shortcuts a[href^="/?"],#mast .shortcuts a[href="/"]'},
   '/downloads/': {n: ['圖面下載', 'Downloads', '図面ダウンロード', '도면 다운로드'], hide: mast + ',#mast a[href^="/directory/"],.closing a[href^="/?"],.closing a[href="/"]'},
+  '/bim/': {n: ['爆炸圖與 BIM', 'Exploded view, BIM', '分解図と BIM', '분해도와 BIM']},
   '/review/': {n: ['互動圖面', 'Drawings', '図面', '도면'], hide: 'body>header>a,body>header>strong,.bridge a[href^="/directory/"]', step: 'hash'},
   '/review/spatial-review/': {n: ['6DoF 空間審查', '6DoF spatial review', '6DoF 空間レビュー', '6DoF 공간 검토'], hide: 'header .brand,header label.lang', lang: '#language'},
   '/review/earth-zoom/': {n: ['地球定位', 'Earth to site', '地球から敷地へ', '지구에서 부지로'], hide: '#return,header .word'},

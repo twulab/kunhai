@@ -44,17 +44,18 @@ const go = u => u.startsWith('http') ? u : u + (u.includes('?') ? '&' : '?') + '
 const pic = (id, name) => {const m = document.createElement('img'); m.alt = name; m.onerror = () => {const [src, at, k] = SHOT[id]; m.onerror = null; m.src = src; m.style.objectPosition = at; if (k) {m.style.transformOrigin = at; m.style.transform = 'scale(' + k + ')';}}; m.src = '/pic/' + (id || 'all') + '.webp'; return m;};
 const btn = (t, u) => {const a = document.createElement('a'); a.className = 'glass'; a.textContent = t; a.href = u; return a;};
 document.title = T[0] + '｜KUNHAI'; $('#h').textContent = T[0]; $('#lead').textContent = T[1]; $('#map img').alt = T[1];
+const X = {gate2: 'S', shrine: 'S', gate1: 'S', wash: 'S', rest: 'A', tail: 'T'}, OPEN = ['拆開來看', 'Take it apart', '分解して見る', '분해해서 보기'][i], apart = id => X[id] ? [btn(OPEN, go('/bim/?m=explode&k=' + X[id]))] : [];      // the page with the exploded view
 P.forEach((p, n) => {
   const li = document.createElement('li'); li.id = p.id; li.innerHTML = '<div class="pic"></div><div class="text"><h2><i>' + (n + 1) + '</i></h2><p></p></div><div class="row"></div>';
   li.querySelector('.pic').append(pic(p.id, p.n[i])); li.querySelector('h2').append(p.n[i]); li.querySelector('p').textContent = p.d[i];
-  li.querySelector('.row').append(btn(T[4], go('/park/?at=' + p.id))); if (!p.link.startsWith('/whale/')) li.querySelector('.row').append(btn(p.go[i], go(p.link))); $('#list').append(li);
+  li.querySelector('.row').append(btn(T[4], go('/park/?at=' + p.id)), ...apart(p.id)); if (!p.link.startsWith('/whale/')) li.querySelector('.row').append(btn(p.go[i], go(p.link))); $('#list').append(li);
 });
 function now() {
   const id = location.hash.slice(1), p = P.find(x => x.id === id), box = $('#now'); box.hidden = !q.has('was'); if (box.hidden) return;
   box.querySelector('.pic').replaceChildren(pic(p ? id : '', p ? p.n[i] : T[0])); box.querySelector('.was').textContent = q.get('kind') === 'raw' ? T[5] : q.get('kind') === 'gap' ? T[6] : q.get('kind') === 'ask' ? T[7] : T[2];
   box.querySelector('h2').textContent = p ? p.n[i] : T[0]; box.querySelector('.d').textContent = p ? p.d[i] : T[1];
   const back = document.createElement('button'); back.className = 'glass'; back.textContent = '← ' + T[3]; back.onclick = () => khNav.can.back() ? history.back() : location.assign(go('/directory/'));
-  box.querySelector('.row').replaceChildren(back, btn(T[4], go(p ? '/park/?at=' + id : '/park/?overview=1')), ...(p && !p.link.startsWith('/whale/') ? [btn(p.go[i], go(p.link))] : [])); scrollTo(0, 0);
+  box.querySelector('.row').replaceChildren(back, btn(T[4], go(p ? '/park/?at=' + id : '/park/?overview=1')), ...(p ? apart(id) : [btn(['爆炸圖與 BIM', 'Exploded view, BIM', '分解図と BIM', '분해도와 BIM'][i], go('/bim/'))]), ...(p && !p.link.startsWith('/whale/') ? [btn(p.go[i], go(p.link))] : [])); scrollTo(0, 0);
 }
 now(); if (q.has('was')) {addEventListener('load', () => scrollTo(0, 0)); history.scrollRestoration = 'auto';} addEventListener('hashchange', () => {if (!location.hash) now();});
 /* the drawing itself goes into the page, so that its seven names can be pressed */

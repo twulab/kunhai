@@ -3,5 +3,10 @@
 <title>親子餐廳｜鯤海 03 · 結構分解</title><link rel="icon" href="/favicon.svg?v=kh1">
 <style>html,body{height:100%;margin:0;background:#06192c;color:#e9fbfb}main{min-height:100%;display:grid;place-content:center;justify-items:center;gap:14px;font:20px system-ui}b{letter-spacing:.4em}progress{width:min(260px,70vw);height:6px;accent-color:#2aa79a}</style></head>
 <body><main><b>KUNHAI</b><progress max="1" value="0" aria-label="載入中"></progress></main>
+<template id="patch"><script>/* the newer exploded view, beside the link into the restaurant */(() => {
+const a = document.querySelector('a[href*="/worlds/ad/"]'); if (!a) return; const b = a.cloneNode(false); b.removeAttribute('id'); b.translate = false; b.style.marginLeft = '24px'; a.after(b);
+const say = () => {const i = Math.max(0, ['zh-Hant', 'en', 'ja', 'ko'].indexOf(document.documentElement.lang)); b.textContent = ['新版爆炸圖與 BIM →', 'New exploded view and BIM →', '新しい分解図と BIM →', '새 분해도와 BIM →'][i]; b.href = '/bim/?m=explode&k=A&lang=' + document.documentElement.lang;};
+say(); new MutationObserver(say).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+})();</script></template>
 <script src="/stage.js" data-size="3051146"></script><noscript><a href="stage.html">KUNHAI</a></noscript>
 </body></html>

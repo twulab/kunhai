@@ -6,7 +6,7 @@ from comps import weld,comps
 GLB=os.environ.get('TAIL','/mnt/project-files/kunhai/2027-01-02-鯨尾人力互動/鯨尾_模型.glb')
 AT=np.array([135.8,78.7,.10])              # where the middle of its base stands in the site's metres (the design's own figure)
 A,B=np.array([-.51,.20,5.4]),np.array([1.26,-.49,12.4])   # the two joints
-R=np.array([.788,-.616,0]); V=np.array([.366,.930,0])     # to the right in the page's picture; the tail's own sideways direction
+R=np.array([.766,.643,0]); V=np.array([.366,.930,0])     # to the right in the page's picture; the tail's own sideways direction
 MAT={'地坪':'pave','編織管':'steel','金屬灰':'plate','配重鋼':'iron','碳黑':'dark','工程紅':'paint','建築白':'enamel','光點':'led','植栽':'foliage','安全地墊':'asphalt'}
 # start, length, then the way it goes
 MV={'FLK-L':(0,.34,*(V*3.2+[0,0,13])),'FLK-R':(0,.34,*(V*-3.2+[0,0,13])),'FLK-003':(.02,.34,0,0,9.6),'LED-003':(0,.34,0,0,19),'FLK-004':(.10,.32,0,0,7.2),'JNT-B':(.20,.3,0,0,4.6),'PED-002':(.28,.34,*(R*8.5+[0,0,2.2])),'LED-002':(.28,.34,*(R*12.5+[0,0,2.2])),

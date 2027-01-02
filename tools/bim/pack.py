@@ -38,7 +38,7 @@ def soup(E,idx):
         V=np.concatenate(Vs);T=np.concatenate(Ts); o=mesh(sc,'s',V,T,dm,angle=180 if m=='foliage' else 35); me=o.data; nr=np.empty(len(T)*9,np.float32); me.corner_normals.foreach_get('vector',nr); bpy.data.objects.remove(o)
         out[m]=dict(P=V[T.ravel()],N=nr.reshape(-1,3),E=np.concatenate(el),uv=np.concatenate(uv) if uv else None,tint=np.concatenate(tn) if tn else None)
     return out
-def bake(E,S,off,zg,spp,M,env,extra=None):
+def bake(E,S,off,zg,spp,M,env,extra=None,skip=()):
     """Sky and lamp light at every corner, without the sun. Glass lets light through."""
     sc=bpy.context.scene
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
@@ -64,7 +64,7 @@ def bake(E,S,off,zg,spp,M,env,extra=None):
     sc.render.bake.target='VERTEX_COLORS'; sc.render.bake.use_pass_direct=True; sc.render.bake.use_pass_indirect=True; sc.render.bake.use_pass_color=False; sc.render.bake.margin=0
     for m,oo in objs.items():
         n=len(S[m]['P'])
-        if m in('glass','carrier','light','led','skin'): res[m]=np.ones((n,3),np.float32)*.6; continue
+        if m in('glass','carrier','light','led','skin') or m in skip: res[m]=np.ones((n,3),np.float32)*.6; continue
         out=[]
         for k,o in enumerate(oo):
             bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o; t=time.time(); bpy.ops.object.bake(type='DIFFUSE'); v=np.empty(n*4,np.float32); o.data.color_attributes['bake'].data.foreach_get('color',v); v=v.reshape(-1,3,4)[:,:,:3]; out.append(v if k==0 else v[:,::-1])
@@ -79,3 +79,16 @@ def planar(E,S,off,zg,spp,M,rect,z,size,path,hide=()):
     sc.render.bake.target='IMAGE_TEXTURES'; sc.cycles.samples=spp; sc.cycles.use_denoising=False; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o; t=time.time(); bpy.ops.object.bake(type='DIFFUSE'); a=np.empty(w*h*4,np.float32); im.pixels.foreach_get(a); a=a.reshape(h,w,4)[::-1,:,:3].copy(); print('planar',path,round(time.time()-t,1),a.mean(),a.max(),flush=True); np.save(path,a); bpy.data.objects.remove(o)
     for v in vis: v.hide_render=False
     return a
+
+def drape(S,mats,rect,cell,size,spp,path,top=1.3):
+    """Light on the ground of the whole site as one picture: a fine cloth laid just above the grass, the paths and the roads."""
+    from mathutils.bvhtree import BVHTree; from mathutils import Vector
+    x0,y0,x1,y1=rect; P=np.concatenate([S[m]['P'] for m in mats]).reshape(-1,3,3); P=P[P[:,:,2].max(1)<top]; n=len(P); bvh=BVHTree.FromPolygons(P.reshape(-1,3).tolist(),np.arange(n*3).reshape(-1,3).tolist()); nx,ny=int((x1-x0)/cell)+1,int((y1-y0)/cell)+1; X,Y=np.linspace(x0,x1,nx),np.linspace(y0,y1,ny); Z=np.zeros((ny,nx))
+    for j in range(ny):
+        for i in range(nx):
+            h=bvh.ray_cast(Vector((X[i],Y[j],5.)),Vector((0,0,-1)))[0]; Z[j,i]=h.z if h else -.05
+    gx,gy=np.meshgrid(X,Y); V=np.c_[gx.ravel(),gy.ravel(),Z.ravel()+.02]; i=np.arange(nx-1)[None]+np.arange(ny-1)[:,None]*nx; i=i.ravel(); Q=np.stack([i,i+1,i+1+nx,i+nx],1); sc=bpy.context.scene; w,h=size
+    me=bpy.data.meshes.new('cloth'); me.vertices.add(len(V)); me.vertices.foreach_set('co',V.astype(np.float32).ravel()); me.loops.add(len(Q)*4); me.loops.foreach_set('vertex_index',Q.ravel().astype(np.int32)); me.polygons.add(len(Q)); me.polygons.foreach_set('loop_start',np.arange(0,len(Q)*4,4,dtype=np.int32)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth',np.ones(len(Q),bool))
+    uv=np.c_[(V[:,0]-x0)/(x1-x0),(V[:,1]-y0)/(y1-y0)][Q.ravel()]; me.uv_layers.new(name='UV').data.foreach_set('uv',uv.astype(np.float32).ravel()); k=N('clothm').set(Base_Color=(.8,.8,.8),Roughness=1,Specular_IOR_Level=0); im=bpy.data.images.new('cl',w,h,float_buffer=True); tx=k.n('TexImage'); tx.image=im; k.t.nodes.active=tx; me.materials.append(k.m); o=bpy.data.objects.new('cloth',me); sc.collection.objects.link(o)
+    for v in('camera','diffuse','glossy','transmission','shadow','volume_scatter'): setattr(o,'visible_'+v,False)
+    sc.render.bake.target='IMAGE_TEXTURES'; sc.cycles.samples=spp; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o; t=time.time(); bpy.ops.object.bake(type='DIFFUSE'); a=np.empty(w*h*4,np.float32); im.pixels.foreach_get(a); a=a.reshape(h,w,4)[::-1,:,:3].copy(); print('drape',path,nx,ny,round(time.time()-t,1),a.mean(),a.max(),flush=True); np.save(path,a); bpy.data.objects.remove(o)
