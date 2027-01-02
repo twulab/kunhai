@@ -1,8 +1,8 @@
-(async()=>{const q=new URLSearchParams(location.search),path=q.get('p')||'/',a=(q.get('a')||'').split(','),wait=+q.get('w')||3000;
-document.body.style.cssText='margin:0;background:#444;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start';
+(()=>{document.title='bench';document.body.style.cssText='margin:0;background:#444';const inp=document.createElement('input');inp.setAttribute('aria-label','cmd');inp.style.cssText='width:100%;box-sizing:border-box;display:block;font:12px monospace';const stage=document.createElement('div');stage.setAttribute('aria-hidden','true');stage.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start';document.body.append(inp,stage);
+const go=async str=>{const q=new URLSearchParams(str),path=q.get('p')||'/',a=(q.get('a')||'').split(','),wait=+q.get('w')||2600;stage.replaceChildren();document.title='busy';
 const fr=[];for(const v of q.get('v').split(',')){const [w,h,s]=v.split('x').map(Number),box=document.createElement('div');box.style.cssText=`width:${w*(s||1)}px;height:${h*(s||1)}px;overflow:hidden`;box.setAttribute('aria-hidden','true');
-const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px;border:0;transform:scale(${s||1});transform-origin:0 0`;f.src=path+(q.get('l')?'?lang='+q.get('l'):'');box.append(f);document.body.append(box);fr.push([v,f])}
-const out=document.createElement('pre');out.style.cssText='width:100%;margin:0;font:11px/1.3 monospace;color:#fff;white-space:pre-wrap';document.body.append(out);
+const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px;border:0;transform:scale(${s||1});transform-origin:0 0`;f.src=path+(q.get('l')?'?lang='+q.get('l'):'');f.onload=()=>{const c=f.contentDocument.createElement('style');c.textContent='::-webkit-scrollbar{display:none}';f.contentDocument.head.append(c)};box.append(f);stage.append(box);fr.push([v,f])}
+const out=document.createElement('pre');out.style.cssText='width:100%;margin:0;font:11px/1.3 monospace;color:#fff;white-space:pre-wrap';stage.append(out);
 await new Promise(r=>setTimeout(r,wait));
 let i=0;for(const [v,f] of fr){const d=f.contentDocument,W=f.contentWindow,act=a[i]??a[0];i++;
  if(/^t\d/.test(act))d.querySelector('#'+act).click();else if(act==='g')d.querySelector('#kukuCall').click();else if(/^g\d/.test(act)){d.querySelector('#kukuCall').click();W.KUKU.home.show(+act.slice(1))}else if(act==='n')d.querySelector('.cta').classList.add('near');else if(/^s\d/.test(act))W.scrollTo(0,+act.slice(1));
@@ -13,4 +13,4 @@ let i=0;for(const [v,f] of fr){const d=f.contentDocument,W=f.contentWindow,act=a
  for(let x=0;x<els.length;x++)for(let y=x+1;y<els.length;y++){const A=R(els[x]),B=R(els[y]);if(A.x+1<B.right&&B.x+1<A.right&&A.y+1<B.bottom&&B.y+1<A.bottom&&!els[x].contains(els[y]))hit.push(n(els[x])+'×'+n(els[y]))}
  const p=R(d.querySelector('#pelagic')),P=W.innerHeight>W.innerWidth,w=P?[.02,.98,.28,.69]:[.139,.983,.2295,.857];
  out.textContent+=v+' '+(act||'')+' whale '+[p.x+w[0]*p.width,p.x+w[1]*p.width,p.y+w[2]*p.height,p.y+w[3]*p.height].map(Math.round)+' scrollW '+d.documentElement.scrollWidth+' gl '+!!(W.KUKU&&W.KUKU.home&&W.KUKU.home.kuku)+' | '+els.filter(e=>/H1|near|far|play|t0|kukuGuide|mark/.test(n(e))).map(e=>n(e)+' '+Math.round(R(e).y)+'-'+Math.round(R(e).bottom)).join(' ')+' || '+(hit.join('; ')||'no overlap')+'\n'}
-document.title='ready'})()
+document.title='ready'};inp.addEventListener('keydown',e=>{if(e.key==='Enter')go(inp.value)});const f=new URLSearchParams(location.search);if(f.get('v'))go(location.search)})()
