@@ -48,7 +48,7 @@ new IntersectionObserver(([e])=>document.body.classList.toggle('under',e.interse
 const range=$('.art input'),art=$('.art'),seg=$$('.seg button'),note=$('#note');let mode=-1;
 const words=['鯤化為鵬，從海面飛向天空。A 棟親子餐廳以鯨魚為形，選「左右對照」看看。','左邊是鯤，右邊是全區，拖曳中線來比對。從左到右是湖（鯨頭）、第二座鳥居、神社、第一座鳥居、親子餐廳和鯨尾。意象對照，尺寸待確認。','七月軸距 84.60 × 31.20 m，橘色為分離尾鰭。按「+」看待確認的議題。'];
 function show(k,v=+seg[k].dataset.p){range.value=v;art.style.setProperty('--p',v+'%');range.setAttribute('aria-valuetext',v+'%');if(k===mode)return;mode=k;
- const b=$('#basin');b.hidden=k!==1;if(k===1&&!b.src)b.src='/whale.svg';art.classList.toggle('pair',k===1);
+ const b=$('#basin');b.hidden=k!==1;if(k===1&&!b.src)b.src='/pic/all.webp';art.classList.toggle('pair',k===1);
  $$('.pin').forEach(p=>p.hidden=k!==2);seg.forEach((s,i)=>s.setAttribute('aria-pressed',i===k));note.textContent=words[k];
  if(k===2){const a=document.createElement('a');a.href='/review/#whale';a.textContent='檢視 A 棟';note.append(' ',a);links()}}
 range.oninput=()=>show(1,+range.value);seg.forEach((b,i)=>b.onclick=()=>show(i));$$('.pin').forEach(p=>p.onclick=()=>$('#talkbox').showModal());show(0);
@@ -65,15 +65,15 @@ strip.addEventListener('scroll',ends,{passive:true});addEventListener('resize',e
 /* auto tour. The progress bar's CSS animation is the only clock, so pausing it pauses everything. */
 const S=[
 ['/kun.webp','一條大魚的故事','北冥有魚，其名為鯤，化而為鳥，其名為鵬。整座園區從這個故事長出來。','看鯨魚建築','/review/whale-architecture/','《莊子・逍遙遊》意象','70% 55%'],
-['/whale.svg','從空中看全區','湖是鯨頭，接著是鳥居、神社和圓弧餐廳，最後是會動的鯨尾。','看鯨魚構圖','/whale/','','50% 50%'],
+['/pic/all.webp','從空中看全區','湖是鯨頭，接著是鳥居、神社和圓弧餐廳，最後是會動的鯨尾。','看鯨魚構圖','/whale/','','50% 50%'],
 ['/park/entrance.webp','A 親子餐廳','弧形光電屋頂架在細白的分枝拱上，走上台階就是木作入口。','看 3D',ad('A'),'','52% 70%'],
 [W+'A-inside.webp','餐廳裡面','主廳中間沒有柱子，陽光穿過屋頂，坐著就看得到樹和水。','看 3D',ad('A'),'','70% 60%'],
-['/tail.svg','會動的鯨尾','在餐廳後方，踩腳踏車、盪鞦韆就能發電，讓它擺動、發光。尺寸待確認。','看 3D','/park/?at=tail','','60% 40%'],
+['/pic/tail.webp','會動的鯨尾','在餐廳後方，踩腳踏車、盪鞦韆就能發電，讓它擺動、發光。尺寸待確認。','看 3D','/park/?at=tail','','60% 40%'],
 [W+'B.webp','B 極限冒險場','大屋頂下的攀爬和繩索設施，晴天雨天都能玩。','看 3D',ad('B'),'','50% 50%'],
 [W+'C.webp','C 探索教育場','沿著步道一站一站闖關，邊玩邊認識環境。','看 3D',ad('C'),'','60% 50%'],
 [W+'D.webp','D 生態教育屋','池邊的一排斜屋頂教室，推開門就能觀察水岸。','看 3D',ad('D'),'','40% 60%'],
 ['/worlds/ek/G.jpg','G 牌坊','水上的牌坊和踏石，是全區最安靜的一段路。','看 3D',ek('G'),'','50% 60%'],
-['/park/sunset.webp','夕陽下的水岸','看完了，接下來換你走進去。3D 園區會自動帶路，也可以隨時自己走。','走進 3D 園區','/park/?from=home&tour=1','','62% 40%']];
+['/pic/sunset.webp','夕陽下的水岸','看完了，接下來換你走進去。3D 園區會自動帶路，也可以隨時自己走。','走進 3D 園區','/park/?from=home&tour=1','','62% 40%']];
 const G=$('#guide'),reel=$('.reel'),ticks=$('.ticks');let at=-1,ended=false;
 ticks.innerHTML='<i></i>'.repeat(S.length);const bars=[...ticks.children];
 const load=i=>{if(!S[i])return null;let m=S[i].img;if(!m){m=S[i].img=new Image;m.alt='';m.decoding='async';m.src=S[i][0];const f=parseFloat(S[i][6])/100;m.style.setProperty('--o',S[i][6]);m.style.setProperty('--a',Math.max(0,f-.3).toFixed(2));m.style.setProperty('--b',Math.min(1,f+.3).toFixed(2));m.className=i%2?'back':'';reel.append(m)}return m};

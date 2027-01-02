@@ -15,8 +15,8 @@ const W = [['返回', '首頁', '前進', '你在首頁', '頁面導覽', '網�
 
 /* n: names (zh-Hant, en, ja, ko). hide: the page's own back, home and brand, which the frame replaces. lang: the page's language menu (default #kh-language, made by i18n.js).
    head: the page's own tool bar (default: its first header). one: the page exists in Chinese only.
-   css: what this page needs besides. step: what counts as a step inside the page, 'hash' or 'zone' of its address. */
-const mast = '#mast>a,#mast>strong', SITE = window.khSite || {home: '/', directory: '/directory/', pages: {
+   css: what this page needs besides. light: dark signs on a light page, where the colours do not tell. tall: the page's own sizes that follow the height of its tool bar. step: what counts as a step inside the page, 'hash' or 'zone' of its address. */
+const mast = '#mast>a,#mast>strong', walk = {css: 'body>header{top:0!important}#choices{top:calc(var(--kh-head,60px) + 5px)!important}', tall: h => ({'--kh-head': h})}, SITE = window.khSite || {home: '/', directory: '/directory/', pages: {
   '/': {n: ['首頁', 'Home', 'ホーム', '홈']},
   '/directory/': {n: ['網站目錄', 'Directory', 'サイト一覧', '사이트 목록'], hide: mast + ',#mast .shortcuts a[href^="/?"],#mast .shortcuts a[href="/"]'},
   '/downloads/': {n: ['圖面下載', 'Downloads', '図面ダウンロード', '도면 다운로드'], hide: mast + ',#mast a[href^="/directory/"]'},
@@ -33,16 +33,16 @@ const mast = '#mast>a,#mast>strong', SITE = window.khSite || {home: '/', directo
   '/meeting/v3/': {n: ['材質審閱', 'Material review', '素材レビュー', '재질 검토'], hide: 'header .brand,header .product,header .return', one: 1},
   '/whale/': {n: ['鯨魚構圖', 'One whale', 'クジラの構図', '고래 구도']},
   '/visit-flow/': {n: ['入園與餐飲', 'Access and dining', '入園と食事', '입장과 식사'], hide: 'header strong,#back', lang: '#lang'},
-  '/park/': {n: ['全園漫遊', 'Park walk', '園内散策', '공원 산책'], hide: '#logo'},
-  '/park/lake/': {n: ['環池步道與光電', 'Lake walk and solar', '湖畔の歩道と太陽光', '호숫길과 태양광'], one: 1},
-  '/park/lake/site/': {n: ['環池 3D', 'Lake in 3D', '湖畔 3D', '호숫가 3D'], hide: '#logo'},
-  '/tour/': {n: ['18 站導覽', '18-stop tour', '18 地点ツアー', '18개 지점 투어'], hide: '#tourBack', lang: '#locale'},
+  '/park/': {n: ['全園漫遊', 'Park walk', '園内散策', '공원 산책'], hide: '#logo,#escape', ...walk},
+  '/park/lake/': {n: ['環池步道與光電', 'Lake walk and solar', '湖畔の歩道と太陽光', '호숫길과 태양광'], hide: '#returnPark'},
+  '/park/lake/site/': {n: ['環池 3D', 'Lake in 3D', '湖畔 3D', '호숫가 3D'], hide: '#logo', ...walk},
+  '/tour/': {n: ['18 站導覽', '18-stop tour', '18 地点ツアー', '18개 지점 투어'], hide: '#tourBack,#tourLinks a[href="/"],#tourLinks a[href^="/?"],#tourLinks a[href^="/directory/"]', lang: '#locale'},
   '/voyage/': {n: ['水岸長鏡頭', 'Waterfront film', '水辺の長回し', '수변 롱테이크'], hide: '#return,#home,body>header>b', one: 1},
   '/voyage/flight/': {n: ['飛行長鏡頭', 'Flight film', '飛行の長回し', '비행 롱테이크'], hide: '#movieBack', one: 1},
-  '/worlds/ad/': {n: ['A–D 空間探索', 'Zones A–D in 3D', 'A〜D 区画 3D', 'A~D 구역 3D'], hide: '#back', lang: '#locale'},
-  '/worlds/ek/': {n: ['E–J 空間探索', 'Zones E–J in 3D', 'E〜J 区画 3D', 'E~J 구역 3D'], hide: '#home', lang: '#lang'},
-  '/worlds/wash/': {n: ['盥洗提案', 'Washroom proposal', '洗面・浴室案', '세면·욕실 제안'], hide: '#home', lang: '#lang'},
-  '/worlds/eco/': {n: ['D 生態教育屋', 'D · Ecology centre', 'D 生態学習館', 'D 생태 교육관'], hide: '#home', lang: '#lang'},
+  '/worlds/ad/': {n: ['A–D 空間探索', 'Zones A–D in 3D', 'A〜D 区画 3D', 'A~D 구역 3D'], hide: '#back', lang: '#locale', light: 1, css: 'header.glass{top:0!important;left:0!important;right:0!important;border-radius:0 0 20px 20px!important}', tall: h => ({'--top': h - 60})},
+  '/worlds/ek/': {n: ['E–J 空間探索', 'Zones E–J in 3D', 'E〜J 区画 3D', 'E~J 구역 3D'], hide: '#home', lang: '#lang', tall: h => ({'--hd': h})},
+  '/worlds/wash/': {n: ['盥洗提案', 'Washroom proposal', '洗面・浴室案', '세면·욕실 제안'], hide: '#home', lang: '#lang', tall: h => ({'--hd': h})},
+  '/worlds/eco/': {n: ['D 生態教育屋', 'D · Ecology centre', 'D 生態学習館', 'D 생태 교육관'], hide: '#home', lang: '#lang', light: 1, tall: h => ({'--header': h})},
   '/ar/': {n: ['桌上 AR', 'Tabletop AR', '卓上 AR', '탁상 AR'], hide: 'header .brand,#prev', lang: '#language', step: 'zone'},
   '/ar/shrine-codex/': {n: ['神社 AR', 'Shrine AR', '神社 AR', '신사 AR'], hide: 'header .brand,#back', lang: '#lang'},
   '/legacy/': {n: ['V1 舊版', 'V1 archive', 'V1 旧版', 'V1 이전 버전'], hide: '#site,#menu,#v1>a', head: 'nothing'}
@@ -177,15 +177,18 @@ function fit() {
   d.documentElement.style.setProperty('--kh-bar', B + 'px');
   head ||= d.querySelector(P.head || 'header:not(dialog header)');
   if (!head) {if (!d.body.style.paddingTop) d.body.style.paddingTop = B + 'px'; return;}
-  for (const k of ['padding-left', 'padding-right', 'padding-top', 'min-height']) head.style.removeProperty(k);
+  for (const k of ['padding-left', 'padding-right', 'padding-top', 'min-height', 'height']) head.style.removeProperty(k);
+  if (P.tall) for (const k in P.tall(0)) d.documentElement.style.removeProperty(k);
   base = getComputedStyle(head);
   const t0 = parseFloat(base.paddingTop), l0 = parseFloat(base.paddingLeft), r0 = parseFloat(base.paddingRight), put = (k, v) => head.style.setProperty(k, v + 'px', 'important'), kids = [...head.children].filter(see);
   put('min-height', B);
-  if (!kids.length) return;
+  const tall = () => {if (!P.tall) return; const v = P.tall(head.offsetHeight); for (const k in v) d.documentElement.style.setProperty(k, v[k] + 'px');};
+  if (!kids.length) return tall();
   const q = head.getBoundingClientRect(), gone = [...host.shadowRoot.querySelectorAll('.name')].map(e => e.getBoundingClientRect().right)[0], from = (menu || dir).getBoundingClientRect().left;
   put('padding-left', Math.max(l0, gone + 16 - q.left)); put('padding-right', Math.max(r0, q.right - from + 12));
   const over = head.scrollWidth > head.clientWidth + 1 || head.getBoundingClientRect().height > B + 10 || kids.some(k => {const a = k.getBoundingClientRect(); return a.left < gone + 4 || a.right > from - 2;});
-  if (over) {head.style.removeProperty('padding-left'); head.style.removeProperty('padding-right'); put('padding-top', t0 + B);}
+  if (over) {head.style.removeProperty('padding-left'); head.style.removeProperty('padding-right'); head.style.setProperty('height', 'auto', 'important'); put('padding-top', t0 + B);}
+  tall();
 }
 function tone() {
   const solid = x => {const s = getComputedStyle(x), c = s.backgroundColor; return /^rgb\(/.test(c) ? c : (s.backgroundImage.match(/rgb\([^)]*\)/) || [])[0];};

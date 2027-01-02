@@ -14,9 +14,8 @@ const WORDS = {
 };
 /* address of the picture or film: [kind, place on /whale/] */
 const PICTURES = {
-  '/review/tail-side.png': ['was', 'tail'], '/worlds/ad/A-shore.webp': ['was', 'tail'],
-  '/park/water.webp': ['gap', 'gate1'], '/park/water-full.webp': ['gap', 'gate1'], '/park/sunset.webp': ['gap', 'gate1'], '/park/sunset-full.webp': ['gap', 'gate1'], '/tour/lens.webp': ['gap', 'gate1'],
-  '/tour/old_aerial.webp': ['was', ''], '/tour/old_gallery.webp': ['was', 'rest'], '/tour/18-stops.mp4': ['was', ''], '/tour/travelling.mp4': ['was', ''], '/voyage/waterfront.mp4': ['was', 'tail'], '/voyage/cover.jpg': ['gap', 'tail'], '/park/shore.mp4': ['gap', 'gate1'], '/review/restaurant-model/restaurant_A.png': ['was', 'rest'], '/ar/7309.png': ['was', 'tail']
+  '/review/tail-side.png': ['was', 'tail'], '/pic/tail.webp': ['ask', 'tail'], '/worlds/ad/A-tail.webp': ['ask', 'tail'],
+  '/tour/old_aerial.webp': ['was', ''], '/tour/old_gallery.webp': ['was', 'rest'], '/tour/18-stops.mp4': ['was', ''], '/tour/travelling.mp4': ['was', ''], '/voyage/waterfront.mp4': ['was', 'tail'], '/voyage/cover.jpg': ['was', 'tail'], '/park/shore.mp4': ['gap', 'gate1'], '/review/restaurant-model/restaurant_A.png': ['was', 'rest'], '/ar/7309.png': ['was', 'rest']
 };
 const FILMS = {'/park/': '/park/shore.mp4', '/park/lake/site/': '/park/shore.mp4', '/tour/': '/tour/18-stops.mp4'};   // films these pages load by themselves (blob:)
 /* whole pages: [kind, place, where it stands, 'after' that element or 'fixed' in the corner] */
@@ -40,6 +39,9 @@ function label(kind, place) {
 }
 function say(a) {const k = a.dataset.k, w = WORDS[k][li()]; a.href = link(k, a.dataset.place); a.innerHTML = '<span>' + w + '</span>' + (k === 'was' || k === 'raw' ? ARROW : ''); a.setAttribute('aria-label', w.replace('<br>', ' '));}
 
+/* The new pictures are read from GitHub (/pic/ in _redirects). Out of reach? Then the drawing that is on this site. */
+const NEW = /^\/(pic\/|(park|tour)\/(aerial|cover|water|sunset|lens)|review\/basin-tail|worlds\/ad\/A-(tail|shore)|voyage\/cover)/;
+const spare = e => {if (e.tagName !== 'IMG' || e.dataset.spare || !e.src) return; const p = new URL(e.src, location.href).pathname; if (!NEW.test(p)) return; e.dataset.spare = 1; e.removeAttribute('srcset'); e.src = '/whale.svg';};
 const on = new Map(), watch = window.ResizeObserver && new ResizeObserver(() => later());
 let due = 0; const later = () => {if (!due) due = requestAnimationFrame(() => {due = 0; look();});};
 function put(e, a) {                                             // measured, so it also holds on pages that are magnified (read.js)
@@ -52,6 +54,7 @@ function put(e, a) {                                             // measured, so
 }
 function look() {
   for (const e of d.querySelectorAll('img,video')) {
+    if (e.tagName === 'IMG' && e.complete && !e.naturalWidth && e.currentSrc) spare(e);
     const m = find(e.currentSrc || e.src || e.dataset.src || e.poster || '') || (e.tagName === 'VIDEO' && e.src.startsWith('blob:') && PICTURES[FILMS[location.pathname.replace(/index\.html$/, '')]]), t = on.get(e);
     if (t && (!m || t.key !== m[0] + m[1])) {t.a.remove(); on.delete(e);}
     if (m && !on.has(e)) {
@@ -63,6 +66,7 @@ function look() {
 }
 function start() {
   if (/^\/(ar\/[B-K]|preview|whale)\//.test(location.pathname)) return;
+  d.addEventListener('error', e => e.target && spare(e.target), true);
   const css = d.createElement('style'); css.textContent = CSS; d.head.append(css);
   const page = PAGES[location.pathname.replace(/(index|stage)\.html$/, '')];
   if (page) {const at = d.querySelector(page[2]); if (at) {const a = label(page[0], page[1]); a.classList.add(page[3] === 'fixed' ? 'fixed' : 'flow'); page[3] === 'fixed' ? d.body.append(a) : at.after(a);}}

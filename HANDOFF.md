@@ -1,16 +1,33 @@
 # 鯤海網站交接（2027-01-02）
 
+**以新構圖為準，舊圖不要引用。** 新構圖在 `WHALE.md`，哪張圖換了、哪張留著當過程，在 `DRAWINGS.md`。
+
 線上：https://kunhai.pages.dev ｜ 程式：分支 `review-v2` ｜ 改版前備份：分支 `review-v2-backup-20261231-784c732`
 
-還沒檢查的項目都在 `CHECKLIST.md`。
-
-## 規則
-**全站規則在 `RULES.md`（V1.0，2027-01-02 寫好）。Claude、GPT、Muse 都照那一份做。**
+| 要找什麼 | 看哪裡 |
+|---|---|
+| 全站規則（V1.0），Claude、GPT、Muse 都照這一份 | `RULES.md` |
+| 構圖、順序、鯨尾 | `WHALE.md` |
+| 每張圖的狀態、標籤、待確認 | `DRAWINGS.md` |
+| 3D 模型：分層、構件名稱 | `models/README.md` |
+| 出圖工具 | `tools/render/rec.js` 開頭的說明 |
+| 還沒檢查的項目 | `CHECKLIST.md` |
 
 ## 下一步
-1. V2.0：每一頁固定「返回、首頁、前進」、頁名、語言、目錄，正在做。做好之前 `nav.js`、`stage.js`、`index.html`、`visit-flow/index.html` 先不要改。
-2. 檢查那一輪：照 `CHECKLIST.md`，等 TONY 說開始。
+1. 檢查那一輪：照 `CHECKLIST.md`，等 TONY 說開始。
+2. 高階算圖、爆炸圖、BIM、資訊空間：照 `models/` 的模型做，做好的圖放進 `whale/`，照 `WHALE.md`「換圖」上線。
 3. V3.0 等 TONY 確認大家的作品之後才有，現在不要用這個名字。
+
+## 首頁 3.7.0：新構圖、標籤、V2.0 固定框架（部署 `@DEPLOY@`，提交 `@COMMIT@`，01-02 @TIME@ 上線）
+- **固定框架**：`nav.js`。每一頁左上「返回、首頁、前進」和頁名，右上「語言、目錄」。各頁自己的返回、首頁、品牌字都收起來了（`nav.js` 的 `hide`）。新頁面在 `SITE.pages` 加一行就有。
+  - 一頁裡的步驟先退：`/review/` 打開的分區、`/meeting/` 和 `/ar/` 換的分區、3D 頁打開的說明。
+  - 語言存在 `kunhai.lang`，返回時網址裡的舊語言會換成最後選的。
+- **新構圖**：`whale.js` 把新鯨尾、第一座鳥居放進 `/park/`、`/park/lake/site/`、`/tour/`、`/voyage/flight/`，`/worlds/ad/` 只換鯨尾。右邊的鯨尾符號點開，七個地方都有說明。`/park/?at=tail`（lake、gate2、shrine、gate1、wash、rest、tail）會直接飛到那裡。18 站導覽改用全園漫遊的同一個模型。
+- **說明頁** `/whale/`、**標籤** `mark.js`、**舊文字換新** `words.js`（由 `tools/words.py` 產生）。
+- **新算圖從 GitHub 讀**（TONY 01-02 13:35 同意）：`/pic/*` 和舊圖的網址都在 `_redirects` 指到 `whale/`。換圖的做法在 `WHALE.md`。
+- `stage.js` 顯示每一頁前，依序放入 `read.js`、`nav.js`、`mark.js`、`words.js`，3D 頁再加 `arc.js`、`whale.js`。大檔 `stage.html` 都沒有改。
+- GPT 在 12:23 和 12:44 上線的內容都保留：目錄的鯤尾動能、探索冒險場、AI 榕樹三個連結，首頁的日文手機排版。
+- 要退回：Cloudflare 上把部署 `59909220` 設回正式版。
 
 ## 親子餐廳全站改成圓弧屋頂（部署 `b6c90ba1`，提交 `956e49d`，01-02 11:41 上線）
 - `/control/`、`/review/restaurant-model/`、`/tour/` 三個大檔裡面還是早期的尖頂模型。`stage.js` 打開這幾頁時會先載入 `arc.js`，把屋頂、拱架、玻璃換成 `/meeting/v3/base.glb` 的圓弧版，文字和圖片也一起換。原檔沒有改。
