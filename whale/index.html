@@ -32,12 +32,12 @@ const T = [
   ['在園區 3D 裡看', 'See it in the 3D park', '3D の園内で見る', '3D 공원에서 보기'],
   ['你剛才看的是建築師的原始圖。位置和造型以這張新構圖為準。', 'What you just saw is the architect’s original drawing. This layout decides where things stand and how they look.', '先ほどの図は建築家の原図です。位置と形はこの構図が基準です。', '방금 본 것은 건축가의 원본 도면입니다. 위치와 모양은 이 구도가 기준입니다.'],
   ['你剛才那張圖少了這一處，新圖畫好會補上。先看它的位置和說明。', 'That picture lacks this place. A new picture will follow. Here is where it stands.', '先ほどの図にはここが描かれていません。新しい図を準備中です。', '방금 그림에는 이곳이 빠져 있습니다. 새 그림을 준비하고 있습니다.'],
-  ['這一處還沒定案，尺寸待確認。目前的想法是這樣。', 'This one is not decided yet, and its sizes are to be confirmed. This is the idea today.', 'ここはまだ確定していません。寸法は要確認です。現在の案はこちらです。', '이곳은 아직 확정되지 않았고 치수는 확인 중입니다. 현재 구상은 이렇습니다.'],
+  ['這一處是概念設計，結構待技師核算。目前的設計是這樣。', 'This one is a concept design: an engineer still has to check the structure. This is the design today.', 'ここは構想段階で、構造は技術者の検討が必要です。現在の案はこちらです。', '이곳은 개념 설계이며 구조는 기술사 검토가 필요합니다. 현재 설계는 이렇습니다.'],
   ['圖上的三種標籤', 'Three labels on the pictures', '図につく三種類のラベル', '그림에 붙는 세 가지 표시'],
   ['點標籤就會來到這一頁，看那一處現在的樣子。', 'Tap a label to come here and see what that place looks like now.', 'ラベルを押すとこのページに来て、現在の姿が見られます。', '표시를 누르면 이 페이지로 와서 현재 모습을 볼 수 있습니다.'],
   ['圓角長方形：過程中的舊圖，或建築師的原始圖。留著參考，以新構圖為準。', 'Rounded rectangle: an earlier picture, or an architect’s original. Kept for reference.', '角丸の長方形：途中の図、または建築家の原図。参考として残しています。', '둥근 직사각형: 이전 그림 또는 건축가의 원본. 참고용입니다.'],
   ['圓形：圖裡少了東西，之後補上。', 'Circle: something is missing and will be added.', '円：足りないものがあり、後で補います。', '원: 빠진 것이 있어 나중에 보완합니다.'],
-  ['菱形：還沒有定案，等確認。', 'Diamond: not decided yet.', 'ひし形：未確定です。', '마름모: 아직 확정되지 않았습니다.']].map(t => t[i]);
+  ['菱形：概念設計，結構還要技師核算。', 'Diamond: a concept design. An engineer still has to check it.', 'ひし形：構想段階です。技術者の検討が必要です。', '마름모: 개념 설계입니다. 기술사 검토가 필요합니다.']].map(t => t[i]);
 /* Each place: its new picture, read from GitHub (/pic/ in _redirects). Out of reach? Then this site's own: [address, where to look, closer] */
 const SHOT = {lake: ['/whale.svg', '18% 78%', 2.3], gate2: ['/worlds/ek/G.jpg', '50% 50%'], shrine: ['/worlds/ek/F.jpg', '50% 50%'], gate1: ['/whale.svg', '40% 46%', 3.1], wash: ['/worlds/ek/F.jpg', '100% 88%', 1.9], rest: ['/park/entrance.webp', '50% 50%'], tail: ['/whale.svg', '84% 34%', 2.4], '': ['/whale.svg', '50% 50%']};
 const go = u => u.startsWith('http') ? u : u + (u.includes('?') ? '&' : '?') + 'lang=' + L[i];
@@ -47,14 +47,14 @@ document.title = T[0] + '｜KUNHAI'; $('#h').textContent = T[0]; $('#lead').text
 P.forEach((p, n) => {
   const li = document.createElement('li'); li.id = p.id; li.innerHTML = '<div class="pic"></div><div class="text"><h2><i>' + (n + 1) + '</i></h2><p></p></div><div class="row"></div>';
   li.querySelector('.pic').append(pic(p.id, p.n[i])); li.querySelector('h2').append(p.n[i]); li.querySelector('p').textContent = p.d[i];
-  li.querySelector('.row').append(btn(T[4], go('/park/?at=' + p.id))); if (!p.link.startsWith('/whale/')) li.querySelector('.row').append(btn(p.go[i], go(p.link))); $('#list').append(li);
+  li.querySelector('.row').append(btn(T[4], go('/park/?at=' + p.id))); if (p.also) li.querySelector('.row').append(btn(p.also.go[i], p.also.link)); if (!p.link.startsWith('/whale/')) li.querySelector('.row').append(btn(p.go[i], go(p.link))); $('#list').append(li);
 });
 function now() {
   const id = location.hash.slice(1), p = P.find(x => x.id === id), box = $('#now'); box.hidden = !q.has('was'); if (box.hidden) return;
   box.querySelector('.pic').replaceChildren(pic(p ? id : '', p ? p.n[i] : T[0])); box.querySelector('.was').textContent = q.get('kind') === 'raw' ? T[5] : q.get('kind') === 'gap' ? T[6] : q.get('kind') === 'ask' ? T[7] : T[2];
   box.querySelector('h2').textContent = p ? p.n[i] : T[0]; box.querySelector('.d').textContent = p ? p.d[i] : T[1];
   const back = document.createElement('button'); back.className = 'glass'; back.textContent = '← ' + T[3]; back.onclick = () => khNav.can.back() ? history.back() : location.assign(go('/directory/'));
-  box.querySelector('.row').replaceChildren(back, btn(T[4], go(p ? '/park/?at=' + id : '/park/?overview=1')), ...(p && !p.link.startsWith('/whale/') ? [btn(p.go[i], go(p.link))] : [])); scrollTo(0, 0);
+  box.querySelector('.row').replaceChildren(back, btn(T[4], go(p ? '/park/?at=' + id : '/park/?overview=1')), ...(p && p.also ? [btn(p.also.go[i], p.also.link)] : []), ...(p && !p.link.startsWith('/whale/') ? [btn(p.go[i], go(p.link))] : [])); scrollTo(0, 0);
 }
 now(); if (q.has('was')) {addEventListener('load', () => scrollTo(0, 0)); history.scrollRestoration = 'auto';} addEventListener('hashchange', () => {if (!location.hash) now();});
 /* the drawing itself goes into the page, so that its seven names can be pressed */
@@ -68,7 +68,7 @@ fetch('/whale.svg').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
   if (i) {document.querySelector('#map .cap').textContent = T[0]; document.querySelector('#map .sub').textContent = ['', 'A concept, not to scale', '概念図。縮尺は正確ではありません', '개념도이며 축척이 정확하지 않습니다'][i];}
 }).catch(() => {});
 $('#key h2').textContent = T[8]; $('#key p').textContent = T[9]; const css = document.createElement('style'); css.textContent = khMark.CSS; document.head.append(css);
-{const m = khMark.label('ask', 'tail'); m.style.cssText = 'left:12px;top:auto;bottom:12px'; m.href = khWhale.SITE; $('#tail .pic').append(m);}      // not decided yet: leads to the site of the kinetic tail
+{const m = khMark.label('ask', 'tail'); m.style.cssText = 'left:12px;top:auto;bottom:12px'; m.href = khWhale.OWN; $('#tail .pic').append(m);}      // concept design: leads to the page about the tail
 [['was', 10], ['gap', 11], ['ask', 12]].forEach(([k, n]) => {const li = document.createElement('li'), box = document.createElement('div'), m = khMark.label(k, ''), s = document.createElement('span'); box.className = 'box'; s.textContent = T[n]; m.addEventListener('click', e => {e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'});}); box.append(m); li.append(box, s); $('#key ul').append(li);});
 })();
 </script></body></html>
