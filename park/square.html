@@ -1,0 +1,201 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lake Square · V2.0 Engineering Evolution candidate</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5f9ef;background:#0b3339;font:16px/1.45 system-ui,sans-serif;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer,nav,section{display:flex;align-items:center;gap:8px}header,footer{justify-content:space-between;padding:10px max(14px,env(safe-area-inset-left));flex-wrap:wrap}
+header{background:#092e35}footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}h1{font:500 clamp(20px,3vw,32px) Georgia,serif;margin:0;letter-spacing:.04em}
+small{color:#f4d498;font:600 12px/1.6 system-ui;letter-spacing:.08em}
+button,select,a{display:inline-grid;place-items:center;text-decoration:none;font:600 15px system-ui;border-radius:25px;min-width:44px;min-height:44px;padding:0 14px;background:#12454c;color:white;border:1px solid #c1e6df70;cursor:pointer}
+:is(button,a):hover,[aria-pressed=true]{background:#ffdea0;color:#203d37}*:focus-visible{outline:3px solid #ffaa44;outline-offset:1px}
+main{position:relative;overflow:hidden;min-height:210px}canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+main nav{position:absolute;right:12px;top:12px}@media(max-width:355px){main nav{right:auto;left:10px}}main nav button{background:#0a333ae8;font-size:21px;padding:0}
+output{pointer-events:none;position:absolute;bottom:10px;left:12px;color:white;background:#092f36eb;border-radius:16px;padding:7px 14px;max-width:calc(100% - 24px)}
+dialog{max-width:min(94vw,600px);color:#10373b;border-radius:22px;border:0;background:#fffcf2;padding:22px}dialog::backdrop{background:#04252cbb}dialog a{margin:4px}dialog button{float:right}
+@media(max-width:700px){body:not(.embed) header small{letter-spacing:0}header,footer{padding:8px 10px;gap:8px}button,select{padding:0 9px}header div{width:100%}footer nav{width:100%;justify-content:center}footer nav button{flex:1}footer section{margin:auto}small{font-size:11px}output{font-size:14px}}
+@media(max-height:530px){header div{width:auto}header small{display:none}header,footer{padding:5px 8px}footer nav{width:auto}footer section{margin:0}button{padding:0 8px}main{min-height:180px}}
+.embed header{padding-right:60px}@media(max-width:380px){.embed header section{margin-right:-45px}}
+</style>
+<header><div><small>V2.0 Engineering Evolution candidate</small><h1></h1></div><section><select aria-label="Language"><option>繁中</option><option>EN</option><option>日本語</option><option>한국어</option></select><button id="info"></button></section></header>
+<main><canvas id="scene3" tabindex="0"></canvas><nav><button id="plus">+</button><button id="minus">−</button><button id="reset">↺</button></nav><output aria-live="polite"></output></main>
+<footer><nav id="rooms"></nav><section id="plans"><span></span></section></footer>
+<dialog><button id="closeInfo">×</button><h2></h2><b id="requirement"></b><p></p><p></p><p></p><a href="https://kunhai-lake-vip.pages.dev/">Lake V0.2 ↗</a><a href="https://kunhai.pages.dev/park/?at=lake">Original 3.10.1 ↗</a><a href="https://00f70a2a.kunhai-kinetic-tail.pages.dev/wt02/?panel=energy">WT02.2 ↗</a></dialog>
+<script>
+'use strict'
+// Public Lake V0.2: spatial.js PRESETS and outline.js PLAN.lines[2]. Diagram coordinates only.
+const PRESETS={"A":{"S01":[485,540],"L01":[365,745],"S02":[435,915],"L02":[475,1120]},"B":{"S01":[528,485],"L01":[279,873],"S02":[518,720],"L02":[461,1074]},"C":{"S01":[483,534],"L01":[345,768],"S02":[486,1116],"L02":[506,837]}}
+
+const shore=[[465, 434], [343, 636], [161, 886], [147, 950], [156, 1037], [163, 1057], [169, 1065], [177, 1073], [369, 1209], [388, 1216], [393, 1216], [397, 1217], [402, 1217], [405, 1216], [473, 1206], [488, 1202], [499, 1195], [528, 1170], [541, 1155], [547, 1145], [552, 1133], [555, 1122], [555, 1114], [565, 978], [628, 742], [749, 542], [752, 536], [756, 531], [766, 523], [776, 517], [782, 514], [799, 511], [812, 511], [818, 512], [830, 516], [853, 530], [859, 532], [866, 532], [872, 530], [876, 528], [881, 524], [885, 516], [915, 406], [943, 306], [945, 301], [953, 294], [956, 293], [1039, 275], [1054, 275], [1108, 292], [1113, 292], [1119, 289], [1123, 284], [1123, 208], [1117, 200], [1112, 198], [1107, 198], [949, 209], [778, 245], [728, 253], [725, 254], [719, 259], [714, 267], [709, 289], [707, 292], [701, 298], [698, 300], [657, 313], [631, 325], [614, 334], [582, 356], [557, 378], [553, 380], [548, 382], [539, 382], [528, 380], [521, 380], [512, 383], [505, 387], [489, 404], [483, 409], [469, 427]]
+const $=s=>document.querySelector(s),cv=$('canvas'),g=cv.getContext('2d'),codes=['zh-Hant','en','ja','ko']
+if(top!==self)document.body.className='embed'
+const text=[
+['湖中四方','操作與依據','方案','示意配置・位置未核','靜茶席','共享餐席','小會客室','長桌會議室','拖曳環視、雙指縮放或平移。方向鍵旋轉，WASD 平移，Q/E 升降，Z/X 側傾，0 復位。點選一座近看。','兩大兩小，依公開圖配置。圖面單位不是公尺。建築、滯洪、供電、消防及無障礙均待專業審查。','第一鳥居 → 右側洗手台 → 神社 → 第二鳥居 → 湖。舊圖兩門直距約 30.95 m，非現行設計依據。人力供 LED，動作請求須經互鎖，致動器另用外電。','放大','縮小','復位','關閉'],
+['Lake Square','Guide','Plan','Schematic · siting unverified','Tea room','Shared dining','Small lounge','Long table','Drag to orbit. Use two fingers to zoom or pan. Arrows rotate, WASD pan, Q/E lift, Z/X roll, 0 resets. Select a pavilion for detail.','Two large and two small pavilions in diagram units, not metres. Building, retention, electrical, fire and access reviews pending.','First torii → basin on right → shrine → second torii → lake. Old model gate spacing ≈30.95 m, superseded. People power LEDs. Motion requests need interlocks and independent actuator power.','Zoom in','Zoom out','Reset','Close'],
+['湖上の四棟','見方','配置','概念図・位置未確認','茶室','食事室','応接室','大会議室','ドラッグで回転、二本指で拡大・移動。矢印で回転、WASDで移動、Q/Eで上下、Z/Xで傾き、0で初期化。各棟を選んで拡大。','大小各二棟。図上の座標で、単位はメートルではありません。建築・治水・電気・消防・バリアフリーは要検討。','第一の鳥居 → 右手の手水舎 → 神社 → 第二の鳥居 → 湖。旧図の鳥居間の直線距離は約30.95 mです。人力はLED用。駆動部は独立電源と安全インターロックが必要です。','拡大','縮小','初期化','閉じる'],
+['호수 위 네 정자','안내','배치','개념도 · 위치 미확인','다실','공동 식당','응접실','회의실','드래그로 회전하고 두 손가락으로 이동하거나 확대합니다. 화살표 회전, WASD 이동, Q/E 높이, Z/X 기울기, 0 초기화. 정자를 선택해 확대하세요.','대형 두 동과 소형 두 동. 도면 좌표는 미터가 아닙니다. 건축·치수·전기·소방·접근성 검토가 필요합니다.','첫 도리이 → 오른쪽 손 씻는 곳 → 신사 → 두 번째 도리이 → 호수. 기존 도면의 두 문 직선거리는 약 30.95 m입니다. 인력은 LED용이며 구동기는 독립 외부 전원과 안전 인터록이 필요합니다.','확대','축소','초기화','닫기']]
+let lang=Math.max(0,codes.indexOf(new URLSearchParams(location.search).get('lang'))),plan='A',sel='',W,H,yaw,pitch,z,scale,ox,oy,roll,spots=[],pending=false
+const ids=Object.keys(PRESETS.A),{sin,cos,PI,abs,min,max}=Math,clamp=(x,a,b)=>max(a,min(b,x))
+function reset(id=''){
+ sel=id;[ox,oy]=id?PRESETS[plan][id]:[438,827];yaw=id?-.55:W<H?(plan==="B"?1.51:1.22):(plan==="C"?.55:-.22);pitch=id?.32:W<H?.84:plan==="C"?.72:.51;scale=id?(W<H?2.65:3.1):1;roll=z=0;paint()
+}
+function paint(){
+ if(pending)return
+ pending=true;requestAnimationFrame(()=>{pending=false;draw()})
+}
+function grad(y,h,...colors){let f=g.createLinearGradient(0,y,0,y+h);colors.forEach((c,i)=>f.addColorStop(i/(colors.length-1),c));return f}
+function poly(p,c,line=0){
+ g.beginPath();p.forEach(([x,y])=>g.lineTo(x,y))
+ if(line){g.lineWidth=line;g.strokeStyle=c;g.stroke()}else{g.closePath();g.fillStyle=c;g.fill()}
+}
+function ellipse(x,y,w,h,c){g.beginPath();g.ellipse(x,y,w,h,0,0,PI*2);g.fillStyle=c;g.fill()}
+function draw(){
+ const T=text[lang],u=scale*min(W/(W<H?498:870),H/(W<H?670:485)),a=cos(yaw),b=sin(yaw),v=sin(pitch),j=cos(pitch)
+ function proj(x,y,h=0){
+  x-=ox;y-=oy
+  const d=(x*a+y*b),k=u*1500/max(350,1500-d*j-h*v)
+  const X=(x*b-y*a)*k,Y=(d*v-(h-z)*j)*k
+  return [W/2+X*cos(roll)-Y*sin(roll),H*(sel?.65:.52)+Y*cos(roll)+X*sin(roll),d,k]
+ }
+ let seed=412,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ g.fillStyle=grad(0,H,'#d9e5d3','#85aa8b','#335e51');g.fillRect(0,0,W,H)
+ const bank=shore.map(p=>proj(...p))
+ function tree(x,y,r){
+  ellipse(x+r*.42,y+r*.5,r*1.21,r*.59,'#153f3944')
+  let f=g.createRadialGradient(x-r*.42,y-r*.62,0,x,y,r)
+  f.addColorStop(0,rand()<.55?'#bbca83':'#80ac80');f.addColorStop(.56,'#477d61');f.addColorStop(1,'#224e44')
+  ellipse(x,y,r,r*.95,f)
+  for(let i=0;i<20;i++){
+   let t=i*2.4,l=r*Math.sqrt(i/20),R=r*(.24+.13*rand()),X=x+l*cos(t),Y=y+l*sin(t)*.85
+   ellipse(X,Y,R,R,i%3?'#123f3330':'#9fbe7336')
+   ellipse(X-R*.19,Y-R*.27,R*.84,R*.7,'#dae69533')
+  }
+ }
+ for(let i=0;i<1250;i++){
+  let [x,y,d,k]=proj(rand()*1500-300,rand()*1660,8)
+  let radius=(8+rand()*26)*k
+  if(x>-radius&&x<W+radius&&y>-radius&&y<H+radius)tree(x,y,radius)
+  else for(let skip=0;skip<21;skip++)rand()
+ }
+ poly([...bank,bank[0]],'#406151',u*39);poly([...bank,bank[0]],'#dfd0a7',u*24);poly([...bank,bank[0]],'#69846c',u*14)
+ g.save();poly(bank,grad(0,H,'#bedbd0','#68aaa7','#307986','#144f64'));g.clip()
+ poly([...bank,bank[0]],'#113d4444',u*35)
+ const sorted=ids.map(id=>[id,...PRESETS[plan][id]]).sort((A,B)=>proj(A[1],A[2])[2]-proj(B[1],B[2])[2])
+ function building([id,x,y],mirror){
+  const R=id[0]==='S'?48:67,N=48
+  const P=(t,r,h)=>proj(x+cos(t)*r*.84,y+sin(t)*r,(mirror?-1:1)*h)
+  const ring=(r,h)=>Array.from({length:N},(_,i)=>P(i*2*PI/N,r,h))
+  const [X,Y,D,k]=proj(x,y),s=k*R
+  if(mirror){
+   ellipse(X,Y+s*.35,s*.86,s*.54,"#0d4750")
+   ellipse(X,Y+s*.74,s*.8,s*.31,"#f3e7c6")
+   return
+  }
+  if(!mirror){
+   ellipse(X+s*.16,Y+4,s*1.13,s*v*.97,'#0c394950')
+   for(let i=0;i<10;i++){let t=i*PI/5;poly([P(t,R*.74,0),P(t,R*.74,12)],'#483936',max(1,k*3))}
+  }
+  for(let [r,h,c] of [[1,8,'#543c31'],[1,11,'#f8cc8a'],[.98,12,'#ab7045'],[.94,12,'#d79f69']])poly(ring(r*R,h),c)
+  for(let i=0;i<N;i++){let t=i*PI/24;poly([P(t,R*.72,12),P(t,R*.96,12)],'#82583a88',max(.45,k*.6))}
+  const height=R*.54+17
+  poly(ring(.78*R,height),'#23585b')
+  for(let i=0;i<N;i++){
+   const t=i*PI/24,w=t+PI/24
+   if(cos(t+PI/48-yaw)<-.12)continue
+   const B=(t,h)=>P(t,R*.77,h),corners=[B(t,12),B(w,12),B(w,height),B(t,height)]
+   const lit=sin(t*3+.5)>.48
+   poly(corners,grad(corners[3][1],corners[0][1]-corners[3][1],...(lit?['#573728','#ed9947','#ffe4a1']:['#0d353e','#57888b','#bcd7c4'])))
+   poly([B(t,12),B(t,height)],'#503a29',max(.9,k*(lit?2.5:1.3)))
+   poly([B(t,12),B(t,height)],'#ffca7d',max(.45,k*.65))
+  }
+  for(let i=0;i<3;i++)poly(Array.from({length:N},(_,l)=>P(l*PI/24,R*(1+i*.025),height+i*2+.085*R*cos(l*PI/12))),['#643e28','#ffcc78','#56463b'][i])
+  const roof=(t,r)=>P(t,R*1.06*r,height+5+R*(.34*(1-r*r)+.085*cos(t*2)*r*r))
+  for(let m=12;m>0;m--){
+   const r=m/12,q=(m-1)/12
+   for(let i=0;i<N;i++){
+    const t=i*PI/24,w=t+PI/24,f=round(235-30*r*cos(t-yaw-.65)-11*r*r)
+    const pts=[roof(t,r),roof(w,r),roof(w,q),roof(t,q)]
+    const c='rgb('+f+','+(f+5)+','+(f+3-17*sin(t-yaw)*r)+')'
+    poly(pts,c);poly([...pts,pts[0]],c,.72)
+   }
+  }
+  for(let i=0;i<N;i+=2)poly(Array.from({length:13},(_,m)=>roof(i*PI/24,m/12)),'#5b888c42',max(.5,k*.55))
+  poly(ring(.18*R,height+R*.34+5),'#c69c60');poly(ring(.14*R,height+R*.34+6),'#366773')
+ }
+ const round=Math.round
+ g.globalAlpha=.25;sorted.forEach(p=>building(p,true));g.globalAlpha=1
+ for(let i=0;i<2300;i++){
+  const x=rand()*W,y=rand()*H
+  poly([[x,y],[x+rand()*23,y+rand()*.7]],rand()<.4?'#e8ffef48':'#1a777b39',rand()*1.6)
+ }
+ g.restore()
+ sorted.forEach(p=>building(p,false))
+ g.fillStyle=grad(0,H*.4,'#fff3cb88','#fff3cb00');g.fillRect(0,0,W,H*.4)
+ spots=[]
+ for(const [id,x,y] of sorted){
+  const [X,Y,,k]=proj(x,y,0),r=k*(id[0]==='S'?48:67)
+  const m=Y-(r*.94+22*k)*j-r*v*.34-17
+  spots.push({id,X,Y,r,m})
+  if(sel&&id!==sel)continue
+  if(X<25||X>W-25||m<15||m>H-42)continue
+  g.fillStyle=sel===id?'#ffe5af':'#072f39ed';g.beginPath();g.roundRect(X-24,m-13,48,26,13);g.fill()
+  g.fillStyle=sel===id?'#103941':'#fff';g.font='bold 14px system-ui';g.textAlign='center';g.fillText(id,X,m+5)
+ }
+ $('output').textContent=(sel?sel+' · '+T[4+ids.indexOf(sel)]+' ｜ ':'')+T[3]
+ document.querySelectorAll('footer button').forEach(el=>el.setAttribute('aria-pressed',el.textContent===sel||el.textContent===plan))
+}
+function zoom(q){scale=clamp(scale*q,.68,6);paint()}
+function pan(dx,dy){ox=clamp(ox+(dy*cos(yaw)+dx*sin(yaw))/scale,190,720);oy=clamp(oy+(dy*sin(yaw)-dx*cos(yaw))/scale,450,1160);paint()}
+function rotate(x,y){yaw+=x;pitch=clamp(pitch+y,.16,1.48);paint()}
+const pointers=new Map()
+let start
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);start=pointers.size===1?[e.clientX,e.clientY]:null}
+cv.onpointermove=e=>{
+ const p=pointers.get(e.pointerId);if(!p)return
+ const x=e.clientX,y=e.clientY,dx=x-p[0],dy=y-p[1]
+ if(start&&Math.hypot(x-start[0],y-start[1])>5)start=null
+ const f=[...pointers].find(([id])=>id!==e.pointerId)
+ if(f){const [a,b]=f[1];zoom(Math.hypot(x-a,y-b)/max(1,Math.hypot(p[0]-a,p[1]-b)));pan(-dx*.6,-dy*.6)}
+ else if(e.shiftKey)pan(-dx,-dy)
+ else rotate(dx*.006,-dy*.005)
+ pointers.set(e.pointerId,[x,y])
+}
+cv.onpointercancel=e=>{pointers.delete(e.pointerId);start=null}
+cv.onpointerup=e=>{
+ pointers.delete(e.pointerId)
+ if(!start)return
+ const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+ const hit=spots.slice().reverse().find(p=>(!sel||p.id===sel)&&Math.hypot(p.X-x,p.m-y)<24)||spots.slice().reverse().find(p=>Math.hypot(p.X-x,p.Y-y+p.r*.4)<p.r)
+ if(hit)reset(sel===hit.id?'':hit.id)
+}
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}
+cv.onkeydown=e=>{
+ const k=e.key.toLowerCase()
+ const fn={arrowleft:()=>rotate(-.12,0),arrowright:()=>rotate(.12,0),arrowup:()=>rotate(0,.1),arrowdown:()=>rotate(0,-.1),a:()=>pan(-25,0),d:()=>pan(25,0),s:()=>pan(0,25),w:()=>pan(0,-25),q:()=>z=clamp(z-10,-30,40),e:()=>z=clamp(z+10,-30,40),z:()=>roll=max(-.35,roll-.05),x:()=>roll=min(.35,roll+.05),0:()=>reset(),'+':()=>zoom(1.2),'-':()=>zoom(.84)}[k]
+ if(fn&&!e.ctrlKey&&!e.metaKey){e.preventDefault();fn();paint()}
+}
+for(let id of [...ids,...Object.keys(PRESETS)]){
+ const el=document.createElement('button');el.textContent=id
+ $(id.length===1?'#plans':'#rooms').append(el)
+ el.onclick=()=>{if(id.length===1){plan=id;reset()}else reset(sel===id?'':id)}
+}
+function translate(){
+ const T=text[lang];document.documentElement.lang=codes[lang]
+ $('select').selectedIndex=lang
+ ;['h1','#info','#plans span'].forEach((s,i)=>$(s).textContent=T[i])
+ $('#info').textContent=['50 m · 參道設計','50 m · Route','50 m · 参道','50 m · 참배길'][lang]
+ $('#rooms').querySelectorAll('button').forEach((b,i)=>b.title=T[4+i])
+ $('#requirement').textContent=['甲方指定 50 公尺｜第一鳥居經手水舍至第二鳥居。實際線形、現場測量及許可待核。','Client requirement · 50 m from the first torii via the wash basin to the second torii. Alignment, survey and permits pending.','発注者指定の50 mは、第一の鳥居から手水舎を経て第二の鳥居までの距離です。線形・測量・許認可は未確定です。','발주처 요구 거리 50 m는 첫 도리이에서 손 씻는 곳을 거쳐 두 번째 도리이까지입니다. 선형·측량·인허가는 미확정입니다.'][lang]
+ $('dialog h2').textContent=T[1];document.querySelectorAll('dialog p').forEach((p,i)=>p.textContent=T[8+i])
+ ;['#plus','#minus','#reset','#closeInfo'].forEach((s,i)=>$(s).setAttribute('aria-label',$(s).title=T[11+i]))
+ cv.setAttribute('aria-label',T[0]+' · '+T[8]);paint()
+}
+$('select').onchange=e=>{lang=e.target.selectedIndex;translate()}
+$('#info').onclick=()=>$('dialog').showModal()
+$('#closeInfo').onclick=()=>$('dialog').close()
+$('#reset').onclick=()=>reset();$('#plus').onclick=()=>zoom(1.25);$('#minus').onclick=()=>zoom(.8)
+function resize(){
+ W=cv.clientWidth;H=cv.clientHeight
+ const d=min(2,devicePixelRatio)
+ cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);reset(sel)
+}
+translate();new ResizeObserver(resize).observe(cv);resize()
+</script></html>
