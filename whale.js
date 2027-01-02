@@ -395,6 +395,6 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;touc
     const wait = setInterval(() => {if (api() && api().ready) {clearInterval(wait); notes(canvas); if (want) {fly(want); root.querySelector('.key').click(); const i = PLACES.findIndex(p => p.id === want); if (i >= 0) tell(i);} if (api().refresh) api().refresh();} else if (++n > 600) clearInterval(wait);}, 200);
   }
 
-  window.khWhale = {TAIL, GROUND: {plaza: PLAZA, ring: RING, bikes: BIKES, swing: SWING}, PLACES, SITE, tail, into, parts, park, tour, whole, pose, seen, bytes, draws: f => {draw = f;}, li};
+  window.khWhale = {TAIL, GROUND: {plaza: PLAZA, ring: RING, bikes: BIKES, swing: SWING}, PLACES, SITE, OWN, tail, into, parts, park, tour, whole, pose, seen, bytes, draws: f => {draw = f;}, li};
   if (AD.test(location.pathname) && typeof window.makeRenderer === 'function') zones(); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();
