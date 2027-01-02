@@ -9,8 +9,8 @@
 (() => {
   'use strict';
   /* stage.js loads this twice: once to edit the page, once inside the page it writes, where every listener starts afresh. So there is no early return. */
-  const SITE = 'https://kunhai-kinetic-tail.pages.dev/';
-  const SPAN = 24;                                                             // metres from tip to tip: 24 or 28, the site takes no more. Waiting for TONY
+  const SITE = 'https://kunhai-kinetic-tail.pages.dev/', OWN = 'https://kunhai-whale-tail.pages.dev/';      // OWN: the page about how people move this tail
+  const SPAN = 28;                                                             // metres from tip to tip. TONY chose 28 on 2027-01-02, the most this site takes
   const K = SPAN / 24, RAD = Math.PI / 180;                                    // all curves below are for 24 metres
   const curve = (xs, ys) => {                                                  // smooth, without overshoot (pchip)
     const h = xs.slice(1).map((x, i) => x - xs[i]), d = h.map((v, i) => (ys[i + 1] - ys[i]) / v), n = d.length;
@@ -21,7 +21,7 @@
   const LEAN = curve([0, 5.4, 9.2, 12.4], [-1.6, -.55, .25, 1.35]), DEEP = curve([0, 2.2, 5.4, 9.2, 12.4], [2.8, 2.12, 1.66, .98, .74]), WIDE = curve([0, 2.2, 5.4, 9.2, 12.4], [3.35, 2.38, 1.74, 1.18, 1.22]);
   const TAIL = {
     at: [135.8, 78.7], span: SPAN, turn: -21.5 * RAD, rest: 52 * RAD,          // where it stands, which way it looks (east, a little south), how steep the flukes stand
-    a: [-.55, 5.4], b: [1.35, 12.4], high: Math.round(184 * K) / 10,           // joints A and B (forward, up, at 24 metres); height at rest
+    a: [-.55, 5.4], b: [1.35, 12.4], high: Math.round(184 * K) / 10, top: Math.round(19.7 * K),           // joints A and B (forward, up, at 24 metres); height at rest and at the top of the sway
     world(u, v, z) {const c = Math.cos(this.turn), s = Math.sin(this.turn); return [this.at[0] + K * (u * c - v * s), this.at[1] + K * (u * s + v * c), K * z];},
     stem(t, z, k = 1) {return this.world(LEAN(z) + DEEP(z) * k * Math.cos(t), WIDE(z) * k * Math.sin(t), z);},
     fluke(e, x, side = 0) {                                                    // e from tip to tip -1..1, x from the front edge to the rear edge, side: upper or lower net
@@ -31,8 +31,8 @@
     pitched(c, v, n) {const f = this.rest; return this.world(this.b[0] + c * Math.cos(f) - n * Math.sin(f), v, this.b[1] + c * Math.sin(f) + n * Math.cos(f));}
   };
   /* the ground around it, in metres from the middle of its base */
-  const PLAZA = [[-8, 17.1], [17.7, 12.7], [13.8, -22.9], [-8, -22.2]], RING = [[-5.7, 0], [-5.5, -1.1], [-2.8, -12.6], [-2.5, -13], [2.7, -15], [3.5, -14.9], [3.9, -14.3], [12.7, 8], [12.7, 8.5], [12.5, 9], [7.1, 11.2], [6.3, 11.1], [-3.2, 4.6], [-4.1, 3.8], [-4.9, 2.9], [-5.2, 2.2], [-5.5, 1.3]];
-  const BIKES = [[12.05, -4.87, 158], [11.03, -8.62, 142], [9.11, -12.54, 126]], LATER = [6.43, -17.67, 110], SWING = [-4.2, 10.6, -90, 2.4];       // the swing stands half a metre further east than in the design: the restaurant's terrace reaches x 130.1
+  const PLAZA = [[-8, 17.1], [17.7, 12.7], [13.8, -22.9], [-8, -22.2]], RING = [[-5.45, -4.8], [-3.26, -14.4], [-2.79, -15.01], [-2.1, -15.29], [3.12, -17.34], [3.71, -17.37], [4.16, -17.11], [4.42, -16.67], [14.68, 9.39], [14.68, 9.9], [14.42, 10.35], [13.88, 10.65], [8.3, 12.85], [7.71, 12.87], [7.47, 12.77], [-1.22, 5.89], [-2.47, 5.73], [-3.66, 5.21], [-4.72, 4.37], [-5.45, 3.45]];      // at 28 metres; cut at the west, where the terrace of the restaurant begins at -5.7
+  const BIKES = [[12.15, -8.5, 145], [11.2, -12.55, 132], [9.3, -16.2, 120]], LATER = [13.1, -4.7, 160], SWING = [-4.4, 11.05, -90, 2.4];       // places for the 28 m tail. The swing stands 0.45 m further east than in the design: the restaurant's terrace reaches x 130.1
   const inside = (x, y, grow = 1) => {x = (x - TAIL.at[0] - 3) / grow + 3; y = (y - TAIL.at[1] + 4) / grow - 4; return PLAZA.every((p, i) => {const q = PLAZA[(i + 1) % 4]; return (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]) <= 0;});};
   const GATE2 = -5.454, GATE1 = 25.5;                                          // x of the torii in the lake (in the models) and of the first one (added here)
 
@@ -102,7 +102,7 @@
     for (const u of [-1, 1]) for (const v of [-1, 1]) base.rod(W(-1.6 + u * 1.9, v * 2.35, 0), W(au + u * .28, v * 1.18, az - .3), .14 * K, legs, 8);
     base.rod(W(au, -1.62, az), W(au, 1.62, az), .15 * K, grey, 8); for (const v of [-1, 1]) base.rod(W(au, v * 1.38, az), W(au, v * 1.62, az), .36 * K, dark, 14);
     /* the ground: a plaza, the planting nobody walks into, its fence, a ring under the base */
-    const near = ([x, y]) => [X + x, Y + y], ring = RING.map(p => near([p[0] * K, p[1] * K])), hoop = [...ring, ring[0]];
+    const near = ([x, y]) => [X + x, Y + y], ring = RING.map(near), hoop = [...ring, ring[0]];
     floor.plate([...PLAZA].reverse().map(near), -.2, G, [176, 176, 172]); floor.plate(upto(39, t => TAIL.stem(t * TAU * 39 / 40, 0, 1.12).slice(0, 2)), 0, G + .2 * K, [196, 196, 191]); green.plate(ring, 0, G + .1, [74, 104, 62]);
     for (let i = 0, a = 7; i < 2200; i++) {
       const r = () => (a = a * 16807 % 2147483647) / 2147483647, t = Math.floor(r() * ring.length), p = ring[t], q = ring[(t + 1) % ring.length], c = near([3.2 * K, -1.5 * K]), s = r(), l = Math.sqrt(r()) * .97, x = c[0] + (p[0] + (q[0] - p[0]) * s - c[0]) * l, y = c[1] + (p[1] + (q[1] - p[1]) * s - c[1]) * l, h = .2 + .34 * r(), w = r() * 3.1416;
@@ -202,8 +202,8 @@
       n: ['洗手台', 'The wash basin', '手水舎', '손 씻는 곳'], d: ['進第一座鳥居後的右手邊。先把手洗乾淨，再去參拜。', 'On your right after the first torii. Clean your hands before you worship.', '第一の鳥居をくぐって右側です。手を清めてから参拝します。', '첫 번째 도리이를 지나 오른쪽에 있습니다. 손을 씻고 참배합니다.']},
     {id: 'rest', at: [80, 84, 17.3], from: [6, 20, 34], to: [74, 84, 7], link: '/worlds/ad/?zone=A', go: ['走進餐廳 3D', 'Walk in · 3D', '中へ入る · 3D', '안으로 · 3D'],
       n: ['圓弧親子餐廳', 'The curved restaurant', 'アーチ屋根の親子レストラン', '아치 지붕 가족 레스토랑'], d: ['鯨魚的身體。一道連續的圓弧屋頂蓋住整座餐廳，上面是太陽能板，底下是玻璃大廳。', 'The body of the whale. One continuous curved roof with solar panels covers the glass hall.', 'クジラの胴体です。太陽光パネルを載せた連続するアーチ屋根が、ガラスのホールを覆います。', '고래의 몸통입니다. 태양광 패널을 얹은 하나의 아치 지붕이 유리 홀을 덮습니다.']},
-    {id: 'tail', at: [143, 82, 24], from: [92, 24, 13], to: [141, 82, 17.5], link: SITE, go: ['動力鯨尾網站', 'Kinetic tail site', '動くクジラの尾のサイト', '움직이는 꼬리 사이트'],
-      n: ['鯨尾', 'The tail', 'クジラの尾', '고래 꼬리'], d: ['立在餐廳最後面。下段和尾鰭兩處關節會動，踩腳踏車和盪鞦韆的人讓它搖擺、發光。高約 34 公尺、寬約 48 公尺，示意，尺寸待確認。', 'It stands past the far end of the restaurant. The stem and the flukes bend at two joints. People on bicycles and a swing make it sway and glow. About 34 m high and 48 m wide. A concept, size to be confirmed.', 'レストランの一番奥に立ちます。下部と尾びれの二つの関節が動き、自転車とブランコの人の力で揺れて光ります。高さ約34m、幅約48m。概念図で、寸法は未確定です。', '레스토랑 맨 끝에 섭니다. 아래쪽과 꼬리지느러미의 두 관절이 움직이고, 자전거와 그네를 타는 사람의 힘으로 흔들리며 빛납니다. 높이 약 34m, 폭 약 48m. 개념안이며 치수는 확인이 필요합니다.']}];
+    {id: 'tail', at: TAIL.world(TAIL.b[0], 0, 12.6), from: [157.5, 57.5, 2.6], to: [137.4, 77.2, 10.6], link: SITE, go: ['動力鯨尾網站', 'Kinetic tail site', '動くクジラの尾のサイト', '움직이는 꼬리 사이트'], also: OWN && {link: OWN, go: ['鯨尾人力互動', 'How people move the tail', '人が動かす尾びれ', '사람이 움직이는 꼬리']},
+      n: ['鯨尾', 'The tail', 'クジラの尾', '고래 꼬리'], d: ['立在餐廳最後面的編織鯨尾，兩處關節一前一後慢慢擺動。前面三台半躺單車，後面一座鞦韆，踩得越多，擺得越大、越亮。人力夠點燈，推不動這麼大的尾巴，所以靠配重省力、外電補力。寬 ' + SPAN + ' 公尺、高約 ' + TAIL.high + ' 公尺，擺動時最高約 ' + TAIL.top + ' 公尺。概念設計，結構待技師核算。', 'A woven tail past the far end of the restaurant. Its two joints sway slowly, one after the other. Three recumbent bicycles in front and a swing behind: the more people pedal, the wider it sways and the brighter it glows. People make enough power for the lights. Counterweights and mains power move the tail. ' + SPAN + ' m wide, about ' + TAIL.high + ' m high at rest and ' + TAIL.top + ' m at the top of its sway. Concept design: an engineer still has to check the structure.', 'レストランの一番奥に立つ、編み目のクジラの尾です。二つの関節が順にゆっくり揺れます。前に寝そべって乗る自転車が三台、後ろにブランコ。こぐほど大きく揺れ、明るく光ります。人の力で明かりをともし、尾は重りと外部電力で動かします。幅' + SPAN + 'm、高さ約' + TAIL.high + 'm、揺れたときは最高で約' + TAIL.top + 'm。構想段階で、構造は技術者の検討が必要です。', '레스토랑 맨 끝에 서는, 엮어 만든 고래 꼬리입니다. 두 관절이 차례로 천천히 흔들립니다. 앞에는 누워 타는 자전거 세 대, 뒤에는 그네가 있고, 많이 밟을수록 더 크게 흔들리고 밝게 빛납니다. 사람의 힘으로 불을 켜고, 꼬리는 균형추와 외부 전력으로 움직입니다. 폭 ' + SPAN + 'm, 높이 약 ' + TAIL.high + 'm, 흔들릴 때 최고 약 ' + TAIL.top + 'm. 개념 설계이며 구조는 기술사 검토가 필요합니다.']}];
   const WORDS = [['鯨魚導覽', '關閉', '飛到這裡', '整座園區是一隻鯨魚，點圓點看說明'], ['The whale', 'Close', 'Fly here', 'The whole park is one whale. Tap a dot'], ['クジラの案内', '閉じる', 'ここへ飛ぶ', '園全体が一頭のクジラです。点をタップ'], ['고래 안내', '닫기', '이곳으로', '공원 전체가 한 마리 고래입니다. 점을 누르세요']];
 
   /* ---- the 18 stops use the park's model, and the tail gets a stop of its own ---- */
@@ -217,7 +217,7 @@
     const k = stops.findIndex(s => s.t === 51);
     if (k > 0) {
       for (let i = k + 1; i < stops.length; i++) stops[i].t += 7;
-      Object.assign(stops[k], {t: 54, eye: [104, 20, 24], aim: [140, 82, 16], fov: 58, hidden: false, label: ['鯨尾｜會動、會發光', 'The tail · It moves and glows', 'クジラの尾・動いて光る', '고래 꼬리 · 움직이고 빛납니다'][n], desc: PLACES[6].d[n]});
+      Object.assign(stops[k], {t: 54, eye: [152.5, 50, 2.8], aim: [137.3, 76, 11.4], fov: 90, hidden: false, label: ['鯨尾｜人力互動', 'The tail · Moved with people', 'クジラの尾・人と動く', '고래 꼬리 · 사람과 함께'][n], desc: PLACES[6].d[n]});
       Object.assign(stops[k + 1], {eye: [70, -40, 60], aim: [-3, 30, 2]});
     }
     say(96, ['F  神社', 'F  Shrine', 'F  神社', 'F  신사'], PLACES[2].d, [33, 59, 9], [13.5, 73, 3]); say(100, ['G  第二座鳥居', 'G  Second torii', 'G  第二の鳥居', 'G  두 번째 도리이'], PLACES[1].d, [-25, 52, 10], [-3, 73, 3]);
@@ -228,8 +228,8 @@
     const {groups, stops} = data; if (!groups.some(g => g.zone === 'G')) for (const g of await park()) if (/^[E-J]$/.test(g.zone || '')) groups.push(g);
     /* the camera stands further off, so that the whole tail is in the picture: x, y, z, heading, tilt, angle of view */
     const at = (t, vec, label, desc) => {const s = stops.find(q => q.t === t); if (s && s.vec) {Object.assign(s, {vec, eye: vec.slice(0, 3), fov: vec[5]}); if (label) Object.assign(s, {label, desc});}};
-    at(112, [90, 16, 15, 412.3, 2, 66], '鯨尾  /  餐廳後方', '動力鯨尾獨立立在餐廳東端，不接屋頂。兩處關節會動，尺寸待確認。'); at(115, [110, 20, 17, 423.5, 2, 68]);
-    at(232, [108, 142, 32, 298.8, -9, 68], '鯨尾  /  夜間主景', '踩腳踏車和盪鞦韆的人讓鯨尾搖擺、發光。亮度與能耗待工程評估。'); at(236, [186, 116, 18, 217, 0, 68]); at(240, [198, 84, 20, 182, -1.5, 64]);
+    at(112, [129, 35, 7, 440, 7, 70], '鯨尾  /  餐廳後方', '編織鯨尾獨立立在餐廳東端，不接屋頂。三台單車和一座鞦韆讓它擺動、發光。概念設計，結構待技師核算。'); at(115, [149, 45, 5, 469, 9, 78]);
+    at(232, [114, 120, 21, 295, -12, 64], '鯨尾  /  夜間主景', '踩得越多，鯨尾擺得越大、越亮。人力點燈，靠配重省力、外電補力。亮度與能耗待工程評估。'); at(236, [161, 101, 13, 224, 0, 76]); at(240, [162, 84, 11, 197, 1, 86]);
     for (let i = 1; i < stops.length - 1; i++) if (stops[i].vec && (Math.abs(stops[i].t - 114) < 9 || stops[i].t > 227)) stops[i].tangent = stops[i].vec.map((_, k) => (stops[i + 1].vec[k] - stops[i - 1].vec[k]) / (stops[i + 1].t - stops[i - 1].t));
   }
 
@@ -239,7 +239,7 @@
   function pose(part, lit) {
     if (!part) return [0, 0, 0, 0];
     if (!lit) return [0, 0, 0, part]; if (calm.matches) return [0, 0, 3, part];
-    const t = performance.now() / 1000 % 1000, push = .76 + .24 * Math.sin(t * TAU8 / 9), w = t * TAU8;
+    const t = performance.now() / 1000 % 1000 + .001, push = .76 + .24 * Math.sin(t * TAU8 / 9), w = t * TAU8;
     return part === 6 ? [28 * RAD * push * Math.sin(3 * w), 0, t, 6] : [7 * RAD * push * Math.sin(w), 16 * RAD * push * Math.sin(w - 75 * RAD), t, part];
   }
   const num = (v, n = 4) => {const t = v.toFixed(n); return t;}, [A0, B0] = [TAIL.a, TAIL.b].map(([u, z]) => TAIL.world(u, 0, z)), vec = a => 'vec3(' + a.map(v => num(v, 3)).join(',') + ')';
@@ -304,7 +304,7 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;touc
   const TAILICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-5-.6-7.600-1.600-10C7.500 11 4 9 2.500 4.500 6 4 10 5.500 12 9c2-3.500 6-5 9.500-4.500C20 9 16.500 11 13.600 11 12.600 13.400 12 16 12 21z"/></svg>';
   function notes(canvas) {
     const host = document.createElement('div'); host.id = 'kh-places'; host.translate = false; root = host.attachShadow({mode: 'open'});
-    root.innerHTML = '<style>' + CSS + '</style><div class="all"><button class="key glass" aria-pressed="false">' + TAILICON + '<span></span></button>' + PLACES.map((p, i) => '<button class="dot" data-i="' + i + '"><i></i><b>' + (i + 1) + '</b></button>').join('') + '<section class="card" hidden aria-live="polite"><button class="x">×</button><h3></h3><p></p><div class="row"><button class="fly glass"></button><a class="more glass"></a></div></section></div>';
+    root.innerHTML = '<style>' + CSS + '</style><div class="all"><button class="key glass" aria-pressed="false">' + TAILICON + '<span></span></button>' + PLACES.map((p, i) => '<button class="dot" data-i="' + i + '"><i></i><b>' + (i + 1) + '</b></button>').join('') + '<section class="card" hidden aria-live="polite"><button class="x">×</button><h3></h3><p></p><div class="row"><button class="fly glass"></button><a class="more glass"></a><a class="also glass"></a></div></section></div>';
     (canvas.closest('#stage') || document.body).append(host); note = root.querySelector('.card');
     const all = root.querySelector('.all'), key = root.querySelector('.key');
     key.onclick = () => {open = !open; all.classList.toggle('on', open); key.setAttribute('aria-pressed', open); if (!open) tell(null); words(); place();};
@@ -327,7 +327,7 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;touc
   function tell(i) {
     shown = i; note.hidden = i === null; root.querySelectorAll('.dot').forEach((d, n) => d.setAttribute('aria-pressed', n === i)); if (i === null) return;
     const p = PLACES[i], n = li(), more = note.querySelector('.more'); note.querySelector('h3').textContent = p.n[n]; note.querySelector('p').textContent = p.d[n];
-    more.textContent = p.go[n]; more.href = p.link; note.querySelector('.fly').hidden = !fly.can(); note.querySelector('.fly').style.display = fly.can() ? '' : 'none';
+    more.textContent = p.go[n]; more.href = p.link; const also = note.querySelector('.also'); also.style.display = p.also ? '' : 'none'; if (p.also) {also.textContent = p.also.go[n]; also.href = p.also.link;} note.querySelector('.fly').hidden = !fly.can(); note.querySelector('.fly').style.display = fly.can() ? '' : 'none';
   }
   const api = () => window.kunhai;
   function fly(id) {const p = PLACES.find(q => q.id === id); if (p && fly.can()) {if (window.khCam && !calm.matches) window.khCam.dissolve(document.getElementById('scene'), 620); api().inspect(p.from, p.to);}}
@@ -384,7 +384,7 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;touc
     if (!A) return;
     const say = (i, title, text) => [A, A.i18n.en, A.i18n.ja, A.i18n.ko].forEach((t, n) => {if (t && t.views && t.views[i]) Object.assign(t.views[i], {title: title[n], text: text[n]});});
     say(6, ['從鯨頭到鯨尾', 'From head to tail', 'クジラの頭から尾まで', '고래 머리에서 꼬리까지'], ['湖是鯨頭，接著是兩座鳥居和神社，再來是餐廳，最後是鯨尾。本頁只畫 A 到 D 區，鳥居和神社請到全園漫遊看。北側為十二佃路。', 'The lake is the head. Then come the two torii and the shrine, the restaurant and the tail. This page draws zones A to D only: see the torii and the shrine in the park walk. Shierdian Road lies to the north.', '湖が頭、次に二つの鳥居と神社、レストラン、最後が尾です。このページは A〜D 区画だけを描きます。鳥居と神社は園内散策で見られます。北は十二佃路です。', '호수가 머리이고, 두 도리이와 신사, 레스토랑, 꼬리 순서입니다. 이 페이지는 A~D 구역만 그립니다. 도리이와 신사는 공원 산책에서 볼 수 있습니다. 북쪽은 십이전로입니다.']);
-    say(7, PLACES[6].n, PLACES[6].d); Object.assign(A.views[7], {eye: [90, 20, 13], aim: [140, 82, 17], lens: 27});
+    say(7, PLACES[6].n, PLACES[6].d); Object.assign(A.views[7], {eye: [152.5, 50, 2.8], aim: [137.3, 76, 11.4], lens: 18});
     say(8, ['水岸', 'Waterfront', '水辺', '물가'], ['從池岸望向餐廳。兩座鳥居和神社就在這一段，本頁沒有畫，請到全園漫遊看。', 'From the shore towards the restaurant. The two torii and the shrine stand here. This page does not draw them: see the park walk.', '池の岸からレストランを望みます。二つの鳥居と神社はこの間にありますが、このページには描いていません。園内散策で見られます。', '못가에서 레스토랑을 바라봅니다. 두 도리이와 신사가 이 사이에 있지만 이 페이지에는 그리지 않았습니다. 공원 산책에서 볼 수 있습니다.']);
   }
 
@@ -395,6 +395,6 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;touc
     const wait = setInterval(() => {if (api() && api().ready) {clearInterval(wait); notes(canvas); if (want) {fly(want); root.querySelector('.key').click(); const i = PLACES.findIndex(p => p.id === want); if (i >= 0) tell(i);} if (api().refresh) api().refresh();} else if (++n > 600) clearInterval(wait);}, 200);
   }
 
-  window.khWhale = {TAIL, PLACES, SITE, tail, into, parts, park, tour, whole, pose, seen, bytes, draws: f => {draw = f;}, li};
+  window.khWhale = {TAIL, GROUND: {plaza: PLAZA, ring: RING, bikes: BIKES, swing: SWING}, PLACES, SITE, OWN, tail, into, parts, park, tour, whole, pose, seen, bytes, draws: f => {draw = f;}, li};
   if (AD.test(location.pathname) && typeof window.makeRenderer === 'function') zones(); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();

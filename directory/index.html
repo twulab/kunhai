@@ -2,10 +2,22 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>鯤海遊憩生態教育園區</title><link rel="icon" href="data:,"><meta name="description" content="北冥有魚，其名為鯤。 出自《莊子・逍遙遊》 從海洋啟航，以生態與探索教育開啟孩子的無限想像。"><meta property="og:title" content="鯤海遊憩生態教育園區"><meta property="og:description" content="北冥有魚，其名為鯤。 出自《莊子・逍遙遊》 從海洋啟航，以生態與探索教育開啟孩子的無限想像。"><meta property="og:url" content="https://kunhai.pages.dev/directory/"><meta property="og:type" content="website"><link rel="canonical" href="https://kunhai.pages.dev/directory/"><meta property="og:image" content="https://kunhai.pages.dev/og-kunhai.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image">
 <style>html,body{height:100%;margin:0;background:#eef8fb;color:#0e3b44}main{min-height:100%;display:grid;place-content:center;justify-items:center;gap:14px;font:20px system-ui}b{letter-spacing:.4em}progress{width:min(260px,70vw);height:6px;accent-color:#2aa79a}</style></head>
+<<<<<<< HEAD
 <body><template id="patch"><script>/* the confirmed layout and the exploded view, first among the drawings */(() => {
 const h = [...document.querySelectorAll('#chapters>h2')][1]; if (!h) return; const [a, b] = ['/whale/', '/bim/'].map(u => {const e = document.createElement('a'); e.href = u; e.translate = false; return e;});
 const T = {'zh-Hant': ['鯨魚構圖', '湖到鯨尾，七個地方'], en: ['One whale', 'From lake to tail, seven places'], ja: ['クジラの構図', '湖から尾びれまで七か所'], ko: ['고래 구도', '호수에서 꼬리까지 일곱 곳']}, B = {'zh-Hant': ['爆炸圖與 BIM', '把餐廳、神社和鯨尾拆開，點構件看資料'], en: ['Exploded view, BIM', 'Take the buildings apart, tap a part for its data'], ja: ['分解図と BIM', 'レストラン・神社・尾を分解し、部材の情報を見る'], ko: ['분해도와 BIM', '식당·신사·꼬리를 분해하고 부재 정보를 봅니다']};
 const say = () => [[a, T, '/whale/'], [b, B, '/bim/']].forEach(([a, T, u]) => {const t = T[document.documentElement.lang] || T['zh-Hant']; a.href = u + '?lang=' + document.documentElement.lang; a.innerHTML = '<i translate="no">00</i><span><b>' + t[0] + '</b><small>' + t[1] + '</small></span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';});
 say(); h.after(a, b); document.addEventListener('kunhai-language', say);
+=======
+<body><template id="patch"><script>/* the confirmed layout, first among the drawings; the page about the tail people move, beside the kinetic tail */(() => {
+const h = [...document.querySelectorAll('#chapters>h2')][1]; if (!h) return; const a = document.createElement('a'); a.href = '/whale/'; a.translate = false;
+const T = {'zh-Hant': ['鯨魚構圖', '湖到鯨尾，七個地方'], en: ['One whale', 'From lake to tail, seven places'], ja: ['クジラの構図', '湖から尾びれまで七か所'], ko: ['고래 구도', '호수에서 꼬리까지 일곱 곳']};
+const say = () => {const t = T[document.documentElement.lang] || T['zh-Hant']; a.href = '/whale/?lang=' + document.documentElement.lang; a.innerHTML = '<i translate="no">00</i><span><b>' + t[0] + '</b><small>' + t[1] + '</small></span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';};
+say(); h.after(a); document.addEventListener('kunhai-language', say);
+const k = document.getElementById('r2-kinetic-tail'); if (!k) return; const b = k.cloneNode(true); b.id = 'r2-whale-tail'; b.translate = false;
+const U = {'zh-Hant': ['鯨尾人力互動 ↗', '概念設計 · 另開分頁'], en: ['The tail people move ↗', 'Concept design · Opens in a new tab'], ja: ['人が動かす尾びれ ↗', '構想 · 新しいタブで開きます'], ko: ['사람이 움직이는 꼬리 ↗', '개념 설계 · 새 탭에서 열림']};
+const tell = () => {const l = document.documentElement.lang, t = U[l] || U['zh-Hant']; b.href = 'https://kunhai-whale-tail.pages.dev/?lang=' + l; b.querySelector('b').textContent = t[0]; b.querySelector('small').textContent = t[1];};
+tell(); k.before(b); document.addEventListener('kunhai-language', tell);
+>>>>>>> origin/review-v2
 })();</script></template><script data-page="stage.html?v=300" src="/stage.js"></script><noscript><a href="stage.html">KUNHAI</a></noscript>
 </body></html>

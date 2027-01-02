@@ -1,5 +1,5 @@
 /* KUNHAI labels on pictures that are not the current design. One family everywhere: clear glass, rounded, a thin red frame, lower left corner of the picture.
-   Three shapes, always with their words:  rounded rectangle = an earlier picture (or an architect's original);  circle = something is missing;  diamond = to be confirmed.
+   Three shapes, always with their words:  rounded rectangle = an earlier picture (or an architect's original);  circle = something is missing;  diamond = a concept: an engineer still has to check it.
    Every label is a link to /whale/, which shows what that place looks like now and leads back. Rules: RULES.md section 7. List of pictures: DRAWINGS.md.
    To mark a picture add its address to PICTURES, to mark a whole page add it to PAGES. Every page loads this file (stage.js puts it in). */
 (() => {
@@ -10,7 +10,7 @@ const WORDS = {
   was: ['過程圖，以新構圖為準', 'Earlier picture. See it now', '過程の図。現在の姿へ', '과정 그림. 현재 모습 보기'],
   raw: ['原始圖，以新構圖為準', 'Original drawing. Current layout', '原図。現在の配置へ', '원본 도면. 현재 배치 보기'],
   gap: ['缺圖<br>待補', 'To be<br>added', '図は<br>準備中', '그림<br>준비 중'],
-  ask: ['待<br>確認', 'To<br>check', '要<br>確認', '확인<br>필요']
+  ask: ['概念<br>設計', 'Early<br>design', '構想<br>段階', '개념<br>설계']
 };
 /* address of the picture or film: [kind, place on /whale/] */
 const PICTURES = {

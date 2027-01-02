@@ -1,6 +1,6 @@
 /* node models/export.mjs [folder] [--plants]   writes the site's own 3D models as .glb files with layers that have names.
    Source: /park/mesh-*.bin (the meshes of 全園漫遊) + whale.js (first torii, kinetic tail). Nothing is measured here: see WHALE.md.
-   Every node is one layer: name "鯨尾｜兩片尾鰭格柵（關節 B）", extras {id:"T/flukes", zone:"T", en:"..."}. The root node turns the site's axes
+   Every node is one layer: name "鯨尾｜尾翼（關節 B）", extras {id:"T/flukes", zone:"T", en:"..."}. The root node turns the site's axes
    (x east, y north, z up, metres) into glTF's. Inside the layers the numbers are site coordinates, so files fit together without moving anything. */
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import {fileURLToPath} from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), out = process.argv[2] || path.join(root, 'models');
@@ -40,7 +40,7 @@ function write(file, list, plants) {
     }
     if (!prims.length) continue; g.meshes.push({name: p.name, primitives: prims}); g.nodes[0].children.push(g.nodes.length); g.nodes.push({name: p.name, mesh: g.meshes.length - 1, extras: {id: p.id, zone: p.zone, en: p.en}});
   }
-  if (list.some(p => p.zone === 'T')) g.nodes[0].extras = {joints: {A: [khWhale.TAIL.at[0] + .5, khWhale.TAIL.at[1], khWhale.TAIL.a + .2], B: [khWhale.TAIL.at[0] + .5, khWhale.TAIL.at[1], khWhale.TAIL.b + .2], axis: [0, 1, 0]}};
+  if (list.some(p => p.zone === 'T')) {const T = khWhale.TAIL, k = T.span / 24, w = T.turn, at = ([x, z]) => [T.at[0] + x * k * Math.cos(w), T.at[1] + x * k * Math.sin(w), z * k]; g.nodes[0].extras = {width: T.span, joints: {A: at(T.a), B: at(T.b), axis: [-Math.sin(w), Math.cos(w), 0]}};}
   g.buffers.push({byteLength: size}); let json = Buffer.from(JSON.stringify(g)); json = Buffer.concat([json, Buffer.alloc((4 - json.length % 4) % 4, 32)]);
   const head = Buffer.alloc(20), mid = Buffer.alloc(8); head.write('glTF'); head.writeUInt32LE(2, 4); head.writeUInt32LE(28 + json.length + size, 8); head.writeUInt32LE(json.length, 12); head.writeUInt32LE(0x4E4F534A, 16); mid.writeUInt32LE(size, 0); mid.writeUInt32LE(0x004E4942, 4);
   fs.mkdirSync(out, {recursive: true}); fs.writeFileSync(path.join(out, file), Buffer.concat([head, json, mid, ...bin])); console.log(file.padEnd(18), ((28 + json.length + size) / 1e6).toFixed(1) + ' MB', g.nodes.length - 1 + ' layers');
