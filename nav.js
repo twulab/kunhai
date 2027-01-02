@@ -19,7 +19,7 @@ const W = [['返回', '首頁', '前進', '你在首頁', '頁面導覽', '網�
 const mast = '#mast>a,#mast>strong', walk = {css: 'body>header{top:0!important}#choices{top:calc(var(--kh-head,60px) + 5px)!important}', tall: h => ({'--kh-head': h})}, SITE = window.khSite || {home: '/', directory: '/directory/', pages: {
   '/': {n: ['首頁', 'Home', 'ホーム', '홈']},
   '/directory/': {n: ['網站目錄', 'Directory', 'サイト一覧', '사이트 목록'], hide: mast + ',#mast .shortcuts a[href^="/?"],#mast .shortcuts a[href="/"]'},
-  '/downloads/': {n: ['圖面下載', 'Downloads', '図面ダウンロード', '도면 다운로드'], hide: mast + ',#mast a[href^="/directory/"]'},
+  '/downloads/': {n: ['圖面下載', 'Downloads', '図面ダウンロード', '도면 다운로드'], hide: mast + ',#mast a[href^="/directory/"],.closing a[href^="/?"],.closing a[href="/"]'},
   '/review/': {n: ['互動圖面', 'Drawings', '図面', '도면'], hide: 'body>header>a,body>header>strong,.bridge a[href^="/directory/"]', step: 'hash'},
   '/review/spatial-review/': {n: ['6DoF 空間審查', '6DoF spatial review', '6DoF 空間レビュー', '6DoF 공간 검토'], hide: 'header .brand,header label.lang', lang: '#language'},
   '/review/earth-zoom/': {n: ['地球定位', 'Earth to site', '地球から敷地へ', '지구에서 부지로'], hide: '#return,header .word'},
@@ -33,9 +33,9 @@ const mast = '#mast>a,#mast>strong', walk = {css: 'body>header{top:0!important}#
   '/meeting/v3/': {n: ['材質審閱', 'Material review', '素材レビュー', '재질 검토'], hide: 'header .brand,header .product,header .return', one: 1},
   '/whale/': {n: ['鯨魚構圖', 'One whale', 'クジラの構図', '고래 구도']},
   '/visit-flow/': {n: ['入園與餐飲', 'Access and dining', '入園と食事', '입장과 식사'], hide: 'header strong,#back', lang: '#lang'},
-  '/park/': {n: ['全園漫遊', 'Park walk', '園内散策', '공원 산책'], hide: '#logo,#escape', ...walk},
+  '/park/': {n: ['全園漫遊', 'Park walk', '園内散策', '공원 산책'], hide: '#logo,#escape,#front', ...walk},
   '/park/lake/': {n: ['環池步道與光電', 'Lake walk and solar', '湖畔の歩道と太陽光', '호숫길과 태양광'], hide: '#returnPark'},
-  '/park/lake/site/': {n: ['環池 3D', 'Lake in 3D', '湖畔 3D', '호숫가 3D'], hide: '#logo', ...walk},
+  '/park/lake/site/': {n: ['環池 3D', 'Lake in 3D', '湖畔 3D', '호숫가 3D'], hide: '#logo,#escape,#front', ...walk},
   '/tour/': {n: ['18 站導覽', '18-stop tour', '18 地点ツアー', '18개 지점 투어'], hide: '#tourBack,#tourLinks a[href="/"],#tourLinks a[href^="/?"],#tourLinks a[href^="/directory/"]', lang: '#locale'},
   '/voyage/': {n: ['水岸長鏡頭', 'Waterfront film', '水辺の長回し', '수변 롱테이크'], hide: '#return,#home,body>header>b', one: 1},
   '/voyage/flight/': {n: ['飛行長鏡頭', 'Flight film', '飛行の長回し', '비행 롱테이크'], hide: '#movieBack', one: 1},
@@ -72,6 +72,7 @@ const inner = `:host{all:initial;position:fixed!important;z-index:80;inset:0 0 a
 :host([data-light]){--kh-glass:linear-gradient(155deg,#1b7c97d9,#0b536cc9 46%,#15718ad1);--kh-edge:#ffffffb3;--kh-blur:blur(9px) saturate(1.4);--kh-shade:inset 0 1px 1px #ffffffb8,inset 0 -12px 18px -12px #c9fbff80,0 5px 16px #0a3d5038}
 :host([data-light]) .name{color:#063b4d;text-shadow:0 0 10px #fff,0 0 3px #fff}:host([data-light]) .bar:before{background:#f4fbfce0;border-color:#0a4c6329}:host([data-light]) :focus-visible{outline-color:#063b4d}
 @media(hover:hover){.dir:hover{background:linear-gradient(155deg,#ffffff6b,#ffffff2b 46%,#ffffff42)}:host([data-light]) .dir:hover{background:#0b6480}}
+:host([data-light]) .dir[aria-current]{background:#063b4d}
 @media(max-width:600px){:host{--b:60px;--e:18px}.bar{gap:7px}.name{margin:0 auto;font-size:16px;letter-spacing:.02em;text-align:center;white-space:normal;max-height:2.5em}}
 @media(orientation:landscape) and (max-height:540px){:host{--b:56px;--s:42px;--e:16px}.bar{gap:8px}.kh-nav button{width:40px;height:40px}.name{font-size:16px;letter-spacing:.02em}}
 @media print{:host{display:none!important}}`;
@@ -159,7 +160,7 @@ function language() {
   if (menu || P.one) return;
   let m = P.lang ? d.querySelector(P.lang) : d.querySelector('#kh-language select'), old = m?.closest('#kh-language');
   if (!m && !P.lang && !d.querySelector('script[src*="i18n.js"]')) {       // pages that read ?lang= but have no menu of their own in the bar
-    m = d.createElement('select'); m.innerHTML = ['繁中', 'English', '日本語', '한국어'].map((t, i) => `<option value="${L[i]}">${t}</option>`).join(''); m.value = L[li()];
+    m = d.createElement('select'); m.autocomplete = 'off'; m.innerHTML = ['繁中', 'English', '日本語', '한국어'].map((t, i) => `<option value="${L[i]}">${t}</option>`).join(''); m.value = L[li()];
     m.onchange = () => {said.put(m.value); location.replace(with_(m.value));};
   }
   if (!m) return;
