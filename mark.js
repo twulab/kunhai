@@ -16,8 +16,9 @@ const WORDS = {
 const PICTURES = {
   '/review/tail-side.png': ['was', 'tail'], '/worlds/ad/A-shore.webp': ['was', 'tail'],
   '/park/water.webp': ['gap', 'gate1'], '/park/water-full.webp': ['gap', 'gate1'], '/park/sunset.webp': ['gap', 'gate1'], '/park/sunset-full.webp': ['gap', 'gate1'], '/tour/lens.webp': ['gap', 'gate1'],
-  '/voyage/waterfront.mp4': ['was', 'tail'], '/park/shore.mp4': ['gap', 'gate1'], '/review/restaurant-model/restaurant_A.png': ['was', 'rest'], '/ar/7309.png': ['was', 'tail']
+  '/tour/old_aerial.webp': ['was', ''], '/tour/old_gallery.webp': ['was', 'rest'], '/tour/18-stops.mp4': ['was', ''], '/tour/travelling.mp4': ['was', ''], '/voyage/waterfront.mp4': ['was', 'tail'], '/voyage/cover.jpg': ['gap', 'tail'], '/park/shore.mp4': ['gap', 'gate1'], '/review/restaurant-model/restaurant_A.png': ['was', 'rest'], '/ar/7309.png': ['was', 'tail']
 };
+const FILMS = {'/park/': '/park/shore.mp4', '/park/lake/site/': '/park/shore.mp4', '/tour/': '/tour/18-stops.mp4'};   // films these pages load by themselves (blob:)
 /* whole pages: [kind, place, where it stands, 'after' that element or 'fixed' in the corner] */
 const PAGES = {
   '/legacy/': ['was', '', 'body', 'fixed'], '/downloads/': ['raw', '', 'main .preface', 'after'], '/review/issues/v2-001/': ['raw', 'rest', 'main h1', 'after'], '/review/': ['raw', '', '#spatial-bar', 'after']
@@ -51,7 +52,7 @@ function put(e, a) {                                             // measured, so
 }
 function look() {
   for (const e of d.querySelectorAll('img,video')) {
-    const m = find(e.currentSrc || e.src || e.dataset.src || '') || (e.tagName === 'VIDEO' && e.src.startsWith('blob:') && /^\/park\//.test(location.pathname) ? PICTURES['/park/shore.mp4'] : null), t = on.get(e);
+    const m = find(e.currentSrc || e.src || e.dataset.src || e.poster || '') || (e.tagName === 'VIDEO' && e.src.startsWith('blob:') && PICTURES[FILMS[location.pathname.replace(/index\.html$/, '')]]), t = on.get(e);
     if (t && (!m || t.key !== m[0] + m[1])) {t.a.remove(); on.delete(e);}
     if (m && !on.has(e)) {
       const a = label(m[0], m[1]); let after = e.closest('picture') || e; const outer = e.closest('a,button'); if (outer) after = outer;
