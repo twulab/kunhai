@@ -60,7 +60,8 @@ const buttons = `.kh-nav{display:flex;flex:none;padding:2px;border:1px solid var
 .kh-tip{position:relative}@media(hover:hover){.kh-nav button:hover:not([aria-disabled=true]){background:#ffffff33}}
 :is(.kh-nav button,.kh-tip):after{content:attr(aria-label);position:absolute;z-index:5;top:calc(100% + 9px);left:50%;translate:-50% -3px;padding:5px 12px;border-radius:999px;font:500 14px/1.4 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em;white-space:nowrap;color:#fff;background:#032a3ceb;border:1px solid #ffffff40;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s .25s,translate .2s .25s}
 .kh-nav button:first-child:after{left:0;translate:0 -3px}.kh-tip.end:after{left:auto;right:0;translate:0 -3px}.kh-tip.up:after{top:auto;bottom:calc(100% + 9px)}
-:is(.kh-nav button,.kh-tip):focus-visible:after{opacity:1;visibility:visible}@media(hover:hover){:is(.kh-nav button,.kh-tip):hover:after{opacity:1;visibility:visible}}`;
+:is(.kh-nav button,.kh-tip):focus-visible:after{opacity:1;visibility:visible}@media(hover:hover){:is(.kh-nav button,.kh-tip):hover:after{opacity:1;visibility:visible}}
+@media(max-width:600px) and (orientation:portrait){.kh-nav button{width:40px;height:40px}.kh-nav button:before{content:"";position:absolute;inset:-4px -1px}.kh-nav svg{width:22px;height:22px}}`;
 const abc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 5.5h11M8 3v2.5M11 5.5C10 9.5 6.5 13 3 14.5M5 8.5c1 2.5 3.5 4.8 6 6M12.5 21 17 10l4.5 11M14 17.5h6'/%3E%3C/svg%3E")`;
 /* Only inside the frame: the page's own styles cannot reach in here, and these cannot leak out. */
 const inner = `:host{all:initial;position:fixed!important;z-index:80;inset:0 0 auto;display:block;pointer-events:none;--b:68px;--s:46px;--e:max(20px,min(calc(5vw/var(--kh-k,1)),96px));font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
@@ -74,7 +75,7 @@ const inner = `:host{all:initial;position:fixed!important;z-index:80;inset:0 0 a
 :host([data-light]) .name{color:#063b4d;text-shadow:0 0 10px #fff,0 0 3px #fff}:host([data-light]) .bar:before{background:#f4fbfce0;border-color:#0a4c6329}:host([data-light]) :focus-visible{outline-color:#063b4d}
 @media(hover:hover){.dir:hover{background:linear-gradient(155deg,#ffffff6b,#ffffff2b 46%,#ffffff42)}:host([data-light]) .dir:hover{background:#0b6480}}
 :host([data-light]) .dir[aria-current]{background:#063b4d}
-@media(max-width:600px){:host{--b:60px;--e:18px}.bar{gap:7px}.name{margin:0 auto;font-size:16px;letter-spacing:.02em;text-align:center;white-space:normal;max-height:2.5em}}
+@media(max-width:600px){:host{--b:60px;--s:42px;--e:18px}.bar{gap:7px}.name{margin:0 auto;font-size:16px;letter-spacing:.02em;text-align:center;white-space:normal;max-height:2.5em}}
 @media(orientation:landscape) and (max-height:540px){:host{--b:56px;--s:42px;--e:16px}.bar{gap:8px}.kh-nav button{width:40px;height:40px}.name{font-size:16px;letter-spacing:.02em}}
 @media print{:host{display:none!important}}`;
 const css = d.createElement('style');
