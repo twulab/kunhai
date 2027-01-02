@@ -4,16 +4,36 @@
       tail that bends at A and tips its flukes at B, and the first torii. The shrine and its wash basin are in the models already.
    2. It makes the seven places open their notes, in the 3D pages and on /whale/. Closed until someone taps.
    3. parts(): the same models as layers with names, for every page that needs them (exploded views, lists of parts). See models/README.md.
-   To change the tail, change TAIL: its size, its two joints, its curves. stage.js loads this file. See WHALE.md and HANDOFF.md. */
+   The tail is the one people move (design folder 2027-01-02, KH-T v1.0): a woven tail on two joints, three recumbent bicycles in front, a swing behind.
+   Its size is one number, SPAN. Everything of the tail follows it; the bicycles and the swing stay as they are. stage.js loads this file. See WHALE.md and HANDOFF.md. */
 (() => {
   'use strict';
   /* stage.js loads this twice: once to edit the page, once inside the page it writes, where every listener starts afresh. So there is no early return. */
   const SITE = 'https://kunhai-kinetic-tail.pages.dev/';
-  const TAIL = {
-    at: [141, 82], foot: 21, half: 24, a: 7.5, b: 19.6,                      // metres: where it stands, height of the stem, half its span, joints A and B
-    stem: s => ({x: 1.7 * Math.sin(Math.PI * s * .9), rx: 1.5 + 3 * (1 - s) ** 3 - .3 * s, ry: 1.9 + 2.6 * (1 - s) ** 3 + 2.8 * s ** 4}),
-    fluke: (u, v) => {const low = 19.6 + 16 * u - 8.5 * u ** 2.4, wide = (4 + 5.6 * Math.sin(Math.PI * u ** .62)) * (1 - u ** 2.6) ** .8; return [.53 + .9 * Math.sin(Math.PI * v) * (1 - .7 * u) + 4 * u * u, .5 + 19.5 * u + 2.8 * v * u * (1 - u), low + wide * v];}
+  const SPAN = 24;                                                             // metres from tip to tip: 24 or 28, the site takes no more. Waiting for TONY
+  const K = SPAN / 24, RAD = Math.PI / 180;                                    // all curves below are for 24 metres
+  const curve = (xs, ys) => {                                                  // smooth, without overshoot (pchip)
+    const h = xs.slice(1).map((x, i) => x - xs[i]), d = h.map((v, i) => (ys[i + 1] - ys[i]) / v), n = d.length;
+    const m = xs.map((_, i) => !i ? d[0] : i === n ? d[n - 1] : d[i - 1] * d[i] > 0 ? 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i]) : 0);
+    return x => {let i = 0; while (i < n - 1 && x > xs[i + 1]) i++; const s = (x - xs[i]) / h[i]; return (2 * s ** 3 - 3 * s * s + 1) * ys[i] + (s ** 3 - 2 * s * s + s) * h[i] * m[i] + (3 * s * s - 2 * s ** 3) * ys[i + 1] + (s ** 3 - s * s) * h[i] * m[i + 1];};
   };
+  const FRONT = curve([0, .1, .19, .32, .5, .7, .88, 1], [.55, .62, .85, 1.45, 2.55, 4.05, 5.8, 7.35]), REAR = curve([0, .07, .2, .4, .6, .8, 1], [4.25, 5.2, 6.05, 6.35, 6.45, 6.75, 7.35]);
+  const LEAN = curve([0, 5.4, 9.2, 12.4], [-1.6, -.55, .25, 1.35]), DEEP = curve([0, 2.2, 5.4, 9.2, 12.4], [2.8, 2.12, 1.66, .98, .74]), WIDE = curve([0, 2.2, 5.4, 9.2, 12.4], [3.35, 2.38, 1.74, 1.18, 1.22]);
+  const TAIL = {
+    at: [135.8, 78.7], span: SPAN, turn: -21.5 * RAD, rest: 52 * RAD,          // where it stands, which way it looks (east, a little south), how steep the flukes stand
+    a: [-.55, 5.4], b: [1.35, 12.4], high: Math.round(184 * K) / 10,           // joints A and B (forward, up, at 24 metres); height at rest
+    world(u, v, z) {const c = Math.cos(this.turn), s = Math.sin(this.turn); return [this.at[0] + K * (u * c - v * s), this.at[1] + K * (u * s + v * c), K * z];},
+    stem(t, z, k = 1) {return this.world(LEAN(z) + DEEP(z) * k * Math.cos(t), WIDE(z) * k * Math.sin(t), z);},
+    fluke(e, x, side = 0) {                                                    // e from tip to tip -1..1, x from the front edge to the rear edge, side: upper or lower net
+      const a = Math.abs(e), c = FRONT(a) + (REAR(a) - FRONT(a)) * x, n = .9 * a ** 3.2 - .55 * a ** 1.7 + .22 * Math.sin(Math.PI * x) + side * .34 * (1 - a) ** .7 * (4 * x * (1 - x)) ** .6;
+      return this.pitched(c, 12 * e, n);
+    },
+    pitched(c, v, n) {const f = this.rest; return this.world(this.b[0] + c * Math.cos(f) - n * Math.sin(f), v, this.b[1] + c * Math.sin(f) + n * Math.cos(f));}
+  };
+  /* the ground around it, in metres from the middle of its base */
+  const PLAZA = [[-8, 17.1], [17.7, 12.7], [13.8, -22.9], [-8, -22.2]], RING = [[-5.7, 0], [-5.5, -1.1], [-2.8, -12.6], [-2.5, -13], [2.7, -15], [3.5, -14.9], [3.9, -14.3], [12.7, 8], [12.7, 8.5], [12.5, 9], [7.1, 11.2], [6.3, 11.1], [-3.2, 4.6], [-4.1, 3.8], [-4.9, 2.9], [-5.2, 2.2], [-5.5, 1.3]];
+  const BIKES = [[12.05, -4.87, 158], [11.03, -8.62, 142], [9.11, -12.54, 126]], LATER = [6.43, -17.67, 110], SWING = [-4.2, 10.6, -90, 2.4];       // the swing stands half a metre further east than in the design: the restaurant's terrace reaches x 130.1
+  const inside = (x, y, grow = 1) => {x = (x - TAIL.at[0] - 3) / grow + 3; y = (y - TAIL.at[1] + 4) / grow - 4; return PLAZA.every((p, i) => {const q = PLAZA[(i + 1) % 4]; return (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]) <= 0;});};
   const GATE2 = -5.454, GATE1 = 25.5;                                          // x of the torii in the lake (in the models) and of the first one (added here)
 
   /* ---- shapes: triangles of 3 x 16 bytes, x y z and a colour ---- */
@@ -21,9 +41,18 @@
     const out = [], tri = (a, b, c, k) => {out.push([a, k], [b, k], [c, k]);}, sub = (a, b) => a.map((v, i) => v - b[i]), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => {const l = Math.hypot(...a) || 1; return a.map(v => v / l);};
     const P = {
       quad(a, b, c, e, k) {tri(a, b, c, k); tri(a, c, e, k);},
-      rod(a, b, r, k, n = 3) {
-        const d = unit(sub(b, a)), p = unit(cross(d, Math.abs(d[2]) > .9 ? [1, 0, 0] : [0, 0, 1])), q = cross(d, p), ring = (c, i) => {const t = i / n * 2 * Math.PI; return c.map((v, j) => v + r * (p[j] * Math.cos(t) + q[j] * Math.sin(t)));};
-        for (let i = 0; i < n; i++) P.quad(ring(a, i), ring(a, i + 1), ring(b, i + 1), ring(b, i), k);
+      rod(a, b, r, k, n = 3, r2 = r) {
+        const d = unit(sub(b, a)), p = unit(cross(d, Math.abs(d[2]) > .9 ? [1, 0, 0] : [0, 0, 1])), q = cross(d, p), ring = (c, i, r) => {const t = i / n * 2 * Math.PI; return c.map((v, j) => v + r * (p[j] * Math.cos(t) + q[j] * Math.sin(t)));};
+        for (let i = 0; i < n; i++) P.quad(ring(a, i, r), ring(a, i + 1, r), ring(b, i + 1, r2), ring(b, i, r2), k);
+      },
+      ball(c, r, k, n = 4, m = 2) {
+        const at = (i, j) => {const t = i / m * Math.PI, f = j / n * 2 * Math.PI; return [c[0] + r * Math.sin(t) * Math.cos(f), c[1] + r * Math.sin(t) * Math.sin(f), c[2] + r * Math.cos(t)];};
+        for (let j = 0; j < n; j++) {tri(at(0, 0), at(1, j), at(1, j + 1), k); for (let i = 1; i < m - 1; i++) P.quad(at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1), k); tri(at(m, 0), at(m - 1, j + 1), at(m - 1, j), k);}
+      },
+      leaf([x, y, z], w, h, t, k) {const c = w * Math.cos(t), s = w * Math.sin(t); tri([x - c, y - s, z], [x + c, y + s, z], [x + 4 * s, y - 4 * c, z + h], k);},
+      plate(list, z0, z1, k) {
+        for (let i = 2; i < list.length; i++) tri([...list[0], z1], [...list[i - 1], z1], [...list[i], z1], k);
+        for (let i = 0; i < list.length; i++) {const a = list[i], b = list[(i + 1) % list.length]; P.quad([...a, z0], [...b, z0], [...b, z1], [...a, z1], k);}
       },
       line(list, r, k, n) {for (let i = 1; i < list.length; i++) P.rod(list[i - 1], list[i], r, k, n);},
       box([x, y, z], [l, w, h], k) {
@@ -37,35 +66,73 @@
     return P;
   }
   function tail() {
-    const [X, Y] = TAIL.at, net = [166, 211, 219], edge = [243, 250, 249], gold = [246, 205, 122], skin = [124, 194, 206], post = [226, 196, 128];
-    const stem = (i, n, z) => {const s = z / TAIL.foot, q = TAIL.stem(s), t = i / n * 2 * Math.PI; return [X + q.x + q.rx * Math.cos(t), Y + q.ry * Math.sin(t), .2 + z];};
-    const fin = (side, u, v) => {const p = TAIL.fluke(u, v), k = TAIL.half / 20; return [X + p[0], Y + side * p[1] * k, .2 + p[2]];}, upto = (n, f) => Array.from({length: n + 1}, (_, i) => f(i / n));
-    const low = pen(), top = pen(), lowSkin = pen(), topSkin = pen(), base = pen(), deck = pen(), N = 26, R = 20;
-    for (let i = 0; i < N; i++) low.line(upto(R, t => stem(i, N, t * TAIL.foot)), .055, net);
-    for (let j = 1; j < R; j++) low.line(upto(N, t => stem(t * N, N, j / R * TAIL.foot)), .05, net);
-    low.line(upto(N, t => stem(t * N, N, TAIL.foot)), .15, edge); low.line(upto(N, t => stem(t * N, N, 0)), .18, edge);
-    low.line(upto(N, t => stem(t * N, N, TAIL.a)), .2, gold, 5); low.line(upto(N, t => stem(t * N, N, TAIL.b)), .2, gold, 5);
-    for (let i = 0; i < N; i++) for (let j = 0; j < R; j++) lowSkin.quad(stem(i, N, j / R * TAIL.foot), stem(i + 1, N, j / R * TAIL.foot), stem(i + 1, N, (j + 1) / R * TAIL.foot), stem(i, N, (j + 1) / R * TAIL.foot), skin);
-    for (const s of [-1, 1]) {
-      for (let j = 1; j < 12; j++) top.line(upto(26, u => fin(s, u * .985, j / 12)), .05, net);
-      for (let i = 1; i < 28; i++) top.line(upto(10, v => fin(s, i / 28 * .985, v)), i % 7 ? .045 : .09, net);
-      top.line(upto(28, u => fin(s, u, 0)), .17, edge, 4); top.line(upto(28, u => fin(s, u, 1)), .13, edge, 4); top.line(upto(8, v => fin(s, 0, v)), .13, edge, 4);
-      for (let i = 0; i < 24; i++) for (let j = 0; j < 8; j++) topSkin.quad(fin(s, i / 24, j / 8), fin(s, (i + 1) / 24, j / 8), fin(s, (i + 1) / 24, (j + 1) / 8), fin(s, i / 24, (j + 1) / 8), skin);
+    const [X, Y] = TAIL.at, TAU = 2 * Math.PI, net = [224, 231, 232], edge = [245, 248, 247], dot = [255, 255, 254], white = [238, 238, 233], grey = [124, 130, 135], dark = [44, 47, 51], red = [200, 32, 38], body = [206, 208, 207], legs = [92, 98, 106];
+    const upto = (n, f) => Array.from({length: n + 1}, (_, i) => f(i / n)), W = (u, v, z) => TAIL.world(u, v, z), G = .14;                // G: top of the plaza
+    const stem = pen(), fins = pen(), mast = pen(), fork = pen(), weight1 = pen(), weight2 = pen(), base = pen(), people = pen(), swing = pen(), light = pen(), floor = pen(), green = pen();
+    /* the woven stem: a fixed part, a moving part above joint A, a flexible sleeve at joint B */
+    const weave = (p, at, n, rows, r0) => {
+      for (const f of [-1, 1]) for (let i = 0; i < n; i++) for (let j = 0; j < rows; j++) {const q = t => at(TAU * (i + f * (j + t) / 2) / n, (j + t) / rows), m = q(.5); p.rod(q(0), m, .034, net); p.rod(m, q(1), .034, net);}
+      for (let j = 0; j <= rows; j++) p.line(upto(30, t => at(t * TAU, j / rows)), j && j < rows ? .036 : r0, j && j < rows ? net : edge);
+    };
+    weave(stem, (t, s) => TAIL.stem(t, .2 + 4.86 * s), 22, 8, .09); weave(stem, (t, s) => TAIL.stem(t, 5.74 + 5.71 * s), 22, 10, .07);
+    weave(stem, (t, s) => {const v = 2.15 * Math.sin(t), a = TAIL.stem(t, 11.45), b = TAIL.pitched(.98 + .2 * (v / 2.15) ** 2, v, -.36 * Math.cos(t)), h = s * s * (3 - 2 * s); return a.map((q, i) => q * (1 - h) + b[i] * h + (i === 2 ? (s - h) * .9 * K : 0));}, 22, 5, .05);
+    for (const [z0, z1, rows] of [[.2, 5.06, 8], [5.74, 11.45, 10]]) for (let j = 0; j <= rows; j++) for (let i = j % 2; i < 22; i += 2) stem.ball(TAIL.stem(TAU * (i + j / 2) / 22, z0 + (z1 - z0) * j / rows, 1.02), .062, dot);
+    /* the two flukes: ribs, two woven nets above and below, two beams, the outline */
+    const N = 20, M = 9, e = i => Math.sign(i) * (Math.abs(i) / N) ** .92 * .985;
+    for (const s of [1, -1]) {
+      for (let i = -N; i <= N; i++) fins.line(upto(M, x => TAIL.fluke(e(i), x, s)), .033, net);
+      for (const f of [1, -1]) for (let k = -N - M; k <= N; k++) {
+        if (Math.abs(k + N) % 2 !== (s > 0 ? 0 : 1)) continue; const line = [];
+        for (let j = 0; j <= M; j++) if (k + j >= -N && k + j <= N) line.push(TAIL.fluke(e(k + j), (f > 0 ? j : M - j) / M, s));
+        if (line.length > 1) fins.line(line, .026, net);
+      }
+      for (let i = -N; i <= N; i++) for (let j = 1; j < M; j++) fins.ball(TAIL.fluke(e(i), j / M, s * 1.18), .062, dot);
     }
-    /* the round floor, a swing and three bicycles: people make the light */
-    deck.disc(TAIL.at, 9.6, 0, .2, [214, 207, 192]); deck.disc(TAIL.at, 5.3, .2, .34, [188, 186, 178]);
-    base.line(upto(60, t => [X + 9.2 * Math.cos(t * 6.2832), Y + 9.2 * Math.sin(t * 6.2832), .24]), .06, edge);
-    const sy = Y - 7.1; for (const x of [-1.7, 1.7]) for (const d of [-.9, .9]) base.rod([X + x, sy + d, .2], [X + x, sy, 3.5], .07, post, 5);
-    base.rod([X - 1.9, sy, 3.5], [X + 1.9, sy, 3.5], .08, post, 5); for (const x of [-.45, .45]) base.rod([X + x, sy, 3.5], [X + x, sy + .5, .8], .018, edge); deck.box([X, sy + .5, .74], [1.1, .34, .06], [176, 122, 70]);
-    for (const a of [.55, 1.15, 1.75]) {
-      const cx = X + 7.2 * Math.cos(a), cy = Y + 7.2 * Math.sin(a), dx = -Math.sin(a), dy = Math.cos(a), p = (l, h) => [cx + dx * l, cy + dy * l, .2 + h];
-      for (const l of [-.52, .52]) base.line(upto(14, t => p(l + .34 * Math.cos(t * 6.2832), .36 + .34 * Math.sin(t * 6.2832))), .024, post);
-      for (const [m, n] of [[[-.52, .36], [-.12, .36]], [[-.12, .36], [-.24, .92]], [[-.52, .36], [-.2, .78]], [[-.2, .78], [.34, .84]], [[-.12, .36], [.34, .84]], [[.52, .36], [.36, 1.02]], [[.36, 1.02], [.24, 1.06]], [[-.34, .94], [-.1, .94]]]) base.rod(p(...m), p(...n), .026, post);
+    for (let i = 1; i < 2 * N; i++) fins.ball(TAIL.fluke(Math.min(.99, e(i - N) + .5 / N), 1), .062, dot);
+    const long = (x, r, w, k, n, m) => {const p = upto(n, t => (2 * t - 1) * w); p.slice(1).forEach((b, i) => {const a = p[i], R = v => K * r * (1 - .62 * Math.abs(v)); fins.rod(TAIL.fluke(a, x), TAIL.fluke(b, x), R(a), k, m, R(b));});};
+    long(0, .12, 1, edge, 96, 5); long(1, .1, 1, edge, 96, 5); long(.28, .2, .9, white, 60, 6); long(.6, .2, .9, white, 60, 6);
+    /* what moves it: mast, two counterweights, the red rods that keep the second one in step with the flukes, a black guard over joint A */
+    const [au, az] = TAIL.a, [bu, bz] = TAIL.b, f = TAIL.rest, hu = .55 * Math.sin(f), hz = -.55 * Math.cos(f), L = Math.hypot(au - bu, az - bz), du = (au - bu) / L, dz = (az - bz) / L;
+    mast.line(upto(8, t => W(LEAN(az + (bz - az) * t), 0, az + (bz - az) * t)), .21 * K, legs, 8);
+    for (const v of [-.26, .26]) mast.rod(W(au + hu, v, az + hz), W(bu + hu, v, bz + hz), .06 * K, red, 6);
+    for (let j = 0; j < 8; j++) for (let i = 0; i < 32; i++) {const q = (i, j) => TAIL.stem(i / 32 * TAU, az - .36 + .09 * j, j % 2 ? .94 : 1); mast.quad(q(i, j), q(i + 1, j), q(i + 1, j + 1), q(i, j + 1), dark);}
+    fork.rod(W(bu, -1.35, bz), W(bu, 1.35, bz), .13 * K, grey, 8); for (const v of [-1, 1]) for (const x of [.28, .6]) fork.rod(W(bu, v * .75, bz), TAIL.fluke(v * .11, x), .09 * K, grey, 6);
+    weight1.rod(W(au, 0, az), W(au + du * 3.3, 0, az + dz * 3.3), .13 * K, grey, 8); for (let i = -2; i < 3; i++) {const u = au + du * (3.3 + i * .17), z = az + dz * (3.3 + i * .17); weight1.rod(W(u - .0, 0, z - .07), W(u, 0, z + .07), .74 * K, dark, 14); weight1.disc(W(u, 0, z).slice(0, 2), .74 * K, K * (z + .065), K * (z + .07), dark, 14);}
+    for (const v of [-.52, .52]) {const u = au - Math.cos(f), z = az - Math.sin(f); weight2.rod(W(au, v, az), W(u, v, z), .09 * K, grey, 6); weight2.box(W(u, v, z - .39), [.7 * K, .66 * K, .78 * K], dark);}
+    for (const u of [-1, 1]) for (const v of [-1, 1]) base.rod(W(-1.6 + u * 1.9, v * 2.35, 0), W(au + u * .28, v * 1.18, az - .3), .14 * K, legs, 8);
+    base.rod(W(au, -1.62, az), W(au, 1.62, az), .15 * K, grey, 8); for (const v of [-1, 1]) base.rod(W(au, v * 1.38, az), W(au, v * 1.62, az), .36 * K, dark, 14);
+    /* the ground: a plaza, the planting nobody walks into, its fence, a ring under the base */
+    const near = ([x, y]) => [X + x, Y + y], ring = RING.map(p => near([p[0] * K, p[1] * K])), hoop = [...ring, ring[0]];
+    floor.plate([...PLAZA].reverse().map(near), -.2, G, [176, 176, 172]); floor.plate(upto(39, t => TAIL.stem(t * TAU * 39 / 40, 0, 1.12).slice(0, 2)), 0, G + .2 * K, [196, 196, 191]); green.plate(ring, 0, G + .1, [74, 104, 62]);
+    for (let i = 0, a = 7; i < 2200; i++) {
+      const r = () => (a = a * 16807 % 2147483647) / 2147483647, t = Math.floor(r() * ring.length), p = ring[t], q = ring[(t + 1) % ring.length], c = near([3.2 * K, -1.5 * K]), s = r(), l = Math.sqrt(r()) * .97, x = c[0] + (p[0] + (q[0] - p[0]) * s - c[0]) * l, y = c[1] + (p[1] + (q[1] - p[1]) * s - c[1]) * l, h = .2 + .34 * r(), w = r() * 3.1416;
+      if (Math.hypot(x - X + 1.5 * K, y - Y - .6 * K) > 3.9 * K) for (const g of [0, 2.1, 4.2]) green.leaf([x + .05 * Math.cos(w + g), y + .05 * Math.sin(w + g), G + .08], .032, h * (1 - g / 14), w + g, [66 + 46 * s, 110 + 34 * l, 54]);
     }
-    const around = (r, top, part) => ({center: [X, Y, top / 2], radius: r, part});
-    return [
-      {kind: 'fin', raw: low.raw(), tail: 1, ...around(16, 22, 'stem')}, {kind: 'fin', raw: top.raw(), tail: 2, ...around(28, 42, 'flukes')}, {kind: 'steel', raw: base.raw(), ...around(11, 4, 'power')}, {kind: 'gravel', raw: deck.raw(), ...around(11, 1, 'floor')},
-      {kind: 'glass', raw: lowSkin.raw(), tail: 1, ...around(16, 22, 'stemSkin')}, {kind: 'glass', raw: topSkin.raw(), tail: 2, ...around(28, 42, 'flukeSkin')}];
+    for (const [z, r] of [[1.2, .028], [.14, .02]]) base.line(hoop.map(p => [...p, G + z]), r, grey, 4);
+    hoop.slice(1).forEach((b, i) => {const a = hoop[i], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / .3)); for (let j = 0; j < n; j++) {const x = a[0] + (b[0] - a[0]) * j / n, y = a[1] + (b[1] - a[1]) * j / n; base.rod([x, y, G], [x, y, G + 1.2], .012, grey);}});
+    /* the people: three recumbent bicycles in an arc, room for a fourth, a swing. Each sends its light to the tail along the ground */
+    const spot = ([x, y, t]) => {const c = Math.cos(t * RAD), s = Math.sin(t * RAD); return (l, w, h = 0) => [X + x + l * c - w * s, Y + y + l * s + w * c, G + .02 + h];};
+    const mat = (s, l, w, filled) => {const p = spot(s), q = [[-l / 2, -w / 2], [l / 2, -w / 2], [l / 2, w / 2], [-l / 2, w / 2]].map(v => p(...v)); if (filled) floor.plate(q.map(v => v.slice(0, 2)), G - .02, G + .02, [72, 76, 79]); base.line([...q, q[0]].map(v => [v[0], v[1], G + .04]), .035, red, 4);};
+    const cable = s => {const p = spot(s)(0, 0), q = upto(59, t => TAIL.stem(t * TAU, 0, 1.15)).sort((a, b) => Math.hypot(a[0] - p[0], a[1] - p[1]) - Math.hypot(b[0] - p[0], b[1] - p[1]))[0], n = [-(q[1] - p[1]) * .1, (q[0] - p[0]) * .1]; light.line(upto(24, t => [0, 1].map(i => p[i] + (q[i] - p[i]) * t + n[i] * Math.sin(t * TAU) * (1 - t)).concat(t > .16 ? G + .3 : G + .07)), .05, dot, 4);};
+    for (const b of BIKES) {
+      mat(b, 3.8, 2, 1); cable(b); const p = spot(b), P = people, tube = (list, r, k, n = 6) => P.line(list.map(v => p(...v)), r, k, n);
+      tube([[-.92, 0, .05], [.82, 0, .05]], .1, dark, 4); tube(upto(8, t => [-.72 + 1.25 * t, 0, .3 + .18 * Math.sin(t * Math.PI) + .1 * t]), .055, white); tube([[-.6, 0, .05], [-.55, 0, .36]], .045, white); tube([[.42, 0, .05], [.34, 0, .6]], .045, white);
+      for (let i = 0; i < 5; i++) {const a = -.2 + .1 * i; tube([[-.2, a, .52], [-.48, a, .5], [-.84, a * .9, 1.12]], .055, dark, 4);}
+      tube([[.62, -.07, .36], [.62, .07, .36]], .25, grey, 18); light.line(upto(18, t => p(.62 + .27 * Math.cos(t * TAU), 0, .36 + .27 * Math.sin(t * TAU))), .02, dot);
+      tube([[-.36, 0, .62], [-.51, 0, .84], [-.66, 0, 1.06]], .15, body, 9); P.ball(p(-.72, 0, 1.32), .125, body, 10, 7);
+      for (const v of [-1, 1]) {const h = v > 0 ? .1 : -.1; tube([[-.66, v * .18, 1.02], [-.38, v * .29, .74], [-.03, v * .265, .8]], .038, body); tube([[-.34, v * .24, .44], [-.16, v * .27, .74], [-.02, v * .265, .8]], .02, white, 4); tube([[-.36, v * .09, .6], [-.03 + h * .5, v * .1, .87 - h * .3], [.32 + h, v * .15, .62 + h]], .06, legs); tube([[.28 + h, v * .15, .66 + h], [.44 + h, v * .15, .76 + h]], .04, legs);}
+    }
+    mat(LATER, 3.8, 2, 0); mat(SWING, 9.6, 5.86, 1); cable([SWING[0] + 1.2, SWING[1] - 4.4, 0]);
+    {
+      const p = spot(SWING), H = SWING[3], S = H - .45, tube = (P, list, r, k, n = 6) => P.line(list.map(v => p(...v)), r, k, n);
+      for (const v of [-1, 1]) for (const u of [-1, 1]) tube(people, upto(8, t => [u * 1.05 * (1 - t) ** .75, v * (1.1 + .18 * (1 - t)), H * t]), .055, white); tube(people, [[0, -1.16, H], [0, 1.16, H]], .065, white); for (const v of [-.28, .28]) tube(people, [[0, v - .05, H], [0, v + .05, H]], .09, red, 8);
+      for (const v of [-.28, .28]) tube(swing, [[0, v, H], [0, v, H - S]], .016, grey); tube(swing, [[0, -.3, H - S], [0, .3, H - S]], .07, dark, 4);
+      tube(swing, [[-.02, 0, H - S + .1], [-.1, 0, H - S + .56]], .13, body, 9); swing.ball(p(-.11, 0, H - S + .8), .115, body, 10, 7);
+      for (const v of [-1, 1]) {tube(swing, [[0, v * .08, H - S + .09], [.4, v * .09, H - S + .09], [.46, v * .09, H - S - .3]], .055, legs); tube(swing, [[-.1, v * .17, H - S + .52], [.06, v * .24, H - S + .36], [.01, v * .28, H - S + .64]], .035, body);}
+    }
+    const one = (kind, p, part, move, r, z) => ({kind, raw: p.raw(), part, ...(move ? {tail: move} : {}), center: [X + 2, Y, z / 2], radius: r});
+    /* the third word: how it moves. 2 bends with the stem, 3 flukes, 4 with A, 5 beside the flukes, 6 the swing, 7 stands still and glows */
+    return [one('fin', stem, 'stem', 2, 9 * K, 14 * K), one('fin', fins, 'flukes', 3, 15 * K, 31 * K), one('steel', mast, 'mast', 2, 9 * K, 14 * K), one('steel', fork, 'fork', 3, 8 * K, 28 * K), one('steel', weight1, 'weight1', 4, 6 * K, 8 * K), one('steel', weight2, 'weight2', 5, 6 * K, 8 * K), one('steel', base, 'base', 0, 24, 4), one('steel', people, 'stations', 0, 22, 3), one('steel', swing, 'swing', 6, 16, 3), one('fin', light, 'light', 7, 22, 1), one('gravel', floor, 'floor', 0, 27, 1), one('grass', green, 'planting', 0, 18 * K, 1)];
   }
   const bytes = g => g.raw || (Uint8Array.fromBase64 ? Uint8Array.fromBase64(g.data) : Uint8Array.from(atob(g.data), c => c.charCodeAt(0)));
   const move = (raw, f) => {raw = raw.slice(); const v = new Float32Array(raw.buffer); for (let i = 0; i < v.length; i += 4) [v[i], v[i + 1]] = f(v[i], v[i + 1]); return raw;};
@@ -79,11 +146,11 @@
     for (const g of groups) {
       if (g.instances) {                                         // no tree under the tail or the first torii
         const raw = bytes({data: g.instances}).slice(), v = new Float32Array(raw.buffer);
-        for (let i = 0; i < v.length; i += 5) if (Math.hypot(v[i] - TAIL.at[0], v[i + 1] - TAIL.at[1]) < 12 || Math.abs(v[i] - GATE1) < 3 && v[i + 1] > 66 && v[i + 1] < 79) v[i + 4] = 1e-4;
+        for (let i = 0; i < v.length; i += 5) if (inside(v[i], v[i + 1], 1.12) || Math.abs(v[i] - GATE1) < 3 && v[i + 1] > 66 && v[i + 1] < 79) v[i + 4] = 1e-4;
         g.instances = pack(raw);
       } else if (g.kind === 'steel') {                           // the footing of the small old tail
         const raw = bytes(g), v = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), keep = [];
-        for (let i = 0; i < raw.length; i += 48) if (!(raw[i + 12] === 80 && raw[i + 13] === 98 && raw[i + 14] === 104 && v[i / 4] > 130 && v[i / 4] < 150 && v[i / 4 + 1] > 70 && v[i / 4 + 1] < 94)) keep.push(i);
+        for (let i = 0; i < raw.length; i += 48) if (!((raw[i + 12] === 80 && raw[i + 13] === 98 || raw[i + 12] === 179 && raw[i + 13] === 137) && v[i / 4] > 130 && v[i / 4] < 150 && v[i / 4 + 1] > 70 && v[i / 4 + 1] < 94)) keep.push(i);
         if (keep.length * 48 < raw.length) {const out = new Uint8Array(keep.length * 48); keep.forEach((i, n) => out.set(raw.subarray(i, i + 48), n * 48)); g.raw = out;}
       }
     }
@@ -97,7 +164,7 @@
   /* ---- the same models as layers with names: [{id, name, en, zone, kind, groups}] ---- */
   const ZONES = {site: ['基地與湖', 'Site and lake'], A: ['親子餐廳', 'Restaurant'], B: ['極限冒險場', 'Adventure course'], C: ['探索教育場', 'Discovery yard'], D: ['生態教育屋', 'Ecology centre'], E: ['園區管理室', 'Park office'], F: ['神社', 'Shrine'], G: ['第二座鳥居', 'Second torii'], G1: ['第一座鳥居', 'First torii'], H: ['廁所 1', 'Toilet 1'], I: ['廁所 2', 'Toilet 2'], J: ['團康活動區', 'Group area'], T: ['鯨尾', 'Kinetic tail'], W: ['洗手台', 'Wash basin'], road: ['道路', 'Road']};
   const KINDS = {grass: ['草地', 'lawn'], water: ['水面', 'water'], tree: ['植栽', 'planting'], gravel: ['鋪面', 'paving'], wall: ['量體與室內', 'walls and fittings'], glass: ['玻璃', 'glass'], pv: ['光電板', 'solar panels'], steel: ['鋼構', 'steel'], fin: ['格柵', 'lattice'], lamp: ['燈具', 'lamps'], asphalt: ['車道', 'asphalt'], curb: ['路緣', 'kerbs'], mark: ['標線', 'markings'], v2: ['配置線', 'layout lines']};
-  const PARTS = {stem: ['下段格柵（關節 A）', 'stem lattice (joint A)'], flukes: ['兩片尾鰭格柵（關節 B）', 'fluke lattice (joint B)'], power: ['鞦韆和三台腳踏車', 'swing and three bicycles'], floor: ['圓形平台', 'round floor'], stemSkin: ['下段透光面', 'stem skin'], flukeSkin: ['尾鰭透光面', 'fluke skin']};
+  const PARTS = {stem: ['尾柄編織（關節 A）', 'woven stem (joint A)'], flukes: ['尾翼編織（關節 B）', 'woven flukes (joint B)'], mast: ['桅桿、推桿和護套', 'mast, rods and guard'], fork: ['尾翼叉臂', 'fluke arms'], weight1: ['配重 1', 'counterweight 1'], weight2: ['配重 2', 'counterweight 2'], base: ['底座、圍欄和安全線', 'base, fence and safety lines'], stations: ['三台單車和鞦韆架', 'three bicycles and the swing frame'], swing: ['鞦韆', 'swing'], light: ['地面光纜', 'light along the ground'], floor: ['廣場和地墊', 'plaza and mats'], planting: ['植栽圈', 'planting']};
   const WASH = [16.6, 75.6, 20.4, 79.2];                                       // the wash basin is modelled together with the shrine: its rectangle on the ground
   function parts(groups) {
     const list = new Map(), put = (zone, kind, g) => {
@@ -166,26 +233,37 @@
     for (let i = 1; i < stops.length - 1; i++) if (stops[i].vec && (Math.abs(stops[i].t - 114) < 9 || stops[i].t > 227)) stops[i].tangent = stops[i].vec.map((_, k) => (stops[i + 1].vec[k] - stops[i - 1].vec[k]) / (stops[i + 1].t - stops[i - 1].t));
   }
 
-  /* ---- movement: the stem bends at A, the flukes tip at B a little later, like a slow stroke of a tail ---- */
-  const calm = matchMedia('(prefers-reduced-motion:reduce)'), touch = matchMedia('(pointer:coarse)').matches;
+  /* ---- movement: one stroke takes 8 seconds. The stem leans 7 degrees at A, the flukes follow 1.7 seconds later with 16 at B, the tips give a little.
+     The swing goes three times as fast. The more people pedal, the wider the stroke: here it widens and narrows by itself. ---- */
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), touch = matchMedia('(pointer:coarse)').matches, TAU8 = Math.PI / 4;
   function pose(part, lit) {
     if (!part) return [0, 0, 0, 0];
-    if (!lit || calm.matches) return [0, 0, 0, 2];
-    const t = performance.now() / 1000, push = .72 + .28 * Math.sin(t * .17), w = t * 1.05;
-    return [.062 * push * Math.sin(w), .2 * push * Math.sin(w - 1.05), t % 1000, 2];
+    if (!lit) return [0, 0, 0, part]; if (calm.matches) return [0, 0, 3, part];
+    const t = performance.now() / 1000 % 1000, push = .76 + .24 * Math.sin(t * TAU8 / 9), w = t * TAU8;
+    return part === 6 ? [28 * RAD * push * Math.sin(3 * w), 0, t, 6] : [7 * RAD * push * Math.sin(w), 16 * RAD * push * Math.sin(w - 75 * RAD), t, part];
   }
+  const num = (v, n = 4) => {const t = v.toFixed(n); return t;}, [A0, B0] = [TAIL.a, TAIL.b].map(([u, z]) => TAIL.world(u, 0, z)), vec = a => 'vec3(' + a.map(v => num(v, 3)).join(',') + ')';
   const BEND = `satinNormal=vec3(mat2(c,s,-s,c)*plateNormal.xy,plateNormal.z);
   if(paint.w>1.5){
     khCar.y=paint.z;
+    int part=int(paint.w+.5);
+    vec2 ahead=part==6?vec2(0.,1.):vec2(${num(Math.cos(TAIL.turn))},${num(Math.sin(TAIL.turn))});
+    float out1=abs(dot(position.xy-vec2(${num(B0[0], 3)},${num(B0[1], 3)}),vec2(-ahead.y,ahead.x)))/${num(12 * K, 2)};
     for(int i=0;i<2;i++){
-      float k=i==0?paint.y*smoothstep(${(TAIL.b - 1.3).toFixed(1)},${(TAIL.b + 1.6).toFixed(1)},position.z):paint.x*smoothstep(${(TAIL.a - 3.5).toFixed(1)},${(TAIL.a + 4).toFixed(1)},position.z);
-      vec2 joint=vec2(${TAIL.at[0]}.5,i==0?${(TAIL.b + .2).toFixed(1)}:${(TAIL.a + .2).toFixed(1)});float a=cos(k),b=sin(k);
-      pos.xz=joint+mat2(a,-b,b,a)*(pos.xz-joint);satinNormal.xz=mat2(a,-b,b,a)*satinNormal.xz;
+      vec3 joint=part==6?vec3(${num(TAIL.at[0] + SWING[0], 2)},${num(TAIL.at[1] + SWING[1], 2)},${num(SWING[3] + .16, 2)}):i==0?${vec(B0)}:${vec(A0)};
+      float k=0.;
+      if(i==0)k=part==2?paint.y*smoothstep(${num(11.45 * K, 2)},${num(13.2 * K, 2)},position.z):part==3?paint.y+.075*out1*out1*sin(.785398*paint.z-2.356):part==6?paint.x:0.;
+      else k=part==2?paint.x*smoothstep(${num(5.04 * K, 2)},${num(5.76 * K, 2)},position.z):part==3||part==4?paint.x:part==5?paint.x+paint.y:0.;
+      vec3 d=pos-joint,m=satinNormal;float a=cos(k),b=sin(k),u=dot(d.xy,ahead),v=dot(m.xy,ahead);
+      pos+=vec3(ahead*(a*u+b*d.z-u),a*d.z-b*u-d.z);satinNormal+=vec3(ahead*(a*v+b*m.z-v),a*m.z-b*v-m.z);
     }
   }`;
-  const GLOW = `if((material==8||material==5)&&pos.x>130.&&khCar.y>0.){
-    float run=fract(pos.z*.042-khCar.y*.19),beat=smoothstep(0.,.22,run)*(1.-smoothstep(.22,.85,run));
-    color+=vec3(.20,.86,.84)*(material==5?.16:1.)*(.05+.34*khPhase.y+1.25*khPhase.w)*(.30+1.5*beat);
+  /* light runs from the people over the ground into the base and out to the tips */
+  const GLOW = `if(material==8&&khCar.y>0.&&pos.x>120.){
+    vec2 q=pos.xy-vec2(${num(TAIL.at[0], 1)},${num(TAIL.at[1], 1)});float spark=step(.99,albedo.r),ground=step(pos.z,.6);
+    float run=mix(min(.5,.5*pos.z/${num(12.4 * K, 2)})+.5*abs(dot(q,vec2(${num(-Math.sin(TAIL.turn))},${num(Math.cos(TAIL.turn))})))/${num(12 * K, 2)},-.05*length(q),ground);
+    float wave=pow(.5+.5*cos(6.2832*(run*2.-khCar.y*.25)),3.);
+    color+=mix(vec3(.02,.46,.62),vec3(1.,.70,.38),wave)*mix(.30,4.2,spark)*(.05+.55*khPhase.y+1.1*khPhase.w)*(.30+1.2*wave);
   }
   `;
 
@@ -195,7 +273,7 @@
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   function inView() {
     if (!cam) return false;
-    const d = [TAIL.at[0] - cam.eye[0], TAIL.at[1] - cam.eye[1], 18 - cam.eye[2]], z = dot(d, cam.forward), r = 32;
+    const d = [TAIL.at[0] - cam.eye[0], TAIL.at[1] - cam.eye[1], 9 - cam.eye[2]], z = dot(d, cam.forward), r = 24;
     return z > -r && z < 290 && Math.abs(dot(d, cam.right)) * cam.lens[0] < z + r * (1 + cam.lens[0]) && Math.abs(dot(d, cam.up)) * cam.lens[1] < z + r * (1 + cam.lens[1]);
   }
   /* the pages draw only when something changes. While the tail is in sight it asks for a new picture now and then; less on a slow or a touch screen, and no more after a while without a hand on it. */
@@ -278,6 +356,7 @@ button,a{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;touc
     put('concept:!!g.concept,', 'tail:g.tail||0,concept:!!g.concept,');
     put('gl.vertexAttrib2f(3,0,1);gl.vertexAttrib4f(6,0,0,0,0);', 'gl.vertexAttrib2f(3,0,1);gl.vertexAttrib4f(6,...window.khWhale.pose(m.tail,p===lit));');
     put('satinNormal=vec3(mat2(c,s,-s,c)*plateNormal.xy,plateNormal.z);', BEND);
+    put('&&pos.x>136.&&pos.x<144.35){', '&&pos.x>900.){');                       // the lamps of the small old tail
     put('if(material==9)color+=', GLOW + 'if(material==9)color+=');
     put('view=cam;submitted=0;', 'view=cam;submitted=0;window.khWhale.seen(cam);');
     put('function show(){', 'window.khWhale.draws(()=>show());function show(){');
