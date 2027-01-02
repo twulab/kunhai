@@ -22,6 +22,9 @@ def run(k):
     allP=np.concatenate([s['P'] for s in S.values()]); sc=float(np.abs(allP).max())/32767
     blob=b''; B=[]
     for m,s in S.items():
+        if k=='G' and m=='grass':                                        # the low side walls between two lawns only show as dark hairlines: left out (the sheet of grass below closes the gap)
+            from elementsG import inside; n3=s['P'].reshape(-1,3,3); fn=np.cross(n3[:,1]-n3[:,0],n3[:,2]-n3[:,0]); fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-12; ok=(np.abs(fn[:,2])>.35)|~inside(n3.mean(1),.985); q=np.repeat(ok,3); print('grass walls out',(~ok).sum())
+            s=dict(s,P=s['P'][q],N=s['N'][q],E=s['E'][q],uv=None if s['uv'] is None else s['uv'][q]); R=[{**r,m:r[m][q]} for r in R]
         P=np.round(s['P']/sc).astype(np.int16); N=np.clip(np.round(s['N']*127),-127,127).astype(np.int8); el=np.vectorize(new.get)(s['E']).astype(np.uint16); uv=None if s['uv'] is None else np.round(s['uv']*1024).astype(np.int32)
         key=np.c_[P.astype(np.int32),N.astype(np.int32)//6,el.astype(np.int32)]; 
         if uv is not None: key=np.c_[key,uv]
@@ -57,6 +60,8 @@ def run(k):
             p=f'{nm}{k}{t}.npy'
             if os.path.exists(p):
                 a=np.load(p); 
+                if nm+k=='floorG':                                     # hairline gaps between the lawns are not shade: closed over 5 pixels (about .7 m)
+                    from scipy.ndimage import maximum_filter,minimum_filter; a=minimum_filter(maximum_filter(a,(5,5,1)),(5,5,1))
                 from scipy.ndimage import gaussian_filter
                 a=gaussian_filter(a,(1.1 if nm=='ground' else .7 if k=='A' else 1.1,)*2+(0,)); Image.fromarray(enc(a)).save(OUT+f'{nm}{k}{t}.webp',quality=90 if nm+k!='floorG' else 84,method=6)
     gz=gzip.compress(blob,9); open(OUT+k+'.bin.gz','wb').write(gz)

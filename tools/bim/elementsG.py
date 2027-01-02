@@ -36,7 +36,10 @@ def site():
     for q in load(R+'ground.glb'):
         P=q['P'][q['I']]-OG; k=q['mat']
         if k=='steel': continue
-        P=P[np.abs(P.mean(1)[:,:2]).max(1)<2000]; P=clip(P); soupadd({'grass':'S.grass','gravel':'S.path','water':'S.lake','asphalt':'S.road','mark':'S.road','curb':'S.road'}[k],{'gravel':'pave'}.get(k,k),P)
+        P=P[np.abs(P.mean(1)[:,:2]).max(1)<2000]; P=clip(P)
+        if k=='grass':                                                     # side walls between two lawns only show as dark hairlines
+            fn=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]); fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-12; P=P[(np.abs(fn[:,2])>.35)|~inside(P.mean(1),.985)]
+        soupadd({'grass':'S.grass','gravel':'S.path','water':'S.lake','asphalt':'S.road','mark':'S.road','curb':'S.road'}[k],{'gravel':'pave'}.get(k,k),P)
     for q in load(R+'restaurant.glb'):
         P=q['P'][q['I']]-OG; k=q['mat']
         if k not in('gravel','asphalt','curb','mark') or len(P)==1440: continue
