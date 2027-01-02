@@ -12,18 +12,18 @@
 #kukuGuide{position:absolute;z-index:5;right:var(--r);bottom:max(22px,env(safe-area-inset-bottom));width:min(410px,calc(100% - var(--l) - var(--r)))}
 .guiding :is(.cta,.deck,.tools){opacity:0;visibility:hidden}:is(.deck,.tools){transition:opacity .35s,visibility .35s}
 .guiding .swell{opacity:.45}.swell{transition:opacity .5s}
-#opening:has(#swim.paused) .kukuDot i:after{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.kukuDot,.kukuDot i:after{animation:none}}
+#opening:has(#swim.paused) .kukuDot i:after{animation-play-state:paused}@media(prefers-reduced-motion:reduce){#pelagic,#opening:before,.home .kukuDot{transition:none!important}.kukuDot,.kukuDot i:after{animation:none}}
 
 @media(max-width:600px) and (orientation:portrait){
 /* the painting at nine tenths of the width, so that the whole whale has water around it; its two sides are carried on */
 #opening{--low:112px;--H:calc(159.91*var(--sw));--W:calc(90*var(--sw));--T:min(0px,calc(100*var(--sh) - var(--low) - .7*var(--H)));grid-template:"hero" auto "." 1fr "deck" 50px "tools" 40px/minmax(0,1fr);row-gap:6px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:linear-gradient(#013157,#014a5a 55%,#01303f 80%,var(--deep))}
-#pelagic{left:5%;right:auto;width:90%}
-#opening:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:var(--T);height:calc(var(--H) + 1px);pointer-events:none;
+#pelagic{left:5%;right:auto;width:90%;translate:0 calc(-1*var(--lift,0px));transition:translate .7s cubic-bezier(.3,.7,.2,1)}
+#opening:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:var(--T);height:calc(var(--H) + 1px);pointer-events:none;translate:0 calc(-1*var(--lift,0px));transition:translate .7s cubic-bezier(.3,.7,.2,1);
 background:linear-gradient(#02304f,#013156 10%,#003258 20%,#00355e 30%,#013a62 50%,#00375e 70%,#013d55 84%,#013848) 0 0/50% 100% no-repeat,linear-gradient(#5e8f9f,#3b8297 9%,#147d95 20%,#08819a 30%,#017a90 42%,#016d85 54%,#027583 66%,#04786f 80%,#02525a 92%,#013848) 100% 0/50% 100% no-repeat;
 -webkit-mask:linear-gradient(90deg,#000 5%,#0000 15%,#0000 85%,#000 95%);mask:linear-gradient(90deg,#000 5%,#0000 15%,#0000 85%,#000 95%)}
 #opening:after{background:linear-gradient(180deg,#011b2e8c,transparent 24%),linear-gradient(0deg,#011a2ad9,transparent 26%)}
 /* smaller bar and words */
-.home :is(.pill,#kh-language){width:40px;height:40px}#kh-language:before{inset:10px}:is(.pill,#kh-language):after{inset:-2px}#top{gap:8px}
+.home :is(.pill,#kh-language){width:42px;height:42px}#kh-language:before{inset:11px}:is(.pill,#kh-language):after{inset:-2px}#top{gap:8px}
 .mark{gap:9px;min-height:36px}.mark svg{width:30px;height:30px;padding:6px}.mark :is(b,em){font-size:calc(15.5px + 0*var(--kh-f,1px));letter-spacing:.06em}.mark em{font-size:calc(13.5px + 0*var(--kh-f,1px))}
 .hero{padding-top:42px}.hero h1{font-size:33px;letter-spacing:.14em}
 .swell .near{font-size:calc(16.5px + 0*var(--kh-f,1px));letter-spacing:.14em;margin-top:3px}.swell .far{font-size:calc(12.5px + 0*var(--kh-f,1px));max-width:74vw;line-height:1.7;letter-spacing:.03em;text-indent:1.6em;margin-top:0}
@@ -38,9 +38,9 @@ background:linear-gradient(#02304f,#013156 10%,#003258 20%,#00355e 30%,#013a62 5
 :is(.picking,.guiding) :is(#play,.cta .glass){opacity:0!important;visibility:hidden}.picking .tools{opacity:.0;visibility:hidden}
 .group{bottom:calc(100% + 10px)}
 #kukuGuide{left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));width:auto}
-.guiding .hero h1{opacity:.9}
+.guiding .swell{opacity:0}.kukuDot{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 }
 @media(max-width:375px) and (orientation:portrait){.home .fold.fold{padding-left:13px;font-size:calc(13px + 0*var(--kh-f,1px));letter-spacing:.02em;gap:4px}.home #t1.fold{padding-right:13px}.home #play{padding-right:12px;gap:6px;font-size:calc(13.5px + 0*var(--kh-f,1px))}.cta{--o:28px}}
-@media(max-width:335px) and (orientation:portrait){.home .fold .chev.chev{display:none}}
+@media(max-width:335px) and (orientation:portrait){.swell .far{display:none}.home .fold .chev.chev{display:none}}
 @media(max-width:600px) and (orientation:portrait) and (max-height:520px){#opening{--low:112px}.tools{display:flex}.hero h1{font-size:28px}.swell .far{display:none}}
 @media(max-width:600px) and (orientation:portrait){html:not(:lang(zh)) .home .fold.fold{font-size:calc(12.5px + 0*var(--kh-f,1px));line-height:1.2;letter-spacing:0;max-width:calc(50% + 0px)}html:not(:lang(zh)) .home :is(#t0,#t1) span{max-width:5.9em}html:not(:lang(zh)) .home #t1 span{text-align:right}html:not(:lang(zh)) .home #play{letter-spacing:0;font-size:calc(13px + 0*var(--kh-f,1px))}html:not(:lang(zh)) .swell .far{letter-spacing:0}}

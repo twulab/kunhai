@@ -54,7 +54,7 @@ function build(q = 1) {
   /* body: one side, then its mirror */
   const R = Math.round(84 * q), up = Math.round(13 * q), low = Math.round(13 * q), M = up + 4 + low, X = i => 1 - 1.865 * (i / R) ** 1.42, VM = []; for (let i = 0; i <= R; i++) VM.push(lipAngle(X(i)));
   const V = (i, j) => {const m = VM[i], g = .011; return j <= up ? m * (1 - (1 - j / up) ** 1.15) - g * (j / up) : j < up + 4 ? m - g + 2 * g * (j - up) / 4 : m + g + (1 - m - g) * ((j - up - 4) / low) ** 1.05;};
-  for (const s of [1, -1]) grid(R, M, (i, j) => {const p = skin(X(i), V(i, j), VM[i]); return [p[0], p[1], p[2] * s];}, 0,
+  for (const s of [1, -1]) grid(R, M, (i, j) => {if (!i) return [1, LIPS(1), 0]; const p = skin(X(i), V(i, j), VM[i]); return [p[0], p[1], p[2] * s];}, 0,
     p => {const x = p[0]; if (x > .335) return [0, BONE.jaw, 0]; return spine(x);}, false, s > 0, {
       uv: (i, j) => [X(i), V(i, j) - VM[i]], fix: (n, i, j) => {if (i === 0) return [1, 0, 0]; if (j === 0 || j === M) {const l = Math.hypot(n[0], n[1]); return [n[0] / l, n[1] / l, 0];}}});
   for (let k = 0; k < K.length; k++) {const x = P[3 * k], d = U[2 * k + 1]; if (x > .335) B[3 * k + 2] = ease(.335, .47, x) * ease(-.001, .009, d) * (1 - .25 * ease(.75, 1, x) * 0);}
@@ -300,7 +300,7 @@ const MOVES = {
   /* once around the long axis */
   *roll(k, {turns = 1, speed = 1.15} = {}) {const L = k.size, s = k.p[0] + k.h[0] * L > k.W * .22 || k.p[0] > 0 && k.h[0] < 0 ? -1 : 1, to = V3.add(k.p, [s * 2.4 * L, .5 * L, .9 * L]), dir = -s, a = k.roll; k.level = 0; k.free = true; k.want.R = k.want.L = [-.5, -.5, 0, 0]; k.bubbles(5, k.p, .3); yield* swim(k, to, {speed, max: .9, near: .3, stop: false}); yield* during(1.5 * turns, (q, dt) => {k.steer(to, dt, {speed: speed * .8, stop: false, turn: 1}); k.roll = a * (1 - q) + dir * 2 * Math.PI * turns * ease(0, 1, q);}); k.roll = 0; k.want.joy = .7;},
   /* a full circle, head first */
-  *loop(k, {r = .95} = {}) {const L = k.size; k.free = true; k.want.R = k.want.L = [-.25, -.4, 0, 0]; k.om = [0, 0, 0]; const x = V3.cross(k.h, k.up), T = 2.7; let last = 0; yield* during(T, (q, dt) => {const a = 2 * Math.PI * ease(-.06, 1.06, q), d = a - last; last = a; k.h = V3.unit(V3.turn(k.h, x, d)); k.up = V3.unit(V3.turn(k.up, x, d)); k.om = V3.mul(x, d / Math.max(dt, .001)); k.v += (d / Math.max(dt, .001) * r * L - k.v) * .3; k.p = V3.add(k.p, k.h, k.v * dt); if (Math.random() < dt * 7) k.bubbles(1, V3.add(k.p, k.h, -.4 * L), .15);}); k.want.joy = .8;},
+  *loop(k, {r = .95} = {}) {const L = k.size, s = k.p[0] + k.h[0] * L * 1.2 > k.W * .25 ? -1 : k.p[0] + k.h[0] * L * 1.2 < -k.W * .25 ? 1 : 0; if (s) yield* swim(k, V3.add(k.p, [s * 1.7 * L, -.25 * L, .5 * L]), {speed: 1.3, max: 1, near: .5, stop: false}); r = Math.min(r, Math.max(.45, (k.H / 2 - k.p[1]) / (3 * L))); k.free = true; k.want.R = k.want.L = [-.25, -.4, 0, 0]; k.om = [0, 0, 0]; const x = V3.cross(k.h, k.up), T = 2.7; let last = 0; yield* during(T, (q, dt) => {const a = 2 * Math.PI * ease(-.06, 1.06, q), d = a - last; last = a; k.h = V3.unit(V3.turn(k.h, x, d)); k.up = V3.unit(V3.turn(k.up, x, d)); k.om = V3.mul(x, d / Math.max(dt, .001)); k.v += (d / Math.max(dt, .001) * r * L - k.v) * .3; k.p = V3.add(k.p, k.h, k.v * dt); if (Math.random() < dt * 7) k.bubbles(1, V3.add(k.p, k.h, -.4 * L), .15);}); k.want.joy = .8;},
   /* swims towards the visitor, does not see the glass, and bumps into it */
   *bump(k, {at} = {}) {
     const C = k.cam, face = .6 * k.unit, big = Math.min(k.W * .5, k.H * .34, 420), near = C * face / big, [x, y] = at || [0, k.H * .02], head = .5 * k.unit, back = [x * .2 + (k.p[0] > 0 ? 1 : -1) * k.size * .5, y * .4, -C * .12];
@@ -322,7 +322,7 @@ const MOVES = {
   *ring(k) {
     hold(k); const s = k.p[0] > 0 ? -1 : 1, yaw = s > 0 ? 22 : 158, f = facing(yaw, 0), L = k.size; yield* stay(k, .9, {yaw, pitch: 0, soft: 2.6}); k.want.jaw = .07; const c = V3.add(k.p, f, 1.35 * L), a = V3.unit(V3.cross(f, [0, 1, 0])), b = V3.cross(a, f);
     for (let i = 0; i < 26; i++) {const q = i / 26 * 2 * Math.PI, d = V3.add(V3.mul(a, Math.cos(q)), b, Math.sin(q)); k.bubbles(1, V3.add(c, d, .12 * L), .02, V3.mul(d, .62 * L)); const e = k.bub[k.bub.length - 1]; if (e) {e.up = 3; e.s = 1; e.end = 3; e.r = L / 120 * (2 + 1.4 * Math.random());}} k.want.jaw = 0;
-    yield* stay(k, .7, {yaw, pitch: 0, soft: 2}); yield* swim(k, V3.add(c, f, 1.3 * L), {speed: 1.7, near: .4}); k.want.joy = .8;
+    yield* stay(k, .7, {yaw, pitch: 0, soft: 2}); yield* swim(k, V3.add(c, f, clamp((k.W / 2 - .75 * L - s * c[0]) / Math.abs(f[0]) / L, .3, 1.3) * L), {speed: 1.7, near: .4}); k.want.joy = .8;
   },
   /* sleeps upright for a while, as whales do */
   *nap(k, {s = 5} = {}) {hold(k); k.want.lid = 1; k.want.R = k.want.L = [-.3, -.3, 0, 0]; yield* stay(k, s, {yaw: k.rest.yaw, pitch: 62, soft: .8}); k.want.lid = 0; k.want.look = [.4, .2]; yield* stay(k, .8, {});},
