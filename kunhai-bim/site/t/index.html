@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d171c">
-<script src="./read.js"></script><script src="./nav.js"></script>
+<script src="/read.js"></script><script src="/nav.js"></script>
 <title>爆炸圖與 BIM｜鯤海</title><meta name="description" content="鯤海園區的資訊空間、爆炸圖與 BIM：把圓弧餐廳、神社、鳥居和鯨尾拆開，點任何一個構件看資料。"><link rel="icon" href="/favicon.svg?v=kh1">
 <style>
 :root{--ink:#eaf3f4;--dim:#b4c6ca;--red:#d8434a;--kh-glass:linear-gradient(155deg,#ffffff36,#ffffff12 46%,#ffffff20);--kh-edge:#ffffff57;--kh-blur:blur(9px) saturate(1.4) brightness(.82);--kh-shade:inset 0 1px 1px #ffffff80,inset 0 -12px 18px -12px #c9fbff3d,0 8px 24px #0009;--top:calc(var(--kh-bar,64px) + 8px);--low:max(14px,env(safe-area-inset-bottom));--side:max(18px,env(safe-area-inset-left));--sider:max(18px,env(safe-area-inset-right))}
 *{box-sizing:border-box}html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{margin:0;color:var(--ink);background:#0d171c;font:16px/1.65 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans JP","Noto Sans KR","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-#stage{position:fixed;inset:0;background:radial-gradient(120% 70% at 62% 30%,#42545d 0,#2b3940 34%,#172329 66%,#0d171c 100%)}
+#stage{position:fixed;inset:0;background:radial-gradient(120% 70% at 62% 30%,#384850 0,#26333a 34%,#162127 66%,#0c151a 100%)}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none;opacity:0;transition:opacity 1.3s}#c:active{cursor:grabbing}.live #c{opacity:1}#c:focus-visible{box-shadow:inset 0 0 0 2px #fff8}
 #poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;opacity:.55;filter:blur(7px) saturate(.9);transition:opacity 1.3s;transform:scale(1.03)}.live #poster{opacity:0}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}#lines path{fill:none;stroke:#e9f4f5b0;stroke-width:1}
@@ -65,9 +65,20 @@ input[type=range]{--v:0%;-webkit-appearance:none;appearance:none;flex:1;min-widt
 <div id="load" role="status"><span></span></div><footer id="foot"><b id="note"></b>Powered by 昭志工業股份有限公司</footer>
 <dialog id="pictures"><img alt=""><p></p><button type="button"></button><button type="button"></button><button type="button"></button></dialog>
 <script>
-/* The model data, the program and the still pictures live in their own place, because they are large: see tools/bim/README.md */
-window.khBim = {base: '../'};
-document.getElementById('poster').src = khBim.base + 'stills/whale.webp';
-{const s = document.createElement('script'); s.type = 'module'; s.crossOrigin = 'anonymous'; s.src = khBim.base + 'app.js'; document.head.append(s);}
+/* The program, the model data and the still pictures are large. They are read from the site's own GitHub repository, like the site's new pictures (_redirects, /pic/):
+   branch kunhai-bim, one fixed commit, so that all files belong together. After a change there, write the new commit here. Notes: tools/bim/README.md */
+window.khBim = {at: new URLSearchParams(location.search).get('c')};
+khBim.base = /^(localhost|127)/.test(location.hostname) ? './' : 'https://raw.githubusercontent.com/twulab/kunhai/' + khBim.at + '/kunhai-bim/site/';
+/* what was read once stays on the device until the files change */
+khBim.get = async name => {
+  const url = khBim.base + name; let box; try {box = await caches.open('kunhai-bim-' + khBim.at); const had = await box.match(url); if (had) return had;} catch {}
+  let r; for (let i = 0; i < 3; i++) {try {r = await fetch(url, {mode: 'cors', credentials: 'omit'}); if (r.ok) break;} catch (e) {if (i === 2) throw e;} await new Promise(f => setTimeout(f, 600 + i * 1500));} if (!r.ok) throw Error(name + ' ' + r.status);
+  if (box) box.put(url, r.clone()).catch(() => {}); return r;
+};
+document.getElementById('poster').src = khBim.base + 'stills/whale-s.webp';
+(async () => {
+  try {for (const k of await caches.keys()) if (k.startsWith('kunhai-bim-') && k !== 'kunhai-bim-' + khBim.at) caches.delete(k);} catch {}
+  const u = URL.createObjectURL(new Blob([await (await khBim.get('app.js')).text()], {type: 'text/javascript'})); await import(u); URL.revokeObjectURL(u);
+})().catch(e => {console.error(e); const b = document.getElementById('load'); b.hidden = false; b.classList.add('bad'); b.firstElementChild.textContent = ({en: 'The model did not load. Please reload the page.', ja: 'モデルを読み込めませんでした。再読み込みしてください。', ko: '모델을 불러오지 못했습니다. 새로 고침해 주세요.'})[document.documentElement.lang] || '模型沒有載入成功，請重新整理一次。';});
 </script>
 </body></html>
