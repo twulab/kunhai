@@ -28,6 +28,7 @@ filter:drop-shadow(0 -.6px 0 #ffffffa6) drop-shadow(0 1.6px 0 #06364d) drop-shad
 @media(orientation:landscape) and (max-height:540px) and (max-width:700px){.swell .far{display:none}}
 /* portrait: start button in the middle, its symbol beside it */
 @media(orientation:portrait){.cta{justify-content:center;margin:0}.cta>*{flex:none}.home #play{min-width:200px}}
+@media(min-width:601px) and (orientation:portrait){.hero h1{font-size:clamp(44px,7vw,60px)}.swell .near{font-size:25px}}
 @media(max-width:600px) and (orientation:portrait){.cta{--c:52px;--o:38px}.hero{padding-top:52px}
 .swell .near{--d:4px;font-size:20px;letter-spacing:.12em;margin-top:5px}.swell .far{--d:-3px;max-width:68vw;font-size:min(3.65vw,12px);line-height:1.62;letter-spacing:0;text-indent:2em;margin:1px 0 0 .6em}}
 @media(max-width:360px){.home #play{min-width:0}}
