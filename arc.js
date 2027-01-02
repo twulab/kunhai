@@ -2,7 +2,7 @@
    Three early pages still carry the first model of restaurant A, with a pointed gable: /control/, /review/restaurant-model/ and
    /tour/. Their own files are too big to replace, so when such a page opens this swaps its roof, frame and glass for the curved
    shell of /meeting/v3/base.glb, the same one the other pages show, and moves the words and pictures of the gable to the curved
-   version. Loaded before stage.js by the pages in WORDS below. See RULES.md and HANDOFF.md. */
+   version. stage.js loads it for the pages in WORDS below. See RULES.md and HANDOFF.md. */
 (() => {
   'use strict';
   const core = () => {
