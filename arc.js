@@ -87,8 +87,9 @@
     ['const nodes=g.nodes.slice(0,6)', 'await window.khArc.table(g);\nconst nodes=g.nodes.slice(0,6)'],
     ['function read(k){\n', 'function read(k){\n if(g.accessors[k].data)return g.accessors[k].data;\n']];
   const INSIDE = [
-    ['<a class="kh-archive-link" href="/review/issues/v2-002/owner.jpg"><kh-edition role="note" translate="no"></kh-edition><img src="/review/issues/v2-002/owner.jpg" width="2688" height="1512"', '<a class="kh-archive-link" data-plate href="/worlds/ad/A-inside.webp"><img src="/worlds/ad/A-inside.webp" width="1920" height="1080"'],
-    ['白色拱架、屋面光電板與兩側落地玻璃"', '圓弧屋頂下的餐廳室內"'],
+    ['<a class="kh-archive-link" href="/review/issues/v2-002/owner.jpg"><kh-edition role="note" translate="no"></kh-edition><img src="/review/issues/v2-002/owner.jpg" width="2688" height="1512"', '<a class="kh-archive-link" href="/worlds/ad/?zone=A"><img src="/worlds/ad/A-inside.webp" width="1920" height="1080"'],
+    ['白色拱架、屋面光電板與兩側落地玻璃"', '圓弧屋頂下的餐廳室內"'], ['放大參考圖', '走進餐廳 3D'],
+    ['["早期室內參考。現行', '["走進餐廳 3D", "Walk into the restaurant · 3D", "レストランの中へ · 3D", "레스토랑 안으로 · 3D"], ["早期室內參考。現行'],
     ...nine(['早期室內參考。現行方案採連續圓弧屋面，拱架與光電配置待核。', 'Earlier interior reference. The current roof is a continuous arc. Framing and PV layout are pending.', '初期の内観参考図。現案は連続したアーチ屋根で、架構と太陽光パネルの配置は未確定です。', '초기 실내 참고 이미지입니다. 현안은 연속 아치형 지붕이며 골조와 태양광 배치는 미정입니다.'],
       ['圓弧屋頂下的餐廳室內。拱架與光電配置待核。', 'The restaurant under its curved roof. Framing and PV layout are pending.', 'アーチ屋根の下のレストラン内観。架構と太陽光パネルの配置は未確定です。', '아치 지붕 아래 레스토랑 실내입니다. 골조와 태양광 배치는 미정입니다.']),
     ...nine(['查看早期室內參考', 'Earlier interior reference', '初期の内観参考図', '초기 실내 참고 자료'], ['查看餐廳室內', 'Restaurant interior', 'レストランの内観', '레스토랑 실내']),
@@ -107,8 +108,7 @@
       ['A2　/　早期雙坡比較', 'A2　/　圓弧屋頂'],
       ...nine(['A2 · 早期雙坡比較', 'A2 · Earlier gable', 'A2 · 初期切妻案', 'A2 · 초기 박공지붕'], ['A2 · 圓弧屋頂', 'A2 · Curved roof', 'A2 · アーチ屋根', 'A2 · 아치 지붕']),
       ...nine(['現行圓弧方案 3D →', 'Current curved roof · 3D →', '現案のアーチ屋根 · 3D →', '현재 아치 지붕 · 3D →'], ['走進餐廳 3D →', 'Walk into the restaurant · 3D →', 'レストランの中へ · 3D →', '레스토랑 안으로 · 3D →']),
-      ["['早期效果圖','Earlier view','初期案の画像','초기 투시도']", "['效果圖','Picture','イメージ','투시도']"],
-      ['id="render" href="A2-owner.png"', 'id="render" data-plate href="/park/entrance.webp"'],
+      ['<a id="render" href="A2-owner.png"', '<a id="render" hidden href="/park/entrance.webp"'],
       ["$('still').src='A2-owner.png'", "$('still').src='/park/entrance.webp'"]],
     '/review/': INSIDE, '/directory/': INSIDE,
     '/review/spatial-review/': [['業主方案｜餐廳六層 3D|Owner concept · 6-layer restaurant 3D|オーナー案｜レストラン 6 層 3D|건축주안 · 레스토랑 6개 층 3D', '圓弧屋頂｜餐廳六層 3D|Curved roof · 6-layer restaurant 3D|アーチ屋根｜レストラン 6 層 3D|아치 지붕 · 레스토랑 6개 층 3D']],

@@ -104,8 +104,8 @@ function prepare(){
  dialog.ready=fit
 }
 function show(n){
- id=n; const r=data[n], isOld=archive.has(n)||!r&&!('plate' in opener.dataset), url=r?'/plates/'+n+'.jpg':opener.href
- const cap=r?n+'　/　'+r[0]:tr(isOld?'早期餐廳方案|Early restaurant|飲食棟の初期案|초기 식당안':'親子餐廳・圓弧屋頂|Family restaurant · Curved roof|親子レストラン・アーチ屋根|가족 레스토랑 · 아치 지붕')
+ id=n; const r=data[n], isOld=archive.has(n)||!r, url=r?'/plates/'+n+'.jpg':opener.href
+ const cap=r?n+'　/　'+r[0]:tr('早期餐廳方案|Early restaurant|飲食棟の初期案|초기 식당안')
  box('caption').textContent=cap;dialog.setAttribute('aria-label',cap)
  box('hint').textContent=tr('拖移查看細節・滾輪或雙指縮放|Drag to pan · Scroll or pinch to zoom|ドラッグで移動・ピンチで拡大|드래그로 이동 · 두 손가락 확대')
  box('flag').hidden=!isOld;box('flag').textContent=label()
@@ -114,8 +114,8 @@ function show(n){
  }
  box('prev').parentElement.hidden=sequence.length<2
  box('prev').disabled=sequence.indexOf(n)<=0;box('next').disabled=sequence.indexOf(n)>=sequence.length-1
- box('save').textContent=tr('下載|Download|保存|다운로드')+' '+url.split('.').pop().toUpperCase()+' ↓'
- box('save').href=url;box('save').download='KUNHAI-'+(isOld?'Archive-':'')+(r?n:'Restaurant')+'.'+url.split('.').pop()
+ box('save').textContent=tr('下載|Download|保存|다운로드')+' '+(url.endsWith('.png')?'PNG':'JPG')+' ↓'
+ box('save').href=url;box('save').download='KUNHAI-'+(isOld?'Archive-':'')+(r?n:'Restaurant')+(url.endsWith('.png')?'.png':'.jpg')
  box('pdf').hidden=!r;box('pdf').textContent=tr('原始 PDF|Source PDF|原図 PDF|원본 PDF')+' ↗'
  if(r)box('pdf').href=r[1]
  box('wait').hidden=false;box('wait').textContent=tr('載入中…|Loading…|読み込み中…|불러오는 중…')
@@ -129,7 +129,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href]')
  if(!a||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.button||!window.HTMLDialogElement)return
  const n=idOf(a)
- if(!data[n]&&!a.matches('a[href$="/issues/v2-002/owner.jpg"],a#render[href$="A2-owner.png"],a#render[href$="restaurant_A.png"],a[data-plate]'))return
+ if(!data[n]&&!a.matches('a[href$="/issues/v2-002/owner.jpg"],a#render[href$="A2-owner.png"],a#render[href$="restaurant_A.png"]'))return
  if(!dialog)prepare()
  if(dialog.open)return
  opener=a;sequence=a.closest('#sheets')?[...document.querySelectorAll('#sheets .group a.item:not([hidden])')].map(idOf).filter(Boolean):[n]
