@@ -30,7 +30,7 @@ const upright = matchMedia('(max-width:600px) and (orientation:portrait)'), move
 function raise() {const was = lift; lift = 0; if (open >= 0 && upright.matches) {measure(); lift = Math.round(Math.max(0, Math.min(box.y + 1155 * box.k + 6 - host.offsetTop, box.y + 469 * box.k - 104)));} if (lift !== was) {sea.style.setProperty('--lift', lift + 'px'); k ? k.repaint() : put && put();}}
 function measure() {const a = sea.getBoundingClientRect(), b = pelagic.getBoundingClientRect(), w = tall() ? 941 : 1672; box = {x: b.left - a.left, y: b.top - a.top - moved() - lift, k: b.width / w, W: sea.clientWidth, H: sea.clientHeight, w: b.width, h: b.height};}
 const px = (x, y) => [box.x + x * box.k, box.y + y * box.k], at3 = (x, y, z = 0) => {const [a, b] = px(x, y); return [a - box.W / 2, box.H / 2 - b, z];};
-const spot = () => tall() ? [232, 655] : [1010, 268];
+const spot = () => tall() ? [232, li() ? 695 : 655] : [1010, 268];      // the other languages need one line more above it
 const size = (w, h) => h > w ? Math.min(w * .29, 205) : Math.max(86, Math.min(h * .185, w * .11, 190));
 /* the sea as KŪKŪ's glass sees it: the painting with the page's own shades over it */
 function paint(c, w, h) {
