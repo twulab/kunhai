@@ -102,7 +102,7 @@ const VERT = `#version 300 es
 precision highp float;
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aU; layout(location=3) in float aK; layout(location=4) in vec3 aB;
 uniform vec4 bone[54]; uniform mat4 view, proj; uniform mat4 root; uniform mat3 turn;
-out vec3 vN, vA, vP, vW; out vec2 vU; flat out float vK;
+centroid out vec3 vN, vA, vP, vW; centroid out vec2 vU; flat out float vK;
 vec3 by(int i, vec4 p){return vec3(dot(bone[i*3], p), dot(bone[i*3+1], p), dot(bone[i*3+2], p));}
 void main(){
   int a = int(aB.x + .5), b = int(aB.y + .5); float w = aB.z;
@@ -111,7 +111,7 @@ void main(){
 }`;
 const FRAG = `#version 300 es
 precision highp float;
-in vec3 vN, vA, vP, vW; in vec2 vU; flat in float vK; out vec4 o;
+centroid in vec3 vN, vA, vP, vW; centroid in vec2 vU; flat in float vK; out vec4 o;
 uniform sampler2D sea, web, veil; uniform vec4 map; uniform vec2 res; uniform vec3 eye, sun; uniform float time, talk, lid, haze, open, size; uniform vec2 look; uniform float solid, joy, fade, unit;
 float ss(float a, float b, float x){return smoothstep(a, b, x);}
 vec3 through(vec2 at, float far){at = clamp(at, .004, .996) * map.xy + map.zw; return textureLod(sea, at, far).rgb;}
@@ -121,20 +121,21 @@ void main(){
   vec2 w1 = wing ? vec2(vU.x * .55, abs(vU.y) * .2 + k) : P.xy * vec2(1.1, 1.3) + P.z * .37, w2 = wing ? w1 * 2.3 + .4 : P.xz * 3.1 + P.y * 1.7, w3 = wing ? w1 * 4.7 : P.xy * 6.3 + P.zx * 2.9;
   vec4 n1 = texture(web, w1), n2 = texture(web, w2), n3 = texture(web, w3);
   float spot = n1.g * .6 + n2.g * .4, grain = n3.b;
-  vec3 T = normalize(cross(A, N)) * side; float groove = 0., lip = 0., pale, rough = 0.;
+  vec3 T = normalize(cross(A, N)) * side; float groove = 0., folds = 0., lip = 0., pale, rough = 0.;
   if (body) {
     /* throat: long folds from the chin to the belly */
     float in1 = ss(.03, .07, d) * ss(-.12, .12, x) * (1. - ss(.9, .985, x)), f = atan(abs(P.z), -(P.y + .04)) * 7.6 + .35 * sin(x * 4.), w = fract(f) - .5, e = fwidth(f);
-    groove = in1 * (1. - ss(.07, .2 + e, abs(w))) * (1. - ss(.25, .6, e)); N = normalize(N + T * in1 * (1. - ss(.25, .6, e)) * sign(w) * ss(.0, .1, abs(w)) * (1. - ss(.12, .34, abs(w))) * .55);
+    folds = in1; groove = in1 * (1. - ss(.07, .2 + e, abs(w))) * (1. - ss(.25, .6, e)); N = normalize(N + T * in1 * (1. - ss(.25, .6, e)) * sign(w) * ss(.0, .1, abs(w)) * (1. - ss(.12, .34, abs(w))) * .55);
     lip = ss(.35, .44, x) * (1. - ss(.0035, .011, abs(d))) ;
     pale = ss(.03, .2, d + (spot - .5) * .34 - .05 * ss(.1, -.5, x) - .03 + .05 * (1. - ss(.35, .9, x)));
+    pale *= 1. - ss(.86, .95, x);
     float bump = ss(.5, .7, x) * (1. - ss(-.04, .02, d)) * n2.b; rough = bump;
-  } else pale = k < 1.05 ? max(ss(.3, -.55, vU.y) * .85, ss(.1, .0, abs(vU.y)) * .8 * ss(.1, .4, spot + .2)) : ss(.1, -.4, vU.y) * .6 * step(1.15, k);
+  } else pale = k < 1.05 ? max(ss(.3, -.55, vU.y) * .85, ss(.1, .0, abs(vU.y)) * .8 * ss(.1, .4, spot + .2)) : ss(.1, -.4, vU.y) * .24 * step(1.15, k);
   N = normalize(N + (vec3(n2.g, n3.g, n1.g) - .5) * .16);
   float nv = clamp(dot(N, V), 0., 1.), rim = pow(1. - nv, 2.6), up = N.y * .5 + .5;
   /* glass: what lies behind, bent more where the body curves away, a little more for blue than for red */
-  float soft = 1.2; vec2 bend = N.xy * vec2(-.13, -.1) * size * (.3 + .7 * (1. - nv)); float thick = nv * (wing ? .25 : 1.);
-  vec3 back = vec3(through(at + bend * .88, soft).r, through(at + bend, soft).g, through(at + bend * 1.16, soft).b), water = through(at, 5.);
+  float near = ss(.45, 1.15, size), soft = mix(1.2, 4.4, near), fan = mix(.14, .02, near); vec2 bend = N.xy * vec2(-.13, -.1) * size * (.3 + .7 * (1. - nv)); float thick = nv * (wing ? .25 : 1.);
+  vec3 back = vec3(through(at + bend * (1. - fan), soft).r, through(at + bend, soft).g, through(at + bend * (1. + fan), soft).b), water = through(at, 5.);
   vec3 glass = (back * 1.22 + vec3(.0, .05, .075)) * exp(-thick * vec3(1.3, .24, .06));
   /* skin inside the glass: deep blue back with cream spots, pale folded belly */
   vec3 dark = mix(vec3(.0, .075, .17), vec3(.02, .24, .4), spot), skin = mix(dark, vec3(.42, .84, .92) * (.78 + .34 * spot), pale);
@@ -146,12 +147,12 @@ void main(){
   vec3 lit = skin * (vec3(.14, .42, .55) * (.45 + .8 * up) + vec3(.95, 1.02, .95) * wrap * .95) + vec3(.88, 1., .95) * net * (.95 - .35 * pale) * (.45 + .6 * sunny);
   /* light that enters on one side and leaves on the other */
   float pass = pow(clamp(dot(-V, sun) * .5 + .5, 0., 1.), 1.5) * (.35 + .65 * (1. - nv)); lit += vec3(.02, .36, .42) * pass * .6; if (wing) lit += vec3(.02, .26, .3) * .6;
-  float solidity = (wing ? .34 : .39) + .2 * pale + .25 * min(net, 1.);
+  float solidity = (wing ? .6 : .39) + .2 * pale + .25 * min(net, 1.) + .07 * near;
   vec3 c = mix(glass, lit, min(solidity, .9));
   /* surface: bright water above, dark below, a fine bright edge, one sharp highlight */
   vec3 R = reflect(-V, N); float sky = ss(-.2, .95, R.y); vec3 env = mix(water * .8, vec3(.42, .9, .98), sky * sky) + vec3(.6) * ss(.6, .95, R.y) * texture(web, R.xz * .5 + time * .01).r;
-  float edge = pow(1. - nv, 4.5); c = mix(c, env, (.03 + .2 * rim + .6 * edge) * (1. - .5 * groove)); c += vec3(.45, .95, 1.) * (edge * (.2 + .55 * up * up) + pow(1. - nv, 1.6) * .07 * up);
-  float hl = max(dot(R, sun), 0.); c += vec3(1., 1., .96) * (pow(hl, 90.) * 1.1 + pow(hl, 14.) * .1);
+  float edge = pow(1. - nv, 4.5) * (wing ? .3 : 1.); c = mix(c, env, (.03 + .2 * rim + .6 * edge) * (1. - .5 * groove)); c += vec3(.45, .95, 1.) * (edge * (.2 + .55 * up * up) + pow(1. - nv, 1.6) * .07 * up);
+  float hl = max(dot(R, sun), 0.) * (1. - .22 * folds); c += vec3(1., 1., .96) * (pow(hl, 90.) * 1.1 + pow(hl, 14.) * .1);
   c *= 1. - .8 * lip;
   if (body && open > .01) c = mix(c, vec3(.045, .1, .15) + vec3(.16, .05, .07) * ss(.2, .9, x), ss(.35, .44, x) * (1. - ss(.002, .0075, abs(d - .0015))) * ss(.0, .12, open));
   /* voice: light inside the chest and points running along the side */
@@ -164,7 +165,7 @@ void main(){
     ball *= mix(.35, 1., ss(hi - .0, hi - .36, u.y)); ball += vec3(1.) * (ss(.17, .11, length(u - vec2(.2, .26))) + .5 * ss(.085, .04, length(u - vec2(-.2, -.14)))) + vec3(.35, .75, .8) * .3 * ss(.05, -.5, u.y) * ss(.6, .3, r); ball = mix(ball, env, rim * .35);
     vec3 fold = c * mix(.9, .3, ss(.12, .0, min(abs(u.y - hi), abs(u.y - lo)))); c = mix(fold, ball, in2);
   }
-  c = mix(c, water, haze); float a = mix(mix(.72, 1., max(rim, max(pale * .4, net))), 1., max(solid, float(lens))); a *= fade * (1. - texture(veil, at).r * ss(0., -14., vW.z)); o = vec4(c * a, a);
+  c = mix(c, water, haze); float a = mix(mix(wing ? .5 : .72, wing ? .86 : 1., max(rim, max(pale * .4, net))), 1., max(solid, float(lens))); a *= fade * (1. - texture(veil, at).r * ss(0., -14., vW.z)); o = vec4(c * a, a);
 }`;
 function webTexture(S = 256) {                    // R, A: nets of light; G: soft clouds; B: small bumps. All of them repeat without a seam.
   const D = new Uint8Array(S * S * 4); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -192,8 +193,8 @@ function bones(p) {
   const M = [I4()], chest = M[0]; let m = chest;
   JOINT.forEach((x, i) => {const s = Math.sin(p.wave - .62 * (i + 1)) * p.beat * SWING[i]; m = pivot(m, [x, mix(TOP(x), LOW(x), .45), 0], rot(p.twist * .16, -p.bend * .17 * (1 - .06 * i), -(s + p.bow * BOW[i]))); M.push(m);});
   for (const [s, f] of [[1, p.finR], [-1, p.finL]]) {                 // flap: + raises the fin. sweep: + brings it forward. roll: + turns its front edge up.
-    const len = Math.hypot(...FIN.dir), D = FIN.dir.map(e => e / len), at = u => [SHOULDER[0] + D[0] * FIN.len * u, SHOULDER[1] + D[1] * FIN.len * u, (SHOULDER[2] + D[2] * FIN.len * u) * s], r = k => rot(-s * f[0] * k, -s * f[1] * k, f[2] * k);
-    let a = pivot(chest, at(-.02), r(1)); M.push(a); a = pivot(a, at(.36), rot(-s * (f[0] * .35 + (f[3] || 0)), -s * f[1] * .25, 0)); M.push(a); a = pivot(a, at(.68), rot(-s * (f[0] * .3 + (f[3] || 0) * 1.3), -s * f[1] * .2, 0)); M.push(a);
+    const len = Math.hypot(...FIN.dir), D = FIN.dir.map(e => e / len), at = u => [SHOULDER[0] + D[0] * FIN.len * u, SHOULDER[1] + D[1] * FIN.len * u, (SHOULDER[2] + D[2] * FIN.len * u) * s], r = k => rot(-s * f[0] * k, -s * f[1] * k, f[2] * .25);                         // the turn grows along the fin, so that its root stays in the body
+    let a = pivot(chest, at(-.03 + .13 * clamp(f[0] * 2)), r(1)); M.push(a); a = pivot(a, at(.36), rot(-s * (f[0] * .35 + (f[3] || 0)), -s * f[1] * .25, f[2] * .5)); M.push(a); a = pivot(a, at(.68), rot(-s * (f[0] * .3 + (f[3] || 0) * 1.3), -s * f[1] * .2, f[2] * .35)); M.push(a);
   }
   const lag = Math.cos(p.wave - .62 * 9.2) * p.beat * .55; for (const s of [1, -1]) M.push(pivot(M[8], [-.9, 0, .12 * s], rot(s * (lag + p.tips), 0, 0)));
   M.push(pivot(chest, [.34, -.06, 0], rot(0, 0, -p.jaw)));
@@ -231,7 +232,7 @@ class Kuku {
     this.o = o; this.size = o.size || 120; this.cam = 900; this.W = this.H = 1; this.t = 0; this.pace = 1;
     this.p = [0, 0, 0]; this.h = facing(180); this.up = [0, 1, 0]; this.v = 0; this.roll = 0; this.om = [0, 0, 0]; this.free = false; this.level = 1;
     this.pose = REST(); this.want = {R: [0, 0, 0, 0], L: [0, 0, 0, 0], bow: 0, jaw: 0, joy: 0, lid: 0, tips: 0, look: [0, 0], talk: 0, beat: 0}; this.now = {bend: 0, bow: 0, lid: 0, joy: 0, jaw: 0, talk: 0, look: [0, 0], beat: .15, tips: 0};
-    this.sq = 0; this.sv = 0; this.blink = 2; this.wink = 0; this.fade = 1; this.bub = []; this.hit = null; this.heard = {}; this.queue = []; this.act = null; this.name = ''; this.idle = 0; this.rest = {at: [0, 0, 0], yaw: 158, pitch: 0, roll: 0}; this.busy = false; this.seen = 0;
+    this.sq = 0; this.sv = 0; this.press = 0; this.blink = 2; this.wink = 0; this.fade = 1; this.bub = []; this.hit = null; this.heard = {}; this.queue = []; this.act = null; this.name = ''; this.idle = 0; this.rest = {at: [0, 0, 0], yaw: 158, pitch: 0, roll: 0}; this.busy = false; this.seen = 0;
   }
   on(n, f) {(this.heard[n] ||= []).push(f); return this;}
   tell(n, d) {for (const f of this.heard[n] || []) f(d);}
@@ -262,12 +263,12 @@ class Kuku {
     for (const e of ['lid', 'joy', 'jaw', 'tips']) n[e] += (w[e] - n[e]) * (e === 'lid' ? 1 - Math.exp(-16 * dt) : k); n.talk += (w.talk - n.talk) * (1 - Math.exp(-9 * dt)); this.pose.jaw = n.jaw; this.pose.tips = n.tips; for (const i of [0, 1]) n.look[i] += (w.look[i] - n.look[i]) * k;
     const scull = .1 * Math.sin(this.t * 1.25), brake = clamp(.5 - run, 0, .5); [[this.pose.finR, w.R, 1], [this.pose.finL, w.L, -1]].forEach(([f, g, s]) => {const to = [g[0] + scull * (1 + .5 * s * Math.sin(this.t * .4)) - brake * .12 + clamp(yaw * s * .25, -.4, .4), g[1] - Math.min(.55, run * .34), g[2] + .1 * Math.sin(this.t * 1.25 - 1), g[3] + .07 * Math.sin(this.t * 1.25 - .9)]; for (let i = 0; i < 4; i++) f[i] += (to[i] - f[i]) * (1 - Math.exp(-7 * dt));});
     /* blinking; squeezing like a soft ball after a bump */
-    this.blink -= dt; if (this.blink < 0) {this.wink = .17; this.blink = 2.4 + Math.random() * 3.6; if (Math.random() < .18) this.blink = .3;} this.wink = Math.max(0, this.wink - dt); this.sv += (-this.sq * 190 - this.sv * 9) * dt; this.sq += this.sv * dt;
+    this.blink -= dt; if (this.blink < 0) {this.wink = .17; this.blink = 2.4 + Math.random() * 3.6; if (Math.random() < .18) this.blink = .3;} this.wink = Math.max(0, this.wink - dt); this.sv += ((this.press - this.sq) * 190 - this.sv * 9) * dt; this.sq += this.sv * dt;
     if (this.hit) {this.hit.age += dt; if (this.hit.age > 2.2) this.hit = null;}
     for (const b of this.bub) {b.t += dt; b.p[1] += b.up * dt; b.p[0] += Math.sin(b.t * b.f + b.q) * b.s * dt + (b.v ? b.v[0] * dt : 0); if (b.v) {b.p[1] += b.v[1] * dt; b.p[2] += b.v[2] * dt; b.v = V3.mul(b.v, Math.exp(-1.6 * dt));}} this.bub = this.bub.filter(b => b.t < b.end);
     if (run > .95 && Math.random() < dt * 9) this.bubbles(1, V3.add(this.p, this.h, -.5 * L), .2);
   }
-  end() {const f = this.done; this.act = null; this.name = ''; this.free = false; this.level = 1; Object.assign(this.want, {R: [0, 0, 0, 0], L: [0, 0, 0, 0], bow: 0, jaw: 0, joy: 0, lid: 0, tips: 0, look: [0, 0], beat: 0}); this.idle = 0; f && f(); this.tell('end');}
+  end() {const f = this.done; this.act = null; this.name = ''; this.free = false; this.level = 1; this.press = 0; Object.assign(this.want, {R: [0, 0, 0, 0], L: [0, 0, 0, 0], bow: 0, jaw: 0, joy: 0, lid: 0, tips: 0, look: [0, 0], beat: 0}); this.idle = 0; f && f(); this.tell('end');}
   /* asks for a motion; a new one takes over at once unless wait is set */
   play(name, arg, wait) {const g = typeof name === 'function' ? name : MOVES[name]; if (!g) return Promise.reject(Error('KUKU has no motion called ' + name)); return new Promise(done => {if (!wait) {this.queue = []; if (this.act) {const roll = this.roll; this.end(); this.roll = ((roll + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;}} this.queue.push({run: k => g(k, arg), done, name: typeof name === 'string' ? name : ''});});}
   stop() {this.queue = []; if (this.act) this.end();}
@@ -301,18 +302,21 @@ const MOVES = {
   *roll(k, {turns = 1, speed = 1.15} = {}) {const L = k.size, s = k.p[0] + k.h[0] * L > k.W * .22 || k.p[0] > 0 && k.h[0] < 0 ? -1 : 1, to = V3.add(k.p, [s * 2.4 * L, .5 * L, .9 * L]), dir = -s, a = k.roll; k.level = 0; k.free = true; k.want.R = k.want.L = [-.5, -.5, 0, 0]; k.bubbles(5, k.p, .3); yield* swim(k, to, {speed, max: .9, near: .3, stop: false}); yield* during(1.5 * turns, (q, dt) => {k.steer(to, dt, {speed: speed * .8, stop: false, turn: 1}); k.roll = a * (1 - q) + dir * 2 * Math.PI * turns * ease(0, 1, q);}); k.roll = 0; k.want.joy = .7;},
   /* a full circle, head first */
   *loop(k, {r = .95} = {}) {const L = k.size, s = k.p[0] + k.h[0] * L * 1.2 > k.W * .25 ? -1 : k.p[0] + k.h[0] * L * 1.2 < -k.W * .25 ? 1 : 0; if (s) yield* swim(k, V3.add(k.p, [s * 1.7 * L, -.25 * L, .5 * L]), {speed: 1.3, max: 1, near: .5, stop: false}); r = Math.min(r, Math.max(.45, (k.H / 2 - k.p[1]) / (3 * L))); k.free = true; k.want.R = k.want.L = [-.25, -.4, 0, 0]; k.om = [0, 0, 0]; const x = V3.cross(k.h, k.up), T = 2.7; let last = 0; yield* during(T, (q, dt) => {const a = 2 * Math.PI * ease(-.06, 1.06, q), d = a - last; last = a; k.h = V3.unit(V3.turn(k.h, x, d)); k.up = V3.unit(V3.turn(k.up, x, d)); k.om = V3.mul(x, d / Math.max(dt, .001)); k.v += (d / Math.max(dt, .001) * r * L - k.v) * .3; k.p = V3.add(k.p, k.h, k.v * dt); if (Math.random() < dt * 7) k.bubbles(1, V3.add(k.p, k.h, -.4 * L), .15);}); k.want.joy = .8;},
-  /* swims towards the visitor, does not see the glass, and bumps into it */
+  /* swims towards the visitor, sees the glass too late, turns its cheek to it, squashes softly, blinks, and swims off a little embarrassed */
   *bump(k, {at} = {}) {
-    const C = k.cam, face = .6 * k.unit, big = Math.min(k.W * .5, k.H * .34, 420), near = C * face / big, [x, y] = at || [0, k.H * .02], head = .5 * k.unit, back = [x * .2 + (k.p[0] > 0 ? 1 : -1) * k.size * .5, y * .4, -C * .12];
-    yield* swim(k, back, {speed: 1.5, max: 2.4, near: .5}); const ray = q => [x * (1 - q / C), y * (1 - q / C), q], end = ray(C - near - head);
-    k.want.R = k.want.L = [-.2, -.5, 0, 0]; k.want.beat = .2; let on = true; const t0 = k.t; k.level = .4;
-    while (on && k.t - t0 < 4) {const dt = yield; k.steer(ray(C), dt, {speed: 2.4 + (C / k.size) * .22, stop: false, turn: 3}); on = k.p[2] < end[2];}
-    /* contact */
-    k.p = [k.p[0], k.p[1], end[2]]; k.sq = -.12; k.sv = -5.2; k.v = 0; k.om = [0, 0, 0]; k.want.beat = 0; k.want.R = k.want.L = [.7, .5, 0, .2]; k.want.lid = 1; k.hit = {x: k.W / 2 + x, y: k.H / 2 - y, age: 0}; k.bubbles(16, [x * near / C, y * near / C, C - near * .9], .18, [0, 0, -30]); k.tell('bump', k.hit);
-    const s = {at: end, yaw: 90, pitch: 0}; hold(k); k.held = end; yield* stay(k, .55, {yaw: 90, pitch: 0, soft: 1.5});
-    k.held = V3.add(end, [0, -.06 * k.size, -.5 * k.size]); yield* stay(k, .8, {yaw: 90, soft: 1.3, each: q => {k.glance = 16 * Math.sin(q * 21) * (1 - q);}}); k.glance = 0; k.want.lid = 0; k.want.R = k.want.L = [0, 0, 0, 0];      // shakes its head, opens its eyes
-    const side = k.rest.at[0] < 0 ? 1 : -1; k.held = V3.add(end, [side * -.12 * k.size, 0, -1.1 * k.size]); yield* stay(k, .9, {yaw: 90 + side * 42, pitch: 6, soft: 3.2}); k.want.joy = .9; k.wink = .17; yield* stay(k, 1.1, {yaw: 90 + side * 40, pitch: 10, soft: 2.4});
-    k.want.joy = .3; yield* swim(k, k.rest.at, {speed: 1.7, near: .7});
+    const C = k.cam, L = k.size, s = k.unit, side = k.rest.at[0] < 0 ? 1 : -1, yaw = 90 + side * 37, near = C * .72 * s / Math.min(k.W * .5, k.H * .34, 420), [x, y] = at || [0, k.H * .02], ray = q => [x * (1 - q / C), y * (1 - q / C), q], f = facing(yaw, 2), end = V3.add(ray(C - near), [f[0] * -.6 * s, 0, -.5 * s]), palm = [.6, .25, 1.1, .3];
+    yield* swim(k, [x * .2 + (k.p[0] > 0 ? 1 : -1) * L * .5, y * .4, -C * .12], {speed: 1.5, max: 2.4, near: .5}); k.want.R = k.want.L = [-.2, -.5, 0, 0]; k.want.beat = .2; k.level = .4; k.want.joy = .5; const t0 = k.t;
+    while (k.p[2] < end[2] - 1.1 * L && k.t - t0 < 4) {const dt = yield; k.steer(ray(C), dt, {speed: 2.2 + (C / L) * .2, stop: false, turn: 3});}
+    /* too late: eyes wide, cheek first */
+    const from = k.p.slice(), h = k.h.slice(); k.want.joy = 0; k.want.R = k.want.L = palm; k.om = [0, 0, 0]; yield* during(clamp(V3.len(V3.sub(end, from)) / Math.max(k.v, L), .2, .42), q => {const e = ease(0, 1, q); k.p = V3.add(from, V3.sub(end, from), q); k.h = V3.unit(V3.add(V3.mul(h, 1 - e), f, e)); k.spin(0);});
+    k.v = 0; k.press = -.2; k.sv = -3.4; k.want.beat = 0; k.want.lid = 1; k.hit = {x: k.W / 2 + x, y: k.H / 2 - y, age: 0}; k.bubbles(16, [x * near / C, y * near / C, C - near * .9], .18, [0, 0, -30]); k.tell('bump', k.hit);
+    k.held = end; yield* stay(k, .75, {yaw, pitch: 2, soft: 1.6, each: q => {k.held = V3.add(end, [0, -.16 * L * q, 0]);}});                        // slides down the glass a little
+    k.press = 0; k.held = V3.add(end, [0, -.1 * L, -.42 * L]); k.want.R = k.want.L = [.25, .35, .5, .1]; yield* stay(k, .55, {yaw, pitch: 2, soft: 2.4, each: q => {k.glance = 9 * Math.sin(q * 15) * (1 - q);}}); k.glance = 0;      // comes off it, shakes its head
+    k.want.lid = 0; k.want.look = [0, 0]; k.free = true; const tilt = a => (q, dt) => {k.roll += (side * a - k.roll) * Math.min(1, 5 * dt);}, me = {yaw: yaw - side * 2, pitch: 4, soft: 2, each: tilt(-.13)};
+    yield* stay(k, .45, me); k.wink = .17; yield* stay(k, .32, me); k.wink = .17; yield* stay(k, .5, me);      // opens its eyes and blinks twice
+    k.want.joy = .5; k.want.lid = .12; k.want.jaw = .03; k.want.look = [-.85, -.3]; k.want[side > 0 ? 'L' : 'R'] = [.1, 1.1, .1, .1]; yield* stay(k, 1.25, {yaw, pitch: 2, soft: 2.2, each: tilt(-.24)});      // tilts its head, looks away, a fin held to its chin
+    k.free = false; k.want.jaw = k.want.lid = 0;
+    k.want.look = [0, 0]; k.want.R = k.want.L = [-.38, -.4, 0, 0]; k.want.joy = .6; k.bubbles(4, V3.add(k.p, k.h, .4 * L), .12); yield* swim(k, k.rest.at, {speed: 1.8, near: .7});
   },
   /* around the big whale: in front of it, behind it, and back */
   *orbit(k, {path} = {}) {const w = k.W * .3, h = k.H * .2; for (const q of path || [[w, h, -40], [w, -h * .4, -200], [0, -h, -240], [-w, -h * .6, -60], [-w, h * .5, 90]]) yield* swim(k, q, {speed: 1.25, near: .55, stop: false}); yield* swim(k, k.rest.at, {speed: 1.2, near: .6});},
@@ -391,6 +395,6 @@ const voice = {
     u.lang = v ? v.lang : base === 'zh' ? 'zh-TW' : {ja: 'ja-JP', ko: 'ko-KR', en: 'en-US'}[base] || lang; if (v) u.voice = v; u.rate = .96; let t = 0, began = false; const beat = () => {if (k) k.want.talk = .55 + .45 * Math.abs(Math.sin(performance.now() / 170) * Math.sin(performance.now() / 410));}; u.onstart = () => {began = true; t = setInterval(beat, 70);}; const end = ok => {clearInterval(t); clearTimeout(late); if (k) k.want.talk = 0; done(ok);}; u.onend = () => end(began); u.onerror = () => end(false); const late = setTimeout(() => began || (s.cancel(), end(false)), 3500); voice.now = u; s.speak(u);});},
   stop() {if (voice.can()) speechSynthesis.cancel();}
 };
-window.KUKU = {version: '1.0.0', mount: (box, o = {}) => {const s = new Screen(box, o); return Object.assign(s.k, {screen: s, freeze: v => s.freeze(v), repaint: () => s.fit(), remove: () => s.remove()});}, MOVES, motions: Object.keys(MOVES), facing, during, swim, stay, V3, voice, build, bones, REST, webTexture, VERT, FRAG, Kuku, parts: {JOINT, SHOULDER, FIN, TOP, LOW}};
+window.KUKU = {version: '1.0.1', mount: (box, o = {}) => {const s = new Screen(box, o); return Object.assign(s.k, {screen: s, freeze: v => s.freeze(v), repaint: () => s.fit(), remove: () => s.remove()});}, MOVES, motions: Object.keys(MOVES), facing, during, swim, stay, V3, voice, build, bones, REST, webTexture, VERT, FRAG, Kuku, parts: {JOINT, SHOULDER, FIN, TOP, LOW}};
 
 })();
